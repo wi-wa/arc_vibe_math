@@ -30,7 +30,7 @@ Sampling averages $m$ independent runs of inference on one model. Its mean squar
 
 1. A [[SPEC|spec]] determines the entire computation. A [[STAGED_PROCESS|staged process]] describes training and one inference. An [[ADMISSIBLE|admissible]] [[ARCHITECTURE|architecture]] describes the family across scales.
 2. An [[ESTIMATOR|estimator]] prints a circuit on the weights, possibly helped by an [[EXPLAINER|explainer]]. Its budget is measured in samples. [[ERROR_AND_ADVANTAGE|Error and advantage]] measure its performance.
-3. [[MECHANISTIC_TO_ORDER_K|Mechanistic to order k]] specifies accuracy. [[BLACK-BOX_ESTIMATOR|Black-box estimators]] and [[FORWARD-PASS_FORM|forward-pass forms]] help test this choice. On one family, linear combinations with polynomially bounded coefficients need at least $cN^{3/4}$ times as many passes as the order budget buys ([[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]]). A structural definition remains open.
+3. [[MECHANISTIC_TO_ORDER_K|Mechanistic to order k]] specifies accuracy. [[BLACK-BOX_ESTIMATOR|Black-box estimators]] and [[FORWARD-PASS_FORM|forward-pass forms]] help test this choice. On one family an estimator reaches every order, while forward-pass forms need about $N^{k+1}$ passes at order $k$, as many as independent sampling up to logarithms ([[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]]). On scalar-free random networks, order $k$ is loop order $k$ of the diagram expansion ([[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]]). A structural definition remains open.
 
 ## Shared notation and conventions
 
