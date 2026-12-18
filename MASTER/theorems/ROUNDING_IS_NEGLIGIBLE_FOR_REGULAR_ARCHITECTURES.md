@@ -16,4 +16,4 @@ If previous errors are at most $e$, a sum incurs at most $2e$, a maximum at most
 
 # RELATION TO MOTIVATION
 
-For [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 1]], [[TRAINED_WIDE_NETWORKS_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Conjecture 3]] and [[IS_ONE_MATRIX_PRODUCT_ENOUGH|Question 4]] the real inference program on the given model suffices at every fixed order.
+For [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]], [[TRAINED_WIDE_NETWORKS_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Conjecture 3]] and [[IS_ONE_MATRIX_PRODUCT_ENOUGH|Question 4]] the real inference program on the given model suffices at every fixed order.

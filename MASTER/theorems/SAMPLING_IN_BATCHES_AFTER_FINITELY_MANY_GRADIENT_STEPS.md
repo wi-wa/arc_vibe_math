@@ -72,3 +72,7 @@ $$
 Half the left side is the average within-subcube variance. Independence gives $O(H^{-d-1})$ variance for the average. Conditional independence across regions and the scale bound give total variance $O(H^{-d-1})\mathbb E_Z g(Z)^2$. Compute normalised factors to $2^{-b}$ by graph evaluation. Exponentials on $[-db^2,0]$ use $O_d(b^2+b)$ Taylor terms with polynomial guard bits. The scales are bounded and the region count polynomial in $b$, so all grid, omission and arithmetic errors remain negligible. Adding the pilot and averaging over it and $W$ gives error $O(V_N H^{-d-1})+\nu$ at cost $\widetilde O(H^d)$.
 
 Take the largest power of two $H\le m^{2/(2d+1)}$. For $\beta=1/(2d+1)$ the cost is $\widetilde O(m^{1-\beta})$ and error $O(V_N/m^{1+\beta})+\nu$. Use the same cutoffs and uniform printing as in [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS|Theorem 8]] with $\gamma=\beta$ here and $\gamma=\alpha/4$ in the vector cases. The small-budget fallback loses only a polylogarithmic factor, proving the statement.
+
+# RELATION TO MOTIVATION
+
+The exponent $\gamma$ here is small. At order-$k$ budgets and for large $k$, [[BATCHED_SAMPLING_COMES_WITHIN_A_VANISHING_POWER_OF_EVERY_ORDER|Theorem 25]] reaches error $V_NN^{-\beta_k+\delta}$, short of order $k$ by the vanishing power $N^{1/(4\beta_k)}$.

@@ -18,4 +18,14 @@ $$
 
 The exact trace has the same arithmetic obstruction by [[resources/THE_COMPLEXITY_OF_PARTIAL_DERIVATIVES/THE_COMPLEXITY_OF_PARTIAL_DERIVATIVES.md|differentiation]]. [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] bounds passes for linear combinations on the selection family.
 
+**All or nothing.** By [[A_WEAK_GAUSSIAN_TRACE_ESTIMATE_AMPLIFIES|Theorem 27]], for a given $q$ the conjecture is equivalent to the failure of each of the following, at near-quadratic cost:
+- a gain $\mathbb ER^2-\mathbb E(\widehat R-R)^2\ge(1+\ln N)^{-C}$ for a fixed $C$ and infinitely many $N$;
+- a correlation of the same size between a sign computed from uniform signs on the edges of $K_{N,N,q}$ and the normalised sum of the sign products over its triangles;
+- error $O((1+\ln N)^{-A})$ for every $A$ along one subsequence;
+- predicting the sign of that triangle sum with a fixed advantage.
+
+So a weak estimate amplifies to an accurate one, and the conjecture is a statement about Boolean circuits on uniform signs.
+
+**What the arithmetic exponent cannot show.** For $q=N$ a Boolean circuit of size $O(N^2)$ has cubic Fourier part exactly proportional to the triangle sum, a trilinear form of rank at least $N^{9/4}$, yet almost no correlation with it ([[FULL_MATRIX-MULTIPLICATION_RANK_DOES_NOT_GIVE_CORRELATION|Theorem 28]]). So for Boolean circuits the rank of the cubic part is no lower bound on cost, and an argument from the arithmetic exponent $\tau(\beta)$ alone cannot prove the conjecture.
+
 **Possible obstruction.** Approximation might exploit the Gaussian input law or Boolean operations without arithmetic counterparts. The exact-product exponent stays two up to $\beta=1/2$. For the selector it suffices to rule out error $O((1+\ln N)^KN^{-1/4})$ for every fixed $K$ at $q\asymp N^{3/4}$.

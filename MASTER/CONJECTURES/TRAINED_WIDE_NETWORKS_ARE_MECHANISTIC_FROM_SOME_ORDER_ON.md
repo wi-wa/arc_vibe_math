@@ -6,8 +6,23 @@
 
 [[motivation|M4]] and [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.md|ARC’s train-and-explain conjecture]] suggest that trained weights and an explainer that saw training should permit the full factor $N$ improvement at sufficiently high orders. The [[CLASSES|class]] allows scalar operands and width-dependent learning rates, including sharp selections. If [[THE_GAUSSIAN_TRACE_NEEDS_MORE_THAN_NEAR-QUADRATIC_TIME|Conjecture 5]] holds, [[ORDER_0_FOR_THE_SELECTION_IS_A_QUESTION_ABOUT_MATRIX_PRODUCTS|Theorem 13]] rules out a universal starting order of zero.
 
-**Known cases.** In [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]], $k_A\le1$, and $k_A=0$ for $p\ge1$. [[SAMPLING_IN_BATCHES_AFTER_FINITELY_MANY_GRADIENT_STEPS|Theorem 9]] obtains polynomial advantage without advice throughout the class. [[ADVICE_BUYS_SAMPLES|Theorem 6]] lets an explainer send an average of about $t_T/t_I$ samples. By [[RELATIONS|Theorem 17]] this suffices at order $k$ when the ratio reaches $N^{k+1}$ up to logarithms. Here the ratio is at most $N^2$ times polylogarithmic factors, so this argument gives no order above one.
+**Known cases.**
+- Scalar-free architectures without training reach every order without advice ([[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]]).
+- One dense layer behind a scalar selector, $A_{{\rm win},1}$, reaches every order without advice ([[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]]).
+- Without a live square matrix product, every order holds from an explicit order on ([[WITHOUT_SQUARE_PRODUCTS_GRADIENT_ARCHITECTURES_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Theorem 26]]).
+- In [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]], $k_A\le1$, and $k_A=0$ for $p\ge1$.
 
-**Reason for the conjecture.** After finitely many steps a weight matrix has its initial value plus finitely many rank-one updates whose factors the explainer saw. Inference has fixed length. Sharp selection appears to give polynomially many effective values of the fresh randomness with exponent controlled by program length. Above that order enumeration may reduce the problem to [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 1]].
+[[SAMPLING_IN_BATCHES_AFTER_FINITELY_MANY_GRADIENT_STEPS|Theorem 9]] obtains polynomial advantage without advice throughout the class. [[ADVICE_BUYS_SAMPLES|Theorem 6]] lets an explainer send an average of about $t_T/t_I$ samples. By [[RELATIONS|Theorem 17]] this suffices at order $k$ when the ratio reaches $N^{k+1}$ up to logarithms. Here the ratio is at most $N^2$ times polylogarithmic factors, so this argument gives no order above one.
 
-**Possible obstruction.** A fixed trained program could have difficulty increasing with every order. It might produce more than polynomially many unstructured effective values, or hide a hard instance that the explainer cannot describe in $\kappa t_I$ bits.
+**Near result.** For all large $k$, batching reaches error $V_NN^{-\beta_k+\delta}$ at order-$k$ budgets on every $A\in\mathcal A_{\rm gd}$ ([[BATCHED_SAMPLING_COMES_WITHIN_A_VANISHING_POWER_OF_EVERY_ORDER|Theorem 25]]). The conjecture asks to close the vanishing gap $N^{1/(4\beta_k)}$ from some order on.
+
+**Reason for the conjecture.** After finitely many steps a weight matrix has its initial value plus finitely many rank-one updates whose factors the explainer saw. Inference has fixed length. Every known obstruction gives the fresh randomness about $N^\Gamma$ effective values through narrow windows. At order $k$, enumeration with rectangular products handles $\Gamma<\beta_k$, and Hermite truncation of the windows handles $\Gamma>k+1$.
+
+**Possible obstruction: $A_{{\rm win},d}$ with $d\ge2$.** This is the architecture of Theorem 24 with $d-1$ further dense layers.
+- The scalar $q=\min(1,(\operatorname{mean}z)^2)$ has size $1/N$: $Nq$ converges in law to $S\sim\chi^2_1$. With a Gaussian scalar weight $T$ it sets the windows $(q|T|-|u_iv_i|)_+$.
+- About $\frac2\pi S|T|\ln N$ windows are active. So the input enters through $N^{\Gamma+o(1)}$ sign patterns, with $\Gamma=\frac{2\ln2}\pi S|T|$ random and of unbounded support.
+- The two methods above attain order $k$ unless $\Gamma\in(\beta_k,k+1)$. This window has limiting probability $0.105$, $0.0045$, $0.00095$, $0.00028$ and $0.00004$ at $k=0,1,2,3,5$, and is positive at every order.
+
+Failure on that window at infinitely many orders would refute the conjecture. So a program of fixed length can produce an exponent that no order bounds.
+
+**Scalar-free architectures do not avoid it.** One step at the critical rate makes a small scale with a common random factor and a random exponent of unbounded support, without scalar operands ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]). Porting the construction to $\mathcal A^\circ_{\rm gd}$ would also need a scalar-free replacement for its scalar readout. Below the critical rate, [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 9]] asks for every order.

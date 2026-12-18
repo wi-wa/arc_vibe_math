@@ -14,4 +14,10 @@ A **loop architecture** consists of loop programs $(T_A,I_A)$. Inference may rea
 
 # RELATION TO MOTIVATION
 
-[[motivation|M2 and M5]] call for a small language with fixed compilation and explicit precision. It lacks division and exponentials, so softmax and normalisation layers cannot be written literally. The general [[ARCHITECTURE|architecture]] allows them.
+[[motivation|M2 and M5]] call for a small language with fixed compilation and explicit precision. It lacks division and exponentials, so softmax and normalisation layers cannot be written literally. The general [[ARCHITECTURE|architecture]] allows them. An instruction for normalisation would let an untrained scalar-free program write
+
+$$
+u/\sqrt{\operatorname{mean}(u\odot u)}-u=-\tfrac1{\sqrt2}N^{-1/2}Gu+O(N^{-1}),\qquad G=\sqrt{N/2}\,\big(\operatorname{mean}(u\odot u)-1\big),
+$$
+
+for a Gaussian vector $u$. This vector has size $N^{-1/2}$ and a common random factor, like the one of [[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]. So normalisation could enter the scalar-free classes only with a non-degeneracy condition.

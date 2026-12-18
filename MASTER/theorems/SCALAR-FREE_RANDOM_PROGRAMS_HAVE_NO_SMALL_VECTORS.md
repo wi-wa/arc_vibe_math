@@ -26,4 +26,6 @@ If $\psi$ vanishes identically, the identities already give exact zero on discre
 
 # RELATION TO MOTIVATION
 
-A sharp selection needs a small nonzero window scale. The result excludes a uniformly small nonzero vector but leaves open isolating individual small coordinates. See [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 1]] and [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]].
+A sharp selection needs a small nonzero window scale. The result excludes a uniformly small nonzero vector but leaves open isolating individual small coordinates. See [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] and [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]].
+
+Below the critical rate of [[CLASSES|Definition 19]], training keeps the dichotomy for losses without a maximum ([[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS|Theorem 30]]). One step at the critical rate makes a small vector with a common random factor ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]).
