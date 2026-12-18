@@ -216,9 +216,7 @@ We realize a coefficient of a diagonally shifted permanent as an affine projecti
 Fix integers  $k \geq 1$  and  $0 \leq q \leq \lfloor k/2 \rfloor$ , and put  $r = k - 2q$ . Let  $\theta_1, \dots, \theta_k$  be indeterminates and put  $D = \text{diag}(\theta_1, \dots, \theta_k)$ . Let  $X = (X_{ij})_{1 \leq i, j \leq k}$  be a matrix of independent variables. Define the integral coefficient polynomial  $G_D \in \mathbb{Z}[\theta_1, \dots, \theta_k][X_{ij} : 1 \leq i, j \leq k]$  by
 
 <span id="page-7-5"></span>
-$$G_D(X) = [s^q t^q] \operatorname{per}_k(X + sI + tD).$$
-
-(3.1)
+$$G_D(X) = [s^q t^q] \operatorname{per}_k(X + sI + tD). \quad (3.1)$$
 
 The brackets denote coefficient extraction in the auxiliary variables  $s, t$ . For a tuple of values  $\theta$  in any field, we use the same notation  $G_D$  for the specialized polynomial. Write  $[k] = \{1, \dots, k\}$ . Expanding the diagonal entries gives
 
@@ -234,7 +232,7 @@ We use the matching interpretation of a permanent. A matrix’s rows and columns
 <span id="page-7-3"></span>
 $$\text{per}_m(A(X)) = a_0 G_D(X), \quad a_0 = (-2)^{2k} ((k-q)!)^4 \neq 0. \quad (3.3)$$
 
-Its entrywise homogenization B(X, z) is a matrix of homogeneous linear forms whose permanent is the degree-m homogenization of a0GD:
+Its entrywise homogenization $B(X, z)$ is a matrix of homogeneous linear forms whose permanent is the degree-$m$ homogenization of $a_0 G_D$:
 
 <span id="page-7-4"></span>
 $$\text{per}_m(B(X, z)) = a_0 z^{m-r} G_D(X). \quad (3.4)$$
@@ -285,13 +283,7 @@ To verify the six balanced cases, first per  $H = -2$ . Deleting any one row and
 
 <span id="page-9-0"></span>![Network diagram: Bipartite graph with a central block and two color-coded nodes.]()
 
-```
-graph LR; g1_row[gate 1 row i]; g1_colum[gate 1 column i]; shm_row[shared main row i]; shm_colum[shared main column i]; B[color 1: H, 3 rows + 3 columns, c2, c1, r2, r1]; B1[color 2: H, c1, r1]; g1_row ---|"-2"| shm_row; shm_row ---|"-2\theta_i"| B1; B1 ---|"X_ii"| shm_colum; shm_colum ---|"X_ii"| B;
-```
-
-A bipartite graph with two nodes on the top and two on the bottom. The top node is labeled color 1: H with dimensions c2, c1, r2, r1. The bottom node is color 2: H. The two nodes are connected by a horizontal edge labeled X\_ii.
-
-gate 2 row i gate 2 column i
+*[Diagram: Figure 2. Two boxes, "color 1: H, 3 rows + 3 columns" (top, ports c_2, c_1 on its left side and r_2, r_1 on its right side) and "color 2: H, 3 rows + 3 columns" (bottom, ports c_1, c_2 on its left and r_1, r_2 on its right). On the left, "gate 1 row i" connects to c_2 of the top box and "gate 2 row i" to c_2 of the bottom box; on the right, r_2 of the top box connects to "gate 1 column i" and r_2 of the bottom box to "gate 2 column i". The vertex "shared main row i" (left, middle) has an edge of weight -2 to c_1 of the top box, an edge of weight -2\theta_i to c_1 of the bottom box, and a horizontal edge labelled X_ii to the vertex "shared main column i" (right, middle); r_1 of each box connects to the shared main column i vertex.]*
 
 Figure 2: Wiring after the two replacements at a fixed diagonal position  $i$ . Each box is a separate copy of  $H$  on three fresh rows and three fresh columns. Its incoming ports  $c_1, c_2$  are internal columns and its outgoing ports  $r_1, r_2$  are internal rows; their placement is schematic. The two copies share the main endpoints and have distinct gate and internal vertices. Unlabeled boundary edges have weight 1. The ordinary edge  $X_{ii}$  remains; other main and gate edges are omitted.
 
@@ -301,7 +293,7 @@ Thus  $\Phi_w(I, O)$  vanishes unless  $I = O = \emptyset$  or  $I = O = \{1, 2\
 
 Group the full matching sum by the set  $E$  of chosen edges outside the internal  $H$ -blocks. This set includes all chosen incoming and outgoing edges and must cover each outer vertex exactly once. Let  $w_{\text{out}}(E)$  be the product of the weights of the chosen edges whose two endpoints are outer. For the gadget indexed by  $(i, c)$ , write  $I_{i,c}, O_{i,c}$  for its boundary state. Since the internal vertex sets are disjoint, the total weight of all completions of  $E$  is
 
-wout(E) Y k 2 Y 1 Φwi,c (Ii,c, Oi,c).
+$$w_{\text{out}}(E) \prod_{i=1}^{k} \prod_{c=1}^{2} \Phi_{w_{i,c}}(I_{i,c}, O_{i,c}).$$
 
 Each factor  $\Phi_{w_{i,c}}$  already includes its boundary edge weights;  $w_{\text{out}}(E)$  contains only the remaining chosen weights. By (3.8), this product vanishes unless every gadget has  $I_{i,c} = O_{i,c} = \emptyset$  or  $I_{i,c} = O_{i,c} = \{1, 2\}$ . Unbalanced states have no completion, and balanced singleton states cancel.
 
@@ -372,15 +364,13 @@ Here  $F_X$  has degree  $k$ , with coefficient 1 at  $s^k$ . We abbreviate  $C_
 
 $$\pi : C_X \longrightarrow \mathbb{P}_K^1, \quad [s : t : u] \longmapsto [t : u]$$
 
-is finite flat of degree k and is étale over a nonempty open subset of the base. Every irreducible component of CX meets the line u = 0, and at each point of that intersection M has rank k − 1.
+is finite flat of degree k and is étale over a nonempty open subset of the base. Every irreducible component of $C_X$ meets the line $u = 0$, and at each point of that intersection $M$ has rank $k - 1$.
 
 Moreover,  $\pi^* \mathcal{O}_{\mathbb{P}^1}(1) = \mathcal{O}_C(1)$ , and
 
 <span id="page-11-1"></span><span id="page-11-0"></span>
 
-| π∗OC = j (−j), k M−1 OP1 =0 | E π∗OC(k := | − 1) = j=0 OP1 (k − 1 − j). k M−1 | (4.5) |
-|-----------------------------|-------------|-----------------------------------|-------|
-|-----------------------------|-------------|-----------------------------------|-------|
+$$\pi_* \mathcal{O}_C = \bigoplus_{j=0}^{k-1} \mathcal{O}_{\mathbb{P}^1}(-j), \qquad \mathcal{E} := \pi_* \mathcal{O}_C(k-1) = \bigoplus_{j=0}^{k-1} \mathcal{O}_{\mathbb{P}^1}(k-1-j). \quad (4.5)$$
 
 Proof. The restriction
 
@@ -901,6 +891,8 @@ $$q = \left\lfloor \frac{k-1}{3} \right\rfloor, \quad r = k-2q, \quad d = \left\
 
 *There is a nonzero homogeneous polynomial  $G \in \mathbb{C}[x_1, \dots, x_d]$  of degree  $r$  such that its zero set in  $\mathbb{P}_{\mathbb{C}}^{d-1}$  is smooth and, for every integer  $m \geq 11k - 2q$ , there is an affine map  $\Phi_m : \mathbb{C}^d \rightarrow \text{Mat}_m(\mathbb{C})$  satisfying*
 
+$$G = \text{per}_m \circ \Phi_m.$$
+
 *The parameters also satisfy*
 
 $$r - 1 \geq \frac{k}{4}, \quad d - 1 \geq \frac{k^2}{200}.$$
@@ -914,7 +906,7 @@ Also  $T \leq (k+2)(k+5)/18 < k^2$  for these  $k$ , so  $1 \leq \Delta \leq k^2
 Choose pairwise distinct  $\bar{\theta}_1, \dots, \bar{\theta}_k \in \overline{\mathbb{F}}_2$  and put  $\bar{D} = \text{diag}(\bar{\theta}_1, \dots, \bar{\theta}_k)$ . Proposition 6.1 gives
 
 <span id="page-24-2"></span>
-$$\dim V_{\mathbb{A}_{\mathbb{F}}^k^2}(\nabla G_{\bar{D}}) \leq k^2 + k - T = k^2 - \Delta.$$
+$$\dim V_{\mathbb{A}^{k^2}_{\overline{\mathbb{F}}_2}}(\nabla G_{\bar{D}}) \leq k^2 + k - T = k^2 - \Delta.$$
 
 The coefficient formula (3.1), with the  $\theta_i$  treated as indeterminates, is integral in these parameters and homogeneous of degree  $r$  in the  $k^2$  matrix variables. Moreover,
 
@@ -922,7 +914,7 @@ $$r - 1 = k - 2q - 1 \geq \frac{k - 1}{3} \geq \frac{k}{4},$$
 
 so  $r \geq 2$ . Lemma 7.1 supplies a nonempty open subset  $U \subset \mathbb{A}_{\mathbb{C}}^k$ . Choose  $\theta = (\theta_1, \dots, \theta_k) \in U(\mathbb{C})$  and put  $D = \text{diag}(\theta_1, \dots, \theta_k)$ . Then  $G_D \neq 0$  and
 
-$$\dim \text{Sing } V_{\mathbb{P}^{k^2-1}_c}(G_D) \leq k^2 - 1 - \Delta.$$
+$$\dim \text{Sing } V_{\mathbb{P}^{k^2-1}_{\mathbb{C}}}(G_D) \leq k^2 - 1 - \Delta.$$
 
 The complex coefficient projection permits arbitrary diagonal entries for this D.
 
@@ -936,7 +928,7 @@ $$d - 1 \geq \frac{k^2}{100} - 2 \geq \frac{k^2}{200},$$
 
 <!-- page 26 -->
 
-## where the last inequality holds for $k \geq 20$ .
+where the last inequality holds for $k \geq 20$ .
 
 Finally,  $0 \leq 3q \leq k - 1$ , so  $0 \leq q \leq \lfloor k/2 \rfloor$ . For each integer  $m \geq 11k - 2q$ , Proposition 3.1 gives a matrix  $A_m(X)$  of affine-linear forms with
 
@@ -1058,13 +1050,13 @@ for which the same polar system has  $\mu$  distinct simple zeros. This choice c
 
 Choose a linear functional nonzero on every one of the finitely many right kernel lines. Such functionals are the complement of a finite union of proper hyperplanes. A fixed change of basis in the matrix domain makes this functional the first coordinate. Equivalently, replace A by AS for a suitable invertible constant matrix S. This multiplies Q and all its polars by the same nonzero constant and preserves simplicity. Continue to write A, Q for the resulting matrix and polynomial. Every selected right kernel now has a representative with first coordinate one. Put
 
-$$B_i = \partial_{w_i} A = \sum_{i=1}^N (w_i)_j A_j.$$
+$$B_i = \partial_{w_i} A = \sum_{j=1}^N (w_i)_j A_j.$$
 
 These are constant matrices, and  $\partial_{w_i} Q = \text{tr}(\text{adj}(A)B_i)$ .
 
 *Lift to a square system of bilinear equations.* Let  $A^{\text{hom}}(\xi_0, \xi)$  be the entrywise homogenization of the affine matrix  $A \circ \Psi$ , so  $A^{\text{hom}}(1, \xi) = A(\Psi(\xi))$ . On
 
-P [ξ0:ξ] × P h+1 p × P n−1 b n−1
+$$\mathbb{P}^{h+1}_{[\xi_0:\xi]} \times \mathbb{P}^{n-1}_p \times \mathbb{P}^{n-1}_b$$
 
 use the equations
 
@@ -1095,7 +1087,6 @@ $$\gamma + Eu = 0, \quad \beta + v^\top E = 0.$$
 Their auxiliary Jacobian has invertible diagonal blocks  $E, E^T$ , so they eliminate the kernel coordinates holomorphically as
 
 $$u = -E^{-1}\gamma, \quad v^T = -\beta E^{-1}. \quad (8.8)$$
-(8.8)
 
 The remaining right equation, evaluated on the slice, is
 

@@ -36,8 +36,8 @@ The study of infinite-width limits of neural networks, in particular the Neural 
 | Metalearning/MAML makes this possible by having the model learn good representations of typical examples that can adapt quickly, via a small number of SGD steps, to new few-shot learning tasks. On both tasks, we find our feature learning infinite-width networks outperform both NTK baselines and finite-width networks, with the latter approaching the infinite-width performance as width increases. |             |
 | Figure right shows this for one of our Word2Vec results. See Section 9 for our other experiments.                                                                                                                                                                                                                                                                                                             |             |
 | abc-Parametrizations This paper studies a natural class of parametrizations, which we call the abc-Parametrization and describe here. Consider an L-hidden-layer perceptron: For weight matrices                                                                                                                                                                                                              |             |
-| \$W ^ { 1 } \in \mathbb { R } ^ { n \times d }\$ and \$W ^ { 2 } , \ldots , W ^ { L } \in \mathbb { R } ^ { n \times n } ,\$ and nonlinearity \$\phi : \mathbb { R } \to \mathbb { R } ,\$ such a neural network on                                                                                                                                                                                           |             |
-| input \$\xi \in \mathbb { R } ^ d\$ is given by \$h ^ 1 ( \xi ) = W ^ 1 \xi \in \mathbb { R } ^ n\$ , and                                                                                                                                                                                                                                                                                                     |             |
+| $W^1 \in \mathbb{R}^{n \times d}$ and $W^2, \ldots, W^L \in \mathbb{R}^{n \times n}$, and nonlinearity $\phi : \mathbb{R} \to \mathbb{R}$, such a neural network on |             |
+| input $\xi \in \mathbb{R}^d$ is given by $h^1(\xi) = W^1 \xi \in \mathbb{R}^n$, and |             |
 
  $x^l(\xi) = \phi(h^l(\xi)) \in \mathbb{R}^n, \quad h^{l+1}(\xi) = W^{l+1}x^l(\xi) \in \mathbb{R}^n, \quad \text{for } l = 1, \dots, L-1, \quad (1)$  and the network output (also called the *logit(s)*) is  $f(\xi) = W^{L+1}x^L(\xi)$  for  $W^{L+1} \in \mathbb{R}^{1 \times n}$ . An *abc-parametrization* is specified by a set of numbers  $\{a_l, b_l\}_l \cup \{c\}$  such that
 
@@ -80,31 +80,25 @@ d, but we shall keep it simple here as we are only concerned with scaling behavi
 
 <!-- page 3 -->
 
-| Standard Param. Does Not Learn Features                                                                                                                                                                                                                                                                                                                                                                                                                      | We |                                            | Verifying Max Learning Rate for P and SP |              |              |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----|--------------------------------------------|------------------------------------------|--------------|--------------|
-| show that the SP (resp. NTP) can only allow                                                                                                                                                                                                                                                                                                                                                                                                                  |    | 0.5                                        |                                          |              | 0.5          |
-| O(1/width) (resp. O(1)) learning rate (i.e. c = 1, resp. c = 0), so as to avoid blowup, and yield kernel limits (Section 4). Instead, we propose a parametriza-                                                                                                                                                                                                                                                                                              |    | 0.4 Maximal Update Param valid acc 0.3 0.2 | width 512 1024 2048 4096 8192            |              | .4 0.3 hifts |
-| tion that has Θ(1) max learning rate and admits fea- ture learning maximally: it allows every parameter to be updated maximally (in terms of scaling with width) without leading to blowup (Section 5). We thus call it the Maximal Update Parametrization (ab-                                                                                                                                                                                              |    |                                            |                                          |              | 0.2          |
-| breviated MUP or µP). It is given by a1 = −1/2, aL+1 = 1/2, and al = 0 for all 2 ≤ l ≤ L; bl = 1/2 for all l; c = 0. In a 1-hidden-layer MLP, this spe- cializes to MFP, up to symmetry (see Eq. (5)). The “feature learning limits” mentioned above in our main experiments are µP limits. Figure to the right: We                                                                                                                                          |    | Standard Param valid acc 0.3 0.2 0.1 10    | ma r shifts                              |              |              |
-| empirically verify our max learning rate predictions                                                                                                                                                                                                                                                                                                                                                                                                         |    |                                            |                                          | log2(lr) (lr |              |
-| on relu MLP with 2 hidden layers, trained with square loss on CIFAR10. We plot learning rate vs accuracy in each subplot. Each curve represents MLP with a specific width. The right edge of each curve indicates the max learning rate. The diagonal subplots scale the x-axes (log learning rate) in the correct width-scaling for the corresponding parametrizations. We see, indeed, max learning rate for SP scales like 1/width but is constant in µP. |    |                                            |                                          |              |              |
+**Standard Param. Does Not Learn Features** We show that the SP (resp. NTP) can only allow $O(1/width)$ (resp. $O(1)$) learning rate (i.e. $c = 1$, resp. $c = 0$), so as to avoid blowup, and yield kernel limits ([Section 4](#)). Instead, we propose a parametrization that has $\Theta(1)$ max learning rate and admits feature learning *maximally*: it allows every parameter to be updated maximally (in terms of scaling with width) without leading to blowup ([Section 5](#)). We thus call it the *Maximal Update Parametrization* (abbreviated MUP or $\mu$P). It is given by $a_1 = -1/2$, $a_{L+1} = 1/2$, and $a_l = 0$ for all $2 \leq l \leq L$; $b_l = 1/2$ for all $l$; $c = 0$. In a 1-hidden-layer MLP, this specializes to MFP, up to symmetry (see [Eq. (5)](#)). The “feature learning limits” mentioned above in our main experiments are $\mu$P limits. **Figure to the right:** We empirically verify our max learning rate predictions on relu MLP with 2 hidden layers, trained with square loss on CIFAR10. We plot learning rate vs accuracy in each subplot. Each curve represents MLP with a specific width. The right edge of each curve indicates the max learning rate. The diagonal subplots scale the x-axes (log learning rate) in the correct width-scaling for the corresponding parametrizations. We see, indeed, max learning rate for SP scales like $1/width$ but is constant in $\mu$P.
 
-| SGD Training Progress Key Theoretical Idea: Tensor Programs In                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |                  |             |     |                        |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|-------------|-----|------------------------|
-| Section 7 and Appendix H.4, we describe the Tensor Programs technique for deriving (rigor- ously) the infinite-width training dynamics of this approach is:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                  | NN          |     |                        |
-| any abc-parametrization. The main insight of 1st backward pass 2nd forward pass 2nd backward pass                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 1st forward pass |             |     |                        |
-| When width is large, every activation vec- tor has roughly iid coordinates, at any time during training. Using Tensor Programs, we can recursively calculate such coordi- nate distributions, and consequently un-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |                  |             |     |                        |
-| derstand how the neural network function evolves.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | NNGP             |             | NTK | Feature Learning Limit |
-|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |                  | Prior works |     | This work              |
-| The Tensor Programs technique was developed in a series of papers [49–52] that proved the architectural universality of the Neural Network-Gaussian Process (NNGP) Correspondence and the Neural Tangent Kernel (NTK) limits and showed how to compute the corresponding infinite-width kernels. In the Figure above, the NNGP kernel can be thought of as the “limit” of the first forward pass of a randomly initialized model; the NTK can be similarly thought of as the “limit” of its first backward pass. The mechanics of calculating such limits is 1) to write down the relevant neural network computation (e.g. the first forward pass in the NNGP case) as a principled composition of matrix multiplication and coordinatewise nonlinearities, called a Tensor Program, and 2) to recursively calculate the distribution of coordinates of each vector via what’s called the Master Theorem. In this paper, we follow the exact same recipe, where in 1) we just write down the entire SGD training instead of only the first step. More generally, |                  |             |     |                        |
+*[Diagram: figure titled "Verifying Max Learning Rate for muP and SP", a 2 by 2 grid of line plots of validation accuracy (0.1 to 0.5) against learning rate; the top row is "Maximal Update Param" and the bottom row is "Standard Param", curves for widths 512, 1024, 2048, 4096, 8192; the left column has x-axis log2(lr) and the right column has x-axis log2(lr * width); the "max lr shifts" with width in the top-right and bottom-left panels, while the curves line up in the top-left (muP) and bottom-right (SP rescaled) panels.]*
+
+**Key Theoretical Idea: *Tensor Programs*** In [Section 7](#) and [Appendix H.4](#), we describe the *Tensor Programs technique* for deriving (rigorously) the infinite-width training dynamics of any abc-parametrization. The main insight of this approach is:
+
+*When width is large, every activation vector has roughly iid coordinates, at **any time** during training. Using Tensor Programs, we can recursively calculate such coordinate distributions, and consequently understand how the neural network function evolves.*
+
+*[Diagram: SGD training progress arrow above a box showing a neural network (NN) with its 1st forward pass, 1st backward pass, 2nd forward pass, 2nd backward pass and further passes; below it a box "Take width to infinity limit via Tensor Programs" leading to NNGP (from the first forward pass) and NTK (from the first backward pass), labeled "Prior works", and to the "Feature Learning Limit" (from the whole training), labeled "This work".]*
+
+The Tensor Programs technique was developed in a series of papers [49–52] that proved the architectural universality of the Neural Network-Gaussian Process (NNGP) Correspondence and the Neural Tangent Kernel (NTK) limits and showed how to compute the corresponding infinite-width kernels. In the **Figure above**, the NNGP kernel can be thought of as the “limit” of the first forward pass of a randomly initialized model; the NTK can be similarly thought of as the “limit” of its first backward pass. The mechanics of calculating such limits is 1) to write down the relevant neural network computation (e.g. the first forward pass in the NNGP case) as a principled composition of matrix multiplication and coordinatewise nonlinearities, called a *Tensor Program*, and 2) to recursively calculate the distribution of coordinates of each vector via what’s called the *Master Theorem*. In this paper, we follow the exact same recipe, where in 1) we just write down the *entire SGD training* instead of only the first step. More generally,
 
 To derive the infinite-width limit of any neural computation (e.g. SGD training), 1) express it as a Tensor Program, and 2) mechanically apply the Master Theorem.
 
-For example, we easily recover the (discrete-time) 1-hidden-layer mean field limit (Theorem 6.1). It readily applies to practically any neural architecture (e.g. ResNet and Transformers)7 as well as many common variants of SGD; however, in this paper, for pedagogical clarity, we only focus on multilayer perceptrons. The generality of our approach allows us to easily adapt to settings outside the traditional (CIFAR10-style) supervised classification, such as the Word2Vec and few-shot learning tasks in this paper, or reinforcement learning and image generation outside of our scope.
+For example, we easily recover the (discrete-time) 1-hidden-layer mean field limit (Theorem 6.1). It readily applies to practically any neural architecture (e.g. ResNet and Transformers)<sup>7</sup> as well as many common variants of SGD; however, in this paper, for pedagogical clarity, we only focus on multilayer perceptrons. The generality of our approach allows us to easily adapt to settings outside the traditional (CIFAR10-style) supervised classification, such as the Word2Vec and few-shot learning tasks in this paper, or reinforcement learning and image generation outside of our scope.
 
 <span id="page-2-0"></span>
 
-7 e.g. by extending the example programs of [49, 51], which express only the first forward and backward passes, into the entire training computation.
+<sup>7</sup>e.g. by extending the example programs of [49, 51], which express only the first forward and backward passes, into the entire training computation.
 
 <!-- page 4 -->
 
@@ -118,9 +112,7 @@ For example, we easily recover the (discrete-time) 1-hidden-layer mean field lim
 
 Tensor Programs Series While this work is self-contained, it is positioned as the 4th paper in the series, following Yang [49, 51, 52]. We do not extend the Tensor Programs machinery further here, but instead extract the first major payoff of the foundation laid in the earlier works. In fact, this paper is the original motivation for this series; for a short history, see Appendix A.
 
-## 2
-
-## Related Works
+## 2 Related Works
 
 **Comparison with Mean Field Limits** For 1-hidden-layer MLP, the mean field limit [11, 30, 43, 45] is equivalent to the  $\mu$ P limit modulo the symmetry of Eq. (5) (see Section 3.1). Several works also proposed different versions of mean field frameworks for deeper MLPs [5, 15, 34, 35, 46]. However they did not consider the typical Gaussian  $\mathcal{N}(0, 1/n)$  random initialization (or the appropriately rescaled version in their respective parametrizations)<sup>8</sup>, which has a Central-Limit effect as opposed to a Law-of-Large-Numbers effect. For example, [5, 35] can cover the case of  $\mathcal{N}(0, 1/n^2)$ , instead of  $\mathcal{N}(0, 1/n)$ , initialization, which in fact causes the function to be stuck at initialization. See Appendix E for more explanations. Of these works, the mean field limit of [15] has the form most similar to what we derive here. There, as we do here, the coordinate distribution of each (pre)activation vector is tracked recursively. The main difference is, while [15] has an atypical initialization involving  $\ell_2$  regression, we consider the usual Gaussian  $\mathcal{N}(0, 1/n)$  scheme. Such a (size  $n \times n$ ) Gaussian matrix in the middle of the network has a distinctly different effect, more similar to that of a Gaussian matrix in the usual NNGP/NTK calculation,<sup>9</sup> than the “mean field” matrices considered in [15] and previous works [5, 34, 35, 46], which has an “integral kernel” effect that is the straightforward generalization of matrices to function spaces. Nevertheless, discrete time versions of the 1-hidden-layer mean field limit and of many of the multilayer limits (such as [15, 35]) can be derived directly by writing the corresponding initialization and training inside a Tensor Program and applying the Master Theorem (Theorem 7.4).
 
@@ -172,6 +164,7 @@ For example, in the *Neural Tangent Parametrization* (abbreviated *NTP*) [26],  
 Given an input  $\xi$ , the gradient of  $f$  can be calculated as
 
 $$dx(\xi) = V, \quad dh(\xi) = dx(\xi) \circ \phi'(\hbar(\xi)), \quad dv(\xi) = n^{-a_v} x(\xi), \quad du(\xi) = n^{-a_u} d\hbar(\xi) \xi$$
+
 where  $d \bullet (\xi)$  is shorthand for  $\nabla \bullet f(\xi)$  (however, note that later in [Section 6](#),  $d \bullet (\xi)$  will stand for  $n \nabla \bullet f(\xi)$ ). For loss function  $\mathcal{L}: \mathbb{R} \times \mathbb{R} \rightarrow \mathbb{R}$ , the loss gradient on a pair  $(\xi, y)$  is then given by  $\mathcal{L}'(f(\xi), y)[dv(\xi), du(\xi)]$  (where  $\mathcal{L}'$  denotes derivative in first argument).
 
 Note that one can keep the function  $f$  invariant while changing the magnitude of the gradient  $dv$  by changing  $a_v, b_v$ , holding  $a_v + b_v$  constant; likewise for  $du$ . Thus, the trajectory of  $f$  stays fixed if, for any  $\theta \in \mathbb{R}$ , we set  $a_u \leftarrow a_u + \theta, a_v \leftarrow a_v + \theta, b_u \leftarrow b_u - \theta, b_v \leftarrow b_v - \theta, c \leftarrow c - 2\theta$  (also see Eq. (5)). With  $\theta = -1/2$ , this explains why the two formulations of MFP above are equivalent. Then, for both NTP and MFP, we will consider the dynamics of  $f$  trained under stochastic gradient descent with learning rate  $\eta = 1$  and batch size 1, where the network is fed the pair  $(\xi_t, y_t)$  at time  $t$ , starting with  $t = 0$ . This simplicity is intended to intuitively illustrate our points below, but we shall state formal results regarding more common settings in [Section 3.2](#).
@@ -188,13 +181,13 @@ Note that one can keep the function  $f$  invariant while changing the magnitude
 
 never appear by themselves to denote the corresponding function, so this should cause no confusion. Then SGD effectively updates U and V by
 
-| \$U _ { t + 1 } = U _ t - \chi _ t n ^ { - a _ u } d u _ t , \quad V _ { t + 1 } = V _ t - \chi _ t n ^ { - a _ v } d v _ t .\$                                |                                                                                 |                                                                                                                                                                                                       |     |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----|
-| example, after 1 SGD update, we have, for any \$\xi \in \mathbb { R }\$,                                                                                       |                                                                                 | where \$\chi _ t \triangleq \mathcal { L } ' ( f _ t , y _ t )\$. Finally, let \$\Delta \bullet _ t \rightarrow \bullet _ 0\$, for all \$\bullet \in \{ f , h , x , U , V , d x , d h , d u \}\$. For |     |
-| \$\Delta h _ 1 ( \xi ) = h _ 1 ( \xi ) - h _ 0 ( \xi ) = - n ^ { - a _ u } \chi _ 0 \xi d u _ 0 = - n ^ { - 2 a _ u } \chi _ 0 \xi _ 0 \xi _ 0 \xi _ 0 R _ 0\$ |                                                                                 |                                                                                                                                                                                                       |     |
-|                                                                                                                                                                | \$= - n ^ { - 2 a _ u } \chi _ 0 \xi _ 0 \xi d x _ 0 \odot \phi ' ( h _ 0 )\$   |                                                                                                                                                                                                       | (3) |
-| \$\Delta f _ 1 ( \xi ) = V _ 0 \Delta x _ 1 ( \xi ) + \Delta V _ 1 x _ 1 ( \xi ) = V _ 0 \Delta x _ 1 ( \xi ) - n ^ { - a _ v } d v _ 0 ^ \top x _ 1 ( \xi )\$ |                                                                                 |                                                                                                                                                                                                       |     |
-|                                                                                                                                                                | \$= V _ 0 \Delta x _ 1 ( \xi ) - n ^ { - 2 a _ v } x _ 0 ^ \top x _ 1 ( \xi )\$ |                                                                                                                                                                                                       | (4) |
+$$U_{t+1} = U_t - \chi_t n^{-a_u} du_t, \quad V_{t+1} = V_t - \chi_t n^{-a_v} dv_t.$$
+
+where  $\chi_t \triangleq \mathcal{L}'(f_t, y_t)$ . Finally, let  $\Delta \bullet_t \triangleq \bullet_t - \bullet_0$ , for all  $\bullet \in \{f, h, x, U, V, dx, dh, dv, du\}$ . For example, after 1 SGD update, we have, for any  $\xi \in \mathbb{R}$ ,
+
+$$\begin{aligned} \Delta h_1(\xi) &= h_1(\xi) - h_0(\xi) = -n^{-a_u} \chi_0 \xi du_0 = -n^{-2a_u} \chi_0 \xi_0 \xi dh_0 \\ &= -n^{-2a_u} \chi_0 \xi_0 \xi dx_0 \odot \phi'(h_0) \end{aligned} \quad (3)$$
+
+$$\begin{aligned} \Delta f_1(\xi) &= V_0 \Delta x_1(\xi) + \Delta V_1 x_1(\xi) = V_0 \Delta x_1(\xi) - n^{-a_v} dv_0^\top x_1(\xi) \\ &= V_0 \Delta x_1(\xi) - n^{-2a_v} x_0^\top x_1(\xi) \end{aligned} \quad (4)$$
 
 ## 3.1.1 Key Observations
 
@@ -205,20 +198,25 @@ Let’s list a few characteristics of the NTK and MF limits in the context of th
 *Example for  $t = 1$ :* By Eq. (3), we have
 
 $$\Delta h_1(\xi) = n^{-2a_u} \chi_0 \xi_0 \xi dx_0 \odot \phi'(h_0).$$
+
 Plug in  $a_u = 0$  for NTP. Observe that  $\xi_0, \xi, \chi_0 = \Theta(1)$ ,<sup>12</sup> so
 
 $$\Delta h_1(\xi) = \Theta(1) \cdot dx_0 \odot \phi'(h_0). \quad \text{(in NTP)}$$
+
 In addition,  $\phi'(h_0) = \Theta(1)$  because  $h_0 = \Theta(1)$ , so
 
 $$\Delta h_1(\xi) = \Theta(1) \cdot dx_0 \odot \Theta(1). \quad \text{(in NTP)}$$
+
 Finally,  $dx_0 = V_0 = \Theta(1/\sqrt{n})$  in NTP. Altogether, this implies
 
 $$\Delta h_1(\xi) = \Theta(1/\sqrt{n})$$
 
 $$\implies \Delta x_1(\xi) \approx \phi'(h_0(\xi)) \odot \Delta h_1(\xi) = \Theta(1/\sqrt{n}) \rightarrow 0, \quad \text{as } n \rightarrow \infty. \quad \text{(in NTP)}$$
+
 On the other hand, in MFP, the only thing different is  $a_u = -1/2$  and  $dx_0 = \Theta(1/n)$ , which implies
 
 $$\Delta h_1(\xi) = \Theta(n) \cdot \Theta(1/n) \odot \Theta(1) = \Theta(1) \implies \Delta x_1(\xi) = \Theta(1). \quad \text{(in MFP)}$$
+
 **Feature Kernel Evolution** Therefore the *feature kernel*  $F_t(\xi, \zeta) \stackrel{\text{def}}{=} x_t(\xi)^\top x_t(\zeta)/n$  does not change in the NTK limit but it does in the MF limit, i.e. for any fixed  $t \geq 1$ ,<sup>13</sup>
 
 <span id="page-6-0"></span> $\lim_{n \rightarrow \infty} F_t(\xi, \zeta) = \lim_{n \rightarrow \infty} F_0(\xi, \zeta),$  in NTP, but  
@@ -227,9 +225,11 @@ $$\Delta h_1(\xi) = \Theta(n) \cdot \Theta(1/n) \odot \Theta(1) = \Theta(1) \imp
 Indeed, regardless of parametrization, we have
 
 $$F_t(\xi, \zeta) = \frac{1}{n} [x_0(\xi)^\top x_0(\zeta) + \Delta x_t(\xi)^\top x_0(\zeta) + x_0(\xi)^\top \Delta x_t(\zeta) + \Delta x_t(\xi)^\top \Delta x_t(\zeta)].$$
+
 In NTP, because  $\Delta x_t(\xi) = \Theta(1/\sqrt{n})$  as noted above,
 
 $$\frac{1}{n} \Delta x_t(\xi)^\top x_0(\zeta) = \frac{1}{n} \sum_{\alpha=1}^n \Delta x_t(\xi)_\alpha x_0(\zeta)_\alpha = \frac{1}{n} \sum_{\alpha=1}^n O(n^{-1/2}) = O(n^{-1/2}),$$
+
 and likewise the other terms involving  $\Delta x_t$  will vanish as  $n \rightarrow \infty$ . But in MFP,  $\Delta x_t(\xi) = \Theta(1)$  will in general be correlated with  $x_0(\zeta)$  such that  $\frac{1}{n} \Delta x_t(\xi)^\top x_0(\zeta) = \frac{1}{n} \sum_{\alpha=1}^n \Theta(1) = \Theta(1)$ .
 
 It may seem somewhat puzzling how the NTK limit induces change in f without feature or feature kernel evolution. We give some intuition in Appendix B.
@@ -244,11 +244,11 @@ It may seem somewhat puzzling how the NTK limit induces change in f without feat
 
 <!-- page 8 -->
 
-Pretraining and Transfer Learning The simple fact above about the feature kernel K implies that the NTK limit is unable to perform linear transfer learning. By linear transfer learning, we mean the popular style of transfer learning where one discards the pretrained linear classifier layer and train a new one on top of the features (e.g. x in our example), which are fixed. Indeed, this is a linear problem and thus only depends on the kernel of the features. If this kernel is the same as the kernel at initialization, then the pretraining phase has had no effect on the outcome of this “transfer” learning. In fact, a more sophisticated reasoning shows pretraining in the NTK limit is no better than random initialization for transfer learning even if finetuning is performed to the whole network, not just the classifier layer. This remains true if we replace the linear classifier layer by a new deep neural network. See Remark H.16 and Theorem H.17. The Word2Vec experiment we do in this paper is a linear transfer task.
+Pretraining and Transfer Learning The simple fact above about the feature kernel $K$ implies that the NTK limit is unable to perform linear transfer learning. By linear transfer learning, we mean the popular style of transfer learning where one discards the pretrained linear classifier layer and train a new one on top of the features (e.g. $x$ in our example), which are fixed. Indeed, this is a linear problem and thus only depends on the kernel of the features. If this kernel is the same as the kernel at initialization, then the pretraining phase has had no effect on the outcome of this “transfer” learning. In fact, a more sophisticated reasoning shows pretraining in the NTK limit is no better than random initialization for transfer learning even if finetuning is performed to the whole network, not just the classifier layer. This remains true if we replace the linear classifier layer by a new deep neural network. See Remark H.16 and Theorem H.17. The Word2Vec experiment we do in this paper is a linear transfer task.
 
 In some other settings, such as some settings of metalearning, like the few-shot learning task in this paper, the last layer of the pretrained network is not discarded. This is called adaptation. Then the NTK limit does not automatically trivialize transfer learning. However, as will be seen in our experiments, the NTK limit still vastly underperforms the feature learning limit, which is exemplified by the MF limit here.
 
-**Kernel Gradient Descent in Function Space** In NTP, as  $n \rightarrow \infty$ ,  $\langle \nabla_{U,V} f_0(\xi), \nabla_{U,V} f_0(\zeta) \rangle$  converges to some deterministic value  $K(\xi, \zeta)$  such that  $K$  forms a kernel (the NTK). Then, in this limit, if the learning rate is  $\eta$ , the function  $f$  evolves according to kernel gradient descent  $f_{t+1}(\xi) = f_t(\xi) - \eta K(\xi, \xi_t) \chi_t$ . However, this shouldn't be the case for the MF limit. For example, if  $\phi$  is identity, then intuitively  $f_{t+1}(\xi) = f_t(\xi)$  should be quadratic in  $\eta$ , not linear, because two layers are updated at the same time.
+**Kernel Gradient Descent in Function Space** In NTP, as  $n \rightarrow \infty$ ,  $\langle \nabla_{U,V} f_0(\xi), \nabla_{U,V} f_0(\zeta) \rangle$  converges to some deterministic value  $K(\xi, \zeta)$  such that  $K$  forms a kernel (the NTK). Then, in this limit, if the learning rate is  $\eta$ , the function  $f$  evolves according to kernel gradient descent  $f_{t+1}(\xi) = f_t(\xi) - \eta K(\xi, \xi_t) \chi_t$ . However, this shouldn't be the case for the MF limit. For example, if  $\phi$  is identity, then intuitively  $f_{t+1}(\xi) - f_t(\xi)$  should be quadratic in  $\eta$ , not linear, because two layers are updated at the same time.
 
 <span id="page-7-0"></span>
 
@@ -256,61 +256,63 @@ In some other settings, such as some settings of metalearning, like the few-shot
 
 In this section, we broaden our scope to the abc-parametrizations of deeper MLPs, defined by Eq. (1) and their infinite-width limits. In Table 1, we summarize the  $\{a_l, b_l\}_l \cup \{c\}$  values of various abc-parametrizations in the literature.
 
-<span id="page-7-1"></span>Assumption 3.1. Our main results in this section (and this section only) will assume φ is either tanh or a smooth version of relu called σ-gelu (see Definition H.1), for sufficiently small σ > 0 (which means σ-gelu approximates relu arbitrarily well).
+<span id="page-7-1"></span>Assumption 3.1. Our main results in this section (and this section only) will assume $\phi$ is either tanh or a smooth version of relu called $\sigma$-gelu (see Definition H.1), for sufficiently small $\sigma > 0$ (which means $\sigma$-gelu approximates relu arbitrarily well).
 
 Note this assumption is only needed for the classification of abc-parametrizations. For deriving the infinite-width limits, the much weaker Assumption H.22 suffices. We believe our results here will hold for generic nonlinearities, but making this precise is outside our scope. (See Remark H.15 for an overview on how Assumption 3.1 is used).
 
 **Symmetries of abc-Parametrizations** As above, we can scale the parameter gradients  $\nabla_{w^l} f$  arbitrarily while keeping  $f$  fixed, if we vary  $a_l, b_l$  while fixing  $a_l + b_l$ :  $\nabla_{w^l} f$  is scaled by  $n^{-\theta}$  if  $a_l \leftarrow a_l + \theta, b_l \leftarrow b_l - \theta$ . In other words, changing  $a_l, b_l$  this way effectively gives  $w^l$  a per-layer learning rate. If we apply this gradient with learning rate  $\eta n^{-c}$ , then the change in  $W^l$  is scaled by  $\eta n^{-c-2\theta}$ . Consequently, if  $c \leftarrow c - 2\theta$ , then  $W^l$  is not affected by the change in  $a_l, b_l$ . In summary,
 
 $$\forall \theta \in \mathbb{R}: f_t(\xi) \text{ stays fixed for all } t \text{ and } \xi \text{ if we set } a_l \leftarrow a_l + \theta, b_l \leftarrow b_l - \theta, c \leftarrow c - 2\theta. \quad (5)$$
+
 **Stable abc-Parametrizations** We will only consider abc-parametrizations such that, as  $n \rightarrow \infty$ , 1) the preactivations  $\{h^l\}_l$  and activations  $\{x^l\}_l$  have  $\Theta(1)$  coordinates at initialization, and 2) their coordinates and the logit  $f(\xi)$  all stay  $O(1)$  throughout the course of SGD.<sup>14</sup> Otherwise, they tend to  $\infty$  with  $n$ , eventually going out of floating point range. Indeed, this is an acute and real problem common in modern deep learning, where float16 is necessary to train large models. We call any such parametrization *stable* (see Definition H.4 for a formal definition). Thus unstable parametrizations are of no practical interest.
 
 <span id="page-7-3"></span><span id="page-7-2"></span>It turns out stable abc-parametrizations can be characterized by a set of inequalities on  $\{a_l, b_l\}_l \cup \{c\}$  (so that the stable ones form a polyhedron). To present these inequalities succinctly, it's useful to define
 
-14but they may depend on training time and η; in particular, it’s possible that they diverge with time.
+14but they may depend on training time and $\eta$; in particular, it’s possible that they diverge with time.
 
 <!-- page 9 -->
 
 <span id="page-8-0"></span>**Table 1:** We summarize the abc values of SP (standard), NTP (Neural Tangent), MFP (Mean Field, for 1-hidden-layer nets),  $\mu$ P (Maximal Update, ours). We show the minimal value of  $c$  such that the parametrization is stable (**Definition H.4**). We also list the quantities  $r, 2a_{L+1} + c, a_{L+1} + b_{L+1} + r$  involved in stability, feature learning, and kernel regime properties of the parametrizations. Here we only focus on scaling with  $n$  and ignore dependence on input dimension. Recall the MLP definition.
 
-$$h^1 = W^1 \xi \in \mathbb{R}^n, x^l = \phi(h^l) \in \mathbb{R}^n, h^{l+1} = W^{l+1} x^l \in \mathbb{R}^n, f(\xi) = W^{L+1} x^L$$
+$$h^1 = W^1 \xi \in \mathbb{R}^n, \quad x^l = \phi(h^l) \in \mathbb{R}^n, \quad h^{l+1} = W^{l+1} x^l \in \mathbb{R}^n, \quad f(\xi) = W^{L+1} x^L$$
 
-| Definition                       | SP (w/ LR n 1 )     | NTP                 | MFP (L = 1)               | µP (ours)           |
-|----------------------------------|---------------------|---------------------|---------------------------|---------------------|
-| al Wl = n −alw l                 | 0                   |  1/2 0 l l = ≥ 2 1 |  0 1 l l = = 2 1  0 1/2 | 2 ≤ l ≤ L l = L + 1 |
-| bl w l αβ ∼ N (0, n−2bl )        | 0 l = 1  1/2 l ≥ 2 | 0                   | 0                         | 1/2                 |
-| c LR = ηn−c r Definition 3.2     | 1/2                 | 0 1/2               | −1 0                      | 0 0                 |
-| 2aL+1 + c                        | 1                   | 1                   | 1                         | 1                   |
-| aL+1 + bL+1 + r                  | 1                   | 1                   | 1                         | 1                   |
-| Nontrivial?                      | X                   | X                   | X                         | X                   |
-| Stable?                          | X                   | X                   | X                         | X                   |
-| Feature Learning? Kernel Regime? | X                   | X                   | X                         | X                   |
+| Definition | SP (w/ LR $\frac{1}{n}$) | NTP | MFP ($L = 1$) | $\mu$P (ours) |
+|---|---|---|---|---|
+| $a_l$ $\quad W^l = n^{-a_l} w^l$ | 0 | $\begin{cases} 0 & l = 1 \\ 1/2 & l \geq 2 \end{cases}$ | $\begin{cases} 0 & l = 1 \\ 1 & l = 2 \end{cases}$ | $\begin{cases} -1/2 & l = 1 \\ 0 & 2 \leq l \leq L \\ 1/2 & l = L + 1 \end{cases}$ |
+| $b_l$ $\quad w^l_{\alpha\beta} \sim \mathcal{N}(0, n^{-2b_l})$ | $\begin{cases} 0 & l = 1 \\ 1/2 & l \geq 2 \end{cases}$ | 0 | 0 | 1/2 |
+| $c$ $\quad LR = \eta n^{-c}$ | 1 | 0 | -1 | 0 |
+| $r$ $\quad$ Definition 3.2 | 1/2 | 1/2 | 0 | 0 |
+| $2a_{L+1} + c$ | 1 | 1 | 1 | 1 |
+| $a_{L+1} + b_{L+1} + r$ | 1 | 1 | 1 | 1 |
+| Nontrivial? | ✓ | ✓ | ✓ | ✓ |
+| Stable? | ✓ | ✓ | ✓ | ✓ |
+| Feature Learning? |  |  | ✓ | ✓ |
+| Kernel Regime? | ✓ | ✓ |  |  |
 
-Definition 3.2. For any abc-parametrization, we write r for the quantity
+Definition 3.2. For any abc-parametrization, we write  $r$  for the quantity
 
-r def = min(aL+1 + bL+1, 2aL+1 + c) + c − 1 + l=1 min L [2al + I(l = 1)] .
+$$r \stackrel{\text{def}}{=} \min(a_{L+1} + b_{L+1}, 2a_{L+1} + c) + c - 1 + \min_{l=1}^{L} \left[2a_l + \mathbb{I}(l = 1)\right].$$
 
 For example, in NTP,  $r = 1/2$ , while in MFP (when  $L = 1$ ),  $r = 0$ . Intuitively,  $r$  is the exponent such that  $\Delta x_t^L(\xi) = \Theta(n^{-r})$ . Thus, to avoid activation blowup, we want  $r \geq 0$ ; to perform feature learning, we want  $r = 0$ .
 
 <span id="page-8-3"></span>Theorem 3.3 (Stability Characterization, c.f. Theorem H.6). An abc-parametrization is stable iff all of the following are true (with intuitions in parentheses):
 
-1. 1. ((pre)activations  $x_0^l, h_0^l$  at initialization are  $\Theta(1)$  and logits  $f_0$  are  $O(1)$ )
+1. ((pre)activations  $x_0^l, h_0^l$  at initialization are  $\Theta(1)$  and logits  $f_0$  are  $O(1)$ )
    $$a_1 + b_1 = 0; \quad a_l + b_l = 1/2, \quad \forall l \in [2, L]; \quad a_{L+1} + b_{L+1} \geq 1/2. \quad (6)$$
-2. 2. (features don't blowup, i.e.  $\Delta x_t^l = O(1)$  for all  $l$ )
+2. (features don't blowup, i.e.  $\Delta x_t^l = O(1)$  for all  $l$ )
 
 <span id="page-8-2"></span>
-$$r \geq 0.$$
-
-(7)
+$$r \geq 0. \quad (7)$$
 
 3. (logits don't blow up during training, i.e.  $\Delta W_t^{L+1} x_t^L, W_0^{L+1} \Delta x_t^L = O(1)$ )
 
 $$2a_{L+1} + c \geq 1; \quad a_{L+1} + b_{L+1} + r \geq 1. \quad (8)$$
+
 **Nontrivial abc-Parametrizations** Among stable abc-parametrizations, there are also those where  $f$  does not change throughout training in the infinite-width limit. We say such parametrizations are *trivial*. Our dichotomy result will only apply to nontrivial stable abc-parametrizations.<sup>15</sup>
 
 Nontrivial abc-parametrizations can also be described by a disjunction of equations on  $\{a_l, b_l\}_l \cup \{c\}$  (geometrically, they correspond to the union of two faces on the polyhedron of stable abc-parametrizations).
 
-<span id="page-8-4"></span><span id="page-8-1"></span>**Theorem 3.4.** *A stable abc-parametrization is nontrivial iff  $a_{L+1} + b_{L+1} + r = 1$  or  $2a_{L+1} + c = 1$* 
+<span id="page-8-4"></span><span id="page-8-1"></span>**Theorem 3.4.** *A stable abc-parametrization is nontrivial iff  $a_{L+1} + b_{L+1} + r = 1$  or  $2a_{L+1} + c = 1$ .* 
 
 ---
 
@@ -331,6 +333,7 @@ Kernel Regime While feature learning here is defined by looking at the embedding
 <span id="page-9-9"></span><span id="page-9-2"></span>**Definition 3.7** (c.f. [Definition H.12](#)). We say an abc-parametrization *is in kernel regime* if there exists a positive semidefinite kernel  $K$  such that, for any training routine, time  $t \geq 0$ , and input  $\xi$ , in the  $n \rightarrow \infty$  limit,
 
 $$f_{t+1}(\xi) = f_t(\xi) - \eta K(\xi, \xi_t) \mathcal{L}'(f_t(\xi_t), y_t), \quad \forall t \geq 0. \quad (9)$$
+
 In other words, SGD reduces to kernel gradient descent in the large n limit.
 
 <span id="page-9-7"></span>Theorem 3.8. A nontrivial stable abc-parametrization is in kernel regime iff r > 0.
@@ -409,9 +412,7 @@ where  $U_{\alpha\beta} \sim \mathcal{N}(0, 1)$  and  $W_{\alpha\beta}, V_{\alph
 
 **First Gradient** Now let's consider the gradients of  $f$  on the data pair  $(\xi, y)$ , which are given by
 
-| dh¯ = V >, | dh = W>dh, ¯            |                  |
-|------------|-------------------------|------------------|
-| dV = ¯ h,  | dW = dh ¯ h > = V >h >, | dU = dh ξ>. (11) |
+$$\begin{aligned} d\bar{h} &= V^\top, & dh &= W^\top d\bar{h}, \\ dV &= \bar{h}, & dW &= d\bar{h} \, h^\top = V^\top h^\top, & dU &= dh \, \xi^\top. \end{aligned} \quad (11)$$
 
 For simplicity, suppose we only update  $W$  by learning rate  $n^{-c}$  (and leave  $U, V$  unchanged); our conclusion will not change in the general case where we train all layers. Then with  $\chi$  denoting the loss derivative  $\mathcal{L}'(f, y)$ , we can write
 
@@ -422,7 +423,7 @@ We shall show now that  $c \geq 1$  or else  $f_1$  blows up with the width  $n$
 
 **After First SGD Step** At  $t = 1$ ,  $h_1 = h$  since we did not update  $U$ , but
 
-$$\begin{aligned}\bar{h}_1 &= W_1 h = \bar{h} - n^{-c} \chi \, dWh = \bar{h} - n^{-c} \chi \cdot V^\top h^\top h \\f_1 &= V\bar{h}_1 = f - n^{-c} \chi \, VV^\top h^\top h.\end{aligned}\quad (12) \quad (13)$$
+$$\begin{aligned}\bar{h}_1 &= W_1 h = \bar{h} - n^{-c} \chi \, dWh = \bar{h} - n^{-c} \chi \cdot V^\top h^\top h \quad (12) \\ f_1 &= V\bar{h}_1 = f - n^{-c} \chi \, VV^\top h^\top h. \quad (13) \end{aligned}$$
 
 Now, as noted above,  $h$  has iid  $\Theta(1)$  coordinates, so  $h^\top h = \Theta(n) \in \mathbb{R}$ . Similarly,  $V \in \mathbb{R}^{1 \times n}$  has Gaussian coordinates of variance  $\Theta(1/n)$ , so  $VV^\top = \Theta(1) \in \mathbb{R}$ . Finally, for typical loss function  $\mathcal{L}$  like MSE or cross entropy,  $\chi = \mathcal{L}'(f, y)$  is of order  $\Theta(1)$  because  $f$  fluctuates on the order  $\Theta(1)$ . Altogether,
 
@@ -435,15 +436,15 @@ Kernel Regime and Lack of Feature Learning Consequently, the network cannot lear
 
 $$a_1 = \theta, \quad b_1 = -\theta, \quad a_2 = 0, \quad b_2 = 1/2, \quad a_3 = \theta, \quad b_3 = -\theta + 1/2, \quad \theta \rightarrow \infty.$$
 
-With c = 1 as derived above, the parametrization is stable and nontrivial, as can be checked from Theorems 3.3 and 3.4. Then we get r = 1/2 > 0, so by Corollary 3.9, this parametrization is in kernel regime and does not admit feature learning. We can also see this directly from Eq. (12): from our calculations above,
+With  $c = 1$  as derived above, the parametrization is stable and nontrivial, as can be checked from Theorems 3.3 and 3.4. Then we get  $r = 1/2 > 0$ , so by Corollary 3.9, this parametrization is in kernel regime and does not admit feature learning. We can also see this directly from Eq. (12): from our calculations above,
 
 $$\bar{h}_1 - \bar{h} = O(n^{1-c}) V^\top = O(1) V^\top$$
 
 whose coordinates have size  $O(n^{-1/2})$  since  $V$ 's coordinates do, so there's no feature learning (at least in the first step). Finally, from Eq. (13), because  $VV^\top \rightarrow 1$  and  $n^{-c}h^\top h = n^{-1}h^\top h \rightarrow \|\xi\|^2$ , we get<sup>20</sup>
 
-f1 − f → −χK(ξ, ξ) def = −χkξk 2 ,
+$$f_1 - f \rightarrow -\chi K(\xi, \xi) \stackrel{\text{def}}{=} -\chi \|\xi\|^2,$$
 
-i.e. f evolves by kernel gradient descent with the linear kernel. Our derivations here only illustrate the first SGD step, but we can get the same conclusion from all steps of SGD similarly.
+i.e. $f$ evolves by kernel gradient descent with the linear kernel. Our derivations here only illustrate the first SGD step, but we can get the same conclusion from all steps of SGD similarly.
 
 We summarize the general case below, which follows trivially from [Theorem 3.3](#) and [Corollary 3.9](#). **Theorem 4.1.** *An  $L$ -hidden-layer MLP in standard parametrization (see [Eq. \(SP\)](#) and [Table 1](#)) can only allow SGD learning rate of order  $O(1/n)$  if we require  $\lim_{n\rightarrow\infty} \mathbb{E} f_t(\xi)^2 < \infty$  for all training routine, time  $t$ , and input  $\xi$ . In this case, it is in kernel regime and does not admit feature learning.*
 
@@ -452,6 +453,8 @@ We summarize the general case below, which follows trivially from [Theorem 3.3](
 ## 5 Maximal Update Parametrization
 
 <span id="page-11-3"></span>As shown in the last section, the standard parametrization does not admit a feature learning infinite-width limit without blowing up logits. Here we propose simple modifications of the standard parametrization to make this possible while maintaining stability: 1) To enable feature learning, it suffices to divide the logits by  $\sqrt{n}$  and use  $\Theta(1)$  learning rate, i.e. set  $a_{L+1} = 1/2, c = 0$  on top of Eq. (SP); 2) to allow *every layer* to perform feature learning, we should furthermore set  $a_1 = -1/2, b_1 = 1/2$ . We will see that this essentially means we update each weight matrix as much as possible without blowing up the logits or activations, so we call this the Maximal Update Parametrization (abbreviated MUP or  $\mu$ P).
+
+<sup>20</sup>Formally, these are almost sure convergences, but we suppress these details to emphasize on intuition.
 
 <!-- page 13 -->
 
@@ -498,6 +501,7 @@ We therefore propose to set  $a_1 = -1/2, b_1 = 1/2$  on top of [Section 5.1](#)
 <span id="page-13-0"></span>**Definition 5.1.** The *Maximal Update Parametrization* (abbreviated *MUP*, or  $\mu P$ ), in the context of an  $L$ -hidden-layer MLP (Eq. (1)), is given by
 
 $$c = 0, \quad b_l = 1/2 \ \forall l, \quad a_l = \begin{cases} -1/2 & l = 1 \\ 0 & 2 \leq l \leq L \\ 1/2 & l = L + 1 \end{cases}$$
+
 Notice that µP for a 1-hidden-layer perceptron is equivalent to the mean field parametrization by Eq. (5). We also describe µP for any architecture in Appendix C.1.
 
 ## 5.3 What is µP Maximal In?
@@ -551,25 +555,24 @@ We propose the Tensor Programs technique for deriving the infinite-width limit o
 As mentioned above, for 1 hidden layer, the infinite-width  $\mu\text{P}$  limit is the same as the mean field limit of [11, 30, 43, 45]. Nevertheless, we present a slightly different derivation of this that is more consistent with the philosophy of Tensor Programs. Such a network on input  $\xi \in \mathbb{R}$  is given by
 
 $$f(\xi) = Vx(\xi), \quad x(\xi) = \phi(h(\xi)), \quad h(\xi) = U\xi, \quad (16)$$
-$$f(\xi) = Vx(\xi), \quad x(\xi) = \phi(h(\xi)), \quad h(\xi) = U\xi, \quad (16)$$
-for  $U \in \mathbb{R}^{n \times 1}, V \in \mathbb{R}^{1 \times n}$  parametrized like  $U = \sqrt{n}u, V = \frac{1}{\sqrt{n}}v$  and with initialization  $u_{\alpha\beta}, v_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ .<sup>24</sup> Then  $U_0$  (the initial value of  $U$ ) has iid  $\mathcal{N}(0, 1)$  coordinates. It will turn out to be convenient to represent each such coordinate distribution as a random variable  $Z^{U_0} \stackrel{\text{def}}{=} \mathcal{N}(0, 1)$ . Likewise, let  $Z^{nV_0} \stackrel{\text{def}}{=} \mathcal{N}(0, 1)$ , independent from  $Z^{U_0}$ , represent the coordinate distribution of  $nV_0$  (we do  $nV_0$  instead of  $\bar{V}_0$  so that the  $Z$  random variable is always independent of  $n$ ). We derive the  $\mu$ P limits of the first forward and backward passes manually before stating the general case. To lighten notation, we suppress the  $t = 0$  subscript (e.g.  $U = \bar{U}_0, h = h_0, f = f_0$ , etc), as we will spend some time on the first SGD step.
 
-**First Forward Pass** After randomly initialization, the preactivation  $h = h(\xi)$  (where  $\xi = \xi_0 \in \mathbb{R}$  is the first input) has iid coordinates, each a sample from  $Z^h \stackrel{\text{def}}{=} \xi Z^U \in \mathbb{R}$ . Naturally,  $x = x(\xi)$  has iid coordinates as well, each a sample from  $Z^x \stackrel{\text{def}}{=} \phi(Z^h)$ . Finally,  $f = Vx = \frac{1}{n} \sum_{\alpha=1}^n (nV)_\alpha x_\alpha \rightarrow \hat{f} \stackrel{\text{def}}{=} \mathbb{E} Z^{nV} Z^x$  by Law of Large Numbers as  $n \rightarrow \infty$ .<sup>25</sup> In particular,  $f$  becomes deterministically 0 in this limit because  $V$  and  $U$  are independent. For a typical loss function  $\mathcal{L}$ , the loss derivative  $\chi \stackrel{\text{def}}{=} \mathcal{L}'(f, y)$  then also become deterministic,  $\chi \rightarrow \hat{\chi} \stackrel{\text{def}}{=} \mathcal{L}'(\hat{f}, y)$ .
+for  $U \in \mathbb{R}^{n \times 1}, V \in \mathbb{R}^{1 \times n}$  parametrized like  $U = \sqrt{n}u, V = \frac{1}{\sqrt{n}}v$  and with initialization  $u_{\alpha\beta}, v_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ .<sup>24</sup> Then  $U_0$  (the initial value of  $U$ ) has iid  $\mathcal{N}(0, 1)$  coordinates. It will turn out to be convenient to represent each such coordinate distribution as a random variable  $Z^{U_0} \stackrel{\text{def}}{=} \mathcal{N}(0, 1)$ . Likewise, let  $Z^{nV_0} \stackrel{\text{def}}{=} \mathcal{N}(0, 1)$ , independent from  $Z^{U_0}$ , represent the coordinate distribution of  $nV_0$  (we do  $nV_0$  instead of  $V_0$  so that the  $Z$  random variable is always independent of  $n$ ). We derive the  $\mu$ P limits of the first forward and backward passes manually before stating the general case. To lighten notation, we suppress the  $t = 0$  subscript (e.g.  $U = U_0, h = h_0, f = f_0$ , etc), as we will spend some time on the first SGD step.
+
+**First Forward Pass** After randomly initialization, the preactivation  $h = h(\xi)$  (where  $\xi = \xi_0 \in \mathbb{R}$  is the first input) has iid coordinates, each a sample from  $Z^h \stackrel{\text{def}}{=} \xi Z^U \in \mathbb{R}$ . Naturally,  $x = x(\xi)$  has iid coordinates as well, each a sample from  $Z^x \stackrel{\text{def}}{=} \phi(Z^h)$ . Finally,  $f = Vx = \frac{1}{n} \sum_{\alpha=1}^n (nV)_\alpha x_\alpha \rightarrow \mathring{f} \stackrel{\text{def}}{=} \mathbb{E} Z^{nV} Z^x$  by Law of Large Numbers as  $n \rightarrow \infty$ .<sup>25</sup> In particular,  $f$  becomes deterministically 0 in this limit because  $V$  and  $U$  are independent. For a typical loss function  $\mathcal{L}$ , the loss derivative  $\chi \stackrel{\text{def}}{=} \mathcal{L}'(f, y)$  then also become deterministic,  $\chi \rightarrow \mathring{\chi} \stackrel{\text{def}}{=} \mathcal{L}'(\mathring{f}, y)$ .
 
 **First Backward Pass** Similarly,  $dx = nV^\top$  (recall  $dx_t \stackrel{\text{def}}{=} n \nabla_{x_t} f_t$ ) has coordinates distributed like  $Z^{dx} \stackrel{\text{def}}{=} Z^{nV}$  and  $dh = dx \odot \phi'(h)$  has coordinates distributed like  $Z^{dh} \stackrel{\text{def}}{=} Z^{dx} \phi'(Z^h) = Z^{nV} \phi'(Z^h)$ . Then SGD with learning rate 1 makes the following updates:
 
 <span id="page-14-2"></span><span id="page-14-1"></span>
 
-| v1 = v − χx/√ n                                                                                                                                              |  | V1 = V − χx/n   |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--|-----------------|
-| u1 = u − χξ dh/√ n                                                                                                                                           |  | U1 = U − χξ dh. |
-| 24Again, more generally, we can insert constants in this parametrization, like \$U = \frac { \sqrt { n } } { a } u\$, but we omit them                       |  |                 |
-| here for simplicity.                                                                                                                                         |  |                 |
-| 25All convergence in this section will be almost sure, but to focus on the intuition here and less on the formalities, we do not explicitly write this down. |  |                 |
+$$\begin{aligned} v_1 = v - \chi x/\sqrt{n} \quad &\Longrightarrow \quad V_1 = V - \chi x/n \\ u_1 = u - \chi \xi \, dh/\sqrt{n} \quad &\Longrightarrow \quad U_1 = U - \chi \xi \, dh. \end{aligned}$$
+
+<sup>24</sup>Again, more generally, we can insert constants in this parametrization, like  $U = \frac{\sqrt{n}}{\sqrt{d}} u$ , but we omit them here for simplicity.
+
+<sup>25</sup>All convergence in this section will be almost sure, but to focus on the intuition here and less on the formalities, we do not explicitly write this down.
 
 <!-- page 16 -->
 
-Since χ converges to a deterministic limit ˚χ, the coordinates of these updates are roughly iid, corresponding to an update of Z random variables:
+Since $\chi$ converges to a deterministic limit $\mathring{\chi}$, the coordinates of these updates are roughly iid, corresponding to an update of $Z$ random variables:
 
 <span id="page-15-6"></span>
 $$Z^{nV_1} = Z^{nV} - \mathring{\chi} Z^x, \quad Z^{U_1} = Z^U - \mathring{\chi} \xi Z^{dh}.$$
@@ -577,23 +580,25 @@ $$Z^{nV_1} = Z^{nV} - \mathring{\chi} Z^x, \quad Z^{U_1} = Z^U - \mathring{\chi}
 **Second Forward Pass** Thus  $V_1$  and  $U_1$  still have roughly iid coordinates after 1 SGD step. Then, in the second forward pass,  $h_1$  has coordinates
 
 $$Z^{h_1} \stackrel{\text{def}}{=} \xi_1 Z^{U_1} = \xi_1 Z^U - \xi_1 \mathring{\chi} \xi Z^{dh} = \xi_1 Z^U - \xi_1 \mathring{\chi} \xi Z^{nV} \phi'(Z^h),$$
+
  $x_1$  has coordinates  $Z^{x_1} \stackrel{\text{def}}{=} \phi(Z^{h_1})$ , and the output is
 
 $$f_1 = \frac{1}{n} \sum_{i=1}^n (nV_1)_\alpha x_\alpha \rightarrow \mathring{f}_1 \stackrel{\text{def}}{=} \mathbb{E} Z^{nV_1} Z^{x_1} = \mathbb{E}(Z^{nV} - \mathring{\chi} Z^x) Z^{x_1} \quad (17)$$
 
-as  $n \rightarrow \infty$ . Then  $\chi_1 \stackrel{\text{def}}{=} \mathcal{L}'(f_1, y_1) \rightarrow \hat{\chi}_1 \stackrel{\text{def}}{=} \mathcal{L}'(\hat{f}_1, y_1)$  becomes deterministic. The gradient vectors have roughly iid coordinates by a similar logic.
+as  $n \rightarrow \infty$ . Then  $\chi_1 \stackrel{\text{def}}{=} \mathcal{L}'(f_1, y_1) \rightarrow \mathring{\chi}_1 \stackrel{\text{def}}{=} \mathcal{L}'(\mathring{f}_1, y_1)$  becomes deterministic. The gradient vectors have roughly iid coordinates by a similar logic.
 
-<span id="page-15-0"></span>***th Iteration*** Repeating the above reasoning shows that at any time  $t$  (independent of  $n$ ), we obtain ***Theorem 6.1.*** *Consider a 1-hidden-layer MLP in  $\mu$ P (Eq. (16)) and any training routine with learning rate 1. Suppose  $\phi'$  is pseudo-Lipschitz.<sup>26</sup> As  $n \rightarrow \infty$ , for every input  $\xi$ ,  $f_t(\xi)$  converges almost surely to  $\hat{f}_t(\xi)$  defined as follows:*
+<span id="page-15-0"></span>*t***th Iteration** Repeating the above reasoning shows that at any time  $t$  (independent of  $n$ ), we obtain ***Theorem 6.1.*** *Consider a 1-hidden-layer MLP in  $\mu$ P (Eq. (16)) and any training routine with learning rate 1. Suppose  $\phi'$  is pseudo-Lipschitz.<sup>26</sup> As  $n \rightarrow \infty$ , for every input  $\xi$ ,  $f_t(\xi)$  converges almost surely to  $\mathring{f}_t(\xi)$  defined as follows:*
 
-$$\begin{aligned} f_t(\xi) &\xrightarrow{\text{a.s.}} \hat{f}_t(\xi) \stackrel{\text{def}}{=} \mathbb{E} Z^{nV_t} Z^{x_t}(\xi), \quad Z^{x_t}(\xi) \stackrel{\text{def}}{=} \phi(Z^{h_t}(\xi)), \quad Z^{h_t}(\xi) \stackrel{\text{def}}{=} \xi Z^{U_t}, \\ \hat{\chi}_t &\stackrel{\text{def}}{=} \mathcal{L}'(\hat{f}_t, y_t), \quad Z^{nV_{t+1}} \stackrel{\text{def}}{=} Z^{nV_t} - \hat{\chi}_t Z^{x_t}, \quad Z^{U_{t+1}} \stackrel{\text{def}}{=} Z^{U_t} - \hat{\chi}_t \xi_t Z^{Nv_t} \phi'(Z^{h_t}), \end{aligned} \quad (18) \quad (19)$$
-with, as initial conditions,  $Z^{U_0}$  and  $Z^{nV_0}$  being independent standard Gaussians, where in Eq. (19) we abbreviated  $\hat{f}_t = \hat{f}_t(\xi_t)$ ,  $x_t = x_t(\xi_t)$ ,  $h_t = h_t(\xi_t)$ .
+$$\begin{aligned} f_t(\xi) &\xrightarrow{\text{a.s.}} \mathring{f}_t(\xi) \stackrel{\text{def}}{=} \mathbb{E} Z^{nV_t} Z^{x_t}(\xi), \quad Z^{x_t}(\xi) \stackrel{\text{def}}{=} \phi(Z^{h_t}(\xi)), \quad Z^{h_t}(\xi) \stackrel{\text{def}}{=} \xi Z^{U_t}, \\ \mathring{\chi}_t &\stackrel{\text{def}}{=} \mathcal{L}'(\mathring{f}_t, y_t), \quad Z^{nV_{t+1}} \stackrel{\text{def}}{=} Z^{nV_t} - \mathring{\chi}_t Z^{x_t}, \quad Z^{U_{t+1}} \stackrel{\text{def}}{=} Z^{U_t} - \mathring{\chi}_t \xi_t Z^{Nv_t} \phi'(Z^{h_t}), \end{aligned} \quad (18) \quad (19)$$
 
-As aforementioned, this is a discrete time, minibatched version of the mean field limit of [11, 30, 43, 45]<sup>27</sup>. When  $\phi$  is identity, it's easy to see that  $Z^{nV_t}$  and  $Z^{U_t}$  are always (deterministic) linear combinations of  $Z^{nV_0}$  and  $Z^{U_0}$ , say  $Z^{nV_t} = A_t Z^{nV_0} + B_t Z^{U_0}$  and  $Z^{U_t} = C_t Z^{nV_0} + D_t Z^{U_0}$ . Then the limit  $\hat{f}_t$  depends solely on  $A_t, B_t, C_t, D_t$ . By tracking their evolution, we get the following greatly simplified formula for an infinite-width  $\mu$ P linear network.
+with, as initial conditions,  $Z^{U_0}$  and  $Z^{nV_0}$  being independent standard Gaussians, where in Eq. (19) we abbreviated  $\mathring{f}_t = \mathring{f}_t(\xi_t)$ ,  $x_t = x_t(\xi_t)$ ,  $h_t = h_t(\xi_t)$ .
 
-<span id="page-15-5"></span>**Corollary 6.2.** *Consider a  $1$ -hidden-layer linear MLP in  $\mu P$  (Eq. (16)) and any training routine with learning rate 1. As  $n \rightarrow \infty$ , for every input  $\xi$ ,  $f_t(\xi)$  converges almost surely to  $\hat{f}_t(\xi)$  defined as follows:*
+As aforementioned, this is a discrete time, minibatched version of the mean field limit of [11, 30, 43, 45]<sup>27</sup>. When  $\phi$  is identity, it's easy to see that  $Z^{nV_t}$  and  $Z^{U_t}$  are always (deterministic) linear combinations of  $Z^{nV_0}$  and  $Z^{U_0}$ , say  $Z^{nV_t} = A_t Z^{nV_0} + B_t Z^{U_0}$  and  $Z^{U_t} = C_t Z^{nV_0} + D_t Z^{U_0}$ . Then the limit  $\mathring{f}_t$  depends solely on  $A_t, B_t, C_t, D_t$ . By tracking their evolution, we get the following greatly simplified formula for an infinite-width  $\mu$ P linear network.
+
+<span id="page-15-5"></span>**Corollary 6.2.** *Consider a  $1$ -hidden-layer linear MLP in  $\mu P$  (Eq. (16)) and any training routine with learning rate 1. As  $n \rightarrow \infty$ , for every input  $\xi$ ,  $f_t(\xi)$  converges almost surely to  $\mathring{f}_t(\xi)$  defined as follows:*
 
 <span id="page-15-4"></span><span id="page-15-2"></span>
-$$\begin{aligned} \dot{f}_t(\xi) &= (A_t C_t + B_t D_t) \xi, \quad \dot{\chi}_t = \mathcal{L}'(\dot{f}_t, y_t), \\ (A_{t+1}, B_{t+1}) &= (A_t, B_t) - \dot{\chi}_t \xi_t(C_t, D_t), \\ (C_{t+1}, D_{t+1}) &= (C_t, D_t) - \dot{\chi}_t \xi_t(A_t, B_t), \end{aligned}$$
+$$\begin{aligned} \mathring{f}_t(\xi) &= (A_t C_t + B_t D_t) \xi, \quad \mathring{\chi}_t = \mathcal{L}'(\mathring{f}_t, y_t), \\ (A_{t+1}, B_{t+1}) &= (A_t, B_t) - \mathring{\chi}_t \xi_t(C_t, D_t), \\ (C_{t+1}, D_{t+1}) &= (C_t, D_t) - \mathring{\chi}_t \xi_t(A_t, B_t), \end{aligned}$$
 
 *with initial condition  $A_0 = D_0 = 1, B_0 = C_0 = 0$ .*
 
@@ -609,7 +614,7 @@ This can be easily generalized to larger input and output dimensions (see [Appen
 
 ## 6.2 2-Hidden-Layer MLP: SGD with Partially Decoupled Backpropagation
 
-## A 2-hidden-layer MLP is given by
+A 2-hidden-layer MLP is given by
 
  $f(\xi) = V\bar{x}(\xi), \quad \bar{x}(\xi) = \phi(\bar{h}(\xi)), \quad \bar{h}(\xi) = Wx(\xi), \quad x(\xi) = \phi(h(\xi)), \quad h(\xi) = U\xi,$  for  $U \in \mathbb{R}^{n \times 1}, W \in \mathbb{R}^{n \times n}, V \in \mathbb{R}^{1 \times n}$  parametrized like  $U = \sqrt{nu}, V = \frac{1}{\sqrt{n}}v$  and with initialization  $u_{\alpha\beta}, W_{\alpha\beta}, v_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ . The presence of the  $n \times n$  Gaussian matrix  $W$  (“ $\infty \times \infty$ ” as opposed to “ $\infty \times$  finite” like  $U$  or “finite  $\times \infty$ ” like  $V$ ) is new and has two major effects on the infinite-width training dynamics: 1) A Central Limit effect from the random Gaussian nature of  $W$  and 2) a correlation effect between  $W$  and its transpose  $W^\top$ . We isolate the first effect here by analyzing a slightly different version of backpropagation (which has a different limit than normal backpropagation), and then discuss the second effect in the next section. We abuse notation and abbreviate  $W = W_0$ .
 
@@ -617,12 +622,15 @@ This can be easily generalized to larger input and output dimensions (see [Appen
 
 <span id="page-16-5"></span>
 $$dx_t = (\widetilde{W} + \Delta W_t^\top) d\bar{h}_t \quad \text{instead of} \quad dx_t = (W^\top + \Delta W_t^\top) d\bar{h}_t = W_t^\top d\bar{h}_t. \quad (20)$$
+
 In particular, at initialization, we would have  $dx_0 = \widetilde{W} d\bar{h}_0$  instead of  $dx_0 = W^\top d\bar{h}_0$ . Everything else stays the same in the backward pass<sup>29</sup>. Finally, each weight is still updated by SGD via the usual outer products: with  $\chi_t \stackrel{\text{def}}{=} \mathcal{L}'(f_t, y_t)$ ,
 
 $$v_{t+1} = v_t - \chi_t \bar{x}_t^\top / \sqrt{n}, \quad \Delta w_{t+1} = \Delta w_t - \chi_t d\bar{h}_t x_t^\top / n, \quad u_{t+1} = u_t - \chi_t \xi_t dh_t^\top / \sqrt{n}. \quad (21)$$
+
 Since  $V = v / \sqrt{n}$ ,  $W = w$ ,  $U = \sqrt{n} u$  per  $\mu$ P, this causes the following changes in  $W$ s:
 
 $$V_{t+1} = V_t - \chi_t \bar{x}_t^\top / n, \quad \Delta W_{t+1} = \Delta W_t - \chi_t d\bar{h}_t x_t^\top / n, \quad U_{t+1} = U_t - \chi_t \xi_t dh_t^\top \quad (22)$$
+
 Note here we update  $\Delta w$  and  $\Delta W$  instead of  $w$  and  $W$ .
 
 <span id="page-16-4"></span>**Why This Decoupled SGD?** The reasons we talk about this version of SGD is that it isolates the effect of having a Gaussian  $n \times n$  matrix  $\widehat{W}$  in the backward pass, and we can derive its infinite-width limit relatively easily using Central Limit heuristics. In the normal version of SGD,  $\widehat{W}$  would equal  $W^\top$ , and its correlation with  $W$  creates additional terms in the infinite-width dynamics, that are better explained on their own.
@@ -647,26 +655,26 @@ First Forward Pass is similar to that in Section 6.1 and follows the usual calcu
 
 3)  $\bar{h}_0 = Wx_0$  has roughly iid coordinates drawn from a zero-mean Gaussian  $Z^{\bar{h}_0}$  by a Central Limit heuristic, where  $Z^{\bar{h}_0}$  is correlated with  $Z^{\bar{h}_0(\xi)}$  for any  $\xi$  (including  $\xi = \xi_0$ ) with covariance  $\text{Cov}(Z^{\bar{h}_0}, Z^{\bar{h}_0(\xi)}) = \lim_{n \rightarrow \infty} \frac{1}{n} x_0^\top x_0(\xi) = \mathbb{E} Z^{x_0} Z^{x_0(\xi)}$ ; 4)  $\bar{x}_0$  has coordinates  $Z^{\bar{x}_0} = \phi(Z^{\bar{h}_0})$ ; 5)  $f_0 = \frac{1}{n} \sum_{\alpha=1}^n (nV_0)_\alpha \bar{x}_0 \alpha \rightarrow$ 
 
-f˚0 def = EZ nV0Z x¯0 by a Law of Large Number heuristic.
+$\mathring{f}_0 \stackrel{\text{def}}{=} \mathbb{E} Z^{nV_0} Z^{\bar{x}_0}$ by a Law of Large Number heuristic.
 
 <span id="page-16-3"></span>
 
-<sup>31</sup>1)  $d\bar{x}_0 = nV_0^\top$  so  $Z^{d\bar{x}_0} = Z^{nV_0}$ ; 2)  $Z^{d\bar{h}_0} = \phi'(Z^{\bar{h}_0}) \odot Z^{d\bar{x}_0}$ ; 3)  $Z^{dx_0} = Z^{\bar{W}d\bar{h}_0}$  is Gaussian with covariance  $\text{Cov}(Z^{dx_0}, Z^{dx_0(\xi)}) = \lim_{n \rightarrow \infty} \frac{1}{n} d\bar{h}_0^\top d\bar{h}_0(\xi) = \mathbb{E} Z^{d\bar{h}_0} Z^{d\bar{h}_0(\xi)}$  for any input  $\xi$ ; 4)  $Z^{dh_0} = \phi'(Z^{h_0}) \odot Z^{dx_0}$ . Since  $f$  converges to a deterministic number  $\hat{f}_0$ , we also generically have  $\mathcal{L}'(f, y_0) \rightarrow \hat{\chi}_0 \stackrel{\text{def}}{=} \mathcal{L}'(\hat{f}_0, y_0)$ . Finally, the weights are updated like Eq. (22).
+<sup>31</sup>1)  $d\bar{x}_0 = nV_0^\top$  so  $Z^{d\bar{x}_0} = Z^{nV_0}$ ; 2)  $Z^{d\bar{h}_0} = \phi'(Z^{\bar{h}_0}) \odot Z^{d\bar{x}_0}$ ; 3)  $Z^{dx_0} = Z^{\bar{W}d\bar{h}_0}$  is Gaussian with covariance  $\text{Cov}(Z^{dx_0}, Z^{dx_0(\xi)}) = \lim_{n \rightarrow \infty} \frac{1}{n} d\bar{h}_0^\top d\bar{h}_0(\xi) = \mathbb{E} Z^{d\bar{h}_0} Z^{d\bar{h}_0(\xi)}$  for any input  $\xi$ ; 4)  $Z^{dh_0} = \phi'(Z^{h_0}) \odot Z^{dx_0}$ . Since  $f$  converges to a deterministic number  $\mathring{f}_0$ , we also generically have  $\mathcal{L}'(f, y_0) \rightarrow \mathring{\chi}_0 \stackrel{\text{def}}{=} \mathcal{L}'(\mathring{f}_0, y_0)$ . Finally, the weights are updated like Eq. (22).
 
 <!-- page 18 -->
 
-## Second Forward Pass As usual, we have Z h1 = ξ1Z U1 = ξ1Z U0 − ˚χ0ξ1ξ0Z dh0 and Z x1 = φ(Z h1 ), reflecting the coordinate distributions of h1 and x1 32. Next,
+**Second Forward Pass** As usual, we have  $Z^{h_1} = \xi_1 Z^{U_1} = \xi_1 Z^{U_0} - \mathring{\chi}_0 \xi_1 \xi_0 Z^{dh_0}$  and  $Z^{x_1} = \phi(Z^{h_1})$ , reflecting the coordinate distributions of  $h_1$  and  $x_1$ <sup>32</sup>. Next,
 
 <span id="page-17-2"></span>
-$$\bar{h}_1 = Wx_1 + \Delta W_1 x_1 = Wx_1 - \chi_0 d\bar{h}_0 \frac{x_1^\top}{n}. \quad (23)$$
+$$\bar{h}_1 = Wx_1 + \Delta W_1 x_1 = Wx_1 - \chi_0 d\bar{h}_0 \frac{x_0^\top x_1}{n}. \quad (23)$$
 
-On one hand,  $\frac{x_0}{n} x_1 \rightarrow \mathbb{E} Z^{x_1} Z^{x_0}$  by a Law of Large Numbers heuristic. On the other hand, 2) by a Central Limit heuristic,  $Wx_1$  should roughly have Gaussian coordinates  $Z^{Wx_1}$  correlated with  $Z^{\bar{h}_0} = Z^{Wx_0}$  with  $\text{Cov}(Z^{Wx_1}, Z^{Wx_0}) = \lim \frac{x_0^\top x_1}{n} = \mathbb{E} Z^{x_1} Z^{x_0}$ . However, *very importantly*, this Central Limit heuristic is correct only because we used  $\widetilde{W}$  in backprop instead of  $W^\top$ ; otherwise,  $h_1$  has a strong correlation with  $W$  through  $dh_0 = \phi'(h_0) \odot (W^\top dh_0)$ , and thus so does  $x_1$ , so that  $Wx_1$  no longer has Gaussian coordinates. This is the “second major effect” referred to in the beginning of this section. See [Section 6.3](#) for how to handle this correlation.
+On one hand, 1)  $\frac{x_0^\top x_1}{n} \rightarrow \mathbb{E} Z^{x_1} Z^{x_0}$  by a Law of Large Numbers heuristic. On the other hand, 2) by a Central Limit heuristic,  $Wx_1$  should roughly have Gaussian coordinates  $Z^{Wx_1}$  correlated with  $Z^{\bar{h}_0} = Z^{Wx_0}$  with  $\text{Cov}(Z^{Wx_1}, Z^{Wx_0}) = \lim \frac{x_0^\top x_1}{n} = \mathbb{E} Z^{x_1} Z^{x_0}$ . However, *very importantly*, this Central Limit heuristic is correct only because we used  $\widetilde{W}$  in backprop instead of  $W^\top$ ; otherwise,  $h_1$  has a strong correlation with  $W$  through  $dh_0 = \phi'(h_0) \odot (W^\top d\bar{h}_0)$ , and thus so does  $x_1$ , so that  $Wx_1$  no longer has Gaussian coordinates. This is the “second major effect” referred to in the beginning of this section. See [Section 6.3](#) for how to handle this correlation.
 
 In any case, in our scenario here,
 
- $Z^{\bar{h}_1} \stackrel{\text{def}}{=} Z^{Wx_1} - cZ^{d\bar{h}_0}$ , where  $c = \mathring{\chi}_0 \mathbb{E} Z^{x_1} Z^{x_0}$ , is a linear combination of a Gaussian variable and the gradient  $d\bar{h}_0$ 's coordinate random variable. Finally,  $Z^{\bar{x}_1} = \phi(Z^{\bar{h}_1})$  and the logit is  $f_1 = \frac{1}{n} \sum_{\alpha=1}^n (nV_1)_{\alpha} \bar{x}_{1\alpha} \rightarrow \hat{f}_1 \stackrel{\text{def}}{=} \mathbb{E} Z^{nV_1} Z^{\bar{x}_1} = \mathbb{E} Z^{nV_0} Z^{\bar{x}_1} - \mathring{\chi}_0 \mathbb{E} Z^{\bar{x}_0} Z^{\bar{x}_1}$ .
+ $Z^{\bar{h}_1} \stackrel{\text{def}}{=} Z^{Wx_1} - cZ^{d\bar{h}_0}$ , where  $c = \mathring{\chi}_0 \mathbb{E} Z^{x_1} Z^{x_0}$ , is a linear combination of a Gaussian variable and the gradient  $d\bar{h}_0$ 's coordinate random variable. Finally,  $Z^{\bar{x}_1} = \phi(Z^{\bar{h}_1})$  and the logit is  $f_1 = \frac{1}{n} \sum_{\alpha=1}^n (nV_1)_{\alpha} \bar{x}_{1\alpha} \rightarrow \mathring{f}_1 \stackrel{\text{def}}{=} \mathbb{E} Z^{nV_1} Z^{\bar{x}_1} = \mathbb{E} Z^{nV_0} Z^{\bar{x}_1} - \mathring{\chi}_0 \mathbb{E} Z^{\bar{x}_0} Z^{\bar{x}_1}$ .
 
-Second Backward Pass Everything proceeds just like in the 1-hidden-layer case33 except for the computation of
+Second Backward Pass Everything proceeds just like in the 1-hidden-layer case<sup>33</sup> except for the computation of
 
 $$dx_1 = \widetilde{W} d\bar{h}_1 - \Delta W_1^\top d\bar{h}_1 = \widetilde{W} d\bar{h}_1 - \chi_0 x_0 \frac{d\bar{h}_0^\top d\bar{h}_1}{n}.$$
 
@@ -675,23 +683,25 @@ Like in the computation of  $\bar{h}_1$  in Eq. (23),  $\frac{d\bar{h}_0^\top d\
 In any case, we have
 
 <span id="page-17-3"></span>
-$$Z^{dx_1} = Z^{\widetilde{W}d\bar{h}_1} - cZ^{x_0}, \quad \text{where} \quad c = \hat{\chi}_0 \mathbb{E} Z^{d\bar{h}_0} Z^{d\bar{h}_1},$$
+$$Z^{dx_1} = Z^{\widetilde{W}d\bar{h}_1} - cZ^{x_0}, \quad \text{where} \quad c = \mathring{\chi}_0 \mathbb{E} Z^{d\bar{h}_0} Z^{d\bar{h}_1},$$
+
 is a sum of Gaussian  $Z^{\widetilde{W}d\bar{h}_1}$  and a multiple of  $Z^{x_0}$ . Then weights are updated according to Eq. (22).
 
-***th Iteration*** For general  $t$ , we always have (true in normal SGD as well)
+*t***th Iteration** For general  $t$ , we always have (true in normal SGD as well)
 
 $$\Delta W_t = -\frac{1}{n} \sum_{s=0}^{t-1} \chi_s d\bar{h}_s x_s^\top$$
 
 so that in the forward pass
 
 $$\bar{h}_t = Wx_t + \Delta W_t x_t = Wx_t - \sum_{s=0}^{t-1} \chi_s d\bar{h}_s \frac{x_s^\top x_t}{n} \quad (24)$$
-Z h¯t def = Z W xt − Xt−1 ˚χsZ dh¯s EZ xsZ xt .
+
+$$Z^{\bar{h}_t} \stackrel{\text{def}}{=} Z^{Wx_t} - \sum_{s=0}^{t-1} \mathring{\chi}_s Z^{d\bar{h}_s} \, \mathbb{E} \, Z^{x_s} Z^{x_t}.$$
 
 Here  $Z^{Wx_t}$  is Gaussian with covariance  $\text{Cov}(Z^{Wx_t}, Z^{Wx_s}) = \mathbb{E} Z^{x_t} Z^{x_s}$  for any  $s$ . This means that  $Z^{\bar{h}_t}$  and  $Z^{\bar{h}_s}$  are correlated through  $Z^{Wx_t}, Z^{Wx_s}$  (but also through  $Z^{d\bar{h}_r}, r \leq \min(t, s)$ ). Likewise, in the backward pass,
 
-$$dx_t = \widetilde{W} d\bar{h}_t - \Delta W^\top d\bar{h}_t = \widetilde{W} d\bar{h}_t - \sum_s ^{t-1} \chi_s x_s \frac{d\bar{h}_s^\top d\bar{h}_t}{n}$$
+$$dx_t = \widetilde{W} d\bar{h}_t - \Delta W^\top d\bar{h}_t = \widetilde{W} d\bar{h}_t - \sum_{s=0}^{t-1} \chi_s x_s \frac{d\bar{h}_s^\top d\bar{h}_t}{n}$$
 
-Z dxt def = Z W d f h¯t − Xt−1 ˚χsZ xs EZ dh¯sZ dh¯t
+$$Z^{dx_t} \stackrel{\text{def}}{=} Z^{\widetilde{W}d\bar{h}_t} - \sum_{s=0}^{t-1} \mathring{\chi}_s Z^{x_s} \, \mathbb{E} \, Z^{d\bar{h}_s} Z^{d\bar{h}_t}$$
 
 <span id="page-17-0"></span>
 
@@ -699,7 +709,7 @@ Z dxt def = Z W d f h¯t − Xt−1 ˚χsZ xs EZ dh¯sZ dh¯t
 
 <span id="page-17-1"></span>
 
-33dx¯1 = nV > 1 , dh¯1 = dx¯1 φ 0 (h¯1), dh1 = dx1 φ 0 (h1)
+<sup>33</sup>$d\bar{x}_1 = nV_1^\top, \; d\bar{h}_1 = d\bar{x}_1 \odot \phi'(\bar{h}_1), \; dh_1 = dx_1 \odot \phi'(h_1)$
 
 <!-- page 19 -->
 
@@ -759,34 +769,39 @@ $$(WW^\top z)_\alpha = \sum_{\beta, \gamma} W_{\alpha\beta} W_{\gamma\beta} z_\g
 
 We will soon see the derivations of [Section 6.2](#) correspond to ignoring the first term: In the second term, there are  $n$  summands of the form  $\sum_{\gamma \neq \alpha} W_{\alpha\beta} W_{\gamma\beta} z_{\gamma}$  that are approximately iid with variance  $\approx \|z\|^2/n^2$ . Thus, the second term itself, by a Central Limit heuristic, should converge to  $\mathcal{N}(0, \lim_{n \rightarrow \infty} \|z\|^2/n)$ . On the other hand, the first term  $z_{\alpha} \sum_{\beta} (W_{\alpha\beta})^2 \rightarrow z_{\alpha}$  by Law of Large Numbers. Tying it all together,  $(W_x)_{\alpha}$  is a linear combination of two Gaussian terms  $(Wh)_{\alpha}$  and  $\sum_{\beta} \sum_{\gamma \neq \alpha} W_{\alpha\beta} W_{\gamma\beta} z_{\gamma}$ , as well as as  $z_{\alpha}$  (which is Gaussian in the case of  $\phi = \text{id}$ , but not generally). Note that, if we did  $(W\widetilde{W}z)_{\alpha}$  instead of  $(WW^{\top}z)_{\alpha}$ , as in the last section, then the same analysis would show the first term is  $z_{\alpha} \sum_{\beta} W_{\alpha\beta} \widetilde{W}_{\beta\alpha} \rightarrow 0$ , while the second term converge in distribution to the same Gaussian. Thus, the effect of decoupling in [Section 6.2](#) is killing the copy of  $z$  in  $(W_x)_{\alpha}$ . We can summarize our derivation here in terms of  $Z$ :
 
-<span id="page-19-4"></span><span id="page-19-1"></span><span id="page-19-0"></span>For  $\phi = \text{id}: \quad Z^{Wx} \stackrel{\text{def}}{=} Z^{Wh} + aZ^{WW^\top z} = Z^{Wh} + a(\hat{Z}^{WW^\top z} + Z^z), \quad (27)$   
-where  $\hat{Z}^{WW^\top z} \stackrel{\text{def}}{=} \mathcal{N}(0, \mathbb{E}(Z^z)^2).$ 
+<span id="page-19-4"></span><span id="page-19-1"></span><span id="page-19-0"></span>$$\begin{aligned} \text{For } \phi = \text{id}: \quad Z^{Wx} &\stackrel{\text{def}}{=} Z^{Wh} + aZ^{WW^\top z} = Z^{Wh} + a(\hat{Z}^{WW^\top z} + Z^z), \\ \text{where} \quad \hat{Z}^{WW^\top z} &\stackrel{\text{def}}{=} \mathcal{N}(0, \mathbb{E}(Z^z)^2). \end{aligned} \quad (27)$$
 
 <span id="page-19-3"></span>Note the Central Limit heuristic in the derivation of  $\hat{Z}^{WW^\top z}$  also shows  $\hat{Z}^{WW^\top z}$  is jointly Gaussian with  $Z^{Wh}$  with  $\text{Cov}(\hat{Z}^{WW^\top z}, Z^{Wh}) = \mathbb{E} Z^{W^\top z} Z^h$ . So, to put [Eq. \(27\)](#) in a form more suggestive of the general case, we will write
 
 $$Z^{Wx} = \hat{Z}^{Wx} + aZ^z, \quad \text{where} \quad \hat{Z}^{Wx} = Z^{Wh} + a\hat{Z}^{WW^\top z} \stackrel{d}{=} \mathcal{N}(0, \mathbb{E}(Z^x)^2). \quad (28)$$
+
 **General  $\phi$**  Unwinding the definition of  $x$ , we have
 
 $$x = \phi(h + aW^\top z \odot \phi'(h_0)). \quad (29)$$
+
 By Taylor-expanding  $\phi$ , we can apply a similar (though more tedious) argument as above to derive
 
 $$Z^{Wx} = \hat{Z}^{Wx} + cZ^z \quad (30)$$
-where  $c = a \mathbb{E} \phi'(Z^{h_1}) \phi'(Z^{h_0})$  and  $\hat{Z}^{Wx} \stackrel{\text{def}}{=} \mathcal{N}(0, \mathbb{E}(Z^x)^2)$ . In the case of  $\phi = \text{id}$ ,  $c$  reduces to  $c$  as above, recovering **Eq. (28)**. For general  $\phi$ , we can immediately see that  $Z^{Wx}$  is not Gaussian because  $Z^z = Z^{d\bar{x}_0} \phi'(Z^{\bar{h}_0})$  is not. In the Tensor Programs framework formalized in [Section 7](#),  $cZ^z$  is denoted  $\hat{Z}^{Wx}$ .
+
+where  $c = a \mathbb{E} \phi'(Z^{h_1}) \phi'(Z^{h_0})$  and  $\hat{Z}^{Wx} \stackrel{\text{d}}{=} \mathcal{N}(0, \mathbb{E}(Z^x)^2)$ . In the case of  $\phi = \text{id}$ ,  $c$  reduces to  $a$  as above, recovering **Eq. (28)**. For general  $\phi$ , we can immediately see that  $Z^{Wx}$  is not Gaussian because  $Z^z = Z^{d\bar{x}_0} \phi'(Z^{\bar{h}_0})$  is not. In the Tensor Programs framework formalized in [Section 7](#),  $cZ^z$  is denoted  $\dot{Z}^{Wx}$ .
 
 Similarly, coordinates distribution of  $dx_1 = W_1^\top d\bar{h}_1$  will also change in the backward pass.
 
 <span id="page-19-5"></span>**General  $t$**  For general  $t$ , we obtain dynamical equations in  $Z$  identical to those in [Theorem 6.3](#) except that [Eq. \(25\)](#) and [Eq. \(26\)](#) need to be modified. We state the general result below.
 
-**Theorem 6.4.** *Consider a 2-hidden-layer MLP in  $\mu P$  and any training routine with learning rate 1. Suppose  $\phi'$  is pseudo-Lipschitz.<sup>35</sup> As  $n \rightarrow \infty$ , for every input  $\xi$ ,  $f_t(\xi) \xrightarrow{\text{a.s.}} \hat{f}_t(\xi)$  where  $\hat{f}_t(\xi)$  is defined the same way as in [Theorem 6.3](#) except that [Eq. \(25\)](#) should be replaced with with*
+**Theorem 6.4.** *Consider a 2-hidden-layer MLP in  $\mu P$  and any training routine with learning rate 1. Suppose  $\phi'$  is pseudo-Lipschitz.<sup>35</sup> As  $n \rightarrow \infty$ , for every input  $\xi$ ,  $f_t(\xi) \xrightarrow{\text{a.s.}} \mathring{f}_t(\xi)$  where  $\mathring{f}_t(\xi)$  is defined the same way as in [Theorem 6.3](#) except that [Eq. \(25\)](#) should be replaced with with*
 
-$$Z^{\bar{h}_t(\xi)} \stackrel{\text{def}}{=} \hat{Z}^{W x_t(\xi)} + \dot{Z}^{W x_t(\xi)} - \sum_{s=0}^{t-1} \hat{\chi}_s Z^{d\bar{h}_s} \mathbb{E} Z^{x_s} Z^{x_t(\xi)} \{ \hat{Z}^{W x_t(\xi)} \}_{\xi,t} \text{ centered, jointly Gaussian with } \text{Cov}(\hat{Z}^{W x_t(\xi)}, \hat{Z}^{W x_s(\xi)}) = \mathbb{E} Z^{x_t(\xi)} Z^{x_s(\xi)}$$
+$$Z^{\bar{h}_t(\xi)} \stackrel{\text{def}}{=} \hat{Z}^{W x_t(\xi)} + \dot{Z}^{W x_t(\xi)} - \sum_{s=0}^{t-1} \mathring{\chi}_s Z^{d\bar{h}_s} \, \mathbb{E} \, Z^{x_s} Z^{x_t(\xi)}$$
+
+$\{\hat{Z}^{W x_t(\xi)}\}_{\xi,t}$  centered, jointly Gaussian with  $\text{Cov}(\hat{Z}^{W x_t(\xi)}, \hat{Z}^{W x_s(\zeta)}) = \mathbb{E} \, Z^{x_t(\xi)} Z^{x_s(\zeta)}$
 
 and Eq. (26) should be replaced with
 
-Z dxt def = ZˆW >dh¯t + Z˙ W >dh¯t − Xt−1 ˚χsZ xs EZ dh¯sZ dh¯t
+$$Z^{dx_t} \stackrel{\text{def}}{=} \hat{Z}^{W^\top d\bar{h}_t} + \dot{Z}^{W^\top d\bar{h}_t} - \sum_{s=0}^{t-1} \mathring{\chi}_s Z^{x_s} \, \mathbb{E} \, Z^{d\bar{h}_s} Z^{d\bar{h}_t}$$
 
- $\{\hat{Z}^{W^\top d\bar{h}_t}\}_t$  centered, jointly Gaussian with  $\text{Cov}(\hat{Z}^{W^\top d\bar{h}_t}, \hat{Z}^{W^\top d\bar{h}_s}) = \mathbb{E} Z^d \bar{h}_t Z^d \bar{h}_s$ .  
- Like in [Theorem 6.3](#), by definition,  $\{\hat{Z}^{W_x t}(\xi)\}_{\xi, t}, \{\hat{Z}^{W^\top d\bar{h}_t}\}_t, Z^{U_0}$ , and  $Z^{nV_0}$  are mutually independent sets of random variables.
+$\{\hat{Z}^{W^\top d\bar{h}_t}\}_t$  centered, jointly Gaussian with  $\text{Cov}(\hat{Z}^{W^\top d\bar{h}_t}, \hat{Z}^{W^\top d\bar{h}_s}) = \mathbb{E} \, Z^{d\bar{h}_t} Z^{d\bar{h}_s}$ .
+
+ Like in [Theorem 6.3](#), by definition,  $\{\hat{Z}^{W x_t(\xi)}\}_{\xi, t}, \{\hat{Z}^{W^\top d\bar{h}_t}\}_t, Z^{U_0}$ , and  $Z^{nV_0}$  are mutually independent sets of random variables.
 
 <span id="page-19-2"></span>
 
@@ -797,12 +812,15 @@ Z dxt def = ZˆW >dh¯t + Z˙ W >dh¯t − Xt−1 ˚χsZ xs EZ dh¯sZ dh¯t
 Here,  $\dot{Z}^{W x_t(\xi)} \stackrel{\text{def}}{=} \sum_{r=0}^{t-1} \theta_r Z^{d \bar{h}_r}$  where  $\theta_r$  is calculated like so:  $Z^{x_t(\xi)}$  by definition is constructed as
 
 $$Z^{x_t(\xi)} = \Phi(\hat{Z}^{W^\top d \bar{h}_0}, \dots, \hat{Z}^{W^\top d \bar{h}_{t-1}}, Z^{U_0})$$
+
 for some function<sup>36</sup>  $\Phi: \mathbb{R}^{t+1} \rightarrow \mathbb{R}$ . Then
 
 $$\theta_r \stackrel{\text{def}}{=} \mathbb{E} \partial \Phi(\hat{Z}^{W^\top d\bar{h}_0}, \dots, \hat{Z}^{W^\top d\bar{h}_{t-1}}, Z^{U_0}) / \partial \hat{Z}^{W^\top d\bar{h}_r}.$$
+
 *Likewise,  $\dot{Z}^{W^\top d\bar{h}_t} \stackrel{\text{def}}{=} \sum_{r=0}^{t-1} \theta_r Z^{x_r}$  where  $\theta_r$  is calculated as follows:  $Z^{d\bar{h}_t}$  by definition is constructed as*
 
 $$Z^{d\bar{h}_t} = \Psi(\hat{Z}^{W{x_0}}, \dots, \hat{Z}^{W{x_{t-1}}}, Z^{V_0})$$
+
 *for some function<sup>36</sup>  $\Psi: \mathbb{R}^{t+1} \rightarrow \mathbb{R}$ . Then*
 
 $$\theta_r \stackrel{\text{def}}{=} \mathbb{E} \partial \Psi(\hat{Z}^{Wx_0}, \dots, \hat{Z}^{Wx_{t-1}}, Z^{V_0}) / \partial \hat{Z}^{Wx_r}.$$
@@ -827,19 +845,19 @@ What happens in other feature learning parametrizations If we are in the feature
 
 **Law of Large Numbers** Any vector  $z$  has roughly iid coordinates given by  $Z^z$ . For any two vectors  $z, z' \in \mathbb{R}^n$ ,  $\frac{1}{n} \sum_{\alpha=1}^n z_\alpha z'_\alpha \rightarrow \mathbb{E} Z^z Z^{z'}$ .
 
-1. 1. This is all we needed to derive the 1-hidden-layer dynamics of [Section 6.1](#), since all the matrices there are size- $n$  vectors.
-2. 2. In [Sections 6.2](#) and [6.3](#), this is also used in calculating the limit of  $\Delta W_t x_t$ .
+1. This is all we needed to derive the 1-hidden-layer dynamics of [Section 6.1](#), since all the matrices there are size- $n$  vectors.
+2. In [Sections 6.2](#) and [6.3](#), this is also used in calculating the limit of  $\Delta W_t x_t$ .
 
 **Central Limit** If the underlying computation graph never involves the transpose  $W^\top$  of a  $n \times n$  Gaussian matrix  $W$  in a matrix multiplication, then  $Wz$  is roughly iid Gaussian with coordinate  $Z^{Wz} \stackrel{d}{=} \mathcal{N}(0, \mathbb{E}(Z^z)^2)$  (if  $W_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ )
 
-1. 1. This along with the last intuition are all we used to derive the 2-hidden-layer decoupled dynamics of [Section 6.2](#), where  $W$  is the middle layer weight matrix.
+1. This along with the last intuition are all we used to derive the 2-hidden-layer decoupled dynamics of [Section 6.2](#), where  $W$  is the middle layer weight matrix.
 
  **$(W, W^\top)$  Correlation** If  $W^\top$  is involved, then  $Wz$  has coordinates distributed like random variable  $\hat{Z}^{Wz} + \dot{Z}^{Wz}$  where  $\hat{Z}^{Wz}$  is the Gaussian obtained by pretending  $W$  is independent from  $W^\top$ , and  $\dot{Z}^{Wz}$  results from the correlation between  $W$  and  $W^\top$ .  $\dot{Z}^{Wz}$  is purely a linear combination of  $Z^{z'}$  for previously defined vectors  $z'$  such that  $z$  depends on  $W^\top z'$ .
 
-1. 1. All three intuitions above are needed to derive the 2-hidden-layer dynamics of normal SGD ([Section 6.3](#)), where  $W^\top$  is used in backpropagation.
-2. 2. The calculation of  $\dot{Z}^{Wx}$  is quite intricate, which is why we first discussed decoupled SGD in [Section 6.2](#), which doesn't need  $\dot{Z}^{Wx}$  calculation, before discussing normal SGD in [Section 6.3](#).
+1. All three intuitions above are needed to derive the 2-hidden-layer dynamics of normal SGD ([Section 6.3](#)), where  $W^\top$  is used in backpropagation.
+2. The calculation of  $\dot{Z}^{Wx}$  is quite intricate, which is why we first discussed decoupled SGD in [Section 6.2](#), which doesn't need  $\dot{Z}^{Wx}$  calculation, before discussing normal SGD in [Section 6.3](#).
 
-36that may depend on various scalars such as ˚χs, EZ xsZ xs0 (ξ) , and EZ dh¯sZ dh¯ s0
+$^{36}$that may depend on various scalars such as $\mathring{\chi}_s$, $\mathbb{E} Z^{x_s} Z^{x_{s'}(\xi)}$, and $\mathbb{E} Z^{d\bar{h}_s} Z^{d\bar{h}_{s'}}$
 
 <!-- page 22 -->
 
@@ -864,6 +882,7 @@ Definition 7.1. A Tensor Program37 is a sequence of R n-vectors and R-scalars in
 <span id="page-22-2"></span>**Nonlin** Given  $\phi: \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$ , previous scalars  $\theta_1, \dots, \theta_l \in \mathbb{R}$  and vectors  $x^1, \dots, x^k \in \mathbb{R}^n$ , we can generate a new vector
 
 $$\phi(x^1, \dots, x^k; \theta_1, \dots, \theta_l) \in \mathbb{R}^n$$
+
 where  $\phi(-; \theta_1, \dots, \theta_l)$  applies coordinatewise to each “ $\alpha$ -slice”  $(x_\alpha^1, \dots, x_\alpha^k)$ .
 
 <span id="page-22-3"></span>Moment Given same setup as above, we can also generate a new scalar
@@ -874,11 +893,11 @@ $$\frac{1}{n} \sum_{\alpha=1}^n \phi(x_\alpha^1, \dots, x_\alpha^k; \theta_1, \d
 
 The *initial set of scalars*  $\mathcal{C}$  is the training sequence  $\{\xi_t, y_t\}_t$  for all three examples of [Section 6](#). In our 2-hidden-layer MLP examples, the *initial set of matrices*  $\mathcal{W}$  is  $\{W\}$  ([Section 6.3](#)) or  $\{W, \widetilde{W}\}$  ([Section 6.2](#)), i.e. the random  $\mathbb{R}^{n \times n}$  Gaussian matrices. On the other hand, in the 1-hidden-layer MLP example ([Section 6.1](#)),  $\mathcal{W}$  is empty. The *initial set of vectors*  $\mathcal{V}$  in all three examples are  $\mathcal{V} = \{U_0, nV_0\}$ .<sup>3839</sup> Notice how the vectors of these  $\mathcal{V}$  are sampled with iid standard Gaussian coordinates. We formalize a more general setup for arbitrary Tensor Programs:
 
-<span id="page-22-1"></span>**Setup 7.2.** 1) For each initial  $W \in \mathcal{W}$ , we sample iid  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  for some variance  $\sigma_W^2$  associated to  $W$ , independent of other  $W' \in \mathcal{W}$ ; 2) for some multivariate Gaussian  $Z^\mathcal{V} = \{Z^h : h \in \mathcal{V}\} \in \mathbb{R}^\mathcal{V}$ , we sample the initial set of vectors  $\mathcal{V}$  like  $\{h_\alpha : h \in \mathcal{V}\} \sim Z^\mathcal{V}$  iid for each  $\alpha \in [n]$ . 3) For each initial scalar  $\theta \in \mathcal{C}$ , we require  $\theta \xrightarrow{\text{a.s.}} \hat{\theta}$  for some deterministic  $\hat{\theta} \in \mathbb{R}$ .
+<span id="page-22-1"></span>**Setup 7.2.** 1) For each initial  $W \in \mathcal{W}$ , we sample iid  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  for some variance  $\sigma_W^2$  associated to  $W$ , independent of other  $W' \in \mathcal{W}$ ; 2) for some multivariate Gaussian  $Z^\mathcal{V} = \{Z^h : h \in \mathcal{V}\} \in \mathbb{R}^\mathcal{V}$ , we sample the initial set of vectors  $\mathcal{V}$  like  $\{h_\alpha : h \in \mathcal{V}\} \sim Z^\mathcal{V}$  iid for each  $\alpha \in [n]$ . 3) For each initial scalar  $\theta \in \mathcal{C}$ , we require  $\theta \xrightarrow{\text{a.s.}} \mathring{\theta}$  for some deterministic  $\mathring{\theta} \in \mathbb{R}$ .
 
 In all of our examples, we took  $\sigma_W^2 = 1$  for simplicity, but [Setup 7.2](#) allows for other initializations (e.g. a typical initialization for relu networks is  $\sigma_W^2 = 2$ ); additionally,  $Z^h, h \in \mathcal{V}$ , are all standard Gaussians, independent from one another, since  $U_0, nV_0$  are sampled this way; and our initial scalars  $\{\xi_t, y_t\}_t$  are fixed with  $n$ , so they are their own limits.<sup>40</sup>
 
-**What Does a Tensor Program Vector Look Like?** Recall that we represented the coordinate distribution of each vector  $h$  with a random variable  $Z^h$  in [Section 6](#) and kept track of how different  $Z_s$  are correlated with each other. We also calculated scalar limits like  $f_t \rightarrow \hat{f}_t, \chi_t \rightarrow \hat{\chi}_t$ . These calculations led to a set of formulas for the  $\mu$ P limit (e.g. [Theorems 6.1, 6.3 and 6.4](#)). We can also construct such  $Z^h$  and  $\hat{\theta}$  for vectors  $h$  and scalars  $\theta$  in any Tensor Program. They intuitively capture the coordinate distribution of vector  $h$  and the deterministic limit of  $\theta$ . The following definition formally defines  $Z^h$  and  $\hat{\theta}$ , but the connection between  $Z^h$  (resp.  $\hat{\theta}$ ) and the coordinates of  $h$  (resp.  $\hat{\theta}$ ) is not made rigorously until [Theorem 7.4](#) later. The [ZMatMul](#) rule below perhaps asks for some discussion, and we shall do so after the definition.
+**What Does a Tensor Program Vector Look Like?** Recall that we represented the coordinate distribution of each vector  $h$  with a random variable  $Z^h$  in [Section 6](#) and kept track of how different  $Z_s$  are correlated with each other. We also calculated scalar limits like  $f_t \rightarrow \mathring{f}_t, \chi_t \rightarrow \mathring{\chi}_t$ . These calculations led to a set of formulas for the  $\mu$ P limit (e.g. [Theorems 6.1, 6.3 and 6.4](#)). We can also construct such  $Z^h$  and  $\mathring{\theta}$  for vectors  $h$  and scalars  $\theta$  in any Tensor Program. They intuitively capture the coordinate distribution of vector  $h$  and the deterministic limit of  $\theta$ . The following definition formally defines  $Z^h$  and  $\mathring{\theta}$ , but the connection between  $Z^h$  (resp.  $\mathring{\theta}$ ) and the coordinates of  $h$  (resp.  $\mathring{\theta}$ ) is not made rigorously until [Theorem 7.4](#) later. The [ZMatMul](#) rule below perhaps asks for some discussion, and we shall do so after the definition.
 
 <span id="page-22-7"></span><span id="page-22-0"></span>37What we refer to as Tensor Program is the same as NETSOR> + in Yang [52]; we will not talk about other languages (like NETSOR>) so this should not cause any confusion
 
@@ -894,36 +913,40 @@ In all of our examples, we took  $\sigma_W^2 = 1$  for simplicity, but [Setup 7.
 
 <!-- page 24 -->
 
-**Definition 7.3** ( $Z^h$  and  $\hat{\theta}$ ). Given a Tensor Program, we recursively define  $Z^h$  for each vector  $h$  and  $\hat{\theta}$  for each scalar  $\theta$  as follows.
+**Definition 7.3** ( $Z^h$  and  $\mathring{\theta}$ ). Given a Tensor Program, we recursively define  $Z^h$  for each vector  $h$  and  $\mathring{\theta}$  for each scalar  $\theta$  as follows.
 
 **ZInit** If  $h \in \mathcal{V}$ , then  $Z^h$  is defined as in [Setup 7.2](#). We also set  $\hat{Z}^h \stackrel{\text{def}}{=} Z^h$  and  $\dot{Z}^h \stackrel{\text{def}}{=} 0$ .
 
 **ZNonlin<sup>+</sup>** Given  $\phi: \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$ , previous scalars  $\theta_1, \dots, \theta_l \in \mathbb{R}$  and vectors  $x^1, \dots, x^k \in \mathbb{R}^n$ , we have
 
-$$Z^{\phi(x^1, \dots, x^k; \theta_1, \dots, \theta_l)} \stackrel{\text{def}}{=} \phi(Z^{x^1}, \dots, Z^{x^k}; \hat{\theta}_1, \dots, \hat{\theta}_l).$$
+$$Z^{\phi(x^1, \dots, x^k; \theta_1, \dots, \theta_l)} \stackrel{\text{def}}{=} \phi(Z^{x^1}, \dots, Z^{x^k}; \mathring{\theta}_1, \dots, \mathring{\theta}_l).$$
+
 **ZMoment** Given same setup as above and scalar  $\theta = \frac{1}{n} \sum_{\alpha=1}^n \phi(x_\alpha^1, \dots, x_\alpha^k; \theta_1, \dots, \theta_l)$ , then
 
-$$\hat{\theta} \stackrel{\text{def}}{=} \mathbb{E} \phi(Z^{x^1}, \dots, Z^{x^k}; \hat{\theta}_1, \dots, \hat{\theta}_l).$$
-Here  $\hat{\theta}_1, \dots, \hat{\theta}_l$  are deterministic, so the expectation is taken over  $Z^{x^1}, \dots, Z^{x^k}$ .
+$$\mathring{\theta} \stackrel{\text{def}}{=} \mathbb{E} \phi(Z^{x^1}, \dots, Z^{x^k}; \mathring{\theta}_1, \dots, \mathring{\theta}_l).$$
 
-<span id="page-23-1"></span><span id="page-23-0"></span>**ZMatMul**  $Z^{Wx} \stackrel{\text{def}}{=} \hat{Z}^{Wx} + \hat{Z}^{Wx}$  for every matrix  $W$  (with  $\mathcal{N}(0, \sigma_W^2/n)$  entries) and vector  $x$ , where  
+Here  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$  are deterministic, so the expectation is taken over  $Z^{x^1}, \dots, Z^{x^k}$ .
+
+<span id="page-23-1"></span><span id="page-23-0"></span>**ZMatMul**  $Z^{Wx} \stackrel{\text{def}}{=} \hat{Z}^{Wx} + \dot{Z}^{Wx}$  for every matrix  $W$  (with  $\mathcal{N}(0, \sigma_W^2/n)$  entries) and vector  $x$ , where  
 **ZHat**  $\hat{Z}^{Wx}$  is a Gaussian variable with zero mean. Let  $\mathcal{V}_W$  denote the set of all vectors in the program of the form  $Wy$  for some  $y$ . Then  $\{\hat{Z}^{Wy} : Wy \in \mathcal{V}_W\}$  is defined to be jointly Gaussian with zero mean and covariance
 
 $$\text{Cov} \left( \hat{Z}^{Wx}, \hat{Z}^{Wy} \right) \stackrel{\text{def}}{=} \sigma_W^2 \mathbb{E} Z^x Z^y, \quad \text{for any } Wx, Wy \in \mathcal{V}_W.$$
+
 Furthermore,  $\{\hat{Z}^{Wy} : Wy \in \mathcal{V}_W\}$  is mutually independent from  $\{\hat{Z}^v : v \in \mathcal{V} \cup \bigcup_{\bar{W} \neq W} \mathcal{V}_{\bar{W}}\}$ , where  $\bar{W}$  ranges over  $\mathcal{W} \cup \{A^\top : A \in \mathcal{W}\}$ .
 
-<span id="page-23-2"></span>ZDot We can always unwind  $Z^x = \Phi(\cdots)$ , for some arguments  $(\cdots) = (\{\hat{Z}^{W^\top y^i}\}_{i=1}^k, \{\hat{Z}^{z^i}\}_{i=1}^j; \{\hat{\theta}_i\}_{i=1}^l$ ,  $z^i \notin \mathcal{V}_{W^\top}$  (where  $\mathcal{V}_{W^\top}$  is defined in ZHat), and deterministic function  $\Phi: \mathbb{R}^{k+j+l} \rightarrow \mathbb{R}$ . Define  $\partial Z^x / \partial \hat{Z}^{W^\top y^i} \stackrel{\text{def}}{=} \partial_i \Phi(\cdots)$ . Then we set
+<span id="page-23-2"></span>**ZDot** We can always unwind  $Z^x = \Phi(\cdots)$ , for some arguments  $(\cdots) = (\{\hat{Z}^{W^\top y^i}\}_{i=1}^k, \{\hat{Z}^{z^i}\}_{i=1}^j; \{\mathring{\theta}_i\}_{i=1}^l)$ ,  $z^i \notin \mathcal{V}_{W^\top}$  (where  $\mathcal{V}_{W^\top}$  is defined in ZHat), and deterministic function  $\Phi: \mathbb{R}^{k+j+l} \rightarrow \mathbb{R}$ . Define  $\partial Z^x / \partial \hat{Z}^{W^\top y^i} \stackrel{\text{def}}{=} \partial_i \Phi(\cdots)$ . Then we set
 
 $$\dot{Z}^{Wx} \stackrel{\text{def}}{=} \sigma_W^2 \sum_{i=1}^k Z^{y^i} \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y^i}}, \quad (31)$$
+
 There is some nuance in this definition, so see Remark F.1 and F.2.
 
-**Explanation of Definition 7.3** Nonlin and Moment should appear only natural. However, we pause to digest the meaning of ZMatMul by relating back to our examples in Section 6. First notice that  $\hat{Z}^{Wx} = 0$  if  $W^\top$  is not used in the program, so that  $Z^{Wx} = \hat{Z}^{Wx}$ . This is the case in Section 6.2, where  $\tilde{W}$  is used in backprop instead of  $W^\top$ . There (in Eq. (25)),  $Z^{Wx_t}$  is Gaussian with covariance  $\text{Cov}(Z^{Wx_t}, Z^{Wx_s}) = \mathbb{E} Z^{x_t} Z^{x_s}$  for any  $s$ , consistent with ZHat. In Section 6.3, however,  $\hat{Z}^{Wx} \neq 0$  in general. The ZDot rule is a direct generalization of the calculation of  $\hat{Z}$  in Theorem 6.4.
+**Explanation of Definition 7.3** Nonlin and Moment should appear only natural. However, we pause to digest the meaning of ZMatMul by relating back to our examples in Section 6. First notice that  $\dot{Z}^{Wx} = 0$  if  $W^\top$  is not used in the program, so that  $Z^{Wx} = \hat{Z}^{Wx}$ . This is the case in Section 6.2, where  $\widetilde{W}$  is used in backprop instead of  $W^\top$ . There (in Eq. (25)),  $Z^{Wx_t}$  is Gaussian with covariance  $\text{Cov}(Z^{Wx_t}, Z^{Wx_s}) = \mathbb{E} Z^{x_t} Z^{x_s}$  for any  $s$ , consistent with ZHat. In Section 6.3, however,  $\dot{Z}^{Wx} \neq 0$  in general. The ZDot rule is a direct generalization of the calculation of  $\dot{Z}$  in Theorem 6.4.
 
- $\dot{Z}^{Wx_t}$  and  $\dot{Z}^{W^\top d\hat{h}_t}$  of **Section 6.3** for general  $t$  will all be nonzero but have no easy expression. Here we seek to convey the complexity of computing them; this is optional reading for the first time reader. To calculate  $\dot{Z}^{Wx_t}$  ( $\dot{Z}^{W^\top d\hat{h}_t}$  is similar), we need to express  $Z^{x_t}$  as a function of purely  $\dot{Z}^{W^\top d\hat{h}_s}$ ,  $s < t$ , and  $Z^{U_0} = \dot{Z}^{U_0}$ . Then we symbolically differentiate  $Z^{x_t}$  by  $\dot{Z}^{W^\top d\hat{h}_s}$  and take expectation to obtain the coefficient of  $Z^{d\hat{h}_s}$  in  $\dot{Z}^{Wx_t}$ . For  $t = 1$  as in the examples in **Section 6.3**, this task is easy because  $\dot{Z}^{W^\top d\hat{h}_0} = \dot{Z}^{dx_0} = Z^{dx_0}$ . But in general, the calculation can balloon quickly. Indeed, note  $Z^{x_t} = \phi(Z^{h^t})$  and
+$\dot{Z}^{Wx_t}$  and  $\dot{Z}^{W^\top d\bar{h}_t}$  of **Section 6.3** for general  $t$  will all be nonzero but have no easy expression. Here we seek to convey the complexity of computing them; this is optional reading for the first time reader. To calculate  $\dot{Z}^{Wx_t}$  ( $\dot{Z}^{W^\top d\bar{h}_t}$  is similar), we need to express  $Z^{x_t}$  as a function of purely  $\hat{Z}^{W^\top d\bar{h}_s}$ ,  $s < t$ , and  $Z^{U_0} = \hat{Z}^{U_0}$ . Then we symbolically differentiate  $Z^{x_t}$  by  $\hat{Z}^{W^\top d\bar{h}_s}$  and take expectation to obtain the coefficient of  $Z^{d\bar{h}_s}$  in  $\dot{Z}^{Wx_t}$ . For  $t = 1$  as in the examples in **Section 6.3**, this task is easy because  $\hat{Z}^{W^\top d\bar{h}_0} = \hat{Z}^{dx_0} = Z^{dx_0}$ . But in general, the calculation can balloon quickly. Indeed, note  $Z^{x_t} = \phi(Z^{h_t})$  and
 
-Z ht = ξtZ Ut = ξtZ U0 − ξt Xt−1 ˚χsξsZ dhs = ξtZ U0 − ξt Xt−1 ˚χsξsφ 0 (Z hs )Z dxs .
+$$Z^{h_t} = \xi_t Z^{U_t} = \xi_t Z^{U_0} - \xi_t \sum_{s=0}^{t-1} \mathring{\chi}_s \xi_s Z^{dh_s} = \xi_t Z^{U_0} - \xi_t \sum_{s=0}^{t-1} \mathring{\chi}_s \xi_s \phi'(Z^{h_s}) Z^{dx_s}.$$
 
-However, each  $Z^{dx_s}$  is a linear combination of  $Z^{W^\top d\bar{h}_s} = \hat{Z}^{W^\top d\bar{h}_s} + \dot{Z}^{W^\top d\bar{h}_s}$  and  $Z^{x_r}$ ,  $r < s$  (coming from  $\Delta W_t^\top d\bar{h}_s$ ). Each of  $\hat{Z}^{W^\top d\bar{h}_s}$  and  $Z^{x_r}$  then needs to be recursively expanded in terms of  $\hat{Z}$  before we can calculate the symbolic partial derivative  $\partial Z^{x_t} / \partial \hat{Z}^{W^\top d\bar{h}_s}$ .
+However, each  $Z^{dx_s}$  is a linear combination of  $Z^{W^\top d\bar{h}_s} = \hat{Z}^{W^\top d\bar{h}_s} + \dot{Z}^{W^\top d\bar{h}_s}$  and  $Z^{x_r}$ ,  $r < s$  (coming from  $\Delta W_t^\top d\bar{h}_s$ ). Each of  $\dot{Z}^{W^\top d\bar{h}_s}$  and  $Z^{x_r}$  then needs to be recursively expanded in terms of  $\hat{Z}$  before we can calculate the symbolic partial derivative  $\partial Z^{x_t} / \partial \hat{Z}^{W^\top d\bar{h}_s}$ .
 
 <!-- page 25 -->
 
@@ -933,8 +956,8 @@ However, each  $Z^{dx_s}$  is a linear combination of  $Z^{W^\top d\bar{h}_s} = 
  
 
 1. 1: Write the computation graph underlying training and inference in a Tensor Program (akin to writing low level PyTorch or Tensorflow code).
-2. 2: Calculate  $Z^h$  for each vector  $h$  and  $\hat{\theta}$  for each scalar  $\theta$  in the program, according to [Definition 7.3](#).
-3. 3: The logits  $f_t(\xi)$  of the neural network at any time  $t$  should be written as a collection of scalars, so  $\hat{f}_t(\xi)$  is calculated in the previous step. For  $t$  being inference time,  $\hat{f}_t(\xi)$  is the output of the infinite-width network after training.
+2. 2: Calculate  $Z^h$  for each vector  $h$  and  $\mathring{\theta}$  for each scalar  $\theta$  in the program, according to [Definition 7.3](#).
+3. 3: The logits  $f_t(\xi)$  of the neural network at any time  $t$  should be written as a collection of scalars, so  $\mathring{f}_t(\xi)$  is calculated in the previous step. For  $t$  being inference time,  $\mathring{f}_t(\xi)$  is the output of the infinite-width network after training.
 
 <span id="page-24-2"></span>Master Theorem Finally, we relate the symbolic nature of a Tensor Program given in Definition 7.3 to the analytic limit of its computation, in the following Master Theorem. Pseudo-Lipschitz functions are, roughly speaking, functions whose (weak) derivatives are polynomially bounded. We state the theorem assuming mild regularity conditions (Assumption F.4) that roughly says most nonlinearities in the program should be pseudo-Lipschitz.
 
@@ -945,23 +968,21 @@ However, each  $Z^{dx_s}$  is a linear combination of  $Z^{W^\top d\bar{h}_s} = 
 <span id="page-24-3"></span>
 $$\frac{1}{n} \sum_{\alpha=1}^n \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{h^1}, \dots, Z^{h^k}), \quad (32)$$
 
-for any vectors h 1 , . . . , hk in the program, where Z h i are as defined in Definition 7.3.
+for any vectors  $h^1, \dots, h^k$  in the program, where  $Z^{h^i}$  are as defined in [Definition 7.3](#).
 
-2. Any scalar θ in the program tends to ˚θ almost surely, where ˚θ is as defined in Definition 7.3.
+2. Any scalar  $\theta$  in the program tends to  $\mathring{\theta}$  almost surely, where  $\mathring{\theta}$  is as defined in [Definition 7.3](#).
 
-Intuitively, [Theorem 7.4\(1\)](#) says that each “coordinate slice”  $(h_\alpha^1, \dots, h_\alpha^k)$  can be thought of as an iid copy of  $(Z^{h^1}, \dots, Z^{h^k})$ .<sup>41</sup> This intuition is consistent with our heuristic derivation in [Section 6](#), and [Theorem 7.4](#) underlies the proof of [Theorems 6.1, 6.3](#) and [6.4](#). [Theorem 7.4\(2\)](#) allows us to directly obtain the function learned at the end of training: For example, for a 1-hidden-layer MLP, it shows that the network’s output on any input  $\xi$  at time  $t$  converges to  $\hat{f}_t(\xi)$  given in [Theorem 6.1](#).
+Intuitively, [Theorem 7.4\(1\)](#) says that each “coordinate slice”  $(h_\alpha^1, \dots, h_\alpha^k)$  can be thought of as an iid copy of  $(Z^{h^1}, \dots, Z^{h^k})$ .<sup>41</sup> This intuition is consistent with our heuristic derivation in [Section 6](#), and [Theorem 7.4](#) underlies the proof of [Theorems 6.1, 6.3](#) and [6.4](#). [Theorem 7.4\(2\)](#) allows us to directly obtain the function learned at the end of training: For example, for a 1-hidden-layer MLP, it shows that the network’s output on any input  $\xi$  at time  $t$  converges to  $\mathring{f}_t(\xi)$  given in [Theorem 6.1](#).
 
 Algorithm 1 summarizes how to compute the infinite-width limit of any network in any abcparametrization and for any task, using the Tensor Programs framework laid out in this section. It generalizes the manual derivations of Section 6. We carry out Algorithm 1 for MLPs in all of our experiments.
 
-Architectural and algorithmic universality Given that Tensor Programs can express the first forward and backward computation of practically any architecture [49, 51], it should perhaps come as no surprise that they can also express practically any training and inference procedure — or just any computation — involving any such architecture. This includes both feature learning and kernel limits. We leverage this flexibility to derive and compute the µP and kernel limits for metalearning and Word2Vec; see Section 9.
+Architectural and algorithmic universality Given that Tensor Programs can express the first forward and backward computation of practically any architecture [49, 51], it should perhaps come as no surprise that they can also express practically any training and inference procedure — or just any computation — involving any such architecture. This includes both feature learning and kernel limits. We leverage this flexibility to derive and compute the $\mu$P and kernel limits for metalearning and Word2Vec; see Section 9.
 
 Extensions We focused on programs whose vectors all have the same dimension n here. But it’s easy to generalize to the case where vectors have different dimensions, which corresponds to e.g. when a network’s widths are non-uniform. See [52].
 
 <span id="page-24-4"></span>
 
-## 8
-
-## Computational Considerations
+## 8 Computational Considerations
 
 While the TP framework is very general, computing the feature learning limits analytically is inherently computationally intensive aside from special cases like the linear 1-hidden-layer MLP (Corollary 6.2). Here we explain why, so as to motivate our experimental choices below.
 
@@ -975,9 +996,9 @@ While the TP framework is very general, computing the feature learning limits an
 
 *Notable Exception:* If the nonlinearity  $\phi$  is polynomial, then the expectation is a polynomial moment of a multivariate Gaussian and can be evaluated analytically, e.g. using Isserlis' theorem from the covariance matrix.
 
-Even with nonlinear polynomial φ, there is exponential computational bottleneck As training time t increases, due to the nesting of φ and φ 0 in the preactivations, the integrand of the expectation, e.g. EZ x¯tZ nVt , will turn out to be a polynomial in Ω(1) Gaussian variables with degree Ω(2t ). The covariance matrix of the Gaussian variables will in general be nontrivial, so evaluating the expectation, e.g. using Isserlis’ theorem, requires super-exponential time. This is because we would need to expand the polynomial integrand into monomials, and there would be Ω(2t ) monomials, each of which require Ω(2t ) time to evaluate using Isserlis’ theorem.
+**Even with nonlinear polynomial $\phi$, there is exponential computational bottleneck** As training time $t$ increases, due to the nesting of $\phi$ and $\phi'$ in the preactivations, the integrand of the expectation, e.g. $\mathbb{E}\, Z^{\bar{x}_t} Z^{nV_t}$, will turn out to be a polynomial in $\Omega(1)$ Gaussian variables with degree $\Omega(2^t)$. The covariance matrix of the Gaussian variables will in general be nontrivial, so evaluating the expectation, e.g. using Isserlis’ theorem, requires super-exponential time. This is because we would need to expand the polynomial integrand into monomials, and there would be $\Omega(2^t)$ monomials, each of which require $\Omega(2^t)$ time to evaluate using Isserlis’ theorem.
 
- **$n \times n$  Gaussian matrices** Both points above apply to 1-hidden-layer MLPs. Additional difficulties with deeper networks is caused by the  $n \times n$  initial Gaussian matrix  $W_0^l$ ,  $2 \leq l \leq L$ , in the middle of the network. 1) In general, due to the nonlinearities,  $x_t^{l-1}$  would be linearly independent from  $x_s^{l-1}$  for all  $s < t$ . Therefore, in calculating  $W_t^l x_t^{l-1} = W_0^l x_t^{l-1} + \Delta W_t^l x_t^{l-1}$ , we create a new Gaussian variable  $\hat{Z} W_0^l x_t^{l-1}$  linearly independent from all previous  $\hat{Z} W_0^l x_s^{l-1}$ ,  $s < t$ . This then requires us to compute and store the covariance between them. Thus,  $t$  steps of SGD costs  $\Omega(t^2)$  space and time (not mentioned above). 2) In addition, due to the interaction between  $W_t^l$  in the forward pass and  $W_t^{l\top}$  in the backward pass, there is nonzero  $\hat{Z}$ , as demonstrated in Eq. (30). This  $\hat{Z}$  is generally a linear combination of  $\Omega(t)$  terms, and the coefficients of this combination require evaluation of some expectations that typically run into the exponential bottleneck discussed above.
+ **$n \times n$  Gaussian matrices** Both points above apply to 1-hidden-layer MLPs. Additional difficulties with deeper networks is caused by the  $n \times n$  initial Gaussian matrix  $W_0^l$ ,  $2 \leq l \leq L$ , in the middle of the network. 1) In general, due to the nonlinearities,  $x_t^{l-1}$  would be linearly independent from  $x_s^{l-1}$  for all  $s < t$ . Therefore, in calculating  $W_t^l x_t^{l-1} = W_0^l x_t^{l-1} + \Delta W_t^l x_t^{l-1}$ , we create a new Gaussian variable  $\hat{Z}^{W_0^l x_t^{l-1}}$  linearly independent from all previous  $\hat{Z}^{W_0^l x_s^{l-1}}$ ,  $s < t$ . This then requires us to compute and store the covariance between them. Thus,  $t$  steps of SGD costs  $\Omega(t^2)$  space and time (not mentioning that the computation of each covariance entry can require exponential time, as discussed above). 2) In addition, due to the interaction between  $W_t^l$  in the forward pass and  $W_t^{l\top}$  in the backward pass, there is nonzero  $\dot{Z}$ , as demonstrated in Eq. (30). This  $\dot{Z}$  is generally a linear combination of  $\Omega(t)$  terms, and the coefficients of this combination require evaluation of some expectations that typically run into the exponential bottleneck discussed above.
 
 **Summary** From easiest to hardest in terms of  $\mu$ P limit's computational cost, we have 1) 1-hidden-layer linear networks; 2)  $L$ -hidden-layer linear MLP,  $L \geq 2$ ; 3) nonlinear MLP with polynomial activations; 4) nonlinear MLP with nonpolynomial activations. Nevertheless, 1-hidden-layer linear networks are more than sufficient to demonstrate feature learning in Word2Vec and few-shot learning with MAML, as we show below.
 
@@ -985,11 +1006,11 @@ Even with nonlinear polynomial φ, there is exponential computational bottleneck
 
 ## 9 Experiments
 
-In light of the computational difficulties discussed above, we divide our experiments into two groups: 1) Verifying our theory; 2) Scaling up to realistic datasets to demonstrate feature learning. The experiments in group 1 focus on stress-testing our theory in many scenarios to show that it describes empirical phenomena accurately. They will run into the discussed computational difficulties (Section 8), so we cannot train the infinite-width µP networks for very long, but nevertheless long enough to verify the theory. Those in group 2 focus on real datasets (metalearning and Word2Vec) where feature learning is critical, and demonstrate that the GP and NTK limits are inadequate for those tasks. Necessarily, we adopt simpler neural architectures for this purpose so we can scale up.
+In light of the computational difficulties discussed above, we divide our experiments into two groups: 1) Verifying our theory; 2) Scaling up to realistic datasets to demonstrate feature learning. The experiments in group 1 focus on stress-testing our theory in many scenarios to show that it describes empirical phenomena accurately. They will run into the discussed computational difficulties (Section 8), so we cannot train the infinite-width $\mu$P networks for very long, but nevertheless long enough to verify the theory. Those in group 2 focus on real datasets (metalearning and Word2Vec) where feature learning is critical, and demonstrate that the GP and NTK limits are inadequate for those tasks. Necessarily, we adopt simpler neural architectures for this purpose so we can scale up.
 
 ## 9.1 Verifying the Theory
 
-In Fig. 4, we analytically computed the µP limits derived in Section 6 for quadratic and linear activations, and verified them against finite width networks.
+In Fig. 4, we analytically computed the $\mu$P limits derived in Section 6 for quadratic and linear activations, and verified them against finite width networks.
 
 ## 9.2 Few-Shot Learning on Omniglot via First Order MAML
 
@@ -997,9 +1018,7 @@ In few-shot learning, the model is given only a small number of labeled examples
 
 <!-- page 27 -->
 
-<span id="page-26-0"></span>2 x (x) = loss x (x) = loss
-
-15 18
+<span id="page-26-0"></span>*[Diagram: a 2 by 3 grid of line plots of loss against training iteration. The columns are "depth 2", "depth 2, decoupled" and "depth 1"; the top row is for quadratic activation $\phi(x) = x^2$ and the bottom row for linear activation $\phi(x) = x$. Each panel shows the loss curves for finite widths 1024 and 4096 (mean over seeds, with a shaded standard-deviation band) and the infinite-width limit ("inf", dashed), which lie on top of each other. The iteration axes run over 0 to 3 (quadratic, depth 2 panels), 0 to 5 (quadratic, depth 1), 0 to 9 (linear, depth 2 panels) and 0 to 18 (linear, depth 1).]*
 
 **Figure 4: Empirical Simulation Agrees with Theory.** We analytically compute the infinite-width  $\mu$ P limit for the three kinds of networks (depth 1, depth 2 decoupled, depth 2) described in [Section 6](#) with either quadratic  $\phi(x) = x^2$  or linear  $\phi(x) = x$  activation. The training set is random  $\xi_t \in \{\pm 1\}, y_t \in \{\pm 1\}$ , so that the deviation of finite width from infinite width losses are accentuated. We compare against finite width  $\mu$ P networks with width 1024 or 4096. For each width, we randomly initialize with 100 different seeds and aggregate the loss curves. The mean across these seeds is plotted as solid curves, and the standard deviation represented by the shade. As discussed in [Section 8](#), nonlinear activation functions and higher depth face computational difficulties exponential with training time. Thus here we only train for a few steps. We observe that the quadratic network converges slower to the limit with width. This is expected since the tail of  $Z^{x_t}$  is fatter for a quadratic activation than a linear activation.
 
@@ -1011,9 +1030,9 @@ In few-shot learning, the model is given only a small number of labeled examples
 
 <span id="page-26-2"></span><span id="page-26-1"></span>
 
-1. 3. Adapt  $\theta' \leftarrow \theta - \epsilon \nabla_{\theta} \mathcal{L}_{\mathcal{D}}(f_{\theta})$ , where  $\mathcal{L}_{\mathcal{D}}(f_{\theta})$  is the loss of  $f_{\theta}$  over  $\mathcal{D}$
-2. 4. Sample a test set  $\mathcal{D}'$  from  $\mathcal{T}$
-3. 5. Update  $\theta \leftarrow \theta - \eta \nabla_{\theta'} \mathcal{L}_{\mathcal{D}'}(f_{\theta'})$ , where  $\mathcal{L}_{\mathcal{D}'}(f_{\theta'})$  is the loss of  $f_{\theta'}$  over  $\mathcal{D}'$
+3. Adapt  $\theta' \leftarrow \theta - \epsilon \nabla_{\theta} \mathcal{L}_{\mathcal{D}}(f_{\theta})$ , where  $\mathcal{L}_{\mathcal{D}}(f_{\theta})$  is the loss of  $f_{\theta}$  over  $\mathcal{D}$
+4. Sample a test set  $\mathcal{D}'$  from  $\mathcal{T}$
+5. Update  $\theta \leftarrow \theta - \eta \nabla_{\theta'} \mathcal{L}_{\mathcal{D}'}(f_{\theta'})$ , where  $\mathcal{L}_{\mathcal{D}'}(f_{\theta'})$  is the loss of  $f_{\theta'}$  over  $\mathcal{D}'$
 
 6. Repeat
 
@@ -1065,16 +1084,15 @@ Word2Vec [32, 33] is an early example of large-scale pretraining and transfer le
 
 <!-- page 29 -->
 
-corresponding to word  $i$ . We pass the averaged context  $\xi^J \stackrel{\text{def}}{=} \frac{1}{|J|} \sum_{j=J}^n \xi^j$  through a 1-hidden-layer MLP with hidden size  $n$  and identity activation:
+corresponding to word  $i$ . We pass the averaged context  $\xi^J \stackrel{\text{def}}{=} \frac{1}{|J|} \sum_{j \in J}^{n} \xi^j$  through a 1-hidden-layer MLP with hidden size  $n$  and identity activation:
 
 $$f(\xi^J) = Vh(\xi^J) \in \mathbb{R}^{|\mathcal{V}|}, \quad h(\xi^J) = U\xi^J \in \mathbb{R}^n, \quad (33)$$
+
 where  $V \in \mathbb{R}^{|\mathcal{V}| \times n}, U \in \mathbb{R}^{n \times |\mathcal{V}|}$  factor as  $V = n^{-a_v}v, U = n^{-a_u}u$  with initialization  $v_\alpha \sim \mathcal{N}(0, n^{-2b_v}), u_\alpha \sim \mathcal{N}(0, n^{-2b_u}),$  where  $\{a_v, b_v, a_u, b_u\}$  specify the parametrization of the network. After each forward pass, we sample a target word  $\tau$  from  $\mathcal{V}$ : with probability  $p$ , we take  $\tau = i$ ; with probability  $1 - p$ , we sample  $\tau$  uniformly from  $\mathcal{V} \setminus \{i\}$ . Following [32, 33], we take  $p = 1/21 \approx 4.76\%.$  The loss is then calculated with the Sigmoid function  $\sigma(\cdot)$  :
 
 <span id="page-28-1"></span>
 
-| L(f(ξ J ), ξτ ) =  log(1 log σ(f(ξ − σ(f(ξ J ) >ξ J τ ) ) >ξ τ | τ 6= i )) τ = i | (34) |
-|-----------------------------------------------------------------|-----------------|------|
-|-----------------------------------------------------------------|-----------------|------|
+$$\mathcal{L}(f(\xi^J), \xi^\tau) = \begin{cases} \log(1 - \sigma(f(\xi^J)^\top \xi^\tau)) & \tau = i \\ \log \sigma(f(\xi^J)^\top \xi^\tau) & \tau \neq i \end{cases} \quad (34)$$
 
 Then  $v$  and  $u$  are updated via SGD as usual (causing  $V$  and  $U$  to update). Conventionally,  $h(\xi) \in \mathbb{R}^n$  is taken as the Word2Vec embedding for a word  $\xi$  after many iterations of forward-backward updates.
 
@@ -1082,9 +1100,7 @@ Then  $v$  and  $u$  are updated via SGD as usual (causing  $V$  and  $U$  to up
 
 <span id="page-28-2"></span>
 
-| argmax h(ξ i ) >(h(ξ ‘man’) − h(ξ ‘woman’) + h(ξ ‘queen’)) | (35) |
-|------------------------------------------------------------|------|
-|------------------------------------------------------------|------|
+$$\operatorname*{argmax}_i \, h(\xi^i)^\top \left(h(\xi^{\text{`man'}}) - h(\xi^{\text{`woman'}}) + h(\xi^{\text{`queen'}})\right) \quad (35)$$
 
 where  $i$  ranges over  $\mathcal{V} \setminus \{\text{'man', 'woman', 'queen'}\}$ . If the argmax here is  $i = \text{'king'}$ , then the model answers correctly; otherwise, it's incorrect. The accuracy score is the percentage of such questions answered correctly.
 
@@ -1092,20 +1108,9 @@ Dataset We train the models on text8, 45 a clean dataset consisting of the first
 
 **Models** Our main model is the  $\mu P$  limit of Eq. (33). We compare against the baselines of 1) finite-width versions of the same, and 2) the NTK and GP limits of Eq. (33). As shown in [Corollary 3.9](#), the features of the NTK limit are fixed at initialization as  $n \rightarrow \infty$  (and so are those of the GP limit, by definition), so its answer to Eq. (35) is uniformly selected from the whole vocabulary.<sup>46</sup> Its accuracy is thus  $\frac{1}{|\mathcal{V}|-3}$ . Since  $|\mathcal{V}|$  is 71,291 for text8 and 142,276 for fil9, this number is practically 0. We compute the  $\mu P$  limit according to [Algorithm 1](#), but we relate more implementation details in [Appendix D.2](#).
 
-| Findings We show our re-       | ord 45              |     |         |                |      |
-|--------------------------------|---------------------|-----|---------|----------------|------|
-| sults in Table 3 and Figure    | 40                  |     |         |                |      |
-| to the right. As expected,     |                     |     |         |                |      |
-| the infinite-width and finite- | 35                  |     |         |                |      |
-| width µP networks signifi-     | 30                  |     |         |                |      |
-| cantly outperform the NTK      | word analogy acc 25 |     |         |                |      |
-| limit. In addition, we ob-     | 20                  |     |         | log2( idth     |      |
-| serve the finite width µP      |                     |     |         | 6.0            | 6.   |
-|                                | 15                  |     |         | 8.0            |      |
-| networks converge to the       |                     |     |         | 10.0           | 0.   |
-| performance of the µP limit    | 10                  |     |         |                |      |
-| from below, as width in-       |                     | 2.5 | 5.0 7.5 | 10.0 12.5 15.0 |      |
-| creases.                       |                     |     | epoch   |                | poch |
+**Findings** We show our results in Table 3 and **Figure to the right**. As expected, the infinite-width and finite-width $\mu$P networks significantly outperform the NTK limit. In addition, we observe the finite width $\mu$P networks converge to the performance of the $\mu$P limit from below, as width increases.
+
+*[Diagram: two line plots of word analogy accuracy against epoch, titled "word2vec pretrained on text8" (epochs up to 15, accuracy roughly 10 to 43) and "word2vec pretrained on fil9" (epochs 1 to 5, accuracy roughly 30 to 56); curves for log2(width) = 6.0, 8.0, 10.0 and a dashed curve for the infinite-width limit, with wider networks higher and approaching the infinite-width curve from below.]*
 
 <span id="page-28-3"></span><span id="page-28-0"></span>
 
@@ -1206,25 +1211,25 @@ We can straightforwardly generalize abc-parametrizations to an arbitrary neural 
 
 sides of  $W$  are fixed w.r.t.  $n$ ; b) 1 if  $W$  is a vector (e.g. bias) or with one side being fixed dimensional (e.g.  $W^1$ ); and c) 2 if  $W$  is a matrix with both sides scaling like  $n$  (e.g. weights in the middle of an MLP). If  $W$  is an output weight matrix (and thus the output dimension is fixed w.r.t.  $n$ ), then  $a_W$  should be  $\frac{1}{2}$ . If  $W$  is an output bias, then  $a_W$  should be 0.
 
-Optimality Properties One can formalize, in this general context, the notion of stability and the notions of a parameter tensor being updated maximally and (a set of readout weights) being initialized maximally. Then one can show that µP is the unique stable abc-parametrization such that all of its parameter tensors are updated maximally and all of its readout weights are initialized maximally.
+Optimality Properties One can formalize, in this general context, the notion of stability and the notions of a parameter tensor being updated maximally and (a set of readout weights) being initialized maximally. Then one can show that $\mu$P is the unique stable abc-parametrization such that all of its parameter tensors are updated maximally and all of its readout weights are initialized maximally.
 
 <span id="page-35-1"></span>
 
 ## D Experimental Details
 
-The main models in our experiments are all 1-hidden-layer linear MLPs with input dimension d and output dimension do. In our experiments, we will consider more advanced forms, but, as warmup, a basic version of such a network is given by
+The main models in our experiments are all 1-hidden-layer linear MLPs with input dimension $d$ and output dimension $d_{\mathrm{o}}$. In our experiments, we will consider more advanced forms, but, as warmup, a basic version of such a network is given by
 
-<span id="page-35-2"></span>f(ξ) = V h(ξ), h(ξ) = Uξ, (36)
+<span id="page-35-2"></span>$$f(\xi) = V h(\xi), \quad h(\xi) = U\xi. \quad (36)$$
 
-for  $U \in \mathbb{R}^{n \times d}, V \in \mathbb{R}^{d_0 \times n}$  parametrized like  $U = \sqrt{n}u, V = \frac{1}{\sqrt{n}}v$  and with initialization  $u_{\alpha\beta}, v_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ . In this case, [Corollary 6.2](#) generalizes to
+for  $U \in \mathbb{R}^{n \times d}, V \in \mathbb{R}^{d_{\mathrm{o}} \times n}$  parametrized like  $U = \sqrt{n}u, V = \frac{1}{\sqrt{n}}v$  and with initialization  $u_{\alpha\beta}, v_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ . In this case, [Corollary 6.2](#) generalizes to
 
-**Theorem D.1.** *Consider a 1-hidden-layer linear MLP in  $\mu P$  (Eq. (36)) and any training routine with learning rate  $\eta$ . As  $n \rightarrow \infty$ , for every input  $\xi \in \mathbb{R}^d$ ,  $f_t(\xi) \in \mathbb{R}^{d_0}$  converges almost surely to  $\hat{f}_t(\xi)$  defined as follows:*
+**Theorem D.1.** *Consider a 1-hidden-layer linear MLP in  $\mu P$  (Eq. (36)) and any training routine with learning rate  $\eta$ . As  $n \rightarrow \infty$ , for every input  $\xi \in \mathbb{R}^d$ ,  $f_t(\xi) \in \mathbb{R}^{d_{\mathrm{o}}}$  converges almost surely to  $\mathring{f}_t(\xi)$  defined as follows:*
 
-$$\begin{aligned}\hat{f}_t(\xi) &= (A_t C_t + B_t D_t) \xi \in \mathbb{R}^{d_0}, \\ \hat{\chi}_t &= \mathcal{L}'(\hat{f}_t, y_t) \in \mathbb{R}^{d_0}, \\ (A_{t+1}, B_{t+1}) &= (A_t, B_t) - \eta \hat{\chi}_t \otimes (C_t \xi_t, D_t \xi_t), \\ (C_{t+1}, D_{t+1}) &= (C_t, D_t) - \eta (A_t^\top \hat{\chi}_t, B_t^\top \hat{\chi}_t) \otimes \xi_t,\end{aligned}$$
+$$\begin{aligned}\mathring{f}_t(\xi) &= (A_t C_t + B_t D_t) \xi \in \mathbb{R}^{d_{\mathrm{o}}}, \\ \mathring{\chi}_t &= \mathcal{L}'(\mathring{f}_t, y_t) \in \mathbb{R}^{d_{\mathrm{o}}}, \\ (A_{t+1}, B_{t+1}) &= (A_t, B_t) - \eta \mathring{\chi}_t \otimes (C_t \xi_t, D_t \xi_t), \\ (C_{t+1}, D_{t+1}) &= (C_t, D_t) - \eta (A_t^\top \mathring{\chi}_t, B_t^\top \mathring{\chi}_t) \otimes \xi_t,\end{aligned}$$
 
 where  $\otimes$  denotes outer product ( $u \otimes v = uv^\top$ ), with initial condition
 
-$$A_0 = I_{d_0} \in \mathbb{R}^{d_0 \times d_0}, D_0 = I_d \in \mathbb{R}^{d \times d}, B_0 = 0 \in \mathbb{R}^{d_0 \times d}, C_0 = 0 \in \mathbb{R}^{d \times d_0}.$$
+$$A_0 = I_{d_{\mathrm{o}}} \in \mathbb{R}^{d_{\mathrm{o}} \times d_{\mathrm{o}}}, D_0 = I_d \in \mathbb{R}^{d \times d}, B_0 = 0 \in \mathbb{R}^{d_{\mathrm{o}} \times d}, C_0 = 0 \in \mathbb{R}^{d \times d_{\mathrm{o}}}.$$
 
 While we will not use this theorem, we intend it to give an idea of the mathematical process underneath our implementations, which we discuss now.
 
@@ -1232,14 +1237,15 @@ While we will not use this theorem, we intend it to give an idea of the mathemat
 
 ## D.1 Few-Shot Learning on Omniglot via MAML
 
-## D.1.1 Linear 1-Hidden-Layer µP Network
+## D.1.1 Linear 1-Hidden-Layer $\mu$P Network
 
-We consider a linear 1-hidden-layer MLP with bias, input dimension  $d$ , output dimension  $d_o$ , given by
+We consider a linear 1-hidden-layer MLP with bias, input dimension  $d$ , output dimension  $d_{\mathrm{o}}$ , given by
 
-$$f(\xi) = Vh(\xi) \in \mathbb{R}^{d_o}, \quad h(\xi) = U\xi + B \in \mathbb{R}^n,$$
-where  $\xi \in \mathbb{R}^d$ . Following  $\mu$ P, we factor  $U = \sqrt{n}u \in \mathbb{R}^{n \times d}$ ,  $V = \frac{1}{\sqrt{n}}v \in \mathbb{R}^{d_o \times n}$ ,  $B = \alpha\sqrt{n}\beta \in \mathbb{R}^n$ , where  $u, v, \beta$  are the trainable parameters. We initialize  $u_{\alpha\beta} \sim \mathcal{N}(0, \sigma_u^2/n), v_{\alpha\beta} \sim \mathcal{N}(0, \sigma_v^2/n)$ ,  $\beta = 0 \in \mathbb{R}^n$ . We can cancel the factors of  $\sqrt{n}$  and rewrite
+$$f(\xi) = Vh(\xi) \in \mathbb{R}^{d_{\mathrm{o}}}, \quad h(\xi) = U\xi + B \in \mathbb{R}^n,$$
 
-$$f(\xi) = vh(\xi) \in \mathbb{R}^{d_0}, \quad h(\xi) = u\xi + b \in \mathbb{R}^n,$$
+where  $\xi \in \mathbb{R}^d$ . Following  $\mu$ P, we factor  $U = \sqrt{n}u \in \mathbb{R}^{n \times d}$ ,  $V = \frac{1}{\sqrt{n}}v \in \mathbb{R}^{d_{\mathrm{o}} \times n}$ ,  $B = \alpha\sqrt{n}\beta \in \mathbb{R}^n$ , where  $u, v, \beta$  are the trainable parameters. We initialize  $u_{\alpha\beta} \sim \mathcal{N}(0, \sigma_u^2/n), v_{\alpha\beta} \sim \mathcal{N}(0, \sigma_v^2/n)$ ,  $\beta = 0 \in \mathbb{R}^n$ . We can cancel the factors of  $\sqrt{n}$  and rewrite
+
+$$f(\xi) = vh(\xi) \in \mathbb{R}^{d_{\mathrm{o}}}, \quad h(\xi) = u\xi + b \in \mathbb{R}^n,$$
 
 where  $b = \alpha\beta$ . We will also consider gradient clipping with threshold  $g$  and weight decay with coefficient  $\gamma$ . So in summary, the hyperparameters are
 
@@ -1263,7 +1269,7 @@ In general, we use **bold** to denote the coefficients (in  $\mu, \nu$ ) of a te
 
 <span id="page-36-0"></span>
 
-## --- **Algorithm 2** SGD Training of Finite-Width Linear $\mu$ P 1-Hidden-Layer Network ---
+**Algorithm 2** SGD Training of Finite-Width Linear $\mu$ P 1-Hidden-Layer Network
 
 **Input:** Hyperparameters  $n, \sigma_u, \sigma_v, \alpha, \eta, g, \gamma$ .  
 1: Initialize  $u_{\alpha\beta} \sim \mathcal{N}(0, \sigma_u^2/n)$   
@@ -1292,7 +1298,7 @@ In general, we use **bold** to denote the coefficients (in  $\mu, \nu$ ) of a te
 
 <span id="page-36-1"></span>
 
-## --- **Algorithm 3** SGD Training of Infinite-Width Linear $\mu$ P 1-Hidden-Layer Network ---
+**Algorithm 3** SGD Training of Infinite-Width Linear $\mu$ P 1-Hidden-Layer Network
 
 **Input:** Hyperparameters  $\sigma_u, \sigma_v, \alpha, \eta, g, \gamma$ .  
 1: Initialize  $\mathbf{u}^\top \leftarrow (\sigma_u I, 0)$   
@@ -1331,7 +1337,7 @@ The algorithms for MAML can then be obtained by a straightforward modification o
 
 <span id="page-37-1"></span>
 
-## --- **Algorithm 4** MAML Training of Kernel Model with Kernel $K$ ---
+**Algorithm 4** MAML Training of Kernel Model with Kernel $K$
 
 **Input:** Kernel  $K$ , adaptation step size  $\epsilon$ , meta learning rate  $\eta$ , batch size  $B$ , gradient clip  $g$ 
 
@@ -1393,18 +1399,18 @@ Table 4: Best hyperparameters for the MAML experiment.
 
 <span id="page-38-1"></span>
 
-| log2Width/Limit | σu   | σv      | σb | η    | α   | Val. Acc. (%) | Test Acc. (%) |
+| $\log_2$Width/Limit | $\sigma_u$ | $\sigma_v$ | $\sigma_b$ | $\eta$ | $\alpha$ | Val. Acc. (%) | Test Acc. (%) |
 |-----------------|------|---------|----|------|-----|---------------|---------------|
-| 1               | 0.5  | 0.5     |    | 0.05 | 2   | 46.72 ± 4.30  | 55.34 ± 1.24  |
-| 3               | 0.5  | 0.25    |    | 0.1  | 1   | 65.30 ± .27   | 64.54 ± .70   |
-| 5               | 1    | 0.125   |    | 0.4  | 0.5 | 68.74 ± .18   | 66.21 ± .15   |
-| 7               | 1    | 0.125   |    | 0.1  | 1   | 69.03 ± .04   | 66.31 ± .16   |
-| 9               | 1    | 0.03125 |    | 0.1  | 1   | 69.32 ± .07   | 66.43 ± .23   |
-| 11              | 1    | 0.03125 |    | 0.1  | 1   | 69.27 ± .11   | 66.36 ± .22   |
-| 13              | 1    | 0.03125 |    | 0.1  | 1   | 69.27 ± .14   | 66.41 ± .18   |
-| µP              | 1    | 0.03125 |    | 0.1  | 1   | 69.26 ± .13   | 66.42 ± .19   |
-| NTK             | 0.25 | 1       | 1  | 0.05 | 1   | 47.47 ± .13   | 47.82 ± .04   |
-| GP              | 1    | 0.25    | 1  | 0.05 | 1   | 38.92 ± .15   | 47.60 ± .02   |
+| 1 | 0.5 | 0.5 | - | 0.05 | 2 | 46.72 $\pm$ 4.30 | 55.34 $\pm$ 1.24 |
+| 3 | 0.5 | 0.25 | - | 0.1 | 1 | 65.30 $\pm$ .27 | 64.54 $\pm$ .70 |
+| 5 | 1 | 0.125 | - | 0.4 | 0.5 | 68.74 $\pm$ .18 | 66.21 $\pm$ .15 |
+| 7 | 1 | 0.125 | - | 0.1 | 1 | 69.03 $\pm$ .04 | 66.31 $\pm$ .16 |
+| 9 | 1 | 0.03125 | - | 0.1 | 1 | 69.32 $\pm$ .07 | 66.43 $\pm$ .23 |
+| 11 | 1 | 0.03125 | - | 0.1 | 1 | 69.27 $\pm$ .11 | 66.36 $\pm$ .22 |
+| 13 | 1 | 0.03125 | - | 0.1 | 1 | 69.27 $\pm$ .14 | 66.41 $\pm$ .18 |
+| $\mu$P | 1 | 0.03125 | - | 0.1 | 1 | 69.26 $\pm$ .13 | 66.42 $\pm$ .19 |
+| NTK | 0.25 | 1 | 1 | 0.05 | 1 | 47.47 $\pm$ .13 | 47.82 $\pm$ .04 |
+| GP | 1 | 0.25 | 1 | 0.05 | 1 | 38.92 $\pm$ .15 | 47.60 $\pm$ .02 |
 
 at all times. Let  $f_Q$  be the function with  $W$  given by  $Q$ . Then
 
@@ -1423,21 +1429,19 @@ Each hyperparameter combination above is used to train for 5 epochs (the first e
 
 <span id="page-38-0"></span>
 
-## D.2
-
-## Word2Vec Experimental Details
+## D.2 Word2Vec Experimental Details
 
 ## D.2.1 µP Limit
 
 We shall derive the training algorithm for  $\mu$ P Word2Vec. First, we introduce the notation for word embeddings. We denote  $\Phi^i \stackrel{\text{def}}{=} h(\xi^i)$ . If  $\xi^i$  is a one-hot vector with the  $i^{th}$  element set to 1,  $\Phi^i$  is essentially the  $i^{th}$  column of the weight matrix  $U$ . We also define the following short-hands for the context embedding:  $\Phi^J \stackrel{\text{def}}{=} \mathbb{E}_{j \in J} \Phi^j = h(\xi^J)$ . Similarly,  $V^\top \xi^\tau$  describes a row in  $V$ ; we can define  $\Phi^{\hat{\tau}} \stackrel{\text{def}}{=} \hat{h}(\xi^\tau) \stackrel{\text{def}}{=} V^\top \xi^\tau$  and rewrite the loss function.
 
-L(f(ξ J ), ξτ ) =  log(1 − σ(ΦJ >Φ log σ(ΦJ >Φ τˆ ) (37) τˆ )) τ = i τ 6= i.
+$$\mathcal{L}(f(\xi^J), \xi^\tau) = \begin{cases} \log(1 - \sigma(\Phi^{J\top} \Phi^{\hat{\tau}})) & \tau = i \\ \log \sigma(\Phi^{J\top} \Phi^{\hat{\tau}}) & \tau \neq i. \end{cases} \quad (37)$$
 
 Consequently, the backward pass becomes:
 
-$$\Delta\Phi^j = \frac{1}{|J|} \Delta\Phi^J = \frac{\eta}{|J|} \frac{\partial \mathcal{L}}{\partial \Phi^J} = \begin{cases} \frac{\eta}{|J|} \Phi^{\hat{T}} (1 - \sigma(\Phi^{J\top} \Phi^{\hat{T}})) & \tau = i \\ -\frac{\eta}{|J|} \Phi^{\hat{T}} \sigma(\Phi^{J\top} \Phi^{\hat{T}}) & \tau \neq i. \end{cases} \quad (38)$$
+$$\Delta\Phi^j = \frac{1}{|J|} \Delta\Phi^J = \frac{\eta}{|J|} \frac{\partial \mathcal{L}}{\partial \Phi^J} = \begin{cases} \frac{\eta}{|J|} \Phi^{\hat{\tau}} (1 - \sigma(\Phi^{J\top} \Phi^{\hat{\tau}})) & \tau = i \\ -\frac{\eta}{|J|} \Phi^{\hat{\tau}} \sigma(\Phi^{J\top} \Phi^{\hat{\tau}}) & \tau \neq i. \end{cases} \quad (38)$$
 
-Following  $\mu$ P, we initialize  $U_{\alpha\beta} \sim \mathcal{N}(0, \sigma_u n^{-1})$  and  $V_{\alpha\beta} \sim \mathcal{N}(0, \sigma_v n^{-1})$ , where  $n$  is the width of the finite network. (Here the explicit multipliers of  $\sqrt{n}$  in  $U$  and  $1/\sqrt{n}$  in  $V$  cancel out because the network is linear). The tunable hyperparameters are the initialization std  $\sigma_u$  and  $\sigma_v$ , learning rate  $\eta$ 
+Following  $\mu$ P, we initialize  $U_{\alpha\beta} \sim \mathcal{N}(0, \sigma_u n^{-1})$  and  $V_{\alpha\beta} \sim \mathcal{N}(0, \sigma_v n^{-1})$ , where  $n$  is the width of the finite network. (Here the explicit multipliers of  $\sqrt{n}$  in  $U$  and  $1/\sqrt{n}$  in  $V$  cancel out because the network is linear). The tunable hyperparameters are the initialization std  $\sigma_u$ and  $\sigma_v$ , learning rate  $\eta$ 
 
 <!-- page 40 -->
 
@@ -1445,7 +1449,7 @@ and weight decay ratio  $\gamma$ . Rather than tuning the hyperparameters extens
 
 Again, using [Corollary 6.2](#), we can train the  $\mu$ P limit in the coefficient space of  $\mathbf{u}^\top \in \mathbb{R}^{|\mathcal{V}| \times 2|\mathcal{V}|}, \mathbf{v} \in \mathbb{R}^{|\mathcal{V}| \times 2|\mathcal{V}|},$  with the same “diagonal” initialization:
 
-##  u v >  ←  σuI 0 0 σvI  ,
+$$\begin{pmatrix} \boldsymbol{u}^\top \\ \boldsymbol{v} \end{pmatrix} \leftarrow \begin{pmatrix} \sigma_u I & 0 \\ 0 & \sigma_v I \end{pmatrix},$$
 
 We can adopt the embedding notation and represent a row of  $\mathbf{u}$  with the embedding coefficient vector  $\Phi^\bullet$  and a column of  $\mathbf{v}$  with  $\Phi^\bullet$ . This is computationally equivalent to training with a hidden size of  $2|\mathcal{V}|$  and with embeddings initialized as rows (or columns) of one-hot vectors. The full algorithm is described in [Algorithm 2](#) and [Algorithm 3](#); in this case, we remove biases and use weight decay with coefficient  $\gamma = 0.001$ . After training, rows of the weight matrix  $\mathbf{u}$  (resp. coefficient matrix  $\mathbf{u}$ ), i.e.  $\Phi^\bullet$  (resp.  $\Phi^\bullet$ ), are taken as the word vectors.
 
@@ -1473,7 +1477,7 @@ The key idea of previous works [5, 15, 34, 35, 46] proposing multilayer mean fie
 
 ## F Nuances of the Master Theorem
 
-<span id="page-40-1"></span>**Remark F.1** (Partial derivative). The partial derivative in `ZDot` should be interpreted as follows. By a simple inductive argument,  $Z^x$  for every vector  $x$  in the program is defined *uniquely* as a deterministic function  $\varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k})$  of some  $x^1, \dots, x^k \in \mathcal{V}$  or introduced by `MatMul` (notationally, we are suppressing the possible dependence on limit scalars  $\hat{\theta}_1, \dots, \hat{\theta}_l$ ). For instance, if in a program we have  $A \in \mathcal{W}, v \in \mathcal{V}, y = Av, x = A^\top y$ , then  $Z^x = \hat{Z}^x + \hat{Z}^v$ , so  $\varphi$  is given by  $\varphi(a, b) = a + b$ . Then
+<span id="page-40-1"></span>**Remark F.1** (Partial derivative). The partial derivative in `ZDot` should be interpreted as follows. By a simple inductive argument,  $Z^x$  for every vector  $x$  in the program is defined *uniquely* as a deterministic function  $\varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k})$  of some  $x^1, \dots, x^k \in \mathcal{V}$  or introduced by `MatMul` (notationally, we are suppressing the possible dependence on limit scalars  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$ ). For instance, if in a program we have  $A \in \mathcal{W}, v \in \mathcal{V}, y = Av, x = A^\top y$ , then  $Z^x = \hat{Z}^x + \hat{Z}^v$ , so  $\varphi$  is given by  $\varphi(a, b) = a + b$ . Then
 
 $$\partial Z^x / \partial \hat{Z}^x \stackrel{\text{def}}{=} \partial_i \varphi(\hat{Z}^1, \dots, \hat{Z}^k), \quad \text{and} \quad \partial Z^x / \partial \hat{Z}^z \stackrel{\text{def}}{=} 0 \text{ for any } z \notin \{x^1, \dots, x^k\}.$$
 
@@ -1484,6 +1488,7 @@ Note this definition depends on the precise way the program is written, not just
 <span id="page-40-2"></span>In **ZDot**, suppose  $\{W^\top y^i\}_{i=1}^k$  are all elements of  $\mathcal{V}_{W^\top}$  introduced before  $x$ . Define the matrix  $C \in \mathbb{R}^{k \times k}$  by  $C_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^y Z^y$  and define the vector  $b \in \mathbb{R}^k$  by  $b_i \stackrel{\text{def}}{=} \mathbb{E} \hat{Z}^{W^\top y^i} Z^x$ . If  $a = C^+ b$  (where  $C^+$  denotes the pseudoinverse of  $C$ ), then in **ZDot** we may set
 
 $$\sigma_W^2 \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y^i}} = a_i. \quad (39)$$
+
 This definition agrees with the partial derivative expectation by Stein’s lemma when the latter is well defined. Theorem 7.4 holds with this broader definition of partial derivative expectation.
 
 Pseudo-Lipschitz functions are, roughly speaking, functions whose weak derivatives are polynomially bounded.
@@ -1503,8 +1508,8 @@ We adopt the following assumption for the Master Theorem Theorem 7.4.
 
 ## Assumption F.4. Suppose
 
-1. 1. If a function  $\phi(; -) : \mathbb{R}^{0+l} \rightarrow \mathbb{R}$  with only parameter arguments is used in *Moment*, then  $\phi$  is continuous in those arguments.
-2. 2. Any other function  $\phi(-; -) : \mathbb{R}^{k+l} \rightarrow \mathbb{R}$  with parameters (where  $k > 0$ ) used in *Nonlin* or *Moment* is pseudo-Lipschitz in all of its arguments (both inputs and parameters).
+1. If a function  $\phi(; -) : \mathbb{R}^{0+l} \rightarrow \mathbb{R}$  with only parameter arguments is used in *Moment*, then  $\phi$  is continuous in those arguments.
+2. Any other function  $\phi(-; -) : \mathbb{R}^{k+l} \rightarrow \mathbb{R}$  with parameters (where  $k > 0$ ) used in *Nonlin* or *Moment* is pseudo-Lipschitz in all of its arguments (both inputs and parameters).
 
 Statement 1 in [Assumption F.4](#) essentially says that if we have scalars  $\theta_1, \dots, \theta_t$  in the program then we can produce a new scalar by applying a continuous function (a weaker restriction than a pseudo-Lipschitz function) to them. Indeed, if  $\theta_1, \dots, \theta_t$  converge almost surely, then this new scalar does too. In our setting, statement 1 is used to allow any loss function whose derivative is continuous. Other versions of the Master Theorem can be found in [52], for example, versions where the we do not assume any smoothness condition at all on the nonlinearities beyond that they be polynomially
 
@@ -1552,7 +1557,7 @@ Applicable Nonlinearities For technical reasons, in our main results we restrict
 
 49as is conventional in the machine learning literature, the convergence in distribution we mean here is really
 
-over finite dimensional marginals, i.e.  $(f_0(\xi_1), \dots, f_0(\xi_k)) \xrightarrow{d} (\hat{f}_0(\xi_1), \dots, \hat{f}_0(\xi_k))$  where  $\hat{f}_0$  is the limit GP.
+over finite dimensional marginals, i.e.  $(f_0(\xi_1), \dots, f_0(\xi_k)) \xrightarrow{d} (\mathring{f}_0(\xi_1), \dots, \mathring{f}_0(\xi_k))$  where  $\mathring{f}_0$  is the limit GP.
 
 <!-- page 43 -->
 
@@ -1588,31 +1593,33 @@ Most often, the vector  $x$  will have “approximately iid” coordinates, so t
 
 Indeed, this is an acute and real problem common in modern deep learning, where float16 is necessary to train large models.
 
-<span id="page-43-6"></span><span id="page-43-0"></span>Definition H.4 (Stability). We say an abc-parametrization of an L-hidden layer MLP is stable if
+<span id="page-43-6"></span><span id="page-43-0"></span>Definition H.4 (Stability). We say an abc-parametrization of an $L$-hidden layer MLP is stable if
 
-1. 1. For every nonzero input  $\xi \in \mathcal{X}$ ,  
+1. For every nonzero input  $\xi \in \mathcal{X}$ ,  
    $$h_0^l(\xi), x_0^l(\xi) = \Theta_\xi(1), \forall l \in [L], \quad \text{and} \quad \mathbb{E} f_0(\xi)^2 = O_\xi(1), \quad (40)$$
    where the expectation is taken over the random initialization.
-2. 2. For any training routine, any time  $t \geq 0, l \in [L], \xi \in \mathcal{X}$ , we have  
+2. For any training routine, any time  $t \geq 0, l \in [L], \xi \in \mathcal{X}$ , we have  
    $$\Delta h_t^l(\xi), \Delta x_t^l(\xi) = O_*(1), \forall l \in [L], \quad \text{and} \quad f_t(\xi) = O_*(1),$$
    where the hidden constant inside  $O$  can depend on the training routine,  $t, \xi$ , and the initial function values  $f_0(\mathcal{X})$ .<sup>52</sup>
 
 Recall from the main text,
 
-<span id="page-43-4"></span>Definition H.5. For any abc-parametrization, we write r for the quantity r def = min(aL+1 + bL+1, 2aL+1 + c) + c − 1 + l=1 min L [2al + I(l = 1)] .
+<span id="page-43-4"></span>Definition H.5. For any abc-parametrization, we write $r$ for the quantity
+
+$$r \stackrel{\text{def}}{=} \min(a_{L+1} + b_{L+1}, 2a_{L+1} + c) + c - 1 + \min_{l=1}^{L} \left[2a_l + \mathbb{I}(l = 1)\right].$$
 
 For example, in NTP,  $r = 1/2$ , while in  $\mu\text{P}$ ,  $r = 0$ . Intuitively,  $r$  is the exponent such that  $\Delta x_t^L(\xi) = \Theta_\xi(n^{-r})$ . Thus, to avoid activation blowup, we want  $r \geq 0$ ; to perform feature learning, we want  $r = 0$ .
 
-<span id="page-43-7"></span><span id="page-43-1"></span>Theorem H.6 (Stability Characterization). Suppose φ is tanh or σ-gelu for sufficiently small σ. An abc-parametrization is stable iff all of the following are true (with intuitions in parentheses):
+<span id="page-43-7"></span><span id="page-43-1"></span>Theorem H.6 (Stability Characterization). Suppose $\phi$ is tanh or $\sigma$-gelu for sufficiently small $\sigma$. An abc-parametrization is stable iff all of the following are true (with intuitions in parentheses):
 
-1. 1. ((pre)activations at initialization are  $\Theta(1)$  and logits are  $O(1)$ )
+1. ((pre)activations at initialization are  $\Theta(1)$  and logits are  $O(1)$ )
    $$a_1 + b_1 = 0; \quad a_l + b_l = 1/2, \quad \forall l \in [2, L]; \quad a_{L+1} + b_{L+1} \geq 1/2. \quad (41)$$
-2. 2. (features don't blowup, i.e.  $\Delta x_t^l = O(1)$  for all  $l$ )
+2. (features don't blowup, i.e.  $\Delta x_t^l = O(1)$  for all  $l$ )
    $$r \geq 0. \quad (42)$$
-3. 3. (logits don't blow up during training, i.e.  $\Delta W_t^{L+1} x_t^L, W_0^{L+1} \Delta x_t^L = O(1)$ )
+3. (logits don't blow up during training, i.e.  $\Delta W_t^{L+1} x_t^L, W_0^{L+1} \Delta x_t^L = O(1)$ )
    $$2a_{L+1} + c \geq 1; \quad a_{L+1} + b_{L+1} + r \geq 1. \quad (43)$$
 
-<span id="page-43-5"></span>Here, r is as defined in Definition H.5.
+<span id="page-43-5"></span>Here, $r$ is as defined in Definition H.5.
 
 In Eq. (43),  $\Delta W_t^{L+1}$  turns out to be  $\Theta(n^{-(2a_{L+1}+c)})$  and is correlated with  $x_t^L = \Theta(1)$  such that their product behaves according to Law of Large Numbers; the first inequality says this should not blow up. Similarly,  $W_0^{L+1} = \Theta(n^{-(a_{L+1}+b_{L+1})})$  and it turns out  $\Delta x_t^L = \Theta(n^{-r})$  and they will interact via Law of Large Numbers, so the second inequality says their product shouldn't blow up.
 
@@ -1625,6 +1632,7 @@ Our main results concern *nontrivial* parametrizations:
 **Definition H.9** (Feature Learning). We say an abc-parametrization of an  $L$ -hidden layer MLP *admits feature learning in the  $l$ th layer* if there exists some training routine such that
 
 $$\Delta x_t^l(\xi) = \Omega_*(1) \quad (44)$$
+
 <span id="page-43-3"></span>
 
 <sup>52</sup>For e.g. the NTK limit,  $f_0$  is a GP, so that we should expect the bounds on  $\Delta h_t^l(\xi), \Delta x_t^l(\xi)$  to depend on  $f_0$ .
@@ -1638,6 +1646,7 @@ We say the parametrization fixes the lth layer features if for all training rout
 for all  $t \geq 0, \xi \in \mathcal{X}$ . We say the parametrization *fixes all features* if it does so in every layer.
 
 $$\|\Delta x_t^l(\xi)\|^2/n \xrightarrow{\text{a.s.}} 0$$
+
 We make similar definitions as above replacing *feature* with *prefeature* and  $x^l$  with  $h^l$ .
 
 Note that the probabilistic nature of  $\Omega_*(1)$  means that *no feature learning* does not imply *fixing all features* (because  $\Delta x_t^l(\xi)$  can just fluctuate wildly between 0 and infinity), but we will see that in the context of nontrivial stable abc-parametrizations, this is true.
@@ -1660,13 +1669,15 @@ Intuitively, for a stable parametrization, feature kernel evolution should imply
 
 <span id="page-44-2"></span>On the other hand, from the NTK example, we know certain limits can be described entirely through kernel gradient descent with some kernel. Appropriately, we make the following definition.
 
-**Definition H.12** (Kernel Regime). We say an abc-parametrization of an  $L$ -hidden layer MLP *is in kernel regime* if there exists a positive semidefinite kernel  $K : \mathcal{X}^2 \rightarrow \mathbb{R}$  such that for every training routine, the MLP function evolves under kernel gradient descent, i.e. there exist random variables  $\hat{f}_t(\xi)$  for each time  $t \geq 0$  and input  $\xi \in \mathcal{X}$  such that, as  $n \rightarrow \infty$ ,<sup>53</sup>
+**Definition H.12** (Kernel Regime). We say an abc-parametrization of an  $L$ -hidden layer MLP *is in kernel regime* if there exists a positive semidefinite kernel  $K : \mathcal{X}^2 \rightarrow \mathbb{R}$  such that for every training routine, the MLP function evolves under kernel gradient descent, i.e. there exist random variables  $\mathring{f}_t(\xi)$  for each time  $t \geq 0$  and input  $\xi \in \mathcal{X}$  such that, as  $n \rightarrow \infty$ ,<sup>53</sup>
 
-$$\{f_t(\xi)\}_{t \leq T, \xi \in \mathcal{X}} \xrightarrow{d} \{\hat{f}_t(\xi)\}_{t \leq T, \xi \in \mathcal{X}}, \quad \forall T \geq 1,$$
+$$\{f_t(\xi)\}_{t \leq T, \xi \in \mathcal{X}} \xrightarrow{d} \{\mathring{f}_t(\xi)\}_{t \leq T, \xi \in \mathcal{X}}, \quad \forall T \geq 1,$$
+
 <span id="page-44-4"></span>where  $\overset{d}{\rightarrow}$  denotes convergence in distribution, and
 
 $$\mathring{f}_{t+1}(\xi) = \mathring{f}_t(\xi) - \eta K(\xi, \xi_t) \mathcal{L}'(\mathring{f}_t(\xi_t), y_t), \quad \forall t \geq 0. \quad (45)$$
-Observe that, in kernel regime,  $\hat{f}_t(\xi)$  is deterministic conditioned on  $\hat{f}_0(\xi)$ , as evident inductively from Eq. (45). For example, in the NTK limit,  $\{\hat{f}_0(\xi) : \xi \in \mathcal{X}\}$  is a nontrivial Gaussian Process (GP), but the function evolution conditioned on this GP is deterministic.
+
+Observe that, in kernel regime,  $\mathring{f}_t(\xi)$  is deterministic conditioned on  $\mathring{f}_0(\xi)$ , as evident inductively from Eq. (45). For example, in the NTK limit,  $\{\mathring{f}_0(\xi) : \xi \in \mathcal{X}\}$  is a nontrivial Gaussian Process (GP), but the function evolution conditioned on this GP is deterministic.
 
 <span id="page-44-0"></span>All of the concepts defined above are related to each other by the following theorem.
 
@@ -1674,40 +1685,40 @@ Observe that, in kernel regime,  $\hat{f}_t(\xi)$  is deterministic conditioned 
 
 <!-- page 46 -->
 
-Theorem H.13 (Classification of abc-Parametrizations). Suppose φ is tanh or σ-gelu for sufficiently small σ. Consider a nontrivial stable abc-parametrization of an L-hidden layer MLP. Then
+Theorem H.13 (Classification of abc-Parametrizations). Suppose $\phi$ is tanh or $\sigma$-gelu for sufficiently small $\sigma$. Consider a nontrivial stable abc-parametrization of an $L$-hidden layer MLP. Then
 
-1. 1. The following are equivalent to  $r = 0$ 
+1. The following are equivalent to  $r = 0$ 
    1. (a) feature learning
-   2. (b) feature learning in the Lth layer
+   2. (b) feature learning in the $L$th layer
    3. (c) feature kernels evolution
-   4. (d) feature kernel evolution in the Lth layer
+   4. (d) feature kernel evolution in the $L$th layer
    5. (e) prefeature learning
-   6. (f) prefeature learning in the Lth layer
+   6. (f) prefeature learning in the $L$th layer
    7. (g) prefeature kernels evolution
-   8. (h) prefeature kernel evolution in the Lth layer
-2. 2. The following are equivalent to  $r > 0$ 
+   8. (h) prefeature kernel evolution in the $L$th layer
+2. The following are equivalent to  $r > 0$ 
    1. (a) kernel regime
    2. (b) fixes all features
-   3. (c) fixes features in the Lth layer
+   3. (c) fixes features in the $L$th layer
    4. (d) fixes all feature kernels
-   5. (e) fixes feature kernel in the Lth layer
+   5. (e) fixes feature kernel in the $L$th layer
    6. (f) fixes all prefeatures
-   7. (g) fixes prefeatures in the Lth layer
+   7. (g) fixes prefeatures in the $L$th layer
    8. (h) fixes all prefeature kernels
-   9. (i) fixes prefeature kernel in the Lth layer
-3. 3. If there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer  $l$ , then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers  $l, \dots, L$ .
-4. 4. If  $r = 0$ , then for all  $\xi \in \mathcal{X}$ ,  $f_0(\xi) \xrightarrow{\text{a.s.}} 0$  and  $f_t(\xi) \xrightarrow{\text{a.s.}} \hat{f}_t(\xi)$  for some deterministic  $\hat{f}_t(\xi)$ . However, the converse is not true.
-5. 5. If  $r > 0$ ,  $a_{L+1} + b_{L+1} + r > 1$  and  $2a_{L+1} + c = 1$ , then we have the Neural Network-Gaussian Process limit.
+   9. (i) fixes prefeature kernel in the $L$th layer
+3. If there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer  $l$ , then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers  $l, \dots, L$ .
+4. If  $r = 0$ , then for all  $\xi \in \mathcal{X}$ ,  $f_0(\xi) \xrightarrow{\text{a.s.}} 0$  and  $f_t(\xi) \xrightarrow{\text{a.s.}} \mathring{f}_t(\xi)$  for some deterministic  $\mathring{f}_t(\xi)$ . However, the converse is not true.
+5. If  $r > 0$ ,  $a_{L+1} + b_{L+1} + r > 1$  and  $2a_{L+1} + c = 1$ , then we have the Neural Network-Gaussian Process limit.
 
 <span id="page-45-2"></span>In particular, Statement 4 implies that feature learning, at least in our context, is incompatible with Bayesian, distributional perspectives of neural network limits, such as the NNGP limit.
 
 The characterization above then trivially implies the following dichotomy.
 
-Corollary H.14 (Dynamical Dichotomy). For φ being tanh or σ-gelu for sufficiently small σ, a nontrivial stable parametrization of an L-hidden layer MLP either admits feature learning or is in kernel regime, but not both.
+Corollary H.14 (Dynamical Dichotomy). For $\phi$ being tanh or $\sigma$-gelu for sufficiently small $\sigma$, a nontrivial stable parametrization of an $L$-hidden layer MLP either admits feature learning or is in kernel regime, but not both.
 
 <span id="page-45-1"></span>**Remark H.15** (The Role of the  $\phi$  Assumption). The dependence on  $\phi$  being tanh or  $\sigma$ -gelu for sufficiently small  $\sigma$  is only needed to explicitly construct a training routine that leads to feature learning for  $r = 0$ . We expect this should be true for generic  $\phi$ , but we leave this for future work. We expand more on how the  $\phi$  assumption is used below.
 
-<span id="page-45-0"></span>To calculate the infinite width limit of any abc-parametrization rigorously, we only need the nonlinearity to have a polynomially bounded 2nd derivative (or more generally pseudo-Lipschitz, so as to apply the Master Theorem). The specific choice of tanh or gelu is needed to prove the part of the Dynamical Dichotomy that says a limit cannot be simultaneously in kernel regime and in feature learning regime (which, e.g. is not true for linear activation). To do so, we use Properties H.44 and H.47 of tanh and gelu, expanded below. This is really for a more convenient proof, but we believe a more general approach should work for general nonlinearities. Our argument is as follows (this is also overviewed in the start of Appendix H.7): If r = 0, we show that a sufficiently small nonzero learning rate (scaled with width in the corresponding parametrization) in 1 SGD step 1) induces a change in the features but 2) the resulting change in the NN output is not linear in the loss derivative χ. 1) means it’s feature learning, and 2) means it’s not in kernel regime. This argument involves showing certain derivatives of certain expectations with respect to learning rate is positive. In the case of tanh and gelu, this is checked explicitly using Properties H.44 and H.47.
+<span id="page-45-0"></span>To calculate the infinite width limit of any abc-parametrization rigorously, we only need the nonlinearity to have a polynomially bounded 2nd derivative (or more generally pseudo-Lipschitz, so as to apply the Master Theorem). The specific choice of tanh or gelu is needed to prove the part of the Dynamical Dichotomy that says a limit cannot be simultaneously in kernel regime and in feature learning regime (which, e.g. is not true for linear activation). To do so, we use Properties H.44 and H.47 of tanh and gelu, expanded below. This is really for a more convenient proof, but we believe a more general approach should work for general nonlinearities. Our argument is as follows (this is also overviewed in the start of Appendix H.7): If $r = 0$, we show that a sufficiently small nonzero learning rate (scaled with width in the corresponding parametrization) in 1 SGD step 1) induces a change in the features but 2) the resulting change in the NN output is not linear in the loss derivative $\chi$. 1) means it’s feature learning, and 2) means it’s not in kernel regime. This argument involves showing certain derivatives of certain expectations with respect to learning rate is positive. In the case of tanh and gelu, this is checked explicitly using Properties H.44 and H.47.
 
 <!-- page 47 -->
 
@@ -1733,9 +1744,7 @@ We first characterize stability at initialization and prove Eq. (40) holds iff E
 
 <span id="page-46-1"></span>
 
-## H.2
-
-## Stability at Initialization
+## H.2 Stability at Initialization
 
 In this section, we characterize stability at initialization, which will form a foundation for our later results.
 
@@ -1744,6 +1753,7 @@ In this section, we characterize stability at initialization, which will form a 
 1. For every nonzero input  $\xi \in \mathcal{X}$ ,
 
 $$h_0^l(\xi), x_0^l(\xi) = \Theta_\xi(1), \forall l \in [L], \quad \text{and} \quad \mathbb{E} f_0(\xi)^2 = O_\xi(1),$$
+
 where the expectation is taken over the random initialization.
 
 <span id="page-46-4"></span><span id="page-46-3"></span><span id="page-46-2"></span>
@@ -1792,11 +1802,11 @@ We first remark on a simplification we will make to streamline the proof.
 
 <!-- page 49 -->
 
-## Initial Matrices, Vectors, Scalars We will assume the parametrization is initialization-stable. For ease of presentation, we also assume the input dimension d = 1.
+**Initial Matrices, Vectors, Scalars** We will assume the parametrization is initialization-stable. For ease of presentation, we also assume the input dimension d = 1.
 
-1. 1. Initial matrices:  $W_0^2, \dots, W_0^l$ , sampled like  $(W_0^l)_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ .
-2. 2. Initial vectors: input layer matrix  $W_0^1 \in \mathbb{R}^{n \times 1}$  and *normalized* output layer matrix  $\widehat{W}_0^{L+1} \stackrel{\text{def}}{=} W_0^{L+1} n^{a_{L+1} + b_{L+1}} \in \mathbb{R}^{1 \times n}$ , sampled like  $(W_0^1)_{\alpha}, (\widehat{W}_0^{L+1})_{\alpha} \sim \mathcal{N}(0, 1)$ .
-3. 3. Initial scalars: We define the following scalars (where we explain the intuition in parenthesis). The reader can skip this part on a first read but come back when referred to.
+1. Initial matrices:  $W_0^2, \dots, W_0^l$ , sampled like  $(W_0^l)_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ .
+2. Initial vectors: input layer matrix  $W_0^1 \in \mathbb{R}^{n \times 1}$  and *normalized* output layer matrix  $\widehat{W}_0^{L+1} \stackrel{\text{def}}{=} W_0^{L+1} n^{a_{L+1} + b_{L+1}} \in \mathbb{R}^{1 \times n}$ , sampled like  $(W_0^1)_{\alpha}, (\widehat{W}_0^{L+1})_{\alpha} \sim \mathcal{N}(0, 1)$ .
+3. Initial scalars: We define the following scalars (where we explain the intuition in parenthesis). The reader can skip this part on a first read but come back when referred to.
    1. (a) ( $n$  times the scale of coordinates of  $\Delta W_t^l$ ) For  $l \geq 2$ , define
        
       $$\theta_{W^l} \stackrel{\text{def}}{=} n^{-(a_{L+1} + b_{L+1} + c - 1 + 2a_l)}$$
@@ -1817,9 +1827,11 @@ Note that  $\theta_L = n^{-r}$  with  $r$  defined in [Definition H.5](#).
 <span id="page-48-2"></span>(e) (scale of  $W_t^{L+1}$ )
 
 $$\theta_f \stackrel{\text{def}}{=} n^{-(a_{L+1} + b_{L+1})}$$
+
 (f) (convenience scalars)
 
 $$\begin{aligned} \theta_{x^{l-1}/h^l} &= \theta_{x^l-1}/\theta_{h^l} \\ \theta_{W^l/h^l} &= \theta_{W^l}/\theta_{h^l} \\ \theta_{W^l x^{l-1}/h^l} &= \theta_{W^l} \theta_{x^{l-1}}/\theta_{h^l} \\ \theta_{L+1/f} &= \theta_{L+1}/\theta_f \\ \theta'_{L+1} &= n\theta_{L+1} = n^{1-2a_{L+1}-c} \\ \theta'_{Lf} &= n\theta_L \theta_f = n^{1-(r+a_{L+1}+b_{L+1})} \end{aligned}$$
+
 (g) Depending on the the value of  $a_{L+1} + b_{L+1}$ , we will also construct the values of  $f$  at initialization as initial scalars. See [Appendix H.4.1](#) for an explanation.
 
 By our assumption that  $a_{L+1} + b_{L+1} \leq 2a_{L+1} + c$ , the pseudostability inequalities of [Theorem H.6](#) imply all of these  $\theta s$  either converge to 0 or stay constant at 1. This means that, assuming appropriate regularity conditions on the nonlinearities and rank stability, we can apply the Master Theorem (if  $\theta$  blows up to  $\infty$  then we can't do that).
@@ -1832,6 +1844,7 @@ We will also construct  $dz$  to mathematically represent  $\theta_f^{-1} \nabla
 
 <span id="page-48-1"></span><span id="page-48-0"></span>
 $$W_t^l - W_{t-1}^l = -\eta n^{-c} \chi_{t-1} n^{-2a_l} \theta_f d h_{t-1}^l x_{t-1}^{l-1\top} = -\eta \chi_{t-1} \theta_{W^l} \frac{1}{n} h_{t-1}^l x_{t-1}^{l-1\top}, \quad \forall l \in [2, L], \quad (47)$$
+
 and for  $l = 1$ ,
 
 $$W_t^l - W_{t-1}^l = -\eta n^{-c} \chi_{t-1} n^{-2a_l} \theta_f d h_{t-1}^l \xi_{t-1}^\top = -\eta \chi_{t-1} \theta_{W^l} h_{t-1}^l \xi_{t-1}^\top. \quad (48)$$
@@ -1914,9 +1927,11 @@ to represent the (normalized) change in  $W^{L+1}$  due to the first gradient st
 **Overview** We iteratively define  $\delta z_t(\xi)$  to mathematically represent  $\theta_z^{-1}(z_t(\xi) - z_{t-1}(\xi))$ , for  $z \in \{x^l, h^l\}_l$ . Then we eventually set
 
 $$z_t(\xi) := z_0(\xi) + \theta_z \delta z_1(\xi) + \cdots + \theta_z \delta z_t(\xi).$$
+
 Likewise, we will define  $\delta W_t^{L+1}$  so that  $W_t^{L+1} = \theta_f \widehat{W}_0^{L+1} + \theta_{L+1}(\delta W_1^{L+1} + \cdots + \delta W_t^{L+1})$ . In the program, we will not directly use  $W_t^{L+1}$  but instead use
 
 $$\widehat{W}_t^{L+1} := \widehat{W}_0^{L+1} + \theta_{L+1/f}(\delta W_1^{L+1} + \cdots + \delta W_t^{L+1}) \quad (50)$$
+
 where  $\theta_{L+1/f} = \theta_{L+1}/\theta_f$ . Mathematically,  $\widehat{W}_t^{L+1} = \theta_f^{-1} W_t^{L+1}$ .
 
 Recall we shorthand  $z_t = z_t(\xi_t)$  for all  $z \in \{x^l, h^l, dx^l, dh^l\}_l \cup \{f, \chi\}$ .
@@ -1939,18 +1954,18 @@ $$\begin{aligned}\delta h_t(\xi) &:= \theta_{x/h} W_0 \delta x_t(\xi) - \eta \th
 
 If  $x = x^l$ ,  $h = h^l$ , then  $x = \phi(h)$ , and (using  $\theta_x = \theta_h$  (Eq. (46))),
 
-δxt(ξ) := θ h −1 (φ(ht−1(ξ) + θhδht(ξ)) − φ(ht−1(ξ))) = Ψ(ht−1(ξ), δht(ξ); θh)
+<span id="page-51-3"></span>
+$$\begin{aligned} \delta x_t(\xi) &:= \theta_h^{-1}\left(\phi(h_{t-1}(\xi) + \theta_h \delta h_t(\xi)) - \phi(h_{t-1}(\xi))\right) \\ &= \Psi(h_{t-1}(\xi), \delta h_t(\xi); \theta_h) \end{aligned} \quad (51)$$
 
-<span id="page-51-3"></span>(51)
-
-## where Ψ is precisely the difference quotient for the function φ. 62
+where  $\Psi$  is precisely the difference quotient for the function  $\phi$ . <sup>62</sup>
 
 **The Function Outputs** We do not construct  $f_t(\xi)$  directly, but rather through scalars  $\delta f_t(\xi) = f_t(\xi) - f_{t-1}(\xi)$ , so that
 
 $$f_t(\xi) := f_0(\xi) + \delta f_1(\xi) + \cdots + \delta f_t(\xi).$$
+
 Mathematically,  $\delta f_t(\xi) = \theta_{L+1} \delta W_t^{L+1} x_t^L(\xi) + W_{t-1}^{L+1} \theta_L \delta x_t^L(\xi)$ , but we shall write it slightly differently in the program:
 
-δft(ξ) := θ 0 L+1 δWL+1 t x n t L (ξ) + θ 0 Lf WcL+1 t−1 n δxL t (ξ)
+$$\delta f_t(\xi) := \theta'_{L+1} \frac{\delta W_t^{L+1} x_t^L(\xi)}{n} + \theta'_{Lf} \frac{\widehat{W}_{t-1}^{L+1} \delta x_t^L(\xi)}{n}$$
 
 where  $\theta'_{L+1} = n\theta_{L+1}, \theta'_{Lf} = n\theta_L \theta_f$  and  $\widehat{W}_{t-1}^{L+1}$  is constructed in [Eq. \(50\)](#).
 
@@ -1964,7 +1979,7 @@ For each  $l = L, \dots, 1$  for  $dh^l$  and  $l = L, \dots, 2$  for  $dx^{l-1}
 
 $$\begin{aligned} dh_t^l(\xi) &:= dx_t^l(\xi) \odot \phi'(h_t^l(\xi)) \\ dx_t^{l-1}(\xi) &:= W_0^{l\top} dh_t^l(\xi) - \eta \theta_{W^l} \sum_{s=0}^{t-1} \chi_s c_s x_s^{l-1} \\ &= \Psi(W_0^{l\top} dh_t^l(\xi), x_0^{l-1}, \dots, x_{t-1}^{l-1}; \eta \theta_{W^l}, \{\chi_s, c_s\}_{s=0}^{t-1}) \end{aligned}$$
 
-## where cs = dhl> s dhl n t (ξ) . For ξ = ξt and its label yt, we define63
+where  $c_s = \frac{dh_s^{l\top} dh_t^l(\xi)}{n}$ . For  $\xi = \xi_t$  and its label  $y_t$ , we define<sup>63</sup>
 
 $$\chi_t := \mathcal{L}'(f_t(\xi_t), y_t).$$
 
@@ -1978,11 +1993,13 @@ $$\delta W_{t+1}^{L+1} := -\eta \chi_t x_t^L(\xi_t).$$
 
 In this section, we describe the  $Z$  random variables (Definition 7.3) corresponding to the vectors of the program constructed above. According to the Master Theorem, each such vector  $z$  will have roughly iid coordinates distributed like  $Z^z$  in the large  $n$  limit.
 
-Let  $\hat{\theta}_\bullet$  denote the limit of any  $\theta_\bullet$  in [Appendix H.3](#). If pseudostability holds, then  $\hat{\theta}_\bullet$  is either 0 or 1 as one can easily verify. We can construct the  $Z$  random variables for each vector in the program, as follows.
+Let  $\mathring{\theta}_\bullet$  denote the limit of any  $\theta_\bullet$  in [Appendix H.3](#). If pseudostability holds, then  $\mathring{\theta}_\bullet$  is either 0 or 1 as one can easily verify. We can construct the  $Z$  random variables for each vector in the program, as follows.
 
-## 1. For the first forward and backward passes, we have,
+1. For the first forward and backward passes, we have,
 
-$$\frac{Z^{h_0^l}(\xi) = \xi Z^{W_0^1}, \quad Z^{x_0^l}(\xi) = \phi(Z^{h_0^l}(\xi)), \quad Z^{h_0^{l+1}}(\xi) = Z^{W_0^{l+1}x_0^l}(\xi), \\ Z^{dx_0^L}(\xi) = Z^{\widehat{W}_0^{L+1}}, \quad Z^{dh_0^l}(\xi) = Z^{dx_0^L}(\xi) \phi'(Z^{h_0^l}(\xi)), \quad Z^{dx_0^{l-1}}(\xi) = Z^{W_0^{L+1}dh_0^l}(\xi) } \\ \hline 62 \text{The pseudo-Lipschitzness of } \phi' \text{ assumed in [Assumption H.22](#) implies that } \Psi \text{ here is pseudo-Lipschitz, so that we can ultimately apply our Master Theorem.}$$
+$$\begin{aligned} Z^{h_0^1(\xi)} = \xi Z^{W_0^1}, \quad Z^{x_0^l(\xi)} = \phi(Z^{h_0^l(\xi)}), \quad Z^{h_0^{l+1}(\xi)} = Z^{W_0^{l+1} x_0^l(\xi)}, \\ Z^{dx_0^L(\xi)} = Z^{\widehat{W}_0^{L+1}}, \quad Z^{dh_0^l(\xi)} = Z^{dx_0^l(\xi)} \phi'(Z^{h_0^l(\xi)}), \quad Z^{dx_0^{l-1}(\xi)} = Z^{W_0^{l\top} dh_0^l(\xi)} \end{aligned}$$
+
+<sup>62</sup>The pseudo-Lipschitzness of  $\phi'$  assumed in [Assumption H.22](#) implies that  $\Psi$  here is pseudo-Lipschitz, so that we can ultimately apply our Master Theorem.
 
 <span id="page-51-2"></span><span id="page-51-1"></span>
 
@@ -1993,53 +2010,58 @@ $$\frac{Z^{h_0^l}(\xi) = \xi Z^{W_0^1}, \quad Z^{x_0^l}(\xi) = \phi(Z^{h_0^l}(\x
 2. For  $z \in \{x^l, h^l\}_l$ , we have
 
 $$Z^{z_t(\xi)} = Z^{z_0(\xi)} + \mathring{\theta}_z Z^{\delta z_1(\xi)} + \cdots + \mathring{\theta}_z Z^{\delta z_t(\xi)} \quad (52)$$
+
 3. For  $l \in [L]$ ,  $x = x^l$ ,  $h = h^l$ , we have  $Z^{\delta x_t(\xi)} = \Psi(Z^{h_{t-1}(\xi)}, Z^{\delta h_t(\xi)}; \mathring{\theta}_h)$  where  $\Psi$  is as in Eq. (51). If  $\mathring{\theta}_h = 0$  (e.g. if  $r > 0$ ), then
 
 <span id="page-52-3"></span><span id="page-52-1"></span>
 $$Z^{\delta x_t(\xi)} = \phi'(Z^{h_{t-1}(\xi)}) Z^{\delta h_t(\xi)}. \quad (53)$$
 
-Otherwise,  $\hat{\theta}_h = 1$ , and
+Otherwise,  $\mathring{\theta}_h = 1$ , and
 
 $$Z^{\delta x_t(\xi)} = \phi(Z^{h_t(\xi)}) - \phi(Z^{h_{t-1}(\xi)}). \quad (54)$$
 
-4. For  $h = h^1$ , we have
-
-<span id="page-52-2"></span>4. For  $h = h^l$ , we have
+<span id="page-52-2"></span>4. For  $h = h^1$ , we have
 
 $$Z^{\delta h_t(\xi)} = -\eta \mathring{\chi}_{t-1} \xi_{t-1}^\top \xi Z^{dh_{t-1}}.$$
+
 5. For  $l \geq 2, h = h^l, x = x^{l-1}, W = W^l$ , we have
 
-$$Z^{\delta h_t(\xi)} = \dot{\theta}_{x/h} Z^{W_0 \delta x_t(\xi)} - \eta \dot{\theta}_{Wx/h} \sum_{t=0}^{t-2} \dot{\chi}_s Z^{dh_s} \mathbb{E} Z^{x_s} Z^{x_t(\xi)}$$
+$$\begin{aligned} Z^{\delta h_t(\xi)} &= \mathring{\theta}_{x/h} Z^{W_0 \delta x_t(\xi)} - \eta \mathring{\theta}_{Wx/h} \sum_{s=0}^{t-2} \mathring{\chi}_s Z^{dh_s} \, \mathbb{E} \, Z^{x_s} Z^{x_t(\xi)} \\ &\quad - \eta \mathring{\chi}_{t-1} \mathring{\theta}_{W/h} Z^{dh_{t-1}} \, \mathbb{E} \, Z^{x_{t-1}} Z^{x_t(\xi)} \end{aligned} \quad (55)$$
 
-− η˚χt−1 ˚θW/hZ dht−1 EZ xt−1Z xt(ξ) (55)
-
-where at least one of  $\hat{\theta}_{x/h}$  and  $\hat{\theta}_{W/h}$  equals 1. As usual, here we have the [ZHat-ZDot](#) decomposition of  $Z^{W_0 \delta x_t}(\xi)$ .
+where at least one of  $\mathring{\theta}_{x/h}$  and  $\mathring{\theta}_{W/h}$  equals 1. As usual, here we have the [ZHat-ZDot](#) decomposition of  $Z^{W_0 \delta x_t(\xi)}$ .
 
 <span id="page-52-6"></span>
-$$\begin{aligned} Z^{W_0 \delta x_t(\xi)} &= \hat{Z}^{W_0 \delta x_t(\xi)} + \dot{Z}^{W_0 \delta x_t(\xi)} \\ &= \hat{Z}^{W_0 \delta x_t(\xi)} + \sum_{s=0}^{t-1} Z^{dh_s} \mathbb{E} \frac{\partial Z^{\delta x_t(\xi)}}{\partial \hat{Z}^{W_0^\top dh_s}}. \end{aligned}$$
+$$\begin{aligned} Z^{W_0 \delta x_t(\xi)} &= \hat{Z}^{W_0 \delta x_t(\xi)} + \dot{Z}^{W_0 \delta x_t(\xi)} \\ &= \hat{Z}^{W_0 \delta x_t(\xi)} + \sum_{s=0}^{t-1} Z^{dh_s} \, \mathbb{E} \, \frac{\partial Z^{\delta x_t(\xi)}}{\partial \hat{Z}^{W_0^\top dh_s}}. \end{aligned}$$
 
-## 6. For last layer weight
+6. For last layer weight
 
-<span id="page-52-5"></span>and Z δWL+1 t = −η˚χt−1Z x t−1 (56) L Z WcL+1 t = Z WcL+1 0 + ˚θL+1/f (Z δWL+1 1 + · · · + Z δWL+1 t ) (57) 7. The output deltas have limits
+<span id="page-52-5"></span>
+$$Z^{\delta W_t^{L+1}} = -\eta \mathring{\chi}_{t-1} Z^{x_{t-1}^L} \quad (56)$$
 
-$$\delta \hat{f}_t(\xi) = \hat{\theta}'_{L+1} \mathbb{E} Z^{\delta W_t^{L+1}} Z^{x_t^L(\xi)} + \hat{\theta}'_{Lf} \mathbb{E} Z^{\widehat{W}_{t-1}^{L+1}} Z^{\delta x_t^L(\xi)} \quad (58)$$
 and
 
-$$\hat{f}_t(\xi) = \delta \hat{f}_1(\xi) + \cdots + \delta \hat{f}_t(\xi).$$
+$$Z^{\widehat{W}_t^{L+1}} = Z^{\widehat{W}_0^{L+1}} + \mathring{\theta}_{L+1/f} \left( Z^{\delta W_1^{L+1}} + \cdots + Z^{\delta W_t^{L+1}} \right) \quad (57)$$
+
+7. The output deltas have limits
+
+$$\delta \mathring{f}_t(\xi) = \mathring{\theta}'_{L+1} \, \mathbb{E} \, Z^{\delta W_t^{L+1}} Z^{x_t^L(\xi)} + \mathring{\theta}'_{Lf} \, \mathbb{E} \, Z^{\widehat{W}_{t-1}^{L+1}} Z^{\delta x_t^L(\xi)} \quad (58)$$
+
+and
+
+$$\mathring{f}_t(\xi) = \delta \mathring{f}_1(\xi) + \cdots + \delta \mathring{f}_t(\xi).$$
 
 8. For gradients:
 
-<span id="page-52-0"></span>Z dxL t (ξ) = Z WcL+1 t
-
-$$Z^{dh_t^l(\xi)} = Z^{dx_t^l(\xi)} \phi'(Z^{h_t^l(\xi)})$$
-
-Z dxl−1 t (ξ) = Z Wl> 0 dhl t (ξ) − η˚θWl Xt−1 ˚χsZ x l−1 s EZ dhl sZ dhl t (ξ)
+<span id="page-52-0"></span>
+$$\begin{aligned} Z^{dx_t^L(\xi)} &= Z^{\widehat{W}_t^{L+1}} \\ Z^{dh_t^l(\xi)} &= Z^{dx_t^l(\xi)} \phi'(Z^{h_t^l(\xi)}) \\ Z^{dx_t^{l-1}(\xi)} &= Z^{W_0^{l\top} dh_t^l(\xi)} - \eta \mathring{\theta}_{W^l} \sum_{s=0}^{t-1} \mathring{\chi}_s Z^{x_s^{l-1}} \, \mathbb{E} \, Z^{dh_s^l} Z^{dh_t^l(\xi)} \end{aligned}$$
 
 9. Loss derivative
 
-$$\dot{\chi}_t = \mathcal{L}'(\mathring{f}_t, y_0).$$
+$$\mathring{\chi}_t = \mathcal{L}'(\mathring{f}_t, y_0).$$
 
 <span id="page-52-4"></span>The following fact follows from the results of [51] (or can be verified by straightforward calculation) and will be useful for us.
+
+**Proposition H.24.** *$\dot{Z}^{dx_0^l(\xi)} = 0$ and $Z^{dx_0^l(\xi)} = \hat{Z}^{dx_0^l(\xi)}$ for any $\xi \in \mathcal{X}$.*
 
 <!-- page 54 -->
 
@@ -2087,27 +2109,34 @@ In this section, we analyze the case when  $r > 0$ . Our main result is deriving
 
 <!-- page 55 -->
 
-<span id="page-54-3"></span><span id="page-54-0"></span>**Preliminary Derivations** If  $r > 0$ , then  $\hat{\theta}_l = \hat{\theta}_{W^l} = 0$  for all  $l \in [L]$ , so that we have
+<span id="page-54-3"></span><span id="page-54-0"></span>**Preliminary Derivations** If  $r > 0$ , then  $\mathring{\theta}_l = \mathring{\theta}_{W^l} = 0$  for all  $l \in [L]$ , so that we have
 
 $$Z^{h_t^l}(\xi) = Z^{h_0^l}(\xi), Z^{x_t^l}(\xi) = Z^{x_0^l}(\xi), Z^{dh_t^l}(\xi) = Z^{dh_0^l}(\xi), Z^{dx_t^l}(\xi) = Z^{dx_0^l}(\xi), Z^{\widehat{W}_t^{L+1}} = Z^{\widehat{W}_0^{L+1}}$$
-for all  $t$  and  $\xi \in \mathcal{X}$ . Let  $\ell \in [L]$  be the unique  $\ell$  such that  $1 = \theta_L/\theta_L = \cdots = \theta_\ell/\theta_L > \theta_{\ell-1}/\theta_L \geq \cdots \geq \theta_1/\theta_L$ . Then for  $l \geq \ell + 1$  and shorthand  $h = h^l$ ,  $x = x^{l-1}$ ,  $W = W^l$ , we have  $\hat{\theta}_{x/h} = 1$ ,  $\hat{\theta}_{Wx/h} = 0$  and, by Eq. (55),
 
-$$\begin{aligned} Z^{\delta h_t(\xi)} &= Z^{W_0 \delta x_t(\xi)} - \eta \mathring{\chi}_{t-1} \hat{\theta}_{W/h} Z^{dh_{t-1}} \mathbb{E} Z^{x_{t-1}} Z^{x_t(\xi)}, \\ &= Z^{W_0 \delta x_t(\xi)} - \eta \mathring{\chi}_{t-1} \hat{\theta}_{W/h} Z^{dh_0(\xi_{t-1})} \mathbb{E} Z^{x_0(\xi_{t-1})} Z^{x_0(\xi)}. \end{aligned} \quad (59)$$
-where  $\hat{\theta}_{W/h}$  can be either 0 or 1. For  $l = \ell$ , because  $\theta_h = \theta_l = \max_{m \leq l} \theta_{W^m} = \max(\theta_{W^l}, \theta_{l-1}) = \max(\theta_{W^l}, \theta_x)$  so  $\hat{\theta}_{x/h} = \hat{\theta}_{Wx/h} = 0$  and  $\hat{\theta}_{W/h} = 1$ , we also have
+for all  $t$  and  $\xi \in \mathcal{X}$ . Let  $\ell \in [L]$  be the unique  $\ell$  such that  $1 = \theta_L/\theta_L = \cdots = \theta_\ell/\theta_L > \theta_{\ell-1}/\theta_L \geq \cdots \geq \theta_1/\theta_L$ . Then for  $l \geq \ell + 1$  and shorthand  $h = h^l$ ,  $x = x^{l-1}$ ,  $W = W^l$ , we have  $\mathring{\theta}_{x/h} = 1$ ,  $\mathring{\theta}_{Wx/h} = 0$  and, by Eq. (55),
+
+$$\begin{aligned} Z^{\delta h_t(\xi)} &= Z^{W_0 \delta x_t(\xi)} - \eta \mathring{\chi}_{t-1} \mathring{\theta}_{W/h} Z^{dh_{t-1}} \mathbb{E} Z^{x_{t-1}} Z^{x_t(\xi)}, \\ &= Z^{W_0 \delta x_t(\xi)} - \eta \mathring{\chi}_{t-1} \mathring{\theta}_{W/h} Z^{dh_0(\xi_{t-1})} \mathbb{E} Z^{x_0(\xi_{t-1})} Z^{x_0(\xi)}. \end{aligned} \quad (59)$$
+
+where  $\mathring{\theta}_{W/h}$  can be either 0 or 1. For  $l = \ell$ , because  $\theta_h = \theta_l = \max_{m \leq l} \theta_{W^m} = \max(\theta_{W^l}, \theta_{l-1}) = \max(\theta_{W^l}, \theta_x)$  so  $\mathring{\theta}_{x/h} = \mathring{\theta}_{Wx/h} = 0$  and  $\mathring{\theta}_{W/h} = 1$ , we also have
 
 $$\begin{aligned} Z^{\delta h_t(\xi)} &= - \eta \mathring{\chi}_{t-1} Z^{dh_{t-1}} \mathbb{E} Z^{x_{t-1}} Z^{x_t(\xi)} \\ &= - \eta \mathring{\chi}_{t-1} Z^{dh_0(\xi_{t-1})} \mathbb{E} Z^{x_0(\xi_{t-1})} Z^{x_0(\xi)}. \end{aligned} \quad (60)$$
+
 Finally, for all  $l \in [L]$ , we have, by Eq. (53),
 
 $$Z^{\delta x_t(\xi)} = \phi'(Z^{h_{t-1}(\xi)}) Z^{\delta h_t(\xi)} = \phi'(Z^{h_0(\xi)}) Z^{\delta h_t(\xi)}.$$
+
 **Definition H.29.** For  $1 \leq m \leq l$  and  $\xi, \zeta \in \mathcal{X}$ , define
 
 $$\Sigma^{ml}(\xi, \zeta) \stackrel{\text{def}}{=} \mathbb{E} Z^{x_0^m(\xi)} Z^{x_0^m(\zeta)} \times \mathbb{E} \phi'(Z^{h_0^{m+1}(\xi)}) \phi'(Z^{h_0^{m+1}(\zeta)}) \times \cdots \times \mathbb{E} \phi'(Z^{h_0^l(\xi)}) \phi'(Z^{h_0^l(\zeta)}).$$
+
 We also define
 
 $$\Sigma^{0l}(\xi, \zeta) \stackrel{\text{def}}{=} \xi^\top \zeta \times \mathbb{E} \phi'(Z^{h_0^{m+1}(\xi)}) \phi'(Z^{h_0^{m+1}(\zeta)}) \times \cdots \times \mathbb{E} \phi'(Z^{h_0^l(\xi)}) \phi'(Z^{h_0^l(\zeta)})$$
+
 For example,
 
 $$\begin{aligned} \Sigma^{l\ell}(\xi, \zeta) &= \mathbb{E} Z^{x_0^l(\xi)} Z^{x_0^l(\zeta)} \\ \Sigma^{l, l+1}(\xi, \zeta) &= \mathbb{E} Z^{x_0^l(\xi)} Z^{x_0^l(\zeta)} \mathbb{E} \phi'(Z^{h_0^{l+1}(\xi)}) \phi'(Z^{h_0^{l+1}(\zeta)}), \end{aligned}$$
+
 and so on.
 
 **Notation** For brevity, below we will shorthand  $\vartheta_m = \theta_{W^m/h^m}$ . We write  $Z^x \equiv Z^y \pmod{\hat{Z}^{W\bullet}}$  is  $Z^x - Z^y$  is a linear combination of  $\hat{Z}^{Wu}$  for various vectors  $u$ .
@@ -2155,27 +2184,27 @@ $$\begin{aligned} Z^{\delta h_t^l(\xi)} &= \dot{Z}^{W_0 \delta x(\xi)} - \eta \m
 
 Together with Eq. (63), this completes the induction.  $\square$ 
 
-<span id="page-55-2"></span>**Lemma H.31.** *Assume pseudostability,  $r > 0$ , and  $a_{L+1} + b_{L+1} \leq 2a_{L+1} + c$ . If  $\hat{\theta}_{L+1/f} = 1$  then  $\hat{\theta}'_{Lf} = 0$ .*
+<span id="page-55-2"></span>**Lemma H.31.** *Assume pseudostability,  $r > 0$ , and  $a_{L+1} + b_{L+1} \leq 2a_{L+1} + c$ . If  $\mathring{\theta}_{L+1/f} = 1$  then  $\mathring{\theta}'_{Lf} = 0$ .*
 
-*Proof.*  $a_{L+1} + b_{L+1} \leq 2a_{L+1} + c$  iff  $\theta_{L+1} \leq \theta_f$ . So  $\hat{\theta}_{L+1/f} = 1$  implies  $\theta_{L+1} = \theta_f$ . By pseudostability,  $n\theta_{L+1} \leq 1$ . Since  $\theta_L = n^{-r}$ , we have  $\theta'_{Lf} = n \cdot n^{-r} \cdot \theta_f = n^{-r} \cdot n\theta_{L+1} < 0$  since  $r > 0$ . Therefore  $\hat{\theta}'_{Lf} = 0$ .  $\square$ 
+*Proof.*  $a_{L+1} + b_{L+1} \leq 2a_{L+1} + c$  iff  $\theta_{L+1} \leq \theta_f$ . So  $\mathring{\theta}_{L+1/f} = 1$  implies  $\theta_{L+1} = \theta_f$ . By pseudostability,  $n\theta_{L+1} \leq 1$ . Since  $\theta_L = n^{-r}$ , we have  $\theta'_{Lf} = n \cdot n^{-r} \cdot \theta_f = n^{-r} \cdot n\theta_{L+1} < 0$  since  $r > 0$ . Therefore  $\mathring{\theta}'_{Lf} = 0$ .  $\square$ 
 
 <span id="page-55-0"></span>**Theorem H.32.** *Consider a pseudostable parametrization. At any time  $t$ , for any input  $\xi \in \mathcal{X}$ , we have*
 
-$$\delta \hat{f}_t(\xi) = -\eta \mathring{\chi}_{t-1} \Sigma(\xi_{t-1}, \xi),$$
+$$\delta \mathring{f}_t(\xi) = -\eta \mathring{\chi}_{t-1} \Sigma(\xi_{t-1}, \xi),$$
 
 where the kernel  $\Sigma$  is defined for any  $\xi, \zeta \in \mathcal{X}$  by
 
-$$\Sigma(\zeta, \xi) \stackrel{\text{def}}{=} \hat{\theta}'_{L+1} \Sigma^{LL}(\zeta, \xi) + \hat{\theta}'_{Lf} \sum_{m=\ell-1}^{L-1} \mathring{\vartheta}_{m+1} \Sigma^{mL}(\zeta, \xi).$$
+$$\Sigma(\zeta, \xi) \stackrel{\text{def}}{=} \mathring{\theta}'_{L+1} \Sigma^{LL}(\zeta, \xi) + \mathring{\theta}'_{Lf} \sum_{m=\ell-1}^{L-1} \mathring{\vartheta}_{m+1} \Sigma^{mL}(\zeta, \xi).$$
 
-Observe that in the NTK parametrization,  $\ell = 1$ , and  $\hat{\theta}'_{L+1} = \hat{\theta}'_{Lf} = \mathring{\vartheta}_{m+1} = 1$  for all  $m$ , so  $\Sigma = \sum_{m=0}^L \Sigma^{mL}$  is precisely the NTK (for MLP without biases).
+Observe that in the NTK parametrization,  $\ell = 1$ , and  $\mathring{\theta}'_{L+1} = \mathring{\theta}'_{Lf} = \mathring{\vartheta}_{m+1} = 1$  for all  $m$ , so  $\Sigma = \sum_{m=0}^L \Sigma^{mL}$  is precisely the NTK (for MLP without biases).
 
 *Proof.* By Eqs. (57) and (58),
 
-$$\begin{aligned} \delta \hat{f}_t(\xi) &= \hat{\theta}'_{L+1} \mathbb{E} Z^{\delta W_t^{L+1}} Z^{x_t^L(\xi)} + \hat{\theta}'_{Lf} \mathbb{E} Z^{\widehat{W}_{t-1}^{L+1}} Z^{\delta x_t^L(\xi)} \\ Z^{\widehat{W}_t^{L+1}} &= Z^{\widehat{W}_0^{L+1}} + \hat{\theta}'_{L+1/f} (Z^{\delta W_1^{L+1}} + \cdots + Z^{\delta W_t^{L+1}}). \end{aligned}$$
+$$\begin{aligned} \delta \mathring{f}_t(\xi) &= \mathring{\theta}'_{L+1} \mathbb{E} Z^{\delta W_t^{L+1}} Z^{x_t^L(\xi)} + \mathring{\theta}'_{Lf} \mathbb{E} Z^{\widehat{W}_{t-1}^{L+1}} Z^{\delta x_t^L(\xi)} \\ Z^{\widehat{W}_t^{L+1}} &= Z^{\widehat{W}_0^{L+1}} + \mathring{\theta}'_{L+1/f} (Z^{\delta W_1^{L+1}} + \cdots + Z^{\delta W_t^{L+1}}). \end{aligned}$$
 
-Now by Lemma H.31, either  $\hat{\theta}_{L+1/f} = 0$  or  $\hat{\theta}'_{Lf} = 0$ . In both cases,  $(Z^{\delta W_1^{L+1}} + \cdots + Z^{\delta W_t^{L+1}})$  contributes 0 to  $\delta \hat{f}_t(\xi)$ . So we can replace  $Z^{\widehat{W}_{t-1}^{L+1}}$  with  $Z^{\widehat{W}_0^{L+1}}$  above, and write
+Now by Lemma H.31, either  $\mathring{\theta}_{L+1/f} = 0$  or  $\mathring{\theta}'_{Lf} = 0$ . In both cases,  $(Z^{\delta W_1^{L+1}} + \cdots + Z^{\delta W_t^{L+1}})$  contributes 0 to  $\delta \mathring{f}_t(\xi)$ . So we can replace  $Z^{\widehat{W}_{t-1}^{L+1}}$  with  $Z^{\widehat{W}_0^{L+1}}$  above, and write
 
-$$\delta \hat{f}_t(\xi) = \hat{\theta}'_{L+1} \mathbb{E} Z^{\delta W_t^{L+1}} Z^{x_t^L(\xi)} + \hat{\theta}'_{Lf} \mathbb{E} Z^{\widehat{W}_0^{L+1}} Z^{\delta x_t^L(\xi)}.$$
+$$\delta \mathring{f}_t(\xi) = \mathring{\theta}'_{L+1} \mathbb{E} Z^{\delta W_t^{L+1}} Z^{x_t^L(\xi)} + \mathring{\theta}'_{Lf} \mathbb{E} Z^{\widehat{W}_0^{L+1}} Z^{\delta x_t^L(\xi)}.$$
 
 <!-- page 57 -->
 
@@ -2215,36 +2244,42 @@ Conventionally, the NNGP limit is associated with only training the last layer a
 
 In this section, we assume  $r = 0$  and show any such pseudostable parametrization 1) admits (pre)feature learning and (pre)feature kernel evolution, and 2) is *not* in kernel regime (Theorem H.51). The overarching logic goes like this.
 
-1. 1. The Master Theorem shows that the specific entry  $\frac{1}{n} \|x_1^L(\xi_0)\|^2$  of the feature kernel converges to  $\mathbb{E}(Z^{x_1^L(\xi_0)})^2$ . If the learning rate  $\eta = 0$ , then  $x_1^L(\xi_0) = x_0^L$  and  $\mathbb{E}(Z^{x_1^L(\xi_0)})^2 = \mathbb{E}(Z^{x_0^L})^2$ . We hope to say that as  $\eta$  increases,  $\mathbb{E}(Z^{x_1^L(\xi_0)})^2$  moves away
+1. The Master Theorem shows that the specific entry  $\frac{1}{n} \|x_1^L(\xi_0)\|^2$  of the feature kernel converges to  $\mathbb{E}(Z^{x_1^L(\xi_0)})^2$ . If the learning rate  $\eta = 0$ , then  $x_1^L(\xi_0) = x_0^L$  and  $\mathbb{E}(Z^{x_1^L(\xi_0)})^2 = \mathbb{E}(Z^{x_0^L})^2$ . We hope to say that as  $\eta$  increases,  $\mathbb{E}(Z^{x_1^L(\xi_0)})^2$  moves away
 
 <!-- page 58 -->
 
-from  $\mathbb{E}(Z^{x_0^L})^2$ , which would imply feature kernel evolution in layer  $L$ . To do so, we compute  $\partial_\eta^2 \mathbb{E}(Z^{x_1^L}(\xi_0))^2$  evaluated at  $\eta = 0$  and show it is nonzero (it turns out  $\partial_\eta$  vanishes, so the next best thing is  $\partial_\eta^2$ ). This then also implies feature learning in layer  $L$ . Analogous results for prefeatures and for other layers can be derived similarly.
+from  $\mathbb{E}(Z^{x_0^L})^2$ , which would imply feature kernel evolution in layer  $L$ . To do so, we compute  $\partial_\eta^2 \mathbb{E}(Z^{x_1^L(\xi_0)})^2$  evaluated at  $\eta = 0$  and show it is nonzero (it turns out  $\partial_\eta$  vanishes, so the next best thing is  $\partial_\eta^2$ ). This then also implies feature learning in layer  $L$ . Analogous results for prefeatures and for other layers can be derived similarly.
 
-1. 2. If the parametrization is in the kernel regime with kernel  $K$ , the first step of SGD in the large width limit would look like  $\hat{f}_1(\xi) - \hat{f}_0(\xi) = -\eta \hat{\chi}_0 K(\xi, \xi_0)$ ; in particular,  $\hat{f}_1(\xi) - \hat{f}_0(\xi)$  is linear in  $\eta$ . To show that a pseudostable parametrization with  $r = 0$  is not in the kernel regime, we will show  $\partial_\eta^3(\hat{f}_1(\xi) - \hat{f}_0(\xi)) = \partial_\eta^3 \hat{f}_1(\xi)$  is nonzero. (It turns out  $\partial_\eta^2$  vanishes, so the next best thing is  $\partial_\eta^3$ ).
+2. If the parametrization is in the kernel regime with kernel  $K$ , the first step of SGD in the large width limit would look like  $\mathring{f}_1(\xi) - \mathring{f}_0(\xi) = -\eta \mathring{\chi}_0 K(\xi, \xi_0)$ ; in particular,  $\mathring{f}_1(\xi) - \mathring{f}_0(\xi)$  is linear in  $\eta$ . To show that a pseudostable parametrization with  $r = 0$  is not in the kernel regime, we will show  $\partial_\eta^3(\mathring{f}_1(\xi) - \mathring{f}_0(\xi)) = \partial_\eta^3 \mathring{f}_1(\xi)$  is nonzero. (It turns out  $\partial_\eta^2$  vanishes, so the next best thing is  $\partial_\eta^3$ ).
 
 To calculate these η derivatives, we will derive recurrence relations involving quantities defined below (see Lemma H.38 and Theorem H.41).
 
 ## Setup and Notation First, write
 
-<span id="page-57-1"></span>Z t l def = Z h l t (ξ0) ,Zˆl t def = ZˆWlx l−1 t (ξ0) ,Z˜l 0 def = Z dxl 0 .
+<span id="page-57-1"></span>$$Z_t^l \stackrel{\text{def}}{=} Z^{h_t^l(\xi_0)}, \quad \hat{Z}_t^l \stackrel{\text{def}}{=} \hat{Z}^{W^l x_t^{l-1}(\xi_0)}, \quad \tilde{Z}_0^l \stackrel{\text{def}}{=} Z^{dx_0^l}.$$
 
-Note that  $\hat{Z}_0^l$  is a centered Gaussian independent from  $\hat{Z}_0^l = Z_0^l$ . Then we define
+Note that  $\tilde{Z}_0^l$  is a centered Gaussian independent from  $\hat{Z}_0^l = Z_0^l$ . Then we define
 
 $$\gamma^l(\eta) \stackrel{\text{def}}{=} \mathbb{E} \phi(Z_0^l) \phi(Z_1^l), \quad \gamma_{11}^l(\eta) \stackrel{\text{def}}{=} \mathbb{E} \phi'(Z_0^l) \phi'(Z_1^l), \quad \gamma_{02}^l(\eta) \stackrel{\text{def}}{=} \mathbb{E} \phi(Z_0^l) \phi''(Z_1^l)$$
 
 $$\gamma_{20}^l(\eta) \stackrel{\text{def}}{=} \mathbb{E} \phi''(Z_0^l) \phi(Z_1^l), \quad \lambda^l(\eta) \stackrel{\text{def}}{=} \mathbb{E} \phi(Z_1^l)^2$$
+
 where the dependence on  $\eta$  is from  $Z_1^l$ . Naturally, since  $\phi$  and  $\phi'$  are not almost everywhere zero, we have  $\gamma^l(0), \lambda^l(0), \gamma_{11}^l(0) > 0$ . Note at  $\eta = 0$ , we have  $Z_1^l = Z_0^l$ , so  $\gamma^l(0) = \lambda^l(0) = \mathbb{E} \phi(Z_0^l)^2$ . Observe that  $(\hat{Z}_1^l, \hat{Z}_0^l)$  is jointly Gaussian with mean zero and covariance
 
 $$\Gamma^l(\eta) \stackrel{\text{def}}{=} \begin{pmatrix} \lambda^l(\eta) & \gamma^l(\eta) \\ \gamma^l(\eta) & \lambda^l(0) \end{pmatrix}. \quad (64)$$
-WLOG, for simplicity of notation, we assume we choose a training routine such that  $\hat{\chi}_0 = 1$ . We assume  $\xi_0 \neq 0$ .
+
+WLOG, for simplicity of notation, we assume we choose a training routine such that  $\mathring{\chi}_0 = 1$ . We assume  $\xi_0 \neq 0$ .
+
+Since  $r = 0$ , WLOG we can suppose for some  $\ell \in [L]$ , we have  $\theta_L = \cdots = \theta_\ell = 1 > \theta_{\ell-1} \geq \cdots \geq \theta_1$ .
 
 **Lemma H.37.** *With the setup above, we have*
 
 $$Z_0^{\ell-1} = Z_1^{\ell-1}, \dots, Z_0^1 = Z_1^1,$$
+
 and
 
 $$Z_1^l = \hat{Z}_1^l + \eta \beta^l \tilde{Z}_0^l \phi'(Z_0^l), \quad \forall l \in [\ell, L],$$
+
 where  $\beta^l$  is defined recursively by
 
 $$\begin{aligned} \beta^l &= \beta^l(\eta) \stackrel{def}{=} -\gamma^{l-1}(\eta) + \beta^{l-1}(\eta) \gamma_{11}^{l-1}(\eta) \\ \beta^{\ell-1}(\eta) &\stackrel{def}{=} 0. \end{aligned}$$
@@ -2256,6 +2291,8 @@ $$\begin{aligned} \beta^l &= \beta^l(\eta) \stackrel{def}{=} -\gamma^{l-1}(\eta)
 ### **H.7.1 Deriving Recurrence Relations on $\partial_\eta \lambda^l, \partial_\eta \gamma^l, \partial_\eta^2 \lambda^l, \partial_\eta^2 \gamma^l$**
 
 <span id="page-57-0"></span>Below, we derive the recurrence relations required for our main result. They depend on the following constants.
+
+$$\kappa_1^l \stackrel{\text{def}}{=} \mathbb{E}\left[(\phi^2)''(Z_0^l)\right], \quad \kappa_2^l \stackrel{\text{def}}{=} \mathbb{E}\left[(\phi^2)''(Z_0^l)\phi'(Z_0^l)^2\right], \quad \kappa_3^l \stackrel{\text{def}}{=} \mathbb{E}\left[\phi(Z_0^l)\phi''(Z_0^l)\phi'(Z_0^l)^2\right].$$
 
 <!-- page 59 -->
 
@@ -2379,6 +2416,7 @@ and they converge to  $-\infty$  as  $\sigma \rightarrow 0$ .
 **Theorem H.45.** *Consider a pseudostable parametrization with  $r = 0$ . If  $\phi$  is  $\sigma$ -gelu, then for all  $l \geq \ell$ ,*
 
 $$\partial_\eta^2 \gamma^l(0), \partial_\eta^2 \lambda^l(0) > 0$$
+
 *and they converge to 0 as  $\sigma \rightarrow 0$ .*
 
 <span id="page-60-2"></span>**Proof.** We always have  $(\beta^l(0))^2, \mathbb{E}(\tilde{Z}_0^l)^2 > 0$ . By [Proposition H.44](#),  $\kappa_1^l, \kappa_2^l > 0$  as well. Thus, by [Theorem H.41](#),  $\partial_2^2 \lambda^l(0) > 0$  for all  $l \geq \ell$ . By [Proposition H.44](#),  $\kappa_3^l, \gamma_{02}^l(0) > 0$ , so by [Theorem H.41](#),  $\partial_2^2 \gamma^l(0) > 0$  for all  $l \geq \ell$  as well. As  $\sigma \rightarrow 0$ ,  $\kappa_1^l, \kappa_2^l, \kappa_3^l, \gamma_{02}^l(0) \rightarrow 0$ , so  $\partial_2^2 \lambda^l(0), \partial_2^2 \gamma^L(0) \rightarrow 0$ .  $\square$ 
@@ -2390,10 +2428,12 @@ $$\partial_\eta^3 \mathring{f}_1(\xi_0) \neq 0.$$
 *Proof.* We have  $\mathring{f}_1(\xi_0) = \mathring{\theta}'_{L+1} \mathbb{E} Z^{\delta W_1^{L+1}} Z^{x_1^L(\xi_0)} + \mathring{\theta}'_{Lf} \mathbb{E} Z^{\widehat{W}_0^{L+1}} Z^{\delta x_1^L(\xi_0)}$ , where at least one of  $\mathring{\theta}'_{Lf}$  and  $\mathring{\theta}'_{L+1}$  is 1 because  $a_{L+1} + b_{L+1} + r = 1$  or  $2a_{L+1} + c = 1$ . We have
 
 $$\begin{aligned} \mathbb{E} Z^{\delta W_1^{L+1}} Z^{x_1^L(\xi_0)} &= -\eta \mathbb{E} Z^{x_0^L} Z^{x_1^L(\xi_0)} \\ \mathbb{E} Z^{\widehat{W}_0^{L+1}} Z^{x_1^L(\xi_0)} &= \mathbb{E} Z^{\widehat{W}_0^{L+1}} \phi(Z^{h_0^L} - \eta Z^{\widehat{W}_0^{L+1}} \phi'(Z^{h_0^L}) \mathbb{E} Z^{x_0^{L-1}} Z^{x_1^{L-1}(\xi_0)}) \\ &= -\eta \mathbb{E} \phi'(Z^{h_1^L(\xi_0)}) \phi'(Z^{h_0^L}) \mathbb{E} Z^{x_0^{L-1}} Z^{x_1^{L-1}(\xi_0)} \end{aligned}$$
+
 where we used Stein's Lemma for the last equality. Thus
 
 $$\partial_\eta^3 \mathring{f}_1(\xi_0) = - \left( \mathring{\theta}'_{L+1} \partial_\eta^2 \gamma^L(0) + \mathring{\theta}'_{Lf} \partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0) \right).$$
-Below we will show that for small  $\sigma$ ,  $\partial_\eta^2 \gamma^L(0)$  is small and positive and  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0)$  is large and negative, so  $\partial_\eta^3 f_1(\xi_0)$  cannot be 0 no matter the values of  $\hat{\theta}'_{L+1}$  and  $\hat{\theta}'_{Lf}$ .
+
+Below we will show that for small  $\sigma$ ,  $\partial_\eta^2 \gamma^L(0)$  is small and positive and  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0)$  is large and negative, so  $\partial_\eta^3 f_1(\xi_0)$  cannot be 0 no matter the values of  $\mathring{\theta}'_{L+1}$  and  $\mathring{\theta}'_{Lf}$ .
 
 **Claim:** For sufficiently small  $\sigma$ ,  $\partial_\eta^2 \gamma_{11}^L(0) < 0$ . It converges to  $-\infty$  as  $\sigma \rightarrow 0$ .
 
@@ -2403,7 +2443,7 @@ Below we will show that for small  $\sigma$ ,  $\partial_\eta^2 \gamma^L(0)$  is
 
 **Proof:** Observe  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0) = \partial_\eta^2 \gamma_{11}^L(0) \gamma^{L-1}(0) + \gamma_{11}^L(0) \partial_\eta^2 \gamma^{L-1}(0)$  because  $\partial_\eta \gamma^{L-1}(0) = 0$  by [Theorem H.40](#). So the above claim and [Theorem H.45](#) yield the desired results.
 
-Finishing the main proof: Therefore, if  $\dot{\theta}'_{L+1} = 1$  but  $\dot{\theta}'_{L,f} = 0$ , then  $-\partial_\eta^3 \dot{f}_1(\xi_0) > 0$  because  $\partial_\eta^2 \gamma^L(0) > 0$ ; if  $\dot{\theta}'_{L+1} = 0$  but  $\dot{\theta}'_{L,f} = 1$ , then  $-\partial_\eta^3 \dot{f}_1(\xi_0) < 0$  for small  $\sigma$  because  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0) < 0$ ; if  $\dot{\theta}'_{L+1} = \dot{\theta}'_{L,f} = 1$ , then  $-\partial_\eta^3 \dot{f}_1(\xi_0) < 0$  for small  $\sigma$  because  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0) \rightarrow -\infty$  while  $\partial_\eta^2 \gamma^L(0) \rightarrow 0$  as  $\sigma \rightarrow 0$ .  $\square$ 
+Finishing the main proof: Therefore, if  $\mathring{\theta}'_{L+1} = 1$  but  $\mathring{\theta}'_{L,f} = 0$ , then  $-\partial_\eta^3 \mathring{f}_1(\xi_0) > 0$  because  $\partial_\eta^2 \gamma^L(0) > 0$ ; if  $\mathring{\theta}'_{L+1} = 0$  but  $\mathring{\theta}'_{L,f} = 1$ , then  $-\partial_\eta^3 \mathring{f}_1(\xi_0) < 0$  for small  $\sigma$  because  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0) < 0$ ; if  $\mathring{\theta}'_{L+1} = \mathring{\theta}'_{L,f} = 1$ , then  $-\partial_\eta^3 \mathring{f}_1(\xi_0) < 0$  for small  $\sigma$  because  $\partial_\eta^2(\gamma_{11}^L \gamma^{L-1})(0) \rightarrow -\infty$  while  $\partial_\eta^2 \gamma^L(0) \rightarrow 0$  as  $\sigma \rightarrow 0$ .  $\square$ 
 
 H.7.3 Applications to Tanh
 
@@ -2427,11 +2467,11 @@ $$\partial_\eta^2 \gamma^l(0) < 0, \quad \partial_\eta^2 \lambda^l(0) > 0.$$
 
 <span id="page-61-2"></span>**Theorem H.49.** Consider a pseudostable parametrization with  $r = 0$ . Suppose  $a_{L+1} + b_{L+1} + r = 1$  or  $2a_{L+1} + c = 1$ . If  $\phi$  is tanh, then
 
-$$\partial_\eta^3 \dot{f}_1(\xi_0) \neq 0.$$
+$$\partial_\eta^3 \mathring{f}_1(\xi_0) \neq 0.$$
 
 *Proof.* Similar to the proof of [Theorem H.46](#), except in the expression
 
-$$\partial_\eta^3 \dot{f}_1(\xi_0) = - \left( \dot{\theta}'_{L+1} \partial_\eta^2 \gamma^L(0) + \dot{\theta}'_{Lf} \partial_\eta^2 (\gamma_{11}^L \gamma^{L-1})(0) \right),$$
+$$\partial_\eta^3 \mathring{f}_1(\xi_0) = - \left( \mathring{\theta}'_{L+1} \partial_\eta^2 \gamma^L(0) + \mathring{\theta}'_{Lf} \partial_\eta^2 (\gamma_{11}^L \gamma^{L-1})(0) \right),$$
 
  $\partial_\eta^2 \gamma^L(0)$  and  $\partial_\eta^2 (\gamma_{11}^L \gamma^{L-1})(0)$  are both negative. The former is because of [Theorem H.48](#). The latter is because  $\partial_\eta^2 \gamma^{L-1}(0) \leq 0$  for the same reason, and  $\partial_\eta^2 \gamma_{11}^L(0) < 0$  since  $\dot{\kappa}_3^l, \gamma_{13}^l < 0, \gamma_{22}^l > 0$  by [Proposition H.47](#).  $\square$ 
 
@@ -2443,24 +2483,24 @@ $$\partial_\eta^3 \dot{f}_1(\xi_0) = - \left( \dot{\theta}'_{L+1} \partial_\eta^
 
 <span id="page-61-0"></span>**Theorem H.51.** Suppose  $\phi$  is tanh or  $\sigma$ -gelu for sufficiently small  $\sigma$ . For any nontrivial pseudostable parametrization with  $r = 0$ , the following are true of the parametrization:
 
-1. 1. not in kernel regime
-2. 2. feature learning
-3. 3. feature learning in the  $L$ th layer
-4. 4. feature kernels evolution
-5. 5. feature kernel evolution in the  $L$ th layer
-6. 6. prefeature learning
-7. 7. prefeature learning in the  $L$ th layer
-8. 8. prefeature kernels evolution
-9. 9. prefeature kernel evolution in the  $L$ th layer
-10. 10. if there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer  $l$ , then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers  $l, \dots, L$ .
+1. not in kernel regime
+2. feature learning
+3. feature learning in the  $L$ th layer
+4. feature kernels evolution
+5. feature kernel evolution in the  $L$ th layer
+6. prefeature learning
+7. prefeature learning in the  $L$ th layer
+8. prefeature kernels evolution
+9. prefeature kernel evolution in the  $L$ th layer
+10. if there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer  $l$ , then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers  $l, \dots, L$ .
 
-<span id="page-61-3"></span>*Proof.* The parametrization cannot be in kernel regime since  $\partial_\eta^3 \dot{f}_1(\xi_0) \neq 0$  by [Theorem H.49](#) or [Theorem H.46](#). By [Theorem H.45](#) or [Theorem H.48](#),  $\partial_\eta^2 \lambda^l(0) > 0$  for all  $l \geq \ell$ , so the feature kernel evolves in layer  $\ell, \dots, L$ , for some normalized learning rate  $\eta > 0$ . This implies feature learning in layer  $\ell, \dots, L$ , since  $Z^{x_1^L(\xi_0)} - Z^{x_0^L} \neq 0$  in this case. This then implies  $Z^{h_1^L(\xi_0)} - Z^{h_0^L} \neq 0$ , so we have prefeature learning in layer  $\ell, \dots, L$ . Prefeature kernel evolution in layer  $\ell, \dots, L$  is implied by [Theorem H.43](#). Finally, the last statement follows clearly from our logic above.  $\square$ 
+<span id="page-61-3"></span>*Proof.* The parametrization cannot be in kernel regime since  $\partial_\eta^3 \mathring{f}_1(\xi_0) \neq 0$  by [Theorem H.49](#) or [Theorem H.46](#). By [Theorem H.45](#) or [Theorem H.48](#),  $\partial_\eta^2 \lambda^l(0) > 0$  for all  $l \geq \ell$ , so the feature kernel evolves in layer  $\ell, \dots, L$ , for some normalized learning rate  $\eta > 0$ . This implies feature learning in layer  $\ell, \dots, L$ , since  $Z^{x_1^L(\xi_0)} - Z^{x_0^L} \neq 0$  in this case. This then implies  $Z^{h_1^L(\xi_0)} - Z^{h_0^L} \neq 0$ , so we have prefeature learning in layer  $\ell, \dots, L$ . Prefeature kernel evolution in layer  $\ell, \dots, L$  is implied by [Theorem H.43](#). Finally, the last statement follows clearly from our logic above.  $\square$ 
 
 <!-- page 63 -->
 
 **Corollary H.52.** *Suppose  $\phi$  is tanh or  $\sigma$ -gelu for sufficiently small  $\sigma$ . Consider any initialization-stable parametrization with  $r = 0$ . If  $a_{L+1} + b_{L+1} < 1$  or  $2a_{L+1} + c < 1$ , then the parametrization is not stable.*
 
-*Proof.* First suppose  $a_{L+1} + b_{L+1} < 1$  and  $2a_{L+1} + c \geq 1$ . Then  $\theta'_{Lf} = n^{1-(a_{L+1}+b_{L+1})} \rightarrow \infty$  but  $\dot{\theta}'_{L+1} \leq 1$ . As in the proof of [Theorem H.46](#), there is some  $\eta \neq 0$  such that  $\mathbb{E} Z^{\widehat{W}_0^{L+1}} Z^{\delta x_1^L(\xi_0)} = R$  for some  $R \neq 0$ . Therefore, by the Master Theorem,  $\frac{1}{n} \widehat{W}_0^{L+1} \delta x_1^L(\xi_0) \xrightarrow{\text{a.s.}} R \implies |W_0^{L+1} \Delta x_1^L(\xi_0)| = \Theta(n^{1-(a_{L+1}+b_{L+1})}) \rightarrow \infty$ . This dominates  $\Delta W_1^{L+1} x_1^L(\xi_0)$ , which by similar reasoning is  $O(1)$ . So  $f_1(\xi_0)$  diverges and the parametrization is not stable.
+*Proof.* First suppose  $a_{L+1} + b_{L+1} < 1$  and  $2a_{L+1} + c \geq 1$ . Then  $\theta'_{Lf} = n^{1-(a_{L+1}+b_{L+1})} \rightarrow \infty$  but  $\mathring{\theta}'_{L+1} \leq 1$ . As in the proof of [Theorem H.46](#), there is some  $\eta \neq 0$  such that  $\mathbb{E} Z^{\widehat{W}_0^{L+1}} Z^{\delta x_1^L(\xi_0)} = R$  for some  $R \neq 0$ . Therefore, by the Master Theorem,  $\frac{1}{n} \widehat{W}_0^{L+1} \delta x_1^L(\xi_0) \xrightarrow{\text{a.s.}} R \implies |W_0^{L+1} \Delta x_1^L(\xi_0)| = \Theta(n^{1-(a_{L+1}+b_{L+1})}) \rightarrow \infty$ . This dominates  $\Delta W_1^{L+1} x_1^L(\xi_0)$ , which by similar reasoning is  $O(1)$ . So  $f_1(\xi_0)$  diverges and the parametrization is not stable.
 
 Now suppose  $a_{L+1} + b_{L+1} \geq 1$  and  $2a_{L+1} + c < 1$ . This violates our simplifying assumption that  $a_{L+1} + b_{L+1} \leq 2a_{L+1} + c$ , but it's easy to see that  $\frac{1}{n} \delta W_1^{L+1} x_1^L(\xi_0) \xrightarrow{\text{a.s.}} -\eta \mathring{\chi}_0 \mathbb{E} Z^{x_0^L} Z^{x_1^L(\xi_0)}$ . For  $\eta$  small enough, this is close to  $-\eta \mathring{\chi}_0 \mathbb{E} (Z^{x_0^L})^2$  and thus is nonzero. Then  $|\Delta W_1^{L+1} x_1^L(\xi_0)| = \Theta(n^{1-(2a_{L+1}+c)}) \rightarrow \infty$ . This dominates  $W_0^{L+1} \Delta x_1^L(\xi_0) = O(1)$ , so  $f_1(\xi_0)$  diverges. Therefore, the parametrization is not stable.
 
@@ -2490,7 +2530,7 @@ Given this result, we will now just say “stable” instead of “pseudostable�
 
 **Theorem H.13** (Classification of abc-Parametrizations). *Suppose  $\phi$  is tanh or  $\sigma$ -gelu for sufficiently small  $\sigma$ . Consider a nontrivial stable abc-parametrization of an L-hidden layer MLP. Then*
 
-1. 1. *The following are equivalent to  $r = 0$* 
+1. *The following are equivalent to  $r = 0$* 
    1. (a) *feature learning*
    2. (b) *feature learning in the Lth layer*
    3. (c) *feature kernels evolution*
@@ -2502,7 +2542,7 @@ Given this result, we will now just say “stable” instead of “pseudostable�
 
 <!-- page 64 -->
 
-1. 2. The following are equivalent to  $r > 0$ 
+2. The following are equivalent to  $r > 0$ 
    1. (a) kernel regime
    2. (b) fixes all features
    3. (c) fixes features in the Lth layer
@@ -2512,21 +2552,21 @@ Given this result, we will now just say “stable” instead of “pseudostable�
    7. (g) fixes prefeatures in the Lth layer
    8. (h) fixes all prefeature kernels
    9. (i) fixes prefeature kernel in the Lth layer
-2. 3. If there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer  $l$ , then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers  $l, \dots, L$ .
-3. 4. If  $r = 0$ , then for all  $\xi \in \mathcal{X}$ ,  $f_0(\xi) \xrightarrow{\text{a.s.}} 0$  and  $f_t(\xi) \xrightarrow{\text{a.s.}} \hat{f}_t(\xi)$  for some deterministic  $\hat{f}_t(\xi)$ . However, the converse is not true.
-4. 5. If  $r > 0$ ,  $a_{L+1} + b_{L+1} + r > 1$  and  $2a_{L+1} + c = 1$ , then we have the Neural Network-Gaussian Process limit.
+3. If there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer  $l$ , then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers  $l, \dots, L$ .
+4. If  $r = 0$ , then for all  $\xi \in \mathcal{X}$ ,  $f_0(\xi) \xrightarrow{\text{a.s.}} 0$  and  $f_t(\xi) \xrightarrow{\text{a.s.}} \mathring{f}_t(\xi)$  for some deterministic  $\mathring{f}_t(\xi)$ . However, the converse is not true.
+5. If  $r > 0$ ,  $a_{L+1} + b_{L+1} + r > 1$  and  $2a_{L+1} + c = 1$ , then we have the Neural Network-Gaussian Process limit.
 
 *Proof.* A nontrivial stable parametrization has either  $r = 0$  or  $r > 0$ . By [Theorem H.51](#), [Proposition H.27](#), and [Theorem H.32](#),  $r = 0$  implies all of the statements in (1) and  $r > 0$  implies all of the statements in (2). Consequently, if feature learning happens, then clearly  $r$  cannot be positive, so  $r$  must be 0. Likewise, all of the statements in (1) imply  $r = 0$ . Symmetrically, all of the statements in (2) about *fixing features* imply  $r > 0$ . Finally, if the parametrization is in kernel regime, then by [Theorem H.51](#)(1),  $r$  cannot be 0, so  $r > 0$ . This proves (1) and (2).
 
 If the premise of (3) holds, then by the above,  $r = 0$ , so the conclusion follows from [Theorem H.51](#). This proves (3).
 
-If  $r = 0$ , then nontriviality means  $a_{L+1} + b_{L+1} \geq 1$ . This implies  $f_0(\xi) \xrightarrow{\text{a.s.}} 0$  for all  $\xi \in \mathcal{X}$  (more precisely,  $f_0(\xi)$  has standard deviation  $\Theta(n^{1/2-(a_{L+1}+b_{L+1})}) \rightarrow 0$  by Central Limit Theorem). The program describes the unconditional SGD trajectory of  $f$  (as opposed to the case when  $a_{L+1}+b_{L+1} = 1/2$ ), so  $f_t(\xi) \xrightarrow{\text{a.s.}} \hat{f}_t(\xi)$  does not depend on  $f_0$ . The converse is not true, for example because of [Corollary H.35](#). This prove (4).
+If  $r = 0$ , then nontriviality means  $a_{L+1} + b_{L+1} \geq 1$ . This implies  $f_0(\xi) \xrightarrow{\text{a.s.}} 0$  for all  $\xi \in \mathcal{X}$  (more precisely,  $f_0(\xi)$  has standard deviation  $\Theta(n^{1/2-(a_{L+1}+b_{L+1})}) \rightarrow 0$  by Central Limit Theorem). The program describes the unconditional SGD trajectory of  $f$  (as opposed to the case when  $a_{L+1}+b_{L+1} = 1/2$ ), so  $f_t(\xi) \xrightarrow{\text{a.s.}} \mathring{f}_t(\xi)$  does not depend on  $f_0$ . The converse is not true, for example because of [Corollary H.35](#). This prove (4).
 
 (5) follows from [Corollary H.35](#) (which actually allows much more general  $\phi$ ).  $\square$ 
 
-**Proofs of Theorems 6.1, 6.3 and 6.4** For any finite subset  $\mathcal{X}$  of the input space  $\mathbb{R}^d$  (where  $d = 1$  here), we can write out the SGD computation as a Tensor Program like in [Appendix H.4](#). Then the Master Theorem implies the convergence of  $f_t(\xi) \xrightarrow{\text{a.s.}} \hat{f}_t(\xi)$  for every  $\xi \in \mathcal{X}$ . Let  $\mathcal{X}_1 \subseteq \dots \subseteq \mathcal{X}_k \subseteq \dots$  be an infinite chain of finite subsets of  $\mathbb{R}^d$  such that  $\bigcup_k \mathcal{X}_k$  is a dense subset of  $\mathbb{R}^d$ . Then the convergence of  $f_t(\xi) \xrightarrow{\text{a.s.}} \hat{f}_t(\xi)$  holds for every  $\xi \in \bigcup_k \mathcal{X}_k$  (because we have almost sure convergence). Finally, we apply a continuity argument to get this convergence for all of  $\mathbb{R}^d$ :
+**Proofs of Theorems 6.1, 6.3 and 6.4** For any finite subset  $\mathcal{X}$  of the input space  $\mathbb{R}^d$  (where  $d = 1$  here), we can write out the SGD computation as a Tensor Program like in [Appendix H.4](#). Then the Master Theorem implies the convergence of  $f_t(\xi) \xrightarrow{\text{a.s.}} \mathring{f}_t(\xi)$  for every  $\xi \in \mathcal{X}$ . Let  $\mathcal{X}_1 \subseteq \dots \subseteq \mathcal{X}_k \subseteq \dots$  be an infinite chain of finite subsets of  $\mathbb{R}^d$  such that  $\bigcup_k \mathcal{X}_k$  is a dense subset of  $\mathbb{R}^d$ . Then the convergence of  $f_t(\xi) \xrightarrow{\text{a.s.}} \mathring{f}_t(\xi)$  holds for every  $\xi \in \bigcup_k \mathcal{X}_k$  (because we have almost sure convergence). Finally, we apply a continuity argument to get this convergence for all of  $\mathbb{R}^d$ :
 
-Because  $\phi'$  and thus  $\phi$  are pseudo-Lipschitz, they are locally Lipschitz (i.e. Lipschitz on any compact set). In addition, the operator norms of  $W^L$  are almost surely bounded from standard matrix operator bounds. Thus one can see that the Tensor Program is locally Lipschitz in  $\xi$ . Consequently,  $\hat{f}_t(\xi)$  is continuous in  $\xi$ . This allows to pass from  $\bigcup_k \mathcal{X}_k$  to  $\mathbb{R}^d$ .
+Because  $\phi'$  and thus  $\phi$  are pseudo-Lipschitz, they are locally Lipschitz (i.e. Lipschitz on any compact set). In addition, the operator norms of  $W^L$  are almost surely bounded from standard matrix operator bounds. Thus one can see that the Tensor Program is locally Lipschitz in  $\xi$ . Consequently,  $\mathring{f}_t(\xi)$  is continuous in  $\xi$ . This allows to pass from  $\bigcup_k \mathcal{X}_k$  to  $\mathbb{R}^d$ .
 
 **Proofs of Propositions 5.3, 5.5 and G.2 and Theorems G.3 and G.4** follow by dividing into cases of  $r > 0$  and  $r = 0$  and easy modification of the reasoning in [Appendices H.6 and H.7](#).
 

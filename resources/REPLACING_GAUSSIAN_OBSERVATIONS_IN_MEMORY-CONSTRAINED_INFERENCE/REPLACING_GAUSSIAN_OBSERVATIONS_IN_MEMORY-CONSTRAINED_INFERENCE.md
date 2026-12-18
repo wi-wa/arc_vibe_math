@@ -52,7 +52,7 @@ The comparison theorems concern finite messages with arbitrary dependence on a s
 
 $$X_t \sim N(0, I_d), \quad Y_t = \langle X_t, S \rangle, \quad t \geq 1.$$
 
-## The row sequence is independent of S.
+The row sequence is independent of $S$.
 
 Let  $\Xi$  be a shared rule seed, constant if no shared seed is used, and let  $U_0$  be the initial finite state. The pair  $(\Xi, U_0)$  is jointly independent of  $(S, (X_t)_{t \geq 1})$ ;  $\Xi$  and  $U_0$  may depend on one another. The original randomized experiment is jointly measurable in the signal, the complete row sequence, the shared seed, initialization, and all transition and output randomness. All variables and kernels are taken on standard Borel spaces, with the completed-measurability convention below for sample arguments.
 
@@ -162,9 +162,7 @@ A jointly Borel density version is
 
 <span id="page-6-0"></span>
 
-| pρ(g, y) = j→∞ lim pρ,1/j (g, y) | (3) |
-|----------------------------------|-----|
-|----------------------------------|-----|
+$$p_\rho(g, y) = \lim_{j \to \infty} p_{\rho, 1/j}(g, y) \quad (3)$$
 
 where the limit exists and is finite, and zero otherwise.
 
@@ -173,7 +171,7 @@ Suppose now that  $\nu$  is a probability measure with  $\nu \leq H\sigma$ ,  $H
 <span id="page-6-1"></span>
 $$\sup_{\delta > 0} \mathbb{E} p_{\nu, \delta}(G, GS) \leq (2\pi)^{-\ell/2} \int \int \|u - s\|^{-\ell} d\nu(u) d\nu(s) < \infty, \quad (4)$$
 
-## and the same upper bound holds for Epν(G, GS).
+*and the same upper bound holds for $\mathbb{E} p_\nu(G, GS)$.*
 
 *Finally, let a countable  $W$  with  $H(W) < \infty$  have any joint law with  $(S, G)$  that leaves the latter's product marginal unchanged. For each positive-probability  $w$ , put  $\nu_w = P_{S|W=w}$ . The actual conditional law of  $GS$  given  $(G, W)$  has a Lebesgue density. The logarithm of that density and  $\log p_{\nu_W}(G, GS)$  are both integrable under the actual law.*
 
@@ -285,9 +283,7 @@ For  $x > 0$ , write  $\log^+ x = \max\{\log x, 0\}$ .
 <span id="page-9-5"></span>**Theorem 3.1** (Mixed projection moment and exact density version). *Let  $n = d - 1$ , let  $m, r, q \geq 1$  be integers, and put  $\ell = m + r$ . Suppose*
 
 <span id="page-9-1"></span>
-$$\ell < n, \quad \ell - m - (q - 1) \geq 1.$$
-
-(8)
+$$\ell < n, \quad \ell - m - (q - 1) \geq 1. \quad (8)$$
 
 Let  $\rho$  be a finite nonnegative Borel measure on  $S^{d-1}$ . Suppose that  $B, D > 0$  and, for every  $z \in \mathbb{R}^d$  and  $t > 0$ ,
 
@@ -303,8 +299,6 @@ $$[\mathbb{E}_X (\mathbb{E}_Z p_{\rho, \delta} ((X; Z), (X; Z)s))^q]^{1/q} \leq 
 *If in addition  $\rho \ll \sigma$ , use the jointly Borel density  $p_\rho$  in (3). There is a measurable set  $E_\rho \subset S^{d-1}$ , with  $\rho(E_\rho) = 0$ , such that for every  $s \notin E_\rho$  the cube averages converge to  $p_\rho(G, Gs)$  for  $\gamma_\ell$ -almost every  $G$ , and*
 
 $$[\mathbb{E}_X (\mathbb{E}_Z p_\rho((X; Z), (X; Z)s))^q]^{1/q} \leq e^{Cd} B(1 + \log^+(D/B)). \quad (11)$$
-socing  $G$ ; and
-
 *When  $\rho \neq 0$ ,  $E_\rho$  may also be chosen so that  $0 < p_\rho(G, Gs) < \infty$  for  $\gamma_\ell$ -almost every  $G$  and every  $s \notin E_\rho$ .*
 
 *Proof.* We begin with the inverse-distance integral that appears after expanding the moment. Fix  $s \in S^{d-1}$  and a linear subspace  $V \subset \mathbb{R}^d$  of dimension  $h \leq q-1$ . On a radial shell
@@ -430,7 +424,7 @@ The two terms in (6) can each be large when the message concentrates the signal 
 
 <!-- page 14 -->
 
-## Throughout this section d is sufficiently large and
+Throughout this section $d$ is sufficiently large and
 
 <span id="page-13-1"></span>
 $$m = k = \lfloor d/10 \rfloor, \quad \ell = \lfloor d/2 \rfloor, \quad r = \ell - m, \quad n = d - 1. \quad (18)$$
@@ -488,7 +482,7 @@ $$\eta = \mathbb{P}(E = (j, q) \mid W = w), \quad F = P_{S|W'=w'}.$$
 
 The measure  $F$  is the restriction of  $F_w$  to the selected class, divided by  $\eta$ . It satisfies
 
-$$F \leq D' \sigma, \quad F(B(z, t)) \leq B' t^\ell \quad (z \in \mathbb{R}^d, t > 0), \quad D' = \frac{D_w}{n}, \quad B' = \frac{4^\ell e^q}{n} \geq 1. \quad (23)$$
+$$F \leq D' \sigma, \quad F(B(z, t)) \leq B' t^\ell \quad (z \in \mathbb{R}^d, t > 0), \quad D' = \frac{D_w}{\eta}, \quad B' = \frac{4^\ell e^q}{\eta} \geq 1. \quad (23)$$
 
 For the local mass bound, if  $t \leq 1$  and  $B(z, t)$  has positive  $F$ -mass, choose a selected-class point  $s_0$  in that ball. Choose a dyadic radius  $R_h \leq 2$  satisfying  $2t \leq R_h \leq 4t$ ; its ball about  $s_0$  covers  $B(z, t)$ . Its  $F_w$ -mass is at most  $e^q(4t)^\ell$  by (20). Divide by  $\eta$ . For  $t > 1$ , use total mass one and  $B' \geq 1$ . The latter bound follows from  $e^q \geq b_w \geq 2^{-\ell}$  and  $\eta \leq 1$ .
 
@@ -496,10 +490,8 @@ For the local mass bound, if  $t \leq 1$  and  $B(z, t)$  has positive  $F$ -mas
 
 The selected class can be covered by at most
 
-(24)
-
 <span id="page-14-0"></span>
-$$N \leq e^{1-q} R_j^{-\ell}$$
+$$N \leq e^{1-q} R_j^{-\ell} \quad (24)$$
 
 balls of radius  $2R_j$ . Indeed, choose successive class points at mutual distances greater than  $2R_j$ . Their radius- $R_j$  balls are disjoint. Each such ball has  $F_w$ -mass at least  $e^{q-1}R_j^\ell$ , since  $j$  maximizes the ratio and  $q = \lceil \log b_w \rceil$ . Total mass one bounds the number of points and forces the selection to terminate with the asserted cover. For each of the countably many labels  $w'$ , fix one such finite cover and assign a point to the first ball containing it. The resulting center label  $c$  is measurable and has conditional entropy at most  $\log N$ .
 
@@ -507,7 +499,7 @@ In the independent experiment, conditional on  $W' = w'$ , the matrix  $G$  is i
 
 $$\mathbb{E}_0[\|G(S - c)\|^2 \mid W' = w'] \leq 4\ell R_j^2.$$
 
-Compare the conditional density of  $Y - Gc$ , given  $(G, c, w')$ , with the centered Gaussian density of covariance  $4R_j^2 I_l$ . Nonnegative relative entropy and the displayed second moment give
+Compare the conditional density of  $Y - Gc$ , given  $(G, c, w')$ , with the centered Gaussian density of covariance  $4R_j^2 I_\ell$ . Nonnegative relative entropy and the displayed second moment give
 
 <span id="page-14-2"></span>
 $$h_0(Y \mid G, c, W' = w') \leq \ell \log R_j + C\ell.$$
@@ -761,13 +753,11 @@ In the actual experiment  $A \sim \gamma_n$  is independent of  $S \sim \sigma$ 
 <span id="page-20-3"></span>**Proposition 5.4** (Two-label auxiliary-row comparison). *If  $V$  is finite and  $H(V) \leq d^2$  in the preceding actual experiment, then*
 
 <span id="page-20-1"></span>
-$$\mathcal{J}(V) \leq I_{\text{act}}(S; V \mid D, DS) + Cd.$$
-
-(46)
+$$\mathcal{J}(V) \leq I_{\text{act}}(S; V \mid D, DS) + Cd. \quad (46)$$
 
 *Proof.* Let  $P$  denote the actual law. We first construct the refinement and obtain the two geometric estimates it supplies. For  $\pi_v = P(V = v) > 0$ , write  $\nu_v = P_{S|V=v} \leq \pi_v^{-1} \sigma$ , and define
 
-$$\lambda_v(s) = \max_{i>0} r_i^{-k} \nu_v(B(s, r_i)), \quad r_i = 2^{1-i}.$$
+$$\lambda_v(s) = \max_{i \geq 0} r_i^{-k} \nu_v(B(s, r_i)), \quad r_i = 2^{1-i}.$$
 
 Let  $j$  be the first maximizing index and let  $b = \lfloor \log_2 \lambda_v(s) \rfloor$ . The maximum is attained: its  $i = 0$  term is  $2^{-k}$ , while  $\pi_v^{-1} 2^N r_i^{N-k}$  bounds the  $i$ -th term and tends to zero. The ball-mass functions are Borel, so both labels are measurable. The same bounds give
 
@@ -1135,7 +1125,7 @@ $$n = d - i - r = d - k + 1 > 2.$$
 
 For a state  $v$  with  $\pi_v = \mathbb{P}\{V = v \mid D_i, F_r\} > 0$ , its posterior density relative to the uniform residual law is at most  $1/\pi_v$ . This follows directly from Bayes' formula, since the conditional probability of  $V = v$  given the signal and these data is at most one. Lemma 6.2 therefore gives
 
-## $$A(s, L, F_r) \leq \frac{C}{R\pi_v}$$
+$$A(s, L, F_r) \leq \frac{C}{R\pi_v}$$
 
 for every point  $s$  on the residual sphere. Average first over  $s$  and  $v$ . The factor  $\pi_v$  cancels, and the sum has at most  $W$  terms if  $V$  has at most  $W$  values. Consequently
 
@@ -1165,15 +1155,13 @@ $$-\mathbb{E} \log p_{\mu,x}(xS) - h(xS \mid x, L, F_r) \leq I(S; x \mid L, F_r)
 
 <!-- page 31 -->
 
-## This is (75).
+This is (75).
 
 It remains to prove (76). Fix a typical pair  $(s, L)$  under the joint law of  $(S, L)$ . Generate  $q$  independent copies  $Z_1, \dots, Z_q$  of the  $r$  fresh rows, and put  $F^{(j)} = (Z_j, Z_j s)$ . Let  $\mu_j, A_j$  be the corresponding posterior and scale from (74). Initially let  $x \sim \gamma$  be independent of all these matrices. We claim
 
 <span id="page-30-1"></span>
 
-| E Z1,...,Zq,x ∏ q 1 pµj ,x(xs) Aj ≤ C q | (79) |
-|-----------------------------------------|------|
-|-----------------------------------------|------|
+$$\mathbb{E}_{Z_1,\dots,Z_q,x} \prod_{j=1}^q \frac{p_{\mu_j,x}(xs)}{A_j} \leq C^q. \quad (79)$$
 
 For  $\delta > 0$ , replace the density in the  $j$ -th factor by its symmetric slab average
 
@@ -1187,9 +1175,7 @@ we may use  $+\infty$  for a singular tuple. This is the usual Gaussian density 
 
 After division by  $\prod_j A_j$ , nonnegative integration converts the resulting bound into  $(2\pi)^{-q/2}$  times an inverse-volume expectation. Conditional on each  $Z_j$ , the selected point in that expectation has the probability law
 
-$$\nu_j(ds') = \frac{\mu_j(ds')}{\|s' - s\| A_j}.$$
-
-(81)
+$$\nu_j(ds') = \frac{\mu_j(ds')}{\|s' - s\| A_j}. \quad (81)$$
 
 Each law is normalized by its own  $A_j$ . Its total mass is one for every typical  $Z_j$ , so the marginal law of the matrices remains the product of their original Gaussian laws. In particular the matrices have not been tilted. Both  $s$  and  $s'_j$  satisfy the labels  $Z_j s$ ; therefore  $u_j \in \ker Z_j$ . These selections, made separately conditional on their matrices and  $(s, L)$ , satisfy the hypotheses of Lemma 6.4. Indeed
 
@@ -1336,14 +1322,15 @@ $$x_C(z) + \sqrt{1 - \|x_C(z)\|^2} S(\ker C), \quad \|x_C(z)\| < 1.$$
 
 <!-- page 35 -->
 
-This formula specifies a Borel probability kernel on the indicated set. For example, the uniform direction in  $\ker C$  can be realized as  $(I - P_C)Z/\|(I - P_C)Z\|$  with  $Z$  a standard Gaussian vector the map is Borel away from a null set. Set the kernel to a fixed point mass off the full-rank interior set. To verify the formula, write a uniform sphere point as a standard Gaussian vector divided by its length. The squared lengths in the row space and its orthogonal complement are independent chi-squared variables with  $b$  and  $d - b$  degrees of freedom before division. The first divided by their sum has the beta distribution with parameters  $b/2$  and  $(d - b)/2$ , and the two directions are independent and uniform. Consequently the row-space projection, in orthonormal coordinates, has density
+This formula specifies a Borel probability kernel on the indicated set. For example, the uniform direction in  $\ker C$  can be realized as  $(I - P_C)Z/\|(I - P_C)Z\|$  with  $Z$  a standard Gaussian vector; the map is Borel away from a null set. Set the kernel to a fixed point mass off the full-rank interior set. To verify the formula, write a uniform sphere point as a standard Gaussian vector divided by its length. The squared lengths in the row space and its orthogonal complement are independent chi-squared variables with  $b$  and  $d - b$  degrees of freedom before division. The first divided by their sum has the beta distribution with parameters  $b/2$  and  $(d - b)/2$ , and the two directions are independent and uniform. Consequently the row-space projection, in orthonormal coordinates, has density
 
 <span id="page-34-0"></span>
 $$c_{d,b}(1 - \|x\|^2)^{(d-b-2)/2} \quad (\|x\| < 1), \quad c_{d,b} = \frac{\Gamma(d/2)}{\pi^{b/2} \Gamma((d-b)/2)}. \quad (91)$$
 
 The density is zero outside the unit ball. In particular, the conditional statement holds for almost every observation. Since  $\|x_C(z)\|^2 = z^{\text{T}}(CC^{\text{T}})^{-1}z$ , the Lebesgue density  $p_C$  of  $CS$  is
 
-<span id="page-34-1"></span>pC(z) = ⎨ ⎧ det(CCT) cd,b 1/2 ( 1 − ∥xC(z)∥ 2 )(d−b−2)/2 , ∥xC(z)∥ < 1, otherwise. (92)
+<span id="page-34-1"></span>
+$$p_C(z) = \begin{cases} \dfrac{c_{d,b}}{\det(CC^{\top})^{1/2}} \left(1 - \|x_C(z)\|^2\right)^{(d-b-2)/2}, & \|x_C(z)\| < 1, \\ 0, & \text{otherwise.} \end{cases} \quad (92)$$
 
 Boundary values do not affect any of the integrals below.
 
@@ -1352,23 +1339,23 @@ For  $b = k$ , the exponent in (91) is nonnegative. Integrating its normalizatio
 <span id="page-34-2"></span>
 $$\Pr\{P_C S \in D\} \leq 2^k(4/3)^{d/2}r^k \leq e^{Kd}r^k. \quad (93)$$
 
-The estimate is for the unweighted uniform measure σ.
+The estimate is for the unweighted uniform measure $\sigma$.
 
-Let V take values in a finite set V and be jointly distributed with S. Choose Borel versions of the state likelihoods
+Let $V$ take values in a finite set $\mathcal{V}$ and be jointly distributed with S. Choose Borel versions of the state likelihoods
 
 $$f_v(s) = \Pr\{V = v \mid S = s\}, \quad \bar{f}_v(C, z) = \int f_v(t) d\sigma_{C,z}(t).$$
 
 Modify the first family on a Borel  $\sigma$ -null set, if needed, so that  $f_v \geq 0$  and  $\sum_v f_v = 1$  everywhere. These are likelihoods, not probability densities normalized separately for each state. When  $C$  has  $k$  independent standard Gaussian rows and is independent of  $(S, V)$ , disintegration identifies  $\bar{f}_v(C, z)$  with  $\Pr\{V = v \mid C, CS = z\}$ . The conditional relative-entropy chain rule therefore gives
 
-Φ(V ) := I(S; V | C, CS) = Elog fV (S) ¯fV (C, CS) (94) = H(V | C, CS) − H(V | S).
+$$\begin{aligned} \Phi(V) := I(S; V \mid C, CS) &= \mathbb{E} \log \frac{f_V(S)}{\bar{f}_V(C, CS)} \\ &= H(V \mid C, CS) - H(V \mid S). \end{aligned} \quad (94)$$
 
 Here  $H$  denotes Shannon entropy in nats. For the standard-Borel form of this chain rule, see [1, Section 3.3]. Nonnegativity of conditional relative entropy and the displayed difference give  $0 \leq \Phi(V) \leq \log |\mathcal{V}|$ . Terms on zero-probability state or fiber events are omitted.
 
 <span id="page-34-3"></span>**Proposition 7.1** (Information through a Gaussian block). *Let  $S \sim \sigma$ , let  $V$  be finite-valued, and let  $A$  have  $n$  independent standard Gaussian rows, independently of  $(S, V)$ . Suppose  $W$  takes at most  $N$  values, where  $N \geq 1$  is an integer, and is obtained from  $(V, A, AS)$  by a Borel transition kernel. If  $\log N \leq d^2$ , then for the dimensions in (89) and all sufficiently large  $d$ ,*
 
-| Φ(W) ≤ Φ(V ) + Kd. | (95) |
-|--------------------|------|
-|--------------------|------|
+$$\Phi(W) \leq \Phi(V) + Kd. \quad (95)$$
+
+*The auxiliary matrix in each occurrence of $\Phi$ is independent of the pair consisting of the signal and the state in that occurrence.*
 
 <!-- page 36 -->
 
@@ -1408,9 +1395,7 @@ Here  $\log p_C(CS)$  is integrable: the logarithm of the determinant has finite
 
 It is necessary to normalize  $Q$  before invoking probability data processing. Set  $Q_0 = Q/m_Q$ , and let  $\pi$  be any measurable map. Both  $Q$  and its pushforward have mass  $m_Q$ , so
 
-| Dfin(π#P) | Dfi) n(P ∥π #Q ∥Q | = D(P∥Q0) − = D(π#P∥π#0g | Q) log m − Q, lo      | mQ |      |
-|-----------|-------------------|--------------------------|-----------------------|----|------|
-|           |                   | ≤ D(P∥Q0)                | − log mQ = Dfin(P∥Q). |    | (99) |
+$$\begin{aligned} D_{\text{fin}}(P\|Q) &= D(P\|Q_0) - \log m_Q, \\ D_{\text{fin}}(\pi_\# P\|\pi_\# Q) &= D(\pi_\# P\|\pi_\# Q_0) - \log m_Q \\ &\leq D(P\|Q_0) - \log m_Q = D_{\text{fin}}(P\|Q). \end{aligned} \quad (99)$$
 
 No nonnegativity of  $D_{\text{fin}}(P \| Q)$  is used.
 
@@ -1425,7 +1410,8 @@ We next calculate this marginal in a form suitable for geometric estimates. Let 
 
 <span id="page-36-0"></span>**Lemma 7.2** (Two-point Gaussian fiber measure). *Assume  $1 \leq k < d - 1$ . For every bounded Borel function  $H(C, s, t)$  on  $\mathbb{R}^{k \times d} \times S^{d-1} \times S^{d-1}$ ,*
 
-$$\int \gamma_k(dC) \int \sigma(ds) p_C(Cs) \int \sigma_{C,Cs}(dt) H(C, s, t) \\ = (2\pi)^{-k/2} \int \sigma(ds) \int \sigma(dt) \|s - t\|^{-k} \int \gamma_{k, \perp \widehat{s-t}}(dC) H(C, s, t), \quad (101)$$
+$$\begin{aligned} &\int \gamma_k(dC) \int \sigma(ds) p_C(Cs) \int \sigma_{C,Cs}(dt) H(C, s, t) \\ &= (2\pi)^{-k/2} \int \sigma(ds) \int \sigma(dt) \|s - t\|^{-k} \int \gamma_{k, \perp \widehat{s-t}}(dC) H(C, s, t), \end{aligned} \quad (101)$$
+
 where  $\widehat{s-t} = (s-t)/\|s-t\|$  off the diagonal. The diagonal has product measure zero, and its assigned value is immaterial. Both sides define finite Borel measures.
 
 *Proof.* For  $\delta > 0$ , let  $\kappa_\delta(z) = (2\pi\delta^2)^{-k/2} e^{-\|z\|^2/(2\delta^2)}$ . First let  $H$  be bounded and continuous, and integrate
@@ -1436,9 +1422,9 @@ Fix full-rank  $C$  and  $s$  with  $\|P_Cs\| < 1$ . Disintegration in  $z = Ct$
 
 $$\int \kappa_{\delta}(z - Cs) p_C(z) \left( \int H(C, s, t) d\sigma_{C,z}(t) \right) dz.$$
 
-The function multiplied by  $\kappa_\delta$  is continuous at  $C$ s. Indeed the displayed fiber parametrization is continuous at interior observations, and the test is bounded and continuous. It is bounded in absolute value by  $\|H\|_\infty \sup_z p_C(z)$ . The Gaussian approximate identity therefore converges to the left integrand in (101); the preceding inverse determinant estimate makes this bound integrable in  $C$ .
+The function multiplied by  $\kappa_\delta$  is continuous at  $Cs$ . Indeed the displayed fiber parametrization is continuous at interior observations, and the test is bounded and continuous. It is bounded in absolute value by  $\|H\|_\infty \sup_z p_C(z)$ . The Gaussian approximate identity therefore converges to the left integrand in (101); the preceding inverse determinant estimate makes this bound integrable in  $C$ .
 
-Alternatively fix s ̸= t, and integrate first in C. Writing v = t − s, each row integral has total weight
+Alternatively fix $s \neq t$, and integrate first in $C$. Writing $v = t - s$, each row integral has total weight
 
 $$(2\pi)^{-1/2} (\|v\|^2 + \delta^2)^{-1/2}.$$
 
@@ -1532,7 +1518,7 @@ $$(2\pi)^{-k/2} \frac{N 2^{2k} r_*^{d-1-k}}{1-2^{-(d-1-k)}} \leq e^{Kd}.$$
 
 <!-- page 40 -->
 
-## Thus the state count in the near singular part is paid by the cutoff chosen in (105).
+Thus the state count in the near singular part is paid by the cutoff chosen in (105).
 
 For the remaining distances use the annuli  $r/2 < \|s - t\| \leq r$  with outer radii  $r = 2, 1, \dots, 2r_*$ . Fix  $w, t, r$ , and push  $r^{-k}\nu_w$  restricted to that annulus to the unit direction  $u = (s - t)/|s - t|$ ; call the resulting measure  $\mu$ . It has total mass at most  $2^k$  by (109). For a linear subspace  $E$  of dimension  $0 \leq j \leq \ell - 1$  and  $0 < \eta \leq 1$ , its directions satisfy
 
@@ -1664,16 +1650,15 @@ $$N = (T + 2)2^M$$
 
 values at each layer. The terminal output is a kernel of the extended state alone. The initial extended state is independent of the joint signal and row sequence. At every deterministic block boundary, unused future rows are independent of the pair consisting of the signal and the entering extended state. The block transition is a Borel kernel of that state and the exact block data.
 
-If its uniform-prior angular success probability is p, then
+If its uniform-prior angular success probability is $p$, then
 
 <span id="page-43-0"></span>
-$$p \leq (T + 1)2^M \epsilon^{d-1}.$$
-
-(115)
+$$p \leq (T + 1)2^M \epsilon^{d-1}. \quad (115)$$
 
 For a sequence of such learners with  $p \geq 3/5$  and  $M(d) = o(d^2)$ , on the branch  $T \leq dL$ ,
 
 $$dL = O(M + 1), \quad L = o(d), \quad \log N = M \log 2 + \log(T + 2) = o(d^2). \quad (116)$$
+
 All these estimates are uniform over the allowed accuracies. For all sufficiently large d, even a learner given all its exact observations must have T > d/4 to achieve success at least 3/5.
 
 *Proof.* After stopping, retain the terminal state together with its stopping index in an absorbing state. Defer the output until the end of the extension and apply its original state-index kernel. Active states and all stopped pairs number at most  $(T + 2)2^M$ . At index zero the stopping status is generated from the data-independent initialization and fresh randomness. The independence statements then follow from the pre-generated product row law. Finite composition of the Borel rules gives the asserted block kernel, including on inputs never visited in the original run.
@@ -1688,9 +1673,7 @@ For the unrestricted-data bound, suppose  $T \leq d/4$  and grant the output all
 
 <span id="page-43-1"></span>
 
-| E∥PU S∥ 2 = t/d. | (117) |
-|------------------|-------|
-|------------------|-------|
+$$\mathbb{E}\|P_U S\|^2 = t/d. \quad (117)$$
 
 Taking  $t = T$  gives  $\mathbb{E}(1 - R^2) = T/d$ , so
 

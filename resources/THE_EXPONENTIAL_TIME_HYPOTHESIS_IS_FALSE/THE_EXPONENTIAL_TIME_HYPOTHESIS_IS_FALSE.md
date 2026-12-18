@@ -61,7 +61,7 @@ When #F > 0, the standard self-reduction finds a satisfying assignment by fixing
 
 The theorem also yields arbitrarily accurate subexponential-time approximation algorithms for Max-k-SAT. The Unique Games Theorem [Ope26, Section 8.1] implies NP-hardness bounds for Max-k-SAT that match, up to arbitrarily small error in the approximation ratio, the guarantees of the semidefinite-programming algorithm of [Rag08]. Write OPT(F) for the maximum number of clauses of F simultaneously satisfied by an assignment.
 
-**Corollary 1.2.** *For every fixed  $k \geq 2$  and  $\varepsilon > 0$ , there exists a randomized algorithm that, given a  $k$ -CNF  $F$  on  $n \geq 20$  variables with  $m$  clauses, finds an assignment satisfying at least  $\text{OPT}(F) - \varepsilon m$  clauses with probability  $1 - 2^{-\Omega(n)}^2$ , in*
+**Corollary 1.2.** *For every fixed  $k \geq 2$  and  $\varepsilon > 0$ , there exists a randomized algorithm that, given a  $k$ -CNF  $F$  on  $n \geq 20$  variables with  $m$  clauses, finds an assignment satisfying at least  $\text{OPT}(F) - \varepsilon m$  clauses with probability  $1 - 2^{-\Omega(n)}$ , in*
 
 $$(n + m)^{O_{k, \varepsilon}(1)} 2^{O_{k, \varepsilon}(\rho(n))}$$
 
@@ -80,7 +80,7 @@ Note that runtime bounds of the form  $2^{o(n)}$  do not transfer under general 
 
 <span id="page-2-2"></span>*Proof.* For  $G = (V, E)$ , introduce a Boolean variable  $x_u$  for each  $u \in V$ . Satisfying assignments of
 
-## ^ (¬xu ∨ ¬xw)
+$$\bigwedge_{\{u,w\} \in E} (\neg x_u \vee \neg x_w)$$
 
 correspond bijectively to the independent sets  $\{u \in V : x_u = 1\}$ . For proper  $q$ -colorings, use one Boolean variable per vertex and color, require exactly one color at each vertex, and forbid equal colors at adjacent vertices. This gives a counting-preserving  $q$ -CNF encoding with  $qv$  variables and  $O_q(v + e)$  clauses.
 
@@ -261,36 +261,34 @@ $$x_g = x|_{S_g}, \quad y_g = C_g x_g, \quad \vec{y} = (y_1, \dots, y_r).$$
 that group's measurements  $y_h$ . Precisely, for every  $v \in I_e$ , there must be coefficient vectors  $\vec{\lambda}_{e,v,h} \in \mathbb{Q}^{c_h}$ , for  $h \neq g$ , such that, for every  $x \in \mathbb{Q}^n$ ,
 
 <span id="page-9-0"></span>
-$$\langle \vec{P}_{e,v}(t), x \rangle = \langle \vec{P}_{e,v}(t)|_{S_g}, x_g \rangle + \sum_{h \neq a} \langle \vec{\lambda}_{e,v,h}, y_h \rangle. \quad (2.5)$$
+$$\langle \vec{P}_{e,v}(t), x \rangle = \langle \vec{P}_{e,v}(t)|_{S_g}, x_g \rangle + \sum_{h \neq g} \langle \vec{\lambda}_{e,v,h}, y_h \rangle. \quad (2.5)$$
 
 Equivalently,  $\vec{P}_{e,v}(t)|_{S_h}$  lies in the row space of  $C_h$  for every  $h \neq g$ .
 
 The matrices  $C_h$  are shared by all clauses. A clause's assigned group need not contain its original variables. Once  $\vec{y}$  is fixed, however, the entire transformed clause polynomial depends only on the variables in its assigned group.
 
-**The algorithm.** Given an  $(r, \tau, D)$ -design at  $t$ , first find the coefficient vectors  $\bar{\lambda}_{e,v,h}$  by solving the linear systems guaranteed by condition 4. For fixed  $\vec{y}$ , let  $\mathcal{X}_{t,g}(y_g)$  be the assignments to the variables in  $S_g$  whose measurements equal  $y_g$ :
+**The algorithm.** Given an  $(r, \tau, D)$ -design at  $t$ , first find the coefficient vectors  $\vec{\lambda}_{e,v,h}$  by solving the linear systems guaranteed by condition 4. For fixed  $\vec{y}$ , let  $\mathcal{X}_{t,g}(y_g)$  be the assignments to the variables in  $S_g$  whose measurements equal  $y_g$ :
 
 $$\mathcal{X}_{t,g}(y_g) = \{u \in \{0, 1\}^{S_g} : C_g u = y_g\}.$$
 
 For such an assignment  $u$ , compute the contribution of group  $g$  as follows. For each clause  $e$  assigned to  $g$ , first use (2.5) to compute the values of its replacement linear forms from  $u$  and the fixed measurements. Next evaluate the clause polynomial  $\Phi_e$  on these values. Finally, multiply the values obtained from all clauses assigned to  $g$ . Denote this product by  $A_{t,g}(u; \vec{y})$ . No assignments to the other groups are needed for this calculation.
 
-Each measurement of a Boolean assignment is an integer in [−D, D]. Initialize Z = 0 and perform the following steps:
+Each measurement of a Boolean assignment is an integer in $[-D, D]$. Initialize $Z = 0$ and perform the following steps:
 
 1. (1) Try every measurement tuple  $\vec{y} \in \mathcal{Y} := \prod_{g=1}^r \{-D, \dots, D\}^{c_g}$ . For each tuple, perform steps 2 and 3.
 2. (2) For each group  $g$ , try every Boolean assignment  $u$  to its variables. Keep it only if  $C_g u = y_g$ . Add the corresponding products  $A_{t,g}(u; \vec{y})$  to obtain the group sum
 
-$$B_{t,g}(\vec{y}) = \sum_{u \in \mathcal{X}_{t,g}(y_a)} A_{t,g}(u; \vec{y}).$$
+$$B_{t,g}(\vec{y}) = \sum_{u \in \mathcal{X}_{t,g}(y_g)} A_{t,g}(u; \vec{y}).$$
 
 If no assignment satisfies  $C_g u = y_g$ , set  $B_{t,g}(\vec{y}) = 0$ .
 
-(3) Multiply the group sums and add the result  $\prod_{q=1}^r B_{t,g}(\vec{y})$  to  $Z$ .
+(3) Multiply the group sums and add the result  $\prod_{g=1}^r B_{t,g}(\vec{y})$  to  $Z$ .
 
-After all measurement tuples have been processed, return Z.
+After all measurement tuples have been processed, return $Z$.
 
 To see why this returns  $H(t)$ , fix  $\vec{y}$  and choose one assignment from each set  $\mathcal{X}_{t,g}(y_g)$ . Since the groups contain disjoint sets of variables, these choices combine into one full assignment. Every full assignment with measurements  $\vec{y}$  arises in exactly one such way. Its product of clause polynomials is the product of the group contributions  $A_{t,g}$ . Multiplying out the group sums and then summing over  $\vec{y}$  therefore gives
 
-| H(t) = r X At,g(u; ⃗y)   . ⃗y∈Y g= X Y 1   g(yg) | (2.6) |
-|------------------------------------------------------|-------|
-|------------------------------------------------------|-------|
+$$H(t) = \sum_{\vec{y} \in \mathcal{Y}} \prod_{g=1}^{r} \left( \sum_{u \in \mathcal{X}_{t,g}(y_g)} A_{t,g}(u; \vec{y}) \right). \quad (2.6)$$
 
 Every Boolean assignment has exactly one measurement tuple, so this sum counts each assignment’s contribution exactly once.
 
@@ -306,72 +304,64 @@ For the parameter choices in Section 2.6, we can construct replacement forms of 
 
 <span id="page-10-0"></span>**2.5. Recovering the count from Taylor coefficients.** Our goal is to recover  $H(0) = \#F$  from information at the points  $t = 1, \dots, Q$ . Since  $\deg H \leq 3nR$ , the  $Q$  values  $H(t)$  alone may not determine  $H$ . We instead compute several Taylor coefficients at each point. Choose
 
-$$q = \left| \frac{3nR}{Q} \right|, \quad J = q + 1.$$
+$$q = \left\lfloor \frac{3nR}{Q} \right\rfloor, \quad J = q + 1.$$
 
 Suppose we know the coefficients of  $z^0, \dots, z^q$  in  $H(t + z)$  for every  $t \in [Q]$ . These data determine  $H$  uniquely: if two polynomials of degree at most  $3nR$  have the same data, their difference is divisible by  $(T - t)^J$  for every  $t \in [Q]$ , hence by  $\prod_{t=1}^Q (T - t)^J$ . This product has degree  $QJ > 3nR$ , so the difference must be zero. Each Taylor coefficient gives a linear equation in the coefficients of  $H$ . Solving this rational linear system recovers  $H$ , and its constant coefficient is the desired count  $H(0)$ .
 
-It remains to compute these Taylor coefficients. Fix  $t \in [Q]$ ; we want  $H(t + z)$  through degree  $a$  in  $z$ . The design controls the replacement forms at  $t$ , but need not control their changes from  $t$  to  $t + z$ . We first give those changes a separate input, so that fixing this input preserves the separation of groups.
+It remains to compute these Taylor coefficients. Fix  $t \in [Q]$ ; we want  $H(t + z)$  through degree  $q$  in  $z$ . The design controls the replacement forms at  $t$ , but need not control their changes from  $t$  to  $t + z$ . We first give those changes a separate input, so that fixing this input preserves the separation of groups.
 
 Keeping the shifted inputs separate. Write
 
 $$\Delta \vec{P}_{e,v}(z) = \vec{P}_{e,v}(t + z) - \vec{P}_{e,v}(t).$$
 
-Keep  $x$  as the Boolean assignment being summed over, and introduce a separate formal vector  $\bar{X}$  for the changes. Define
+Keep  $x$  as the Boolean assignment being summed over, and introduce a separate formal vector  $\vec{X}$  for the changes. Define
 
-$$\mathcal{G}_x(\vec{X}, z) = \prod_{e \in \mathcal{F}} \Phi_e((\langle \vec{P}_{e,v}(t), x \rangle + \langle \Delta \vec{P}_{e,v}(z), \vec{X} \rangle)_{v \in I_e}. \quad (2.7)$$
+$$\mathcal{G}_x(\vec{X}, z) = \prod_{e \in \mathcal{F}} \Phi_e\left(\left(\langle \vec{P}_{e,v}(t), x \rangle + \langle \Delta \vec{P}_{e,v}(z), \vec{X} \rangle\right)_{v \in I_e}\right). \quad (2.7)$$
 
 Here  $x$  indexes the polynomial, while  $\vec{X}$  and  $z$  are its formal variables. Setting  $\vec{X} = x$  restores each shifted input  $\langle \vec{P}_{e,v}(t + z), x \rangle$ , so
 
 $$H(t + z) = \sum_{x \in \{0,1\}^n} \mathcal{G}_x(x, z).$$
 
-On the other hand, fixing  $\vec{X} = \mathbf{1}_U$  for some  $U \subseteq [n]$  makes every correction  $\langle \Delta \vec{P}_{e,v}(z), \mathbf{1}_U \rangle$  independent of  $x$ . All dependence on  $x$  then remains through  $\langle \vec{P}_{e,v}(t), x \rangle$ , where the design applies. Our task is therefore to recover the sum with  $\vec{X} = x$  from sums with  $\vec{X}$  fixed.  $\square$ 
+On the other hand, fixing  $\vec{X} = \mathbf{1}_U$  for some  $U \subseteq [n]$  makes every correction  $\langle \Delta \vec{P}_{e,v}(z), \mathbf{1}_U \rangle$  independent of  $x$ . All dependence on  $x$  then remains through  $\langle \vec{P}_{e,v}(t), x \rangle$ , where the design applies. Our task is therefore to recover the sum with  $\vec{X} = x$  from sums with  $\vec{X}$  fixed.
 
-The degree bound makes this possible with few fixed substitutions. Every entry of  $\Delta\bar{P}_{e,v}(z)$  is divisible by  $z$ , so each occurrence of an  $X_i$  in an expanded term contributes at least one factor of  $z$ . Thus
+The degree bound makes this possible with few fixed substitutions. Every entry of  $\Delta\vec{P}_{e,v}(z)$  is divisible by  $z$ , so each occurrence of an  $X_i$  in an expanded term contributes at least one factor of  $z$ . Thus
 
 $$\deg_{\vec{X}}([z^j] \mathcal{G}_x(\vec{X}, z)) \leq j.$$
 
-Thus, after discarding powers of z above q, every monomial involves at most q distinct variables from X.
+Thus, after discarding powers of z above q, every monomial involves at most $q$ distinct variables from $\vec{X}$.
 
 **Recovering the shifted sum by inclusion–exclusion.** Work modulo  $z^J$ , so that only the coefficients through  $z^q$  are retained. Replace every positive power of  $X_i$  in  $\mathcal{G}_x$  by  $X_i$ . This preserves its values on Boolean inputs. The degree bound above gives, for Boolean  $\vec{X}$ ,
 
-$$\mathcal{G}_x(\vec{X}, z) \equiv \sum_{E \subset [n]} a_E(x, z) \prod_{i \in E} X_i \pmod{z^J},$$
+$$\mathcal{G}_x(\vec{X}, z) \equiv \sum_{\substack{E \subseteq [n] \\ |E| \leqslant q}} a_E(x, z) \prod_{i \in E} X_i \pmod{z^J},$$
 
 <!-- page 12 -->
 
 where  $a_E(x, z)$  is the coefficient of the indicated monomial after this replacement. Evaluating at  $\mathbf{1}_U$ , the vector with ones precisely in  $U$ , sums the coefficients indexed by subsets of  $U$ . Inclusion–exclusion extracts each one:
 
-$$a_E(x, z) \equiv \sum_{U \subset E} (-1)^{|E|-|U|} \mathcal{G}_x(\mathbf{1}_U, z) \pmod{z^J}.$$
+$$a_E(x, z) \equiv \sum_{U \subseteq E} (-1)^{|E|-|U|} \mathcal{G}_x(\mathbf{1}_U, z) \pmod{z^J}.$$
 
-When we set  $\vec{X} = x$ , the monomial  $\prod_{i \in E} x_i$  equals one exactly when all the bits in  $E$  are one. Its contribution to the sum over  $x$  is therefore  $\sum_{x: x_i=1} ({}_{i \in E} a_E(x, z))$ , with  $x$  Boolean. Substituting the coefficient formula above reduces this to sums with the formal input fixed.
+When we set  $\vec{X} = x$ , the monomial  $\prod_{i \in E} x_i$  equals one exactly when all the bits in  $E$  are one. Its contribution to the sum over  $x$  is therefore  $\sum_{x:\, x_i=1 \ (i \in E)} a_E(x, z)$ , with  $x$  Boolean. Substituting the coefficient formula above reduces this to sums with the formal input fixed.
 
 **Computing the restricted sums.** For  $U \subseteq E \subseteq [n]$  with  $|E| \leq q$ , define
 
-| Zt,E,U (z) = X Gx(1U , z) in Q[z]/(z J ). xi=1 (i∈E) | (2.8) |
-|------------------------------------------------------|-------|
-|------------------------------------------------------|-------|
+$$\mathcal{Z}_{t,E,U}(z) = \sum_{\substack{x \in \{0,1\}^n \\ x_i = 1 \ (i \in E)}} \mathcal{G}_x(\mathbf{1}_U, z) \quad \text{in } \mathbb{Q}[z]/(z^J). \quad (2.8)$$
 
 Here  $U$  fixes the formal input  $\vec{X} = \mathbf{1}_U$ , while  $E$  fixes bits of the summation variable  $x$  to one.
 
 Summing the monomial contributions gives
 
-| H(t + z) ≡ E⊆[n] X U⊆E X (−1) E − U Zt,E,U (z) (mod z J ).  E ⩽q | (2.9) |
-|------------------------------------------------------------------|-------|
-|------------------------------------------------------------------|-------|
+$$H(t + z) \equiv \sum_{\substack{E \subseteq [n] \\ |E| \leqslant q}} \sum_{U \subseteq E} (-1)^{|E|-|U|} \mathcal{Z}_{t,E,U}(z) \pmod{z^J}. \quad (2.9)$$
 
-This recovers all J = q + 1 Taylor coefficients together. Lemma 3.3 states the general identity used here.
+This recovers all $J = q + 1$ Taylor coefficients together. Lemma 3.3 states the general identity used here.
 
 Each sum  $\mathcal{Z}_{t,E,U}$  can be evaluated by the algorithm of Section 2.4. With  $\vec{X} = \mathbf{1}_U$  fixed, each correction  $\langle \Delta \vec{P}_{e,v}(z), \mathbf{1}_U \rangle$  is independent of  $x$ . All dependence on  $x$  comes through the forms  $\langle \vec{P}_{e,v}(t), x \rangle$ , so fixing  $\vec{y}$  still separates the clause polynomials. The restrictions  $x_i = 1$  are local to each group. The separation identity uses only addition, multiplication, and distributivity, so it also applies to these truncated polynomial values. Each clause is evaluated after substituting  $\vec{X} = \mathbf{1}_U$ , using only univariate polynomials in  $z$  of degree less than  $J$  and discarding higher powers after each multiplication. The multivariate expansion and its coefficients  $a_E(x, z)$  are used only to justify the identity; the algorithm never constructs them.
 
-Repeating this calculation at t = 1, . . . , Q provides all the Taylor coefficients needed for the interpolation above, and therefore recovers H(0) = #F.
+Repeating this calculation at $t = 1, \dots, Q$ provides all the Taylor coefficients needed for the interpolation above, and therefore recovers $H(0) = \#F$.
 
 <span id="page-11-0"></span>**2.6. The three costs and the running time.** Jumping ahead, Section 2.7 will construct replacement forms that restore the original variables at zero, have degree at most  $R$ , and admit an  $(r, \tau, D)$ -design at every  $t \in [Q]$ . For sufficiently large  $n$ , the construction takes polynomial time and achieves the following parameter bounds:
 
 <span id="page-11-1"></span>
-$$\begin{aligned}
- r &= \Theta\left(\frac{\sqrt{\log n}}{(\log \log n)^2}\right), \quad Q = \Theta\left(\frac{\log n}{\log \log n}\right), \\
- R &= \Theta(\sqrt{\log n}), \quad \tau = \Theta\left(\frac{1}{r \log n}\right), \quad D = r^{2Q} \leq (2n)^{1/128}.
- \end{aligned}
- \tag{2.10}$$
+$$\begin{aligned} r &= \Theta\left(\frac{\sqrt{\log n}}{(\log \log n)^2}\right), \quad Q = \Theta\left(\frac{\log n}{\log \log n}\right), \\ R &= \Theta(\sqrt{\log n}), \quad \tau = \Theta\left(\frac{1}{r \log n}\right), \quad D = r^{2Q} \leq (2n)^{1/128}. \end{aligned} \quad (2.10)$$
 
 We first show how these bounds give a fast counting algorithm; the next subsection will justify that they can all be achieved simultaneously.
 
@@ -415,7 +405,7 @@ Suppose a term in the replacement uses a variable outside the clause's assigned 
 
 ## Step 1: Set up the auxiliary coordinates.
 
-At each evaluation point, an occurrence (e, v) has two group choices: the group containing variable v, and the group assigned to clause e. Across the Q points, these choices form a sequence of Q pairs. We therefore use the coordinate set
+At each evaluation point, an occurrence $(e, v)$ has two group choices: the group containing variable $v$, and the group assigned to clause $e$. Across the $Q$ points, these choices form a sequence of $Q$ pairs. We therefore use the coordinate set
 
 $$\mathcal{B} = ([r] \times [r])^Q, \quad D = |\mathcal{B}| = r^{2Q}.$$
 
@@ -442,8 +432,9 @@ $$\langle \vec{P}_u(0), \vec{\zeta} \rangle = \zeta_u, \quad \deg \vec{P}_u \leq
 
 and, at every  $t \in [Q]$ , the replacement linear form  $\langle \vec{P}_u(t), \vec{\zeta} \rangle$  is a linear combination of the available data
 
-$$\vec{\zeta} |_{S_{t,d_u(t)}} \quad \text{and} \quad C \vec{\zeta}. \quad (2.13)$$
-The same measurements Cζ serve every row and every evaluation point. This is the auxiliary counterpart of the dependence condition in the design from Section 2.4.
+$$\vec{\zeta} |_{\mathcal{S}_{t,d_u(t)}} \quad \text{and} \quad C \vec{\zeta}. \quad (2.13)$$
+
+The same measurements $C\vec{\zeta}$ serve every row and every evaluation point. This is the auxiliary counterpart of the dependence condition in the design from Section 2.4.
 
 Step 2: Construct the constant matrix.
 
@@ -451,7 +442,7 @@ We start from the identity
 
 $$\zeta_u = ((I_D - M_0)\vec{\zeta})_u + \sum_{w \in \mathcal{B}} M_0[u, w] \zeta_w.$$
 
-We want the first term to be determined by Cζ. In the sum, each nonzero coefficient should connect incompatible groups at only a few points, so that a low-degree polynomial can remove those dependencies. Define these points by
+We want the first term to be determined by $C\vec{\zeta}$. In the sum, each nonzero coefficient should connect incompatible groups at only a few points, so that a low-degree polynomial can remove those dependencies. Define these points by
 
 $$E_{u,w} = \{t \in [Q] : a_w(t) \neq d_u(t)\}.$$
 
@@ -459,9 +450,7 @@ The two requirements on  $M_0 \in \mathbb{Q}^{D \times D}$  are
 
 <span id="page-13-0"></span>
 
-| M | M0 ξ = ξ for every | E ξ ∈ ker C, | (2.14) |
-|---|--------------------|--------------|--------|
-|---|--------------------|--------------|--------|
+$$\begin{aligned} M_0 \vec{\xi} &= \vec{\xi} \quad \text{for every } \vec{\xi} \in \ker C, \\ M_0[u, w] \neq 0 &\implies |E_{u,w}| \leqslant R - 1. \end{aligned} \quad (2.14)$$
 
 The first says that  $I_D - M_0$  vanishes on  $\ker C$ . Equivalently, each of its rows lies in the row space of  $C$ , so  $(I_D - M_0)\vec{\zeta}$  is a linear function of the measurements  $C\vec{\zeta}$ . The second will bound the degrees of the polynomials used in Step 3.
 
@@ -509,7 +498,7 @@ Measuring the exceptional directions. Use the transposes of the remaining basis 
 
 <!-- page 16 -->
 
-We can now see how to choose  $R$ . The standard deviation of  $W$  is  $\sqrt{Qp(1-p) = \Theta(\sqrt{Q})}$ . Taking  $R$  much larger than  $\sqrt{Q}$  puts most basis vectors inside the interval, so only a small fraction need to be measured. We can still take  $R$  much smaller than  $Q$ , so that Taylor recovery needs only  $1 + \lfloor 3nR/Q \rfloor = o(n)$  coefficients per point. For the choices in Step 5, the binomial tail bound gives
+We can now see how to choose  $R$ . The standard deviation of  $W$  is  $\sqrt{Qp(1-p)} = \Theta(\sqrt{Q})$ . Taking  $R$  much larger than  $\sqrt{Q}$  puts most basis vectors inside the interval, so only a small fraction need to be measured. We can still take  $R$  much smaller than  $Q$ , so that Taylor recovery needs only  $1 + \lfloor 3nR/Q \rfloor = o(n)$  coefficients per point. For the choices in Step 5, the binomial tail bound gives
 
 $$c = D \Pr[W \notin \mathcal{I}] \leq 2D \exp\left(-\frac{R^2}{8Q}\right) \leq \frac{D\tau}{3r},$$
 as required. Thus low degree gives restricted support, while interpolation makes the correction  $I_D - M_0$  depend on only these few measurements.
@@ -518,7 +507,7 @@ Step 3: Define the auxiliary replacement rows.
 
 We now turn the decomposition of  $\zeta_u$  from Step 2 into its replacement. Keep the term determined by measurements unchanged. For each  $M_0[u, w] \neq 0$ , multiply its coefficient in the other term by
 
-$$\varphi_{u,w}(T) = \prod_{s \in E} (1 - T/s).$$
+$$\varphi_{u,w}(T) = \prod_{s \in E_{u,w}} (1 - T/s).$$
 This polynomial equals one at zero and vanishes at every point where  $\zeta_w$  lies outside the assigned group. Define the coefficient row  $\vec{P}_u(T)$  by the identity
 
 $$\langle \vec{P}_u(T), \vec{\zeta} \rangle = ((I_D - M_0) \vec{\zeta})_u + \sum_{\substack{w \in \mathcal{B} \\ M_0[u, w] \neq 0}} M_0[u, w] \varphi_{u,w}(T) \zeta_w. \quad (2.16)$$
@@ -527,8 +516,8 @@ This directly gives all three required properties:
 
 - • At  $T = 0$ , every multiplier is one, so the two terms sum to  $\zeta_u$ .
 
-- • Each multiplier has degree  $|E_{u,w}| \leq R - 1$ , so  $\deg \bar{P}_u \leq R - 1$ .
-- • At  $T = t$ , the first term is a linear function of  $C\bar{\zeta}$ . In the sum, a coefficient can survive only if  $a_w(t) = d_u(t)$ , so only coordinates in  $\mathcal{S}_{t,d_u(t)}$  remain.
+- • Each multiplier has degree  $|E_{u,w}| \leq R - 1$ , so  $\deg \vec{P}_u \leq R - 1$ .
+- • At  $T = t$ , the first term is a linear function of  $C\vec{\zeta}$ . In the sum, a coefficient can survive only if  $a_w(t) = d_u(t)$ , so only coordinates in  $\mathcal{S}_{t,d_u(t)}$  remain.
 
 Thus the replacement uses exactly the kinds of data allowed in (2.13).
 
@@ -554,11 +543,11 @@ provided
 
 $$12D^2 \leq M, \quad 2Qr^2 \leq n. \quad (2.17)$$
 
-The idea is to derandomize a random choice of schedules. If all  $a_v$  and  $d_e$  are chosen independently and uniformly from  $[r]^{|\mathcal{Q}|}$ , each label has expected multiplicity  $M/D$ , and each group  $S_{t,g}$  has expected size  $n/r$ . Under the assumptions in (2.17), the standard method of conditional expectations derandomizes this choice in polynomial time, ensuring that every label has multiplicity at most  $2M/D$  and every group has size at most  $2n/r$ . Step 5 verifies these assumptions for our parameter choices.
+The idea is to derandomize a random choice of schedules. If all  $a_v$  and  $d_e$  are chosen independently and uniformly from  $[r]^Q$ , each label has expected multiplicity  $M/D$ , and each group  $S_{t,g}$  has expected size  $n/r$ . Under the assumptions in (2.17), the standard method of conditional expectations derandomizes this choice in polynomial time, ensuring that every label has multiplicity at most  $2M/D$  and every group has size at most  $2n/r$ . Step 5 verifies these assumptions for our parameter choices.
 
 <!-- page 17 -->
 
-Different occurrences can receive the same label while requiring different original variables at that coordinate. Use  $h$  copies of  $\mathcal{B}$ , placing occurrences with the same label in different copies. Let  $j(e, v) \in [h]$  denote the copy used by  $(e, v)$ ; put  $X_v$  at its coordinate  $u(e, v)$  and zero in unused positions. Write  $\bar{\zeta}^{(j)}(\vec{X})$  for the resulting filled vector in copy  $j$ . Every entry is zero or an original variable. Repeated appearances of  $X_v$  use the same value, so these copies introduce no new Boolean variables.
+Different occurrences can receive the same label while requiring different original variables at that coordinate. Use  $h$  copies of  $\mathcal{B}$ , placing occurrences with the same label in different copies. Let  $j(e, v) \in [h]$  denote the copy used by  $(e, v)$ ; put  $X_v$  at its coordinate  $u(e, v)$  and zero in unused positions. Write  $\vec{\zeta}^{(j)}(\vec{X})$  for the resulting filled vector in copy  $j$ . Every entry is zero or an original variable. Repeated appearances of  $X_v$  use the same value, so these copies introduce no new Boolean variables.
 
 Apply the auxiliary row to the copy containing the occurrence:
 
@@ -566,15 +555,15 @@ $$\langle \vec{P}_{e,v}(T), \vec{X} \rangle = \left\langle \vec{P}_{u(e,v)}(T), 
 
 At zero the right side reads the coordinate containing  $X_v$ , and substituting variables preserves the degree bound  $R-1$ . At point  $t$ , its freely used coordinates contain only variables  $v'$  with  $a_{v'}(t) = d_e(t)$ . These are precisely the variables in the clause's assigned group  $S_{t,d_e(t)}$ . All occurrences of clause  $e$  use this same assigned group.
 
-The remaining dependence is through the  $hc$  linear measurements  $C\tilde{\zeta}^{(j)}(\vec{X})$ , over the  $h$  copies. These may involve several original groups. Fixing a total such as  $x_1 + x_2$  would still couple two groups containing  $x_1$  and  $x_2$ . We therefore split each measurement into its contributions from individual groups. For each measurement  $\ell(\vec{X})$ , write
+The remaining dependence is through the  $hc$  linear measurements  $C\vec{\zeta}^{(j)}(\vec{X})$ , over the  $h$  copies. These may involve several original groups. Fixing a total such as  $x_1 + x_2$  would still couple two groups containing  $x_1$  and  $x_2$ . We therefore split each measurement into its contributions from individual groups. For each measurement  $\ell(\vec{X})$ , write
 
-ℓ(X⃗ ) = Xr g=1 ℓ|St,g (X⃗ |St,g ),
+$$\ell(\vec{X}) = \sum_{g=1}^{r} \ell|_{S_{t,g}}(\vec{X}|_{S_{t,g}}),$$
 
 and collect the coefficient rows of these restrictions into  $C_{t,g}$ . Every auxiliary measurement is now a sum of group measurements. For a clause assigned to group  $g$ , the part from  $S_{t,g}$  is a local linear form, and every other part is a linear combination of the corresponding group's measurements. This is the condition in (2.5).
 
 There are  $rhc$  rows in total. Since  $hD \leq 2M \leq 6n$ ,
 
-## Xr =1 ct,g = rhc ⩽ rhDτ 3r ⩽ 2τn.
+$$\sum_{g=1}^{r} c_{t,g} = rhc \leqslant rh\frac{D\tau}{3r} \leqslant 2\tau n.$$
 
 Each row of  $C$  has  $D$  entries in  $\{0, 1, -1\}$ . Substituting variables, combining repeated copies, and restricting to a group cannot increase the sum of absolute coefficients. Hence every row of  $C_{t,g}$  is integral with absolute coefficient sum at most  $D$ . Together with the group-size bound, this proves that the replacement forms admit an  $(r, \tau, D)$ -design at every point.
 
@@ -584,15 +573,14 @@ The construction needs the two balancing inequalities (2.17) and the tail bound 
 
 We now choose parameters of the orders stated in (2.10) and verify these requirements.
 
-Put  $\lambda = \lfloor \log_2 n \rfloor$  and  $\nu = \lfloor \log_2 \lambda \rfloor$ , and choose
+Put  $\lambda = \lceil \log_2 n \rceil$  and  $\nu = \lceil \log_2 \lambda \rceil$ , and choose
 
-$$r = \left\lfloor \frac{\sqrt{\lambda}}{\nu^2} \right\rfloor, \quad Q = \left\lfloor \frac{\lambda}{128\nu} \right\rfloor, \quad R = 4\lceil \sqrt{\lambda} \rceil,$$
+$$\begin{aligned} r &= \left\lfloor \frac{\sqrt{\lambda}}{\nu^2} \right\rfloor, \quad Q = \left\lfloor \frac{\lambda}{128\nu} \right\rfloor, \quad R = 4\lceil \sqrt{\lambda} \rceil, \\ \tau &= \frac{1}{r\lambda}, \qquad D = r^{2Q}. \end{aligned} \quad (2.19)$$
 
-$$\tau = \frac{1}{r\lambda}, \quad D = r^{2Q}. \quad (2.19)$$
 These have the orders stated in (2.10). For sufficiently large  $n$ , we have  $r \geq 2$ ,  $R \geq 32$ , and  $6R \leq Q$ , since  $R/Q = O(\nu/\sqrt{\lambda}) \rightarrow 0$ . We check the remaining requirements in turn:
 
 - • *Interpolation interval.* With  $p = (r - 1)/(2r)$  as in Step 2, take
-  $$A_0 = \left| Qp - \frac{R - 1}{2} \right|, \quad \mathcal{I} = \{A_0, \dots, A_0 + R - 1\}.$$
+  $$A_0 = \left\lfloor Qp - \frac{R - 1}{2} \right\rfloor, \quad \mathcal{I} = \{A_0, \dots, A_0 + R - 1\}.$$
 
 <!-- page 18 -->
 
@@ -612,7 +600,7 @@ as required for Step 4.
 
 $$2e^{-R^2/(8Q)} \leq 2e^{-256\nu} \leq \frac{1}{3\lambda^2} \leq \frac{1}{3r^2\lambda} = \frac{\tau}{3r}.$$
 
-## Thus Step 2 supplies the auxiliary measurement bound used in Step 4.
+Thus Step 2 supplies the auxiliary measurement bound used in Step 4.
 
 Finally, all construction dimensions are polynomially bounded in  $n$ . Lemma 4.6 gives polynomial construction time for the matrices and rows in Steps 2–3, and Lemma 4.5 does so for the schedules in Step 4. The transfer uses only  $hD \leq 6n$  coordinate positions. We have therefore constructed, in polynomial time, replacement forms that restore every original input at zero, have degree at most  $R - 1 \leq R$ , and admit the promised  $(r, \tau, D)$ -designs at every  $t \in [Q]$ . This supplies the bounds used in Section 2.6; Lemma 4.8 records the parameter check for the more general setting of the full proof.
 
@@ -691,11 +679,11 @@ For the replacement forms, what matters is which variables each factor reads. Wh
 
 <!-- page 21 -->
 
-as a list of at most  $(\log n)^c$  monomials of degree at most  $k$ . The exact number of common zeros in  $\{0, 1\}^n$  can be computed deterministically in  $2^{O_{k,c}(n(\log \log n)^2)/\sqrt{\log n}}$  bit operations and  $n^{O_{k,c}(1)}$  space.
+as a list of at most  $(\log n)^c$  monomials of degree at most  $k$ . The exact number of common zeros in  $\{0, 1\}^n$  can be computed deterministically in  $2^{O_{k,c}(n(\log \log n)^2/\sqrt{\log n})}$  bit operations and  $n^{O_{k,c}(1)}$  space.
 
 Sections 3 and 4 supply the counting routine and the replacement forms; Section 5 uses them to prove the theorem directly for polynomial equations.
 
-For the final system constructed for  $G$ , the number of common zeros is  $\#G$ . Section 6 uses only  $2^{(\log n)O_k(1)}$  calls to the counter per leaf, which preserves the running-time exponent in Theorem 2.2. Finally, choosing  $\sigma$  of order  $(\log \log n)^2/\sqrt{\log n}$  in Section 6.4 keeps  $B$  polylogarithmic and the number of leaves within  $2^{O_k(n(\log \log n)^2/\sqrt{\log n})}$ . Their satisfying assignments are disjoint, so adding their counts gives the bound in Proposition 6.4.
+For the final system constructed for  $G$ , the number of common zeros is  $\#G$ . Section 6 uses only  $2^{(\log n)^{O_k(1)}}$  calls to the counter per leaf, which preserves the running-time exponent in Theorem 2.2. Finally, choosing  $\sigma$  of order  $(\log \log n)^2/\sqrt{\log n}$  in Section 6.4 keeps  $B$  polylogarithmic and the number of leaves within  $2^{O_k(n(\log \log n)^2/\sqrt{\log n})}$ . Their satisfying assignments are disjoint, so adding their counts gives the bound in Proposition 6.4.
 
 ## 3. A fast counting algorithm via shared linear summaries
 
@@ -705,11 +693,9 @@ For the final system constructed for  $G$ , the number of common zeros is  $\#G$
 
 <span id="page-20-3"></span>
 
-| Z = X Y Φf ((xv)v∈If ). ∈{01} | (3.1) |
-|-------------------------------|-------|
-|-------------------------------|-------|
+$$Z = \sum_{x \in \{0,1\}^n} \prod_{f \in \mathcal{F}} \Phi_f((x_v)_{v \in I_f}). \quad (3.1)$$
 
-For clause satisfaction indicators, Z is the number of satisfying assignments. The proof also works with coefficients in any commutative Q-algebra A: sums and products then take place in A, and interpolation uses only rational scalars. Readers may take A = Q throughout this section.
+For clause satisfaction indicators, $Z$ is the number of satisfying assignments. The proof also works with coefficients in any commutative $\mathbb{Q}$-algebra $\mathcal{A}$: sums and products then take place in $\mathcal{A}$, and interpolation uses only rational scalars. Readers may take $\mathcal{A} = \mathbb{Q}$ throughout this section.
 
 Different factors may use different replacements for the same variable. Give each incidence  $(f, v)$  its own indeterminate  $Y_{f,v}$  and suppose
 
@@ -719,11 +705,11 @@ $$\deg_{\{Y_{f,v}\}} \left( \prod_{f \in \mathcal{F}} \Phi_f((Y_{f,v})_{v \in I_
 This is the degree of the whole product computed over  $\mathcal{A}$ . Choose replacement rows  $\vec{P}_{f,v}(T)$  of degree at most  $R$  with  $\vec{P}_{f,v}(0) = \delta_v$ , and form
 
 <span id="page-20-1"></span>
-$$H(T) = \sum_{x \in [0,1]^n} \prod_{f \in \mathcal{F}} \Phi_f((\langle \vec{P}_{f,v}(T), x \rangle)_{v \in I_f}) \in \mathcal{A}[T]. \quad (3.3)$$
+$$H(T) = \sum_{x \in \{0,1\}^n} \prod_{f \in \mathcal{F}} \Phi_f((\langle \vec{P}_{f,v}(T), x \rangle)_{v \in I_f}) \in \mathcal{A}[T]. \quad (3.3)$$
 
 The replacements restore the inputs at zero and multiply the degree by at most  $R$ . Thus  $H(0) = Z$  and  $\deg_T H \leq d_H := dR$ . Our application will have  $d = O(n)$ , as in the bounded-occurrence example.
 
-**3.2. The required rows, partitions, and measurements.** We use the same design as in Section 2.4, with a group assignment for each factor in place of each clause. The final condition below records the coefficient bound needed for exact arithmetic. Here  $\tilde{\zeta}$  denotes extension by zero from a group to all  $n$  coordinates.
+**3.2. The required rows, partitions, and measurements.** We use the same design as in Section 2.4, with a group assignment for each factor in place of each clause. The final condition below records the coefficient bound needed for exact arithmetic. Here  $\widetilde{\xi}$  denotes extension by zero from a group to all  $n$  coordinates.
 
 <span id="page-20-2"></span>**Definition 3.1.** For the factor scopes  $(I_f)_{f \in \mathcal{F}}$ , let  $r \geq 2$ ,  $D \geq 1$ , and  $1 \leq R < Q$  be integers, and let  $0 < \tau \leq 1/2$ . We require the following data and properties.
 
@@ -734,7 +720,7 @@ The replacements restore the inputs at zero and multiply the degree by at most  
 
 (3) For every  $t \in [Q]$  and  $g \in [r]$ , an integer matrix  $C_{t,g} \in \mathbb{Z}^{[c_{t,g}] \times S_{t,g}}$ , where  $c_{t,g}$  is a nonnegative integer. Each row has sum of absolute values at most  $D$ , and
 
-## X ct,g ⩽ 2τn.
+$$\sum_{g=1}^{r} c_{t,g} \leqslant 2\tau n.$$
 
 For an assignment  $x$ , the entries of  $C_{t,g}(x|_{S_{t,g}})$  are the measurements on group  $g$ .
 
@@ -749,7 +735,7 @@ To interpret the kernel condition, fix  $t$ ,  $f$ , and  $v \in I_f$ , and put 
 
 $$\langle \vec{P}_{f,v}(t), x' \rangle = \langle \vec{P}_{f,v}(t), x \rangle.$$
 
-Applying this one group at a time shows that the tuple  $((\bar{P}_{f,v}(t), x))_{v \in I_f}$  is determined by  $x_g$  and  $(C_{t,h}x_h)_{h \neq g}$ . Fixing all the measurement vectors therefore makes the entire factor a function of  $x_g$ . This applies to every polynomial factor  $\Phi_f$ , including factors with coefficients in  $\mathcal{A}$ .
+Applying this one group at a time shows that the tuple  $(\langle \vec{P}_{f,v}(t), x \rangle)_{v \in I_f}$  is determined by  $x_g$  and  $(C_{t,h}x_h)_{h \neq g}$ . Fixing all the measurement vectors therefore makes the entire factor a function of  $x_g$ . This applies to every polynomial factor  $\Phi_f$ , including factors with coefficients in  $\mathcal{A}$ .
 
 Each measurement of a Boolean vector lies in  $[-D, D] \cap \mathbb{Z}$ . We bound the sum of absolute values of the matrix entries because the construction can place the same Boolean coordinate in several auxiliary positions. After those positions are identified, entries of  $C_{t,g}$  need not belong to  $\{0, 1, -1\}$ . A rank bound alone would not control the number of possible measurements: the single row  $(1, 2, 4, \dots, 2^{n-1})$  distinguishes all  $2^n$  Boolean vectors.
 
@@ -761,11 +747,11 @@ $$A_g(x + \xi) = A_g(x) \quad (x \in \mathbb{Q}^n, \xi \in \ker C_h, h \neq g),$
 
 where  $\xi$  is extended by zero outside  $S_h$ . For any  $E \subseteq [n]$ , the sum
 
-$$Z_E = \sum_{x \in \{0,1\}^n} \prod_{g=1}^{i_E} A_g(x)$$
+$$Z_E = \sum_{\substack{x \in \{0,1\}^n \\ x_i = 1 \ (i \in E)}} \prod_{g=1}^{r} A_g(x)$$
 
 can be evaluated by examining at most
 
-2(2D + 1)cXr =1 2 |Sg|
+$$2(2D + 1)^c \sum_{g=1}^{r} 2^{|S_g|}$$
 
 *Boolean vectors, with at most one  $A_g$  evaluation,  $\text{poly}(n, r, c, \log(D + 2))$  additional bit operations, and  $O(1)$  ring operations per vector. Apart from the evaluators' own storage and  $O(1)$  ring elements, the procedure uses  $\text{poly}(n, r, c, \log(D + 2))$  bits of space.*
 
@@ -781,14 +767,14 @@ $$\mathcal{X}_{g,E}(y_g) = \{u \in \mathcal{X}_g(y_g) : u_i = 1 \text{ for all }
 
 If  $x_h \in \mathcal{X}_h(y_h)$  for every  $h$ , then  $x_h - \bar{x}_h \in \ker C_h$ . Applying the invariance hypothesis successively for  $h \neq g$  gives
 
-<span id="page-22-0"></span>Ag Xr h=1 xh  = Ag  xg + h  . h̸=g X x¯
+<span id="page-22-0"></span>$$A_g\Big(\sum_{h=1}^r x_h\Big) = A_g\Big(x_g + \sum_{h \neq g} \bar{x}_h\Big).$$
 
 The assignments with measurement tuple  $\vec{y}$  and fixed bits indexed by  $E$  form  $\prod_g \mathcal{X}_{g,E}(y_g)$ . Define
 
-$$\Sigma_g(\vec{y}) = \sum_{x_o \in \mathcal{X}_{g,E}(y_o)} A_g\left(x_g + \sum_{h \neq q} \bar{x}_h\right). \quad (3.4)$$
+$$\Sigma_g(\vec{y}) = \sum_{x_g \in \mathcal{X}_{g,E}(y_g)} A_g\left(x_g + \sum_{h \neq g} \bar{x}_h\right). \quad (3.4)$$
 Distributivity shows that these assignments contribute  $\prod_g \Sigma_g(\vec{y})$  to  $Z_E$ . If  $\mathcal{X}_{g,E}(y_g)$  is empty, then  $\Sigma_g(\vec{y}) = 0$ . The representatives  $\bar{x}_g$  themselves need not satisfy the fixed-bit conditions indexed by  $E$ . Every Boolean assignment has a unique measurement tuple, so
 
-## $$Z_E = \sum_{\vec{v} \in \mathcal{V}} \prod_{q=1}^r \Sigma_g(\vec{v}),$$
+$$Z_E = \sum_{\vec{y} \in \mathcal{Y}} \prod_{g=1}^r \Sigma_g(\vec{y}),$$
 
 where the product is taken to be zero if any  $\mathcal{X}_g(y_g)$  is empty.
 
@@ -798,7 +784,7 @@ $$C_g u = y_g, \quad u_i = 1 \quad (i \in E \cap S_g),$$
 
 the algorithm performs the update
 
-s ← s + Ag  u + h x¯h  . X ̸=g
+$$s \leftarrow s + A_g\Big(u + \sum_{h \neq g} \bar{x}_h\Big).$$
 
 At the end of this scan,  $s = \Sigma_g(\vec{y})$ , and the algorithm sets  $p \leftarrow ps$ . After all groups, it sets  $Z \leftarrow Z + p$ . After all tuples  $\vec{y}$  have been processed,  $Z = Z_E$ .
 
@@ -808,31 +794,29 @@ To evaluate (3.3) at a fixed  $t$ , group the transformed factors by  $\sigma_f(
 
 <!-- page 24 -->
 
-3.4. Taylor coefficients from fixed Boolean substitutions. The Q values H(1), . . . , H(Q) need not determine H. Set
-
-Since  $QJ > d_H$ , it suffices to compute
+**3.4. Taylor coefficients from fixed Boolean substitutions.** The  $Q$  values  $H(1), \dots, H(Q)$  need not determine  $H$ . Set
 
 <span id="page-23-2"></span>
 $$q = \left\lfloor \frac{d_H}{Q} \right\rfloor, \quad J = q + 1. \quad (3.5)$$
-to compute
+
+Since  $QJ > d_H$ , it suffices to compute
 
 $$\mathcal{H}_t(z) = \sum_{j=0}^{J-1} ([z^j] H(t + z)) z^j \quad (t \in [Q]). \quad (3.6)$$
 
 Hermite interpolation recovers  $H$ , and hence  $Z = H(0)$ , from these  $QJ$  coefficients in  $\mathcal{A}$ . Indeed, the rational Hermite matrix for polynomials of degree less than  $QJ$  is invertible over  $\mathbb{Q}$ . Its inverse acts on elements of  $\mathcal{A}$  by rational linear combinations.
 
-Fix t. The replacement forms at t + z need not respect the design at t. Write
+Fix  $t$ . The replacement forms at  $t + z$  need not respect the design at  $t$ . Write
 
 $$\Delta \vec{P}_{f,v}(z) = \vec{P}_{f,v}(t + z) - \vec{P}_{f,v}(t).$$
 
 Every entry is divisible by  $z$ . For fixed  $x \in \mathbb{Q}^n$ , introduce independent indeterminates  $\vec{X}$  and replace each input by
 
 <span id="page-23-3"></span><span id="page-23-1"></span>
-$$\langle \vec{P}_{f,v}(t), x \rangle + \langle \Delta \vec{P}_{f,v}(z), \vec{X} \rangle.$$
-
 $$\langle \vec{P}_{f,v}(t), x \rangle + \langle \Delta \vec{P}_{f,v}(z), \vec{X} \rangle. \quad (3.7)$$
+
 Let
 
-$$\mathcal{G}_x(\vec{X}, z) = \prod_{f \in T} \Phi_f \left( (\langle \vec{P}_{f,v}(t), x \rangle + \langle \Delta \vec{P}_{f,v}(z), \vec{X} \rangle)_{v \in I_f} \right). \quad (3.8)$$
+$$\mathcal{G}_x(\vec{X}, z) = \prod_{f \in \mathcal{F}} \Phi_f \left( (\langle \vec{P}_{f,v}(t), x \rangle + \langle \Delta \vec{P}_{f,v}(z), \vec{X} \rangle)_{v \in I_f} \right). \quad (3.8)$$
 
 Setting  $\vec{X} = x$  gives  $\sum_x \mathcal{G}_x(x, z) = H(t + z)$ . Holding  $\vec{X}$  fixed instead makes every correction independent of  $x$ , so the design at  $t$  still separates the factors. Moreover, each occurrence of  $\vec{X}$  carries a factor of  $z$ , giving
 
@@ -842,9 +826,9 @@ The next identity recovers the substitution  $\vec{X} = x$  from fixed Boolean s
 
 <span id="page-23-0"></span>**Lemma 3.3.** *Let  $q \geq 0$  be an integer and let  $\mathcal{A}$  be a commutative ring with identity. For each  $x \in \{0, 1\}^n$ , let  $p_x(X_1, \dots, X_n)$  be a polynomial over  $\mathcal{A}$  of degree at most  $q$ . Then*
 
-$$\sum_{x \in \{0,1\}^n} p_x(x) = \sum_{\substack{E \subseteq [n] \\ |E| \leq q}} \sum_{U \subseteq E} (-1)^{|E|-|U|} \sum_{\substack{x \in \{0,1\}^n \\ x_i=1 \ (i \in E)} p_x(\mathbf{1}_U). \quad (3.10)$$
+$$\sum_{x \in \{0,1\}^n} p_x(x) = \sum_{\substack{E \subseteq [n] \\ |E| \leq q}} \sum_{U \subseteq E} (-1)^{|E|-|U|} \sum_{\substack{x \in \{0,1\}^n \\ x_i=1 \ (i \in E)}} p_x(\mathbf{1}_U). \quad (3.10)$$
 
-Here 1U is the indicator vector of U.
+Here  $\mathbf{1}_U$  is the indicator vector of  $U$ .
 
 *Proof.* For fixed  $x$ , we replace every positive power of  $X_i$  by  $X_i$ . This leaves Boolean evaluations unchanged and does not increase the degree. By Möbius inversion on subsets, the resulting multilinear polynomial has the expansion
 
@@ -860,7 +844,8 @@ $$\mathcal{R} = \mathcal{A}[z]/(z^J).$$
 
 For a fixed pair  $(E, U)$ , let  $\Phi_{f,U}(x; z)$  be factor  $f$  in (3.8) after setting  $\vec{X} = \mathbf{1}_U$ . Group these factors by their assignments:
 
-<span id="page-24-4"></span>Ag,U (x; z) = Y t Φf,U (x; z). (3.11)
+<span id="page-24-4"></span>
+$$A_{g,U}(x; z) = \prod_{f : \sigma_f(t) = g} \Phi_{f,U}(x; z). \quad (3.11)$$
 
 Their product is  $\mathcal{G}_x(\mathbf{1}_U, z)$ . For  $h \neq g$ , changing  $x$  by a vector in  $\ker C_{t,h}$  changes neither the original inputs of these factors nor their fixed corrections. Lemma 3.2 therefore computes the restricted sum with  $x_i = 1$  for  $i \in E$  by examining at most
 
@@ -878,32 +863,30 @@ The group products and sums are formed in  $\mathcal{R}$ . The result is  $\math
 
 <span id="page-24-1"></span>
 
-| min( X Cq = q,n) 2 s  n s  | (3.14) |
-|------------------------------|--------|
-|------------------------------|--------|
+$$C_q = \sum_{s=0}^{\min(q,n)} 2^s \binom{n}{s}. \quad (3.14)$$
 
 In particular,  $C_0 = 1$  and  $C_q = 3^n$  for  $q \geq n$ . For every  $0 < \eta \leq 1$ ,
 
 $$\eta^q C_q \leq \sum_{s=0}^n \binom{n}{s} (2\eta)^s = (1 + 2\eta)^n, \quad (3.15)$$
+
 because  $\eta^q \leq \eta^s$  for every retained index  $s \leq q$ .
 
-<span id="page-24-2"></span>Proposition 3.4 (Common counting routine). Let A be a commutative Q-algebra. Suppose the product of the factors in (3.1), computed over A, satisfies the degree bound (3.2), and that the replacement rows, partitions, and measurements satisfy Definition 3.1. With q, J as in (3.5), the routine computes Z by examining at most
+<span id="page-24-2"></span>**Proposition 3.4** (Common counting routine). *Let $\mathcal{A}$ be a commutative $\mathbb{Q}$-algebra. Suppose the product of the factors in (3.1), computed over $\mathcal{A}$, satisfies the degree bound (3.2), and that the replacement rows, partitions, and measurements satisfy Definition 3.1. With $q, J$ as in (3.5), the routine computes $Z$ by examining at most*
 
-2Qr Cq(2D + 1)2τn2 2n/r
+$$2Qr \, C_q (2D + 1)^{2\tau n} 2^{2n/r}$$
 
-Boolean vectors. For each vector it evaluates at most |F| factors in A[z]/(z J ). The additional operations per vector and the final interpolation take polynomially many operations in A and over Q, in the parameters n, |F|, D, Q, R, J, r and the total scope length. Apart from the factor evaluators’ own storage, the routine retains only polynomially many algebra elements, rational numbers and index bits.
+*Boolean vectors. For each vector it evaluates at most $|\mathcal{F}|$ factors in $\mathcal{A}[z]/(z^J)$. The additional operations per vector and the final interpolation take polynomially many operations in $\mathcal{A}$ and over $\mathbb{Q}$, in the parameters $n, |\mathcal{F}|, D, Q, R, J, r$ and the total scope length. Apart from the factor evaluators’ own storage, the routine retains only polynomially many algebra elements, rational numbers and index bits.*
 
-*Proof.* There are  $Q$  points,  $C_q$  pairs per point, and at most (3.12) Boolean vectors per pair. Forming each group product uses at most  $|\mathcal{F}|$  factor evaluations. Addition and multiplication modulo  $z^s$  cost  $O(J^2)$  operations on coefficients in  $\mathcal{A}$ . The preceding Taylor identity and interpolation prove correctness. Process the points, pairs, measurement tuples, and local assignments sequentially, retaining their current indices and accumulators. Together with the  $QJ$  interpolation coefficients, this gives the stated storage bound. Bit complexity additionally depends on the cost of evaluating the factors and on coefficient sizes; these are verified for the sparse polynomial application in Section 5.4.  $\square$ 
+*Proof.* There are  $Q$  points,  $C_q$  pairs per point, and at most (3.12) Boolean vectors per pair. Forming each group product uses at most  $|\mathcal{F}|$  factor evaluations. Addition and multiplication modulo  $z^J$  cost  $O(J^2)$  operations on coefficients in  $\mathcal{A}$ . The preceding Taylor identity and interpolation prove correctness. Process the points, pairs, measurement tuples, and local assignments sequentially, retaining their current indices and accumulators. Together with the  $QJ$  interpolation coefficients, this gives the stated storage bound. Bit complexity additionally depends on the cost of evaluating the factors and on coefficient sizes; these are verified for the sparse polynomial application in Section 5.4.  $\square$ 
 
 <!-- page 26 -->
+When  $d = O(n)$ , we have  $d_H = O(nR)$  and  $q = O(nR/Q)$ . Taking  $\eta = R/Q$  in (3.15) gives
 
 $$\log C_q \leq q \log(Q/R) + n \log(1 + 2R/Q) = O\left(n \frac{R}{Q} \log \frac{2Q}{R} \right).$$
 
 Consequently, if factor evaluation and coefficient arithmetic have polynomial bit cost, the running time is a polynomial factor times
 
-<span id="page-25-3"></span>2 O  n h Q R log 2Q R +τ log(2D+1)+ 1 r i .
-
-(3.16)
+<span id="page-25-3"></span>$$2^{O\left(n\left[\frac{R}{Q} \log \frac{2Q}{R} + \tau \log(2D + 1) + \frac{1}{r}\right]\right)}. \quad (3.16)$$
 
 These are exactly the three costs from the overview. The parameter choice in Lemma 4.8 makes their sum  $O((\log \log n)^2 / \sqrt{\log n})$  when factor scopes and their maximum incidence are bounded by a fixed power of  $\log n$ . The routine also applies when  $d$  is larger; then one keeps the actual value  $q = \lfloor dR/Q \rfloor$  in the bound of Proposition 3.4.
 
@@ -913,16 +896,12 @@ We have so far assumed that the design is supplied. The next section constructs 
 
 <span id="page-25-0"></span>The counting routine needs one replacement form for each pair  $(f, v)$  where factor  $f$  reads variable  $v$ . For the application in Section 5,  $f$  is a polynomial equation and its scope is the union of the variable sets of its monomials. This section uses only those scopes. We construct the rows  $\vec{P}_{f,v}(T)$  and measurement matrices  $C_{t,g}$  in Definition 3.1, together with the partitions  $S_{t,g}$  and factor assignments  $\sigma_f$ . The main difficulty is to keep  $\deg \vec{P}_{f,v} \leq R$  with  $R$  much smaller than  $Q$ . The degree bound for  $H$  grows linearly with  $R$ , so a small  $R/Q$  reduces the number of Taylor coefficients needed at each point. Choosing the rows independently at  $T = 0, 1, \dots, Q$  and interpolating would generally give degree  $Q$ . We instead construct their values at all these points together.
 
-The construction first gives polynomial rows on a complete array of auxiliary coordinates. We then place each factor–variable pair in a copy of that array. Several positions can contain the same Boolean variable xv; their values are always equal, and they do not become independent variables in the counting sum.
+The construction first gives polynomial rows on a complete array of auxiliary coordinates. We then place each factor–variable pair in a copy of that array. Several positions can contain the same Boolean variable $x_v$; their values are always equal, and they do not become independent variables in the counting sum.
 
 <span id="page-25-1"></span>**4.1. The auxiliary coordinates.** We first specify the larger coordinate set  $\mathcal{B}$  on which the auxiliary rows  $\vec{P}_u(T)$  will act, together with the incidence bounds needed to place the actual pairs  $(f, v)$  into copies of it. Let  $(I_f)_{f \in \mathcal{F}}$  be the factor scopes, with  $I_f \subseteq [n]$ , and write
 
 <span id="page-25-2"></span>
-$$\mathcal{A} = \{(f, v) : f \in \mathcal{F}, v \in I_f\}, \quad M = |\mathcal{A}|,$$
-
-$$|I_f| \leq w \quad (f \in \mathcal{F}) \quad \#\{f : v \in I_f\} \leq b \quad (v \in [n]).$$
-
-(4.1)
+$$\begin{aligned} \mathcal{A} &= \{(f, v) : f \in \mathcal{F}, \ v \in I_f\}, \qquad M = |\mathcal{A}|, \\ |I_f| &\leq w \quad (f \in \mathcal{F}), \qquad \#\{f : v \in I_f\} \leq b \quad (v \in [n]). \end{aligned} \quad (4.1)$$
 
 Thus  $w$  bounds the number of variables in a factor's scope, and  $b$  bounds the number of factors containing one variable. The scope bound  $w$  need not bound the degree of the factor polynomial. A factor with empty scope is constant and needs no auxiliary position; assign such a factor to group one at every point. If necessary, adjoin a distinct constant-one factor with scope  $\{v\}$  for every  $v \in [n]$ . This changes neither the product nor the count, and increases the maximum incidence by at most one. With  $b$  denoting the bound after this addition, we assume
 
@@ -946,11 +925,11 @@ An auxiliary vector  $\zeta \in \mathbb{Q}^{\mathcal{B}}$  has one rational coor
 
 $$S_{t,g}^{\mathcal{B}} = \{u \in \mathcal{B} : a_u(t) = g\}. \quad (4.3)$$
 
-For fixed t, these sets partition B into r sets of size D/r.
+For fixed $t$, these sets partition $\mathcal{B}$ into $r$ sets of size $D/r$.
 
 For each  $u \in \mathcal{B}$ , we seek a polynomial row  $\vec{P}_u(T) \in \mathbb{Q}[T]^{1 \times \mathcal{B}}$  of degree at most  $R - 1$  with  $\vec{P}_u(0) = \delta_u$ . At  $T = t$ , the value  $\langle \vec{P}_u(t), \zeta \rangle$  should be determined by
 
-ζ|S t,du(t) B and C B ζ,
+$$\zeta|_{S^{\mathcal{B}}_{t,d_u(t)}} \quad \text{and} \quad C^{\mathcal{B}} \zeta,$$
 
 where  $C^\mathcal{B}$  is one integer matrix, independent of  $u, t$ , with entries in  $\{0, 1, -1\}$  and few rows. Later, using  $u_{f,v} = (a_v, d_f)$  will make every input of factor  $f$  use the group  $d_f(t)$ . The choices of  $a_v, d_f$  and the placement into copies are deferred to Sections 4.4 and 4.5, respectively.
 
@@ -959,17 +938,19 @@ where  $C^\mathcal{B}$  is one integer matrix, independent of  $u, t$ , with ent
 <span id="page-26-0"></span>
 $$M_0[u, y] \neq 0 \implies |\{s \in [Q] : a_y(s) \neq d_u(s)\}| \leq R - 1. \quad (4.4)$$
 
-$$\zeta_u = ((I - M_0)\zeta)_u + \sum_{u' \in \mathcal{B}} M_0[u, y] \zeta_y \quad (4.5)$$
+The identity
+
+$$\zeta_u = ((I - M_0)\zeta)_u + \sum_{y \in \mathcal{B}} M_0[u, y] \zeta_y \quad (4.5)$$
 
 explains both requirements. If  $M_0$  fixes  $\ker C^{\mathcal{B}}$ , the first term is determined by  $C^{\mathcal{B}}\zeta$ ; we will leave it independent of  $T$ . In the sum, multiply each nonzero  $M_0[u, y]$  by a polynomial that is one at zero and vanishes at every  $t$  with  $a_y(t) \neq d_u(t)$ . The bound (4.4) permits degree at most  $R - 1$ . At  $T = t$ , the sum will then use only the coordinates  $y \in S_{t, d_u(t)}^{\mathcal{B}}$ .
 
 For  $s \in [Q]$ , let  $\vartheta_s : \mathcal{B} \rightarrow \mathcal{B}$  exchange the entries  $a_u(s)$  and  $d_u(s)$ , leaving every other entry unchanged. Define its permutation matrix  $\Pi_s$  by
 
-$$(\Pi_s \zeta)_u = \zeta_{\vartheta_s(u)} \cdot$$
+$$(\Pi_s \zeta)_u = \zeta_{\vartheta_s(u)}.$$
 
 The exchanged pair  $\vartheta_s(u)$  belongs to  $\mathcal{B}$  because this set contains every pair of sequences in  $[r]^Q$ . The matrices  $\Pi_s$  commute and satisfy  $\Pi_s^2 = I$ . Their product
 
-## V0 = Q Y 1 Πs
+$$V_0 = \prod_{s=1}^{Q} \Pi_s$$
 
 exchanges the complete sequences  $a_u$  and  $d_u$ . Thus  $V_0[u, y] \neq 0$  implies  $a_y(s) = d_u(s)$  for every  $s$ ; it satisfies (4.4) with no mismatches. We will modify  $V_0$  so that the resulting matrix also fixes the kernel of a short list of integer measurements.
 
@@ -1039,39 +1020,38 @@ A nonzero  $(u, y)$  entry of this permutation matrix requires  $a_y(s) = d_u(s)
 For  $M_0[u, y] \neq 0$ , define
 
 $$E_{u,y} = \{s \in [Q] : a_y(s) \neq d_u(s)\}, \quad \varphi_{u,y}(T) = \prod_{s \in E_{u,y}} \left(1 - \frac{T}{s}\right). \quad (4.9)$$
+
 The empty product is one. Then  $\deg \varphi_{u,y} \leq R - 1$ ,  $\varphi_{u,y}(0) = 1$ , and  $\varphi_{u,y}(t) = 0$  whenever  $a_y(t) \neq d_u(t)$ . Define
 
 <span id="page-28-0"></span>
-$$\vec{P}_u(T) = \delta_u(I - M_0) + \sum_{\substack{y \in \mathcal{B} \\ M_0[u, y] \neq 0}} M_0[u, y] \varphi_{u,y}(T) \delta_y.$$
-
-(4.10)
+$$\vec{P}_u(T) = \delta_u(I - M_0) + \sum_{\substack{y \in \mathcal{B} \\ M_0[u, y] \neq 0}} M_0[u, y] \varphi_{u,y}(T) \delta_y. \quad (4.10)$$
 
 <span id="page-28-2"></span>This row acts as a linear form in  $\zeta$ , with coefficients that are polynomials in the single parameter  $T$ . **Lemma 4.3.** *The rows in (4.10) have degree at most  $R - 1$  and satisfy  $\vec{P}_u(0) = \delta_u$  for every  $u \in \mathcal{B}$ . For  $t \in [Q]$  and  $g \in [r]$ , let  $C_{t,g}^{\mathcal{B}}$  be the restriction of  $C^{\mathcal{B}}$  to the columns  $S_{t,g}^{\mathcal{B}}$ . For every  $u, t, g$  with  $g \neq d_u(t)$  and every  $\xi \in \mathbb{Q}^{S_{t,g}^{\mathcal{B}}}$ , its extension  $\tilde{\xi}$  by zero to  $\mathcal{B}$  satisfies*
 
 $$C_{t,g}^{\mathcal{B}} \xi = \vec{0} \quad \Longrightarrow \quad \langle \vec{P}_u(t), \tilde{\xi} \rangle = 0.$$
 
-More generally,  $\langle \vec{P}_u(t), \zeta \rangle$  is determined by  $\zeta|_{S_{t,d_u(t)}^B}$  and  $C^B \zeta$ .
+More generally,  $\langle \vec{P}_u(t), \zeta \rangle$  is determined by  $\zeta|_{S_{t,d_u(t)}^{\mathcal{B}}}$  and  $C^{\mathcal{B}} \zeta$ .
 
 *Proof.* The degree bound follows from that of  $\varphi_{u,y}$ . At zero,
 
 $$\vec{P}_u(0) = \delta_u(I - M_0) + \delta_u M_0 = \delta_u.$$
 
-Applying (4.10) to ζ gives
+Applying (4.10) to $\zeta$ gives
 
 <span id="page-28-1"></span>
 $$\langle \vec{P}_u(T), \zeta \rangle = ((I - M_0)\zeta)_u + \sum_{\substack{y \in \mathcal{B} \\ M_0[u, y] \neq 0}} M_0[u, y] \varphi_{u,y}(T) \zeta_y. \quad (4.11)$$
 
-At  $T = t$ , all summands with  $a_y(t) \neq d_u(t)$  vanish. If  $\tilde{\xi}$  is supported on  $S_{t,g}^B$  with  $g \neq d_u(t)$ , each remaining summand is zero on  $\tilde{\xi}$ . The hypothesis  $C_{t,g}^B \tilde{\xi} = \vec{0}$  also gives  $C^B \tilde{\xi} = \vec{0}$ , so  $(I - M_0) \tilde{\xi} = \vec{0}$  by Lemma 4.1. This proves the implication.  $\square$ 
+At  $T = t$ , all summands with  $a_y(t) \neq d_u(t)$  vanish. If  $\tilde{\xi}$  is supported on  $S_{t,g}^{\mathcal{B}}$  with  $g \neq d_u(t)$ , each remaining summand is zero on  $\tilde{\xi}$ . The hypothesis  $C_{t,g}^{\mathcal{B}} \xi = \vec{0}$  also gives  $C^{\mathcal{B}} \tilde{\xi} = \vec{0}$ , so  $(I - M_0) \tilde{\xi} = \vec{0}$  by Lemma 4.1. This proves the implication.  $\square$ 
 
 For the final assertion, two vectors with the same measurements under  $C^{\mathcal{B}}$  differ by an element of its kernel. Thus  $(I - M_0)\zeta$  is determined by  $C^{\mathcal{B}}\zeta$ . The remaining terms in (4.11) at  $T = t$  use only  $\zeta|_{S_{t,d_u(t)}^{\mathcal{B}}}$ .  $\square$ 
 
-Fix  $t$  and write  $\zeta_g = \zeta|_{S_{t,q}^{\mathcal{B}}}$ . The restrictions of  $C^{\mathcal{B}}$  satisfy
+Fix  $t$  and write  $\zeta_g = \zeta|_{S_{t,g}^{\mathcal{B}}}$ . The restrictions of  $C^{\mathcal{B}}$  satisfy
 
-C B ζ = Xr C t,gζg. (4.12) B
+$$C^{\mathcal{B}} \zeta = \sum_{g=1}^{r} C^{\mathcal{B}}_{t,g} \zeta_g. \quad (4.12)$$
 
 <!-- page 30 -->
 
-Fixing each vector  $C_{t,g}^{\mathcal{B}}\zeta_g$  therefore fixes  $C^{\mathcal{B}}\zeta$  while imposing separate conditions on the  $r$  auxiliary coordinate groups. When all vectors  $C_{t,g}^{\mathcal{B}}\zeta_g$  are fixed,  $\langle \vec{P}_u(t), \zeta \rangle$  is determined by  $\zeta|_{S_{t,du(t)}^B}$ . We will obtain the corresponding separation on the actual Boolean variables by placing  $(f, v)$  at a coordinate labeled  $(a_v, d_f)$ .
+Fixing each vector  $C_{t,g}^{\mathcal{B}}\zeta_g$  therefore fixes  $C^{\mathcal{B}}\zeta$  while imposing separate conditions on the  $r$  auxiliary coordinate groups. When all vectors  $C_{t,g}^{\mathcal{B}}\zeta_g$  are fixed,  $\langle \vec{P}_u(t), \zeta \rangle$  is determined by  $\zeta|_{S^{\mathcal{B}}_{t,d_u(t)}}$ . We will obtain the corresponding separation on the actual Boolean variables by placing  $(f, v)$  at a coordinate labeled  $(a_v, d_f)$ .
 
 *Remark 4.4.* We illustrate how (4.10) confines dependence outside the assigned group to one linear measurement. Take  $Q = R = 2$ , outside the regime  $R < Q$  used for the running-time bound, and  $r = 2$ . Use  $\{0, 1\}$  as the group indices and  $\mathcal{I} = \{0, 1\}$ , so  $f_{\mathcal{I}}(z) = 1 - 2z$ . Starting with the label (00, 11), the two exchanges generate four coordinates:
 
@@ -1081,15 +1061,15 @@ Both exchanges preserve this set of four coordinates, so we can restrict the cal
 
 $$c(\zeta) = \zeta_0 - \zeta_1 - \zeta_2 + \zeta_{12}.$$
 
-The row indexed by u = (00, 11) gives
+The row indexed by $u = (00, 11)$ gives
 
 $$\langle \vec{P}_u(T), \zeta \rangle = \zeta_0 - \frac{T}{2} \zeta_1 - T \zeta_2.$$
 
 It equals  $\zeta_0$  at zero, while
 
-⟨P⃗ u(1), ζ⟩ = c(ζ) + 1 2 ζ1 − ζ12, ⟨P⃗ u(2), ζ⟩ = c(ζ) − ζ2 − ζ12.
+$$\langle \vec{P}_u(1), \zeta \rangle = c(\zeta) + \frac{1}{2} \zeta_1 - \zeta_{12}, \qquad \langle \vec{P}_u(2), \zeta \rangle = c(\zeta) - \zeta_2 - \zeta_{12}.$$
 
-At  $t = 1$ , the labels of  $\zeta_1, \zeta_{12}$  satisfy  $a_y(1) = 1 = d_u(1)$ . At  $t = 2$ , the labels of  $\zeta_2, \zeta_{12}$  satisfy  $a_y(2) = 1 = d_u(2)$ . Fixing  $c(\zeta)$  therefore leaves  $\langle \bar{P}_u(t), \zeta \rangle$  dependent only on coordinates in its assigned group. Here  $c(\zeta)$  plays the role of  $C^{\mathcal{B}}_u$  on the four-coordinate restriction. The full construction must give this property for every  $u \in \mathcal{B}$  with at most  $\epsilon D$  measurement rows.
+At  $t = 1$ , the labels of  $\zeta_1, \zeta_{12}$  satisfy  $a_y(1) = 1 = d_u(1)$ . At  $t = 2$ , the labels of  $\zeta_2, \zeta_{12}$  satisfy  $a_y(2) = 1 = d_u(2)$ . Fixing  $c(\zeta)$  therefore leaves  $\langle \vec{P}_u(t), \zeta \rangle$  dependent only on coordinates in its assigned group. Here  $c(\zeta)$  plays the role of  $C^{\mathcal{B}}_u$  on the four-coordinate restriction. The full construction must give this property for every  $u \in \mathcal{B}$  with at most  $\epsilon D$  measurement rows.
 
 <span id="page-29-1"></span>**4.4. Choosing the variable and factor groups.** We now choose the families  $(a_v)_{v \in [n]}$  and  $(d_f)_{f \in \mathcal{F}}$  from Section 4.1, and set
 
@@ -1097,9 +1077,7 @@ $$u_{f,v} = (a_v, d_f) \quad ((f, v) \in \mathcal{A}).$$
 
 These choices have two requirements. First, if a label occurs  $c_u$  times, its incidences need  $c_u$  different positions in copies of the auxiliary array. Thus the number of copies needed is
 
-$$c_u = \#\{(f, v) \in \mathcal{A} : u_{f,v} = u\}, \quad h = \max_{v \in \mathcal{B}} c_u.$$
-
-$$\max_{u \in \mathcal{B}} c$$
+$$c_u = \#\{(f, v) \in \mathcal{A} : u_{f,v} = u\}, \quad h = \max_{u \in \mathcal{B}} c_u.$$
 
 Second, the actual variable group  $\{v : a_v(t) = g\}$  must be small. Bounding  $h$  alone would bound the number of incidences in a group, not give the required bound on its number of Boolean variables. The next lemma controls both quantities.
 
@@ -1110,8 +1088,9 @@ $$2(b + w)D^2 \leq M, \quad 2Qr^2 \leq n. \quad (4.13)$$
 
 One can deterministically choose  $a_v, d_f \in [r]^Q$ , with  $d_f(t) = 1$  for factors of empty scope, so that
 
-$$\max_{u \in \mathcal{B}} \#\{(f, v) \in \mathcal{A} : (a_v, d_f) = u\} \leq \frac{2M}{D},$$
-$$\#\{v \in [n] : a_v(t) = g\} \leq \frac{2n}{r} \quad (t \in [Q], g \in [r]).$$
+$$\begin{gathered} \max_{u \in \mathcal{B}} \#\{(f, v) \in \mathcal{A} : (a_v, d_f) = u\} \leq \frac{2M}{D}, \\ \#\{v \in [n] : a_v(t) = g\} \leq \frac{2n}{r} \quad (t \in [Q], g \in [r]). \end{gathered}$$
+
+*The construction takes $\text{poly}(n, M, |\mathcal{F}|, D, Q, r, b, w)$ bit operations.*
 
 <!-- page 31 -->
 
@@ -1135,7 +1114,7 @@ $$\mathbb{E} \Xi = Qn(1 - 1/r) \leq Qn.$$
 
 To obtain the labels deterministically, we fix the  $a_v$  and the  $d_f$  for nonempty  $I_f$  one at a time. At each step we choose a value that does not increase the conditional expectation of
 
-## M(b + w) Φ + Qn. Ξ
+$$\frac{\Phi}{M(b + w)} + \frac{\Xi}{Qn}.$$
 
 Such a choice exists because the current expectation is the average over the possible values of the next  $a_v$  or  $d_f$ . The final value is at most two. Since both summands are nonnegative,
 
@@ -1150,13 +1129,13 @@ bits. There are at most  $n + |\mathcal{F}|$  choices to fix, each with  $K$  ca
 
 <!-- page 32 -->
 
-<span id="page-31-0"></span>**4.5. Placing copies of the variables in the auxiliary arrays.** We now transfer the auxiliary rows  $\bar{P}_u(T)$  and matrix  $C^{\mathcal{B}}$  to the rows  $\bar{P}_{f,v}(T)$  and matrices  $C_{t,g}$  on the original variables required by Definition 3.1. Assume (4.13) and apply Lemma 4.5. With  $h = \max_u c_u$ , index  $h$  copies of the auxiliary coordinates by  $[h] \times \mathcal{B}$ . For each  $(f, v) \in \mathcal{A}$ , we assign  $c(f, v) \in [h]$  so that all pairs  $(c(f, v), u_{f,v})$  are distinct. This is possible because no label occurs more than  $h$  times, and
+<span id="page-31-0"></span>**4.5. Placing copies of the variables in the auxiliary arrays.** We now transfer the auxiliary rows  $\vec{P}_u(T)$  and matrix  $C^{\mathcal{B}}$  to the rows  $\vec{P}_{f,v}(T)$  and matrices  $C_{t,g}$  on the original variables required by Definition 3.1. Assume (4.13) and apply Lemma 4.5. With  $h = \max_u c_u$ , index  $h$  copies of the auxiliary coordinates by  $[h] \times \mathcal{B}$ . For each  $(f, v) \in \mathcal{A}$ , we assign  $c(f, v) \in [h]$  so that all pairs  $(c(f, v), u_{f,v})$  are distinct. This is possible because no label occurs more than  $h$  times, and
 
 $$hD \leq 2M \leq 2bn.$$
 
 Define the linear map  $\iota : \mathbb{Q}^n \rightarrow \mathbb{Q}^{[h] \times \mathcal{B}}$  by
 
-$$(lx)_{c,u} = \begin{cases} x_v, & (c, u) = (c(f, v), u_{f,v}) \text{ for some } (f, v) \in \mathcal{A}, \\ 0 & \text{otherwise} \end{cases}$$
+$$(\iota x)_{c,u} = \begin{cases} x_v, & (c, u) = (c(f, v), u_{f,v}) \text{ for some } (f, v) \in \mathcal{A}, \\ 0, & \text{otherwise.} \end{cases}$$
 
 The occupied positions are distinct, so this definition is unambiguous. Different positions can contain the same  $x_v$ , and unused positions are fixed at zero. For  $c \in [h]$ , define the projection
 
@@ -1166,31 +1145,28 @@ Now put
 
 <span id="page-31-2"></span><span id="page-31-1"></span>
 
-| S= {v ∈ [n] : a f,v | (t) = } uf,v π | σ(t) = d(t) c(f,v) ι, | (4.14) |
-|---------------------|----------------|-----------------------|--------|
-|---------------------|----------------|-----------------------|--------|
+$$\begin{aligned} \vec{P}_{f,v}(T) &= \vec{P}_{u_{f,v}}(T) \pi_{c(f,v)} \iota, \\ S_{t,g} &= \{v \in [n] : a_v(t) = g\}, \qquad \sigma_f(t) = d_f(t). \end{aligned} \quad (4.14)$$
 
 The row  $\vec{P}_{f,v}(T)$  acts on the actual variables  $x \in \mathbb{Q}^n$ . At  $T = 0$ , it extracts the value in position  $(c(f, v), u_{f,v})$ , which is  $x_v$ . Thus  $\vec{P}_{f,v}(0) = \delta_v$ , and its degree is at most  $R - 1$ . Lemma 4.5 gives  $|S_{t,g}| \leq 2n/r$ .
 
-| Define the measurement matrices by                                |        |
-|-------------------------------------------------------------------|--------|
-| Ce = diag   C B , . {z . . , CB }  , Cb = Cι, e C t,g = Cb St,g | (4.15) |
-| h copies                                                          |        |
+Define the measurement matrices by
 
-The restriction keeps the columns in  $S_{t,g}$  and all rows, including zero rows. Thus  $\tilde{C}x$  records the auxiliary measurements in each copy after its coordinates have been filled from  $x$ . The matrices  $C_{t,g}$  are integral. Their entries need not belong to  $\{0, 1, -1\}$ , because coefficients at several positions containing the same  $x_v$  are added. Each row of  $\tilde{C}$  has at most  $D$  nonzero entries, all equal to 1 or  $-1$ . Multiplication by  $\iota$  adds entries in a common column and discards unused positions, so it cannot increase the sum of their absolute values. Consequently every row of  $C_{t,g}$  has absolute row sum at most  $D$ , and its value on a Boolean assignment lies in  $[-D, D] \cap \mathbb{Z}$ .
+$$\widetilde{C} = \operatorname{diag}\big(\underbrace{C^{\mathcal{B}}, \dots, C^{\mathcal{B}}}_{h \text{ copies}}\big), \qquad \widehat{C} = \widetilde{C}\iota, \qquad C_{t,g} = \widehat{C}|_{S_{t,g}}. \quad (4.15)$$
+
+The restriction keeps the columns in  $S_{t,g}$  and all rows, including zero rows. Thus  $\widehat{C}x$  records the auxiliary measurements in each copy after its coordinates have been filled from  $x$ . The matrices  $C_{t,g}$  are integral. Their entries need not belong to  $\{0, 1, -1\}$ , because coefficients at several positions containing the same  $x_v$  are added. Each row of  $\tilde{C}$  has at most  $D$  nonzero entries, all equal to 1 or  $-1$ . Multiplication by  $\iota$  adds entries in a common column and discards unused positions, so it cannot increase the sum of their absolute values. Consequently every row of  $C_{t,g}$  has absolute row sum at most  $D$ , and its value on a Boolean assignment lies in  $[-D, D] \cap \mathbb{Z}$ .
 
 If (4.8) holds, each  $C_{t,g}$  has  $c_{t,g} = hc_B$  rows. Hence
 
 <span id="page-31-3"></span>
-$$\sum c_{t,g} = rhc_{\mathcal{B}} \leq rh\epsilon D \leq 2r\epsilon M \leq 2rebn. \quad (4.16)$$
+$$\sum_{g=1}^{r} c_{t,g} = rhc_{\mathcal{B}} \leq rh\epsilon D \leq 2r\epsilon M \leq 2r\epsilon bn. \quad (4.16)$$
 
 Setting  $\epsilon = \tau/(rb)$  makes this at most  $2\tau n$ .
 
-To verify separation, fix  $t \in [Q]$ ,  $g \in [r]$  and  $(f, v) \in \mathcal{A}$  with  $g \neq \sigma_f(t)$ . Suppose  $\xi \in \mathbb{Q}^{S_{t,g}}$  satisfies  $C_{t,g}\xi = \vec{0}$ , and extend it by zero to  $\tilde{\xi} \in \mathbb{Q}^n$ . Equation (4.15) gives  $\tilde{C}t\tilde{\xi} = \vec{0}$ . Thus, for every  $c \in [h]$ ,
+To verify separation, fix  $t \in [Q]$ ,  $g \in [r]$  and  $(f, v) \in \mathcal{A}$  with  $g \neq \sigma_f(t)$ . Suppose  $\xi \in \mathbb{Q}^{S_{t,g}}$  satisfies  $C_{t,g}\xi = \vec{0}$ , and extend it by zero to  $\widetilde{\xi} \in \mathbb{Q}^n$ . Equation (4.15) gives  $\widetilde{C}\iota\widetilde{\xi} = \vec{0}$ . Thus, for every  $c \in [h]$ ,
 
-## C Bπcιξe= ⃗0.
+$$C^{\mathcal{B}} \pi_c \iota \widetilde{\xi} = \vec{0}.$$
 
-Every nonzero coordinate of  $\pi_c \nu \bar{\xi}$  contains a variable  $\nu'$  with  $a_{\nu'}(t) = g$ . Its auxiliary label has first sequence  $a_{\nu'}$ , so this vector is supported on  $S_{t,g}^{\mathcal{B}}$ . Lemma 4.3, applied in copy  $c(f, v)$  with  $d_{u_{f,v}}(t) = d_f(t) = \sigma_f(t)$ , gives
+Every nonzero coordinate of  $\pi_c \iota \widetilde{\xi}$  contains a variable  $v'$  with  $a_{v'}(t) = g$ . Its auxiliary label has first sequence  $a_{v'}$ , so this vector is supported on  $S_{t,g}^{\mathcal{B}}$ . Lemma 4.3, applied in copy  $c(f, v)$  with  $d_{u_{f,v}}(t) = d_f(t) = \sigma_f(t)$ , gives
 
 $$\langle \vec{P}_{f,v}(t), \tilde{\xi} \rangle = \langle \vec{P}_{u_{f,v}}(t), \pi_{c(f,v)} \iota \tilde{\xi} \rangle = 0.$$
 
@@ -1204,35 +1180,35 @@ This is the kernel condition in Definition 3.1. All inputs of factor  $f$  use t
 
 *Proof.* For  $0 \leq j < R$ , the corresponding summand of  $f_{\mathcal{I}}(W_0)$  equals
 
-$$(-1)^{A_0}(-2)^j \binom{W_0 - A_0 I}{j} = \frac{(-1)^{A_0+j} j!}{j!} \prod_0^{j-1} (2W_0 - 2(A_0 + a)I).$$
+$$(-1)^{A_0}(-2)^j \binom{W_0 - A_0 I}{j} = \frac{(-1)^{A_0+j}}{j!} \prod_{a=0}^{j-1} (2W_0 - 2(A_0 + a)I).$$
 
 Each matrix factor on the right is integral because  $2W_0 = QI - \sum_s \Pi_s$ . Also  $j!$  divides  $(R - 1)!$ . Multiplication by the permutation matrix  $V_0$  therefore shows that  $(R - 1)!M_0$  is integral. The coefficients of  $\varphi_{u,y}$  have denominators dividing  $\prod_{s \in E_{u,y}} s$ , which divides  $Q!$ . Equation (4.10) proves the asserted common denominator.
 
 For the coefficient estimates, we use the matrix norm  $\|A\|_\infty = \max_i \sum_j |A[i, j]|$  and the polynomial norm  $\|\sum_j a_j T^j\|_1 = \sum_j |a_j|$ . Since  $\|W_0\|_\infty \leq Q$  and  $0 \leq A_0 + a \leq Q$  for all factors above, each  $2W_0 - 2(A_0 + a)I$  has norm at most  $4Q$ . It follows that
 
-$$\|M_0\|_\infty \leq R(4Q)^{R-1}, \quad \|\varphi_{u,y}\|_1 \leq \prod_{s \leq E} (1 + 1/s) \leq 2^Q.$$
+$$\|M_0\|_\infty \leq R(4Q)^{R-1}, \quad \|\varphi_{u,y}\|_1 \leq \prod_{s \in E_{u,y}} (1 + 1/s) \leq 2^Q.$$
 
 The sum of the absolute values of all coefficients in the row  $d_{\text{den}} \vec{P}_u$  is therefore at most  $d_{\text{den}}(1 + (1 + 2^Q)R(4Q)^{R-1})$ .
 
 Its logarithm is  $O(Q \log Q)$  because  $R < Q$ . For  $u = u_{f,v}$ , multiplication of  $d_{\text{den}} \vec{P}_u(T)$  by  $\pi_{c(f,v)}$  adds coefficients in common columns and discards unused columns. By (4.14), the resulting row is  $d_{\text{den}} \vec{P}_{f,v}(T)$ , so it satisfies the same bound.
 
-Enumerating the eigenbasis in Lemma 4.1, evaluating  $f_I(W_0)$ , and forming the polynomials  $\varphi_{u_i}$  require  $\text{poly}(D, Q, r)$  arithmetic operations. Using the common denominators above, the coefficients stored during these matrix and polynomial calculations have numerators and denominators with  $O(Q \log Q)$  bits. Thus the construction takes  $\text{poly}(D, Q, r)$  bit operations.  $\square$ 
+Enumerating the eigenbasis in Lemma 4.1, evaluating  $f_{\mathcal{I}}(W_0)$ , and forming the polynomials  $\varphi_{u,y}$  require  $\text{poly}(D, Q, r)$  arithmetic operations. Using the common denominators above, the coefficients stored during these matrix and polynomial calculations have numerators and denominators with  $O(Q \log Q)$  bits. Thus the construction takes  $\text{poly}(D, Q, r)$  bit operations.  $\square$ 
 
-The construction has three quantitative requirements. The two inequalities in (4.13) bound the number of auxiliary copies and the number of actual variables in each group. The tail bound with ϵ = τ /(rb) gives the total measurement bound through (4.16). We collect the result for use in the counting algorithm.
+The construction has three quantitative requirements. The two inequalities in (4.13) bound the number of auxiliary copies and the number of actual variables in each group. The tail bound with  $\epsilon = \tau/(rb)$  gives the total measurement bound through (4.16). We collect the result for use in the counting algorithm.
 
 <span id="page-32-1"></span>**Lemma 4.7.** *Let  $n, b, w \geq 1$  be integers, and let  $(I_f)_{f \in \mathcal{F}}$  be subsets of  $[n]$  of size at most  $w$ , with each  $v \in [n]$  belonging to at most  $b$  sets. Put  $M = \sum_f |I_f|$  and assume  $n \leq M \leq bn$ . Let  $r \geq 2$  and  $1 \leq R < Q$  be integers, let  $0 < \tau \leq 1/2$ , and put  $D = r^{2Q}$ . Suppose*
 
 $$2(b + w)D^2 \leq M, \quad 2Qr^2 \leq n,$$
 
-$$\Pr[W \notin \mathcal{I}] \leq \frac{\tau}{rb}, \quad W \sim \text{Bin}\left(Q, \frac{r-1}{2r}\right).$$
-
 and an interval  $\mathcal{I} = \{A_0, \dots, A_0 + R - 1\} \subseteq \{0, \dots, Q\}$  satisfies
+
+$$\Pr[W \notin \mathcal{I}] \leq \frac{\tau}{rb}, \quad W \sim \text{Bin}\left(Q, \frac{r-1}{2r}\right).$$
 
 <!-- page 34 -->
 
 One can deterministically construct all the data in Definition 3.1 in poly(n, M, |F|, D, Q, r, b, w) bit operations.
 
-*Proof.* Lemma 4.1 constructs  $C^\mathcal{B}$  with  $c_B \leq \tau D/(rb)$ . Lemmas 4.2 and 4.3 give the auxiliary polynomial rows. Lemma 4.5 chooses the variable and factor groups with  $hD \leq 2M$  and  $|S_{t,g}| \leq 2n/r$ . The maps in (4.14) and (4.15) then give rows with  $\vec{P}_{f,v}(0) = \delta_v$ , degree at most  $R - 1 \leq R$ , and the required kernel implication. Every row of  $C_{t,g}$  has absolute row sum at most  $D$ , and (4.16) gives  $\sum_{g=1}^r c_{t,g} \leq 2\tau n$  for each  $t \in [Q]$ . Lemma 4.6 supplies the common denominator and coefficient bounds. Together, the constructions take  $\text{poly}(n, M, |\mathcal{F}|, D, Q, r, b, w)$  bit operations, and the resulting arrays occupy  $\text{poly}(n, M, |\mathcal{F}|, D, Q, r, b, w)$  bits.  $\square$ 
+*Proof.* Lemma 4.1 constructs  $C^\mathcal{B}$  with  $c_{\mathcal{B}} \leq \tau D/(rb)$ . Lemmas 4.2 and 4.3 give the auxiliary polynomial rows. Lemma 4.5 chooses the variable and factor groups with  $hD \leq 2M$  and  $|S_{t,g}| \leq 2n/r$ . The maps in (4.14) and (4.15) then give rows with  $\vec{P}_{f,v}(0) = \delta_v$ , degree at most  $R - 1 \leq R$ , and the required kernel implication. Every row of  $C_{t,g}$  has absolute row sum at most  $D$ , and (4.16) gives  $\sum_{g=1}^r c_{t,g} \leq 2\tau n$  for each  $t \in [Q]$ . Lemma 4.6 supplies the common denominator and coefficient bounds. Together, the constructions take  $\text{poly}(n, M, |\mathcal{F}|, D, Q, r, b, w)$  bit operations, and the resulting arrays occupy  $\text{poly}(n, M, |\mathcal{F}|, D, Q, r, b, w)$  bits.  $\square$ 
 
 **4.7. Choosing the parameters.** In the application, both the largest scope  $w$  and the maximum number  $b$  of factors containing a variable will be bounded by a fixed power of  $\log n$ . We now choose parameters satisfying Lemma 4.7 in that regime. The exponent of the counting cost depends on the three quantities
 
@@ -1243,7 +1219,7 @@ They account respectively for recovering Taylor coefficients, enumerating measur
 <span id="page-33-0"></span>**Lemma 4.8.** *Fix an integer  $\beta \geq 1$ . Let  $n \geq 20$ , put  $\lambda = \lceil \log_2 n \rceil$  and  $\nu = \lceil \log_2 \lambda \rceil$ , and suppose  $b, w \leq \lambda^\beta$  and  $n \leq M \leq bn$ . For all sufficiently large  $n$ , the parameters*
 
 <span id="page-33-2"></span>
-$$r = \left| \frac{\sqrt{\lambda}}{\nu^2} \right|, \quad Q = \left\lfloor \frac{\lambda}{128\nu} \right\rfloor, \quad R = (\beta + 3) \lceil \sqrt{\lambda} \rceil, \quad (4.17)$$
+$$r = \left\lfloor \frac{\sqrt{\lambda}}{\nu^2} \right\rfloor, \quad Q = \left\lfloor \frac{\lambda}{128\nu} \right\rfloor, \quad R = (\beta + 3) \lceil \sqrt{\lambda} \rceil, \quad (4.17)$$
 
 <span id="page-33-1"></span>
 $$\tau = \frac{1}{r\lambda}, \quad \epsilon = \frac{1}{br^2\lambda}, \quad D = r^{2Q},$$
@@ -1255,7 +1231,7 @@ and
 
 $$\frac{R}{Q} \log \frac{2Q}{R} + \tau \log(2D + 1) + \frac{1}{r} = O_{\beta} \left( \frac{\nu^2}{\sqrt{\lambda}} \right). \quad (4.18)$$
 
-Given the numerical values n, M, b, w, the parameters and numerical hypotheses can be computed and checked exactly in polyβ (log n) bit operations. For fixed β, only finitely many n fail these checks.
+Given the numerical values  $n, M, b, w$ , the parameters and numerical hypotheses can be computed and checked exactly in  $\text{poly}_\beta(\log n)$  bit operations. For fixed β, only finitely many n fail these checks.
 
 Proof. For sufficiently large n, the parameters have orders
 
@@ -1284,7 +1260,7 @@ The last inequality uses  $b \leq \lambda^\beta$  and  $r^2 \leq \lambda$ . This
 
 Finally,
 
-$$\frac{R}{O} = O_\beta(\nu/\sqrt{\lambda}), \quad \log(2Q/R) = O(\nu), \quad \tau \log(2D + 1) = O(1/r).$$
+$$\frac{R}{Q} = O_\beta(\nu/\sqrt{\lambda}), \quad \log(2Q/R) = O(\nu), \quad \tau \log(2D + 1) = O(1/r).$$
 
 Together with  $1/r = O(\nu^2/\sqrt{\lambda})$ , these prove (4.18).
 
@@ -1299,21 +1275,21 @@ First we build a product with one factor per equation whose value on the Boolean
 
 <span id="page-34-1"></span>**5.1. An integer polynomial for one equation.** On Boolean inputs we may replace each positive power  $x_v^j$  by  $x_v$ . Combine duplicate monomials modulo two. If  $\mathcal{M}_i$  is the resulting list of variable sets for  $P_i$ , define its integer lift by
 
-## $$L_i(\vec{X}) = \sum_{M \in \mathcal{M}_i} \prod_{v \in M} X_v.$$
+$$L_i(\vec{X}) = \sum_{M \in \mathcal{M}_i} \prod_{v \in M} X_v.$$
 
 The empty monomial is 1 and the empty sum is 0. The value  $L_i(x)$  counts the monomials equal to one, so  $P_i(x) = 0$  precisely when  $L_i(x)$  is even. Write  $I_i = \bigcup_{M \in \mathcal{M}_i} M$ . Although  $L_i$  can read  $k(\log n)^c$  variables, it still has degree at most  $k$ .
 
-Set ℓ = n + 1. Since 0 ⩽ N(P) ⩽ 2 n < 2 ℓ , it suffices to obtain its residue modulo 2 ℓ . We first represent the evenness indicator by an integer polynomial modulo this power of two. Multiplying mtest such indicators directly would give only a quadratic degree bound; the form of the next lemma will let us control the degree across all equations together.
+Set $\ell = n + 1$. Since $0 \leqslant N(\mathcal{P}) \leqslant 2^n < 2^\ell$, it suffices to obtain its residue modulo $2^\ell$. We first represent the evenness indicator by an integer polynomial modulo this power of two. Multiplying $m_{\text{test}}$ such indicators directly would give only a quadratic degree bound; the form of the next lemma will let us control the degree across all equations together.
 
-Put h(Y ) = Y (Y − 1). Its value is even at every integer Y . Writing the indicator in powers of h exposes one factor of two for each copy of h in the product.
+Put $h(Y) = Y(Y - 1)$. Its value is even at every integer $Y$. Writing the indicator in powers of $h$ exposes one factor of two for each copy of $h$ in the product.
 
 <!-- page 36 -->
 
 <span id="page-35-2"></span><span id="page-35-0"></span>**Lemma 5.1.** *For every integer  $\ell \geq 1$ , one can construct polynomials  $e_0, \dots, e_{\ell-1} \in \mathbb{Z}[Y]$ , each of degree at most one, such that*
 
-$$p_\ell(Y) = \sum_{j=0}^{c-1} e_j(Y) h(Y)^j, \quad p_\ell(y) \equiv \mathbf{1}_{\{2|y\}} \pmod{2^\ell} \quad (y \in \mathbb{Z}). \quad (5.2)$$
+$$p_\ell(Y) = \sum_{j=0}^{\ell-1} e_j(Y) h(Y)^j, \quad p_\ell(y) \equiv \mathbf{1}_{\{2|y\}} \pmod{2^\ell} \quad (y \in \mathbb{Z}). \quad (5.2)$$
 
-The coefficients of the ej have poly(ℓ) bits, and the construction uses poly(ℓ) bit operations and poly(ℓ) bits of space.
+*The coefficients of the $e_j$ have $\text{poly}(\ell)$ bits, and the construction uses $\text{poly}(\ell)$ bit operations and $\text{poly}(\ell)$ bits of space.*
 
 *Proof.* Let  $F_\ell$  be the modulus-amplifying polynomial of Beigel and Tarui [BT94, Section 2.3]. Chan and Williams apply  $F_\ell$  to sums of clause-violation indicators to count satisfying assignments deterministically [CW21, Theorem 2.5 and proof of Theorem 1.6]. We need the indicator of even parity, so we take its complement:
 
@@ -1333,9 +1309,9 @@ $$\mathcal{A}_\ell = \mathbb{Q}[V]/(V^\ell).$$
 
 In this algebra every multiplication discards powers  $V^s$  with  $s \geq \ell$ . Once the product is formed, we add its retained coefficients using the linear map
 
-Sℓ ℓ−1 =0 X bsV s ! = ℓ−1 =0 X bs.
+$$\mathcal{S}_\ell \left( \sum_{s=0}^{\ell-1} b_s V^s \right) = \sum_{s=0}^{\ell-1} b_s.$$
 
-This map need not preserve products, so it is applied only after the factors have been multiplied. We use the same notation for polynomial coefficients bs.
+This map need not preserve products, so it is applied only after the factors have been multiplied. We use the same notation for polynomial coefficients $b_s$.
 
 <span id="page-35-1"></span>**Lemma 5.2.** *Let  $m_{\text{test}} \geq 0$  and  $\ell \geq 1$  be integers. For integers  $y_1, \dots, y_{m_{\text{test}}}$ , put*
 
@@ -1347,7 +1323,9 @@ $$\mathcal{S}_\ell \left( \prod_{i=1}^{m_{\text{test}}} B_i(V) \bmod V^\ell \rig
 
 <!-- page 37 -->
 
-For any nonnegative integer d∗, if the yi are instead polynomials over Q of total degree at most d∗, then each retained coefficient of V s , and hence their sum, has total input degree at most d∗(mtest+2(ℓ−1)). Proof. Before truncation, a term contributing to the coefficient of V s has the form
+*For any nonnegative integer $d_*$, if the $y_i$ are instead polynomials over $\mathbb{Q}$ of total degree at most $d_*$, then each retained coefficient of $V^s$, and hence their sum, has total input degree at most $d_*(m_{\text{test}} + 2(\ell - 1))$.*
+
+*Proof.* Before truncation, a term contributing to the coefficient of $V^s$ has the form
 
 $$\prod_{i=1}^{m_{\text{test}}} e_{j_i}(y_i) h(y_i)^{j_i}, \quad \sum_{i=1}^{m_{\text{test}}} j_i = s.$$
 
@@ -1355,16 +1333,14 @@ At integer arguments it is divisible by  $2^s$ . Dropping every coefficient with
 
 For polynomial arguments, every retained term has  $\sum_i j_i \leq \ell - 1$ . Since  $\deg e_{j_i} \leq 1$  and  $\deg h = 2$ , its degree is at most
 
-X d∗(1 + 2ji) ⩽ d∗(mtest + 2(ℓ − 1)).
+$$\sum_{i=1}^{m_{\text{test}}} d_*(1 + 2j_i) \leqslant d_*(m_{\text{test}} + 2(\ell - 1)).$$
 
-The bound holds coefficient by coefficient, as well as for their sum.
-
-the bound holds coefficient by coefficient, as well as for their sum.  $\square$ 
+The bound holds coefficient by coefficient, as well as for their sum.  $\square$ 
 
 To see why the truncation uses the total order across all equations, take  $\ell = 2$ . Then
 
 $$p_2(Y) = 1 - 3Y^2 + 2Y^3 = (1 - Y) + (2Y - 1)h(Y).$$
-For two equations, multiplication modulo V 2 , followed by S2, retains
+For two equations, multiplication modulo $V^2$, followed by $\mathcal{S}_2$, retains
 
 $$(1 - y_1)(1 - y_2) + (2y_1 - 1)h(y_1)(1 - y_2) + (1 - y_1)(2y_2 - 1)h(y_2).$$
 
@@ -1380,38 +1356,40 @@ Within a factor, every occurrence of  $X_v$  uses the same replacement form; dif
 Let  $H(T) \in \mathcal{A}_\ell[T]$  be (3.3) for these factors. Its  $V$ -coefficients at  $T = 0$  are integers because all replacements restore their Boolean inputs at zero. By the same lemma, summing their values gives
 
 $$\deg_T H \leq d_H := kR(m_{\text{test}} + 2(\ell - 1)), \quad \mathcal{S}_\ell(H(0)) \equiv N(\mathcal{P}) \pmod{2^\ell}. \quad (5.5)$$
-<span id="page-36-1"></span>Consequently the least nonnegative residue of Sℓ(H(0)) is the exact count. Interpolation takes place over the rationals; the congruence is needed only on Boolean inputs at T = 0.
+<span id="page-36-1"></span>Consequently the least nonnegative residue of $\mathcal{S}_\ell(H(0))$ is the exact count. Interpolation takes place over the rationals; the congruence is needed only on Boolean inputs at $T = 0$.
 
 <span id="page-36-0"></span>
 
 ## 5.4. Cost of evaluating the factors.
 
-<span id="page-36-3"></span>Proposition 5.3. Let a list of degree-at-most-k polynomial equations on n variables and a design satisfying Definition 3.1 for their factors be given. Let S ⩾ 1 bound the total length of the monomial lists and factor scopes, and use any ℓ with 2 ℓ > 2 n . With dH from (5.5) and q, J from (3.5), N(P) can be computed deterministically in
+<span id="page-36-3"></span>**Proposition 5.3.** *Let a list of degree-at-most-$k$ polynomial equations on $n$ variables and a design satisfying Definition 3.1 for their factors be given. Let $S \geqslant 1$ bound the total length of the monomial lists and factor scopes, and use any $\ell$ with $2^\ell > 2^n$. With $d_H$ from (5.5) and $q, J$ from (3.5), $N(\mathcal{P})$ can be computed deterministically in*
 
 $$\text{poly}(n, m_{\text{test}}, \ell, D, Q, R, J, r, k, S) C_q (2D + 1)^{2\tau n} 2^{2n/r}$$
 
+*bit operations and $\text{poly}(n, m_{\text{test}}, \ell, D, Q, R, J, r, k, S)$ bits of working space.*
+
 <!-- page 38 -->
 
-*Proof.* Apply Proposition 3.4 with coefficients in  $\mathcal{A}_\ell$ . At an evaluation point  $t$ , the routine uses  $\mathcal{A}_\ell[z]/(z^J)$ , so a stored element has just  $Jl$  rational coefficients. To evaluate factor  $i$  at a fixed Boolean substitution  $\vec{X} = \mathbf{1}_U$  in (3.7), first evaluate each listed monomial by multiplying its at most  $k$  substituted inputs, then add the results to get  $L_i$ . Use this value in (5.4), successively multiplying by  $h(L_i)$  to obtain its powers. This takes polynomially many rational operations in the displayed parameters and never enumerates assignments to the entire scope  $I_i$ . The polynomials  $e_j$  are computed once by Lemma 5.1.
+*Proof.* Apply Proposition 3.4 with coefficients in  $\mathcal{A}_\ell$ . At an evaluation point  $t$ , the routine uses  $\mathcal{A}_\ell[z]/(z^J)$ , so a stored element has just  $J\ell$  rational coefficients. To evaluate factor  $i$  at a fixed Boolean substitution  $\vec{X} = \mathbf{1}_U$  in (3.7), first evaluate each listed monomial by multiplying its at most  $k$  substituted inputs, then add the results to get  $L_i$ . Use this value in (5.4), successively multiplying by  $h(L_i)$  to obtain its powers. This takes polynomially many rational operations in the displayed parameters and never enumerates assignments to the entire scope  $I_i$ . The polynomials  $e_j$  are computed once by Lemma 5.1.
 
 For bit complexity, the rows have common denominator  $d_{\text{den}} = (R - 1)!Q!$ . Each substituted monomial has denominator dividing  $\Delta = d_{\text{den}}^k$ , every lifted factor has denominator dividing  $\Gamma = \Delta^{2\ell-1}$ , and their product has denominator dividing  $\Omega = \Gamma^{m_{\text{test}}}$ . Thus exponentially many summands can be accumulated over one denominator. Appendix B bounds the bit lengths in these sums by
 
 <span id="page-37-0"></span>
-$$B_{\text{sum}} = \text{poly}(n, m_{\text{test}}, \ell, k, Q, \log(D + 2), \log(S + 2)).$$
+$$B_{\text{sum}} = \text{poly}(n, m_{\text{test}}, \ell, k, Q, \log(D + 2), \log(S + 2)). \quad (5.6)$$
 
-(5.6)
-
-For each  $0 \leq s < \ell$  we interpolate the rational polynomial  $[V^s]H(T)$  from its *QJ* Taylor coefficients. The appendix verifies polynomial bit cost for this interpolation and the final integer remainder in (5.5). The  $O(QJ\ell)$  stored coefficients, the design and the sequential enumerations in Proposition 3.4 give the stated space bound.  $\square$ 
+For each  $0 \leq s < \ell$  we interpolate the rational polynomial  $[V^s]H(T)$  from its $QJ$ Taylor coefficients. The appendix verifies polynomial bit cost for this interpolation and the final integer remainder in (5.5). The  $O(QJ\ell)$  stored coefficients, the design and the sequential enumerations in Proposition 3.4 give the stated space bound.  $\square$ 
 
 **5.5. Constructing the forms and completing the proof.** Each sparse polynomial reads few variables, but one variable might occur in many equations. We first fix the values of the few variables with the largest numbers of occurrences. On each resulting branch we can construct the design required by Proposition 5.3.
 
 *Proof of Theorem 2.2.* Let  $\mathcal{P}$  be the supplied polynomial system. An empty list of equations gives  $2^n$  common zeros; a constant equation  $1 = 0$  gives none. Discard equations  $0 = 0$ . Include a neutral factor equal to one with scope  $\{v\}$  for each declared variable  $v$ , and write
 
-## $$M = \sum_{f \in \mathcal{F}} |I_f|$$
+$$M = \sum_{f \in \mathcal{F}} |I_f|$$
 
 for the total number of factor-variable incidences. The input bounds imply  $M = n(\log n)^{O_{k,c}(1)}$ , and every scope has  $(\log n)^{O_{k,c}(1)}$  variables. A particular variable, however, may occur in many of these scopes.
 
-$$\text{Put } \lambda = \lceil \log_2 n \rceil \text{ and} \\ b_0 = \left\lceil \frac{M}{n} \right\rceil \lceil \sqrt{\lambda} \rceil.$$
+Put $\lambda = \lceil \log_2 n \rceil$ and
+
+$$b_0 = \left\lceil \frac{M}{n} \right\rceil \lceil \sqrt{\lambda} \rceil.$$
 
 Let  $S \subseteq [n]$  be the variables belonging to more than  $b_0$  scopes. For each  $b \in \{0,1\}^S$ , we fix  $x|_S = b$  and count the completions on  $[n] \setminus S$ ; we call this restricted problem a branch. Since  $|S| \leq M/b_0 \leq n/\sqrt{\lambda}$ , there are at most  $2^{n/\sqrt{\lambda}}$  branches. Each branch has the same number  $n'$  of free variables, with
 
@@ -1495,26 +1473,27 @@ If  $q_G = 1$ , there is no condition to check. Otherwise  $d_G = D_0$ . To show
 $$2q_G \exp(-\varepsilon^2 d_G/2) = 2q_G \exp(-4\mu) < 1,$$
 where  $q_G < 2m < 2^{\mu+1}$ . Exhaustively enumerating the shift tuples and checking (6.2) therefore finds a valid tuple in  $\exp(O(d_G \log(m + 2)))$  time.
 
-We next derive the mixing estimate from (6.2). Let  $\mathbf{A}_G$  be the  $q_G \times q_G$  matrix with  $\mathbf{A}_G[u, v] = |\{j \in [d_G] : u \oplus s_j = v\}|$ ; its entries count edges from left vertices  $u$  to right vertices  $v$ . Both sides have the same index set  $\{0, 1\}^{\ell_G}$ , on which the functions  $\chi_b(u) = (-1)^{b \cdot u}$  form an orthogonal basis. For every  $b, u \in \{0, 1\}^{\ell_G}$ ,
+We next derive the mixing estimate from (6.2). Let  $\mathsf{A}_G$  be the  $q_G \times q_G$  matrix with  $\mathsf{A}_G[u, v] = |\{j \in [d_G] : u \oplus s_j = v\}|$ ; its entries count edges from left vertices  $u$  to right vertices  $v$ . Both sides have the same index set  $\{0, 1\}^{\ell_G}$ , on which the functions  $\chi_b(u) = (-1)^{b \cdot u}$  form an orthogonal basis. For every  $b, u \in \{0, 1\}^{\ell_G}$ ,
 
-dG X dG X (AGχb)(u) = j=1 χb(u ⊕ sj ) = χb(u) j=1 (−1)b·sj .
+$$(\mathsf{A}_G \chi_b)(u) = \sum_{j=1}^{d_G} \chi_b(u \oplus s_j) = \chi_b(u) \sum_{j=1}^{d_G} (-1)^{b \cdot s_j}.$$
 
-Thus each  $\chi_b$  is an eigenvector: the constant function  $\chi_{\bar{0}}$  has eigenvalue  $d_G$ , while (6.2) bounds all other eigenvalues in absolute value by  $\varepsilon d_G$ . For sets  $U$  of left vertices and  $V$  of right vertices, let  $e_G(U, V)$  count the edges between them, including multiplicity. Decomposing the indicator vectors of  $U, V$  into their constant and orthogonal parts and applying Cauchy–Schwarz gives
+Thus each  $\chi_b$  is an eigenvector: the constant function  $\chi_{\vec{0}}$  has eigenvalue  $d_G$ , while (6.2) bounds all other eigenvalues in absolute value by  $\varepsilon d_G$ . For sets  $U$  of left vertices and  $V$  of right vertices, let  $e_G(U, V)$  count the edges between them, including multiplicity. Decomposing the indicator vectors of  $U, V$  into their constant and orthogonal parts and applying Cauchy–Schwarz gives
 
-<span id="page-40-0"></span>eG(U, V ) ⩽ dG|U||V | qG + εdG p |U||V |. (6.3)
+<span id="page-40-0"></span>
+$$e_G(U, V) \leqslant \frac{d_G |U||V|}{q_G} + \varepsilon d_G \sqrt{|U||V|}. \quad (6.3)$$
 
 To specify the local code, we put
 
 $$c_G = \left\lceil \frac{d_G}{8B} \right\rceil, \quad \delta = \frac{1}{100B\mu}.$$
 We need a binary matrix  $A_{\text{loc}}$  with  $c_G$  rows and  $d_G$  columns such that every nonzero word in its kernel modulo 2 has weight at least  $\delta d_G$ . To prove that such a matrix exists, we consider a matrix whose entries are independent uniform bits. For each fixed nonzero word, one of its nonzero coordinates makes the parity in each row uniform; independence of the rows therefore gives probability  $2^{-c_G}$  that the word lies in the kernel. Set  $h = \lceil \delta d_G \rceil - 1$ . If  $h = 0$ , there are no nonzero words of weight less than  $\delta d_G$ . Otherwise their number is at most
 
-X h  dG j  ⩽ (h + 1)(2dG) h ⩽ (2dG) 2h < 2 dG/(25B) .
+$$\sum_{j=1}^{h} \binom{d_G}{j} \leqslant (h + 1)(2d_G)^h \leqslant (2d_G)^{2h} < 2^{d_G/(25B)}.$$
 
-For the last inequality, use  $h < \delta d_G$ ,  $d_G \leq m < 2^\mu$ , and  $\mu + 1 \leq 2\mu$ . Since  $c_G \geq d_G/(8B)$ , a union bound shows that a suitable  $A_{\text{loc}}$  exists. Enumerating the  $2^{cg d_G}$  binary matrices and testing all words of weight less than  $\delta d_G$  finds one in  $\exp(\text{poly}(B, \log(m + 2)))$  bit operations.
+For the last inequality, use  $h < \delta d_G$ ,  $d_G \leq m < 2^\mu$ , and  $\mu + 1 \leq 2\mu$ . Since  $c_G \geq d_G/(8B)$ , a union bound shows that a suitable  $A_{\text{loc}}$  exists. Enumerating the  $2^{c_G d_G}$  binary matrices and testing all words of weight less than  $\delta d_G$  finds one in  $\exp(\text{poly}(B, \log(m + 2)))$  bit operations.
 
 At every vertex on both sides, impose the  $c_G$  rows of  $A_{\text{loc}}$  on its incident edge coordinates, ordered by their ports. These constraints define a Tanner code with local code  $C_{\text{loc}} = \ker_{\mathbb{F}_2} A_{\text{loc}}$ . Its incidence graph has one bit node for every edge of our graph and one local-code node for every vertex; each bit participates in the constraints at its two endpoints. Consider a nonzero edge word accepted by all these checks. Let  $U, V$  be the vertices touched by its nonzero edges on the two sides, and let  $h'$  be its weight. Each vertex in  $U \cup V$  is incident to at least  $\delta d_G$  nonzero edges, so  $h' \geq \delta d_G \max(|U|, |V|)$ . Therefore
 
-$$\delta d_G \sqrt{|U||V|} \leq h' \leq e_G(U, V) \leq \frac{d_G |U||V|}{g_G} + \varepsilon d_G \sqrt{|U||V|}.$$
+$$\delta d_G \sqrt{|U||V|} \leq h' \leq e_G(U, V) \leq \frac{d_G |U||V|}{q_G} + \varepsilon d_G \sqrt{|U||V|}.$$
 
 Both  $U$  and  $V$  are nonempty. Dividing by  $d_G \sqrt{|U||V|}$  yields  $\sqrt{|U||V|} \geq (\delta - \varepsilon)q_G$ , and hence
 
@@ -1528,7 +1507,7 @@ $$2c_G \leq \frac{m}{4B} + 2 \leq \frac{n}{4} + 2 \leq 3n.$$
 
 If  $q_G > 1$ , then  $d_G = D_0 \geq 8B$ , and
 
-2qGcG ⩽ qGdG 4B + 2qG ⩽ qGdG 2B < B m ⩽ n.
+$$2q_G c_G \leqslant \frac{q_G d_G}{4B} + 2q_G \leqslant \frac{q_G d_G}{2B} < \frac{m}{B} \leqslant n.$$
 
 The searches over shifts, local matrices, and test words are sequential. Storing the current choices and the final rows uses  $\text{poly}(n, m, B)$  bits of working space.  $\square$ 
 
@@ -1536,13 +1515,13 @@ The searches over shifts, local matrices, and test words are sequential. Storing
 
 <span id="page-41-0"></span>**Lemma 6.2.** *With  $P, D_0$  and  $A^{(0)}$  from Lemma 6.1, a deterministic procedure appends  $3n$  rows of list length  $P$  and obtains a matrix  $A$  with  $N(A) = \#F$ . It uses at most  $3n(2m)^P$  common-zero counts. Every candidate system has at most  $6n$  equations, each involving at most  $2^k \max(D_0, P)$  monomials of degree at most  $k$ .*
 
-Proof. At a stage with current matrix A, enumerate the ordered lists
+Proof. At a stage with current matrix $A$, enumerate the ordered lists
 
 $$\gamma = ((e_1, c_1), \dots, (e_P, c_P)) \in \mathcal{C} := ([m] \times \{0, 1\})^P.$$
 
 The list  $\gamma$  represents the binary row  $h_\gamma$  with
 
-$$(h_\gamma)_e = \left( \sum_{i:e_i=e} c_i \right) \bmod 2 \quad (e \in [m]).$$
+$$(h_\gamma)_e = \left( \sum_{j:e_j=e} c_j \right) \bmod 2 \quad (e \in [m]).$$
 
 There are  $(2m)^P$  lists; distinct lists are still counted separately when they represent the same row. Write  $A; h_\gamma$  for the matrix obtained by appending  $h_\gamma$  to  $A$ .
 
@@ -1565,15 +1544,13 @@ The initial matrix has at most  $3n$  rows, and every candidate is evaluated wit
 At most  $3n(2m)^P + 1 = \exp((\log n)^{O_k(1)})$  calls suffice, including one final count. Each call takes  $2^{O_k(n(\log \log n)^2 / \sqrt{\log n})}$  bit operations. Since any fixed power of  $\log n$  is  $o(n(\log \log n)^2 / \sqrt{\log n})$ , the total time, including construction and candidate comparisons, is
 
 <span id="page-42-4"></span>
-$$(n + m)^{O_k(1)} 2^{O_k(n(\log \log n)^2 / \sqrt{\log n})}.$$
+$$(n + m)^{O_k(1)} 2^{O_k(n(\log \log n)^2 / \sqrt{\log n})}. \quad (6.4)$$
 
-(6.4)
-
-The final count is #F by the greedy lemma. A formula with no clauses or containing an empty clause is handled directly. Candidates are examined sequentially; only the current rows, a candidate, the best row and its count need be kept in addition to the counter’s polynomial working space.
+The final count is $\#F$ by the greedy lemma. A formula with no clauses or containing an empty clause is handled directly. Candidates are examined sequentially; only the current rows, a candidate, the best row and its count need be kept in addition to the counter’s polynomial working space.
 
 <span id="page-42-0"></span>**6.4. Returning to a general formula.** We use disjoint sparsification to partition the satisfying assignments among sparse formulas on the same  $n$  declared variables. The preceding algorithm counts each of these formulas. The parameter  $\sigma$  controls a tradeoff: making it smaller reduces the number of formulas but increases their occurrence bound  $B$ . Our solver permits  $B$  to grow as a fixed power of  $\log n$ , so we can let  $\sigma$  tend to zero while keeping both the number of formulas and the cost per formula within the desired time bound.
 
-<span id="page-42-2"></span>Lemma 6.3. Fix k ⩾ 2. Given a k-CNF on n declared variables with m clauses and a rational 0 < σ ⩽ 1, a deterministic algorithm constructs a tree of k-CNFs on the same variables. Let Lσ be the total binary encoding length of the supplied numerator and denominator of σ. An assignment satisfies the input exactly when it satisfies one leaf formula, and it cannot satisfy two distinct leaves. The tree has
+<span id="page-42-2"></span>**Lemma 6.3.** *Fix $k \geqslant 2$. Given a $k$-CNF on $n$ declared variables with $m$ clauses and a rational $0 < \sigma \leqslant 1$, a deterministic algorithm constructs a tree of $k$-CNFs on the same variables. Let $L_\sigma$ be the total binary encoding length of the supplied numerator and denominator of $\sigma$. An assignment satisfies the input exactly when it satisfies one leaf formula, and it cannot satisfy two distinct leaves. The tree has*
 
 $$\text{poly}_k(n, \sigma^{-1}) 2^{\sigma n}$$
 
@@ -1581,13 +1558,15 @@ $$\text{poly}_k(n, \sigma^{-1}) 2^{\sigma n}$$
 
 $$B = O_k\left( [\sigma^{-1} \log(2/\sigma)]^{k-1} \right).$$
 
-Input normalization uses polyk (n, m) bit operations. Constructing the numerical parameters uses polyk (Lσ) bit operations. Thereafter, processing each node uses polyk (n, log(2/σ)) bit operations. The input count is the sum of the leaf counts.
+*Input normalization uses $\text{poly}_k(n, m)$ bit operations. Constructing the numerical parameters uses $\text{poly}_k(L_\sigma)$ bit operations. Thereafter, processing each node uses $\text{poly}_k(n, \log(2/\sigma))$ bit operations. The input count is the sum of the leaf counts.*
 
-<span id="page-42-1"></span>Appendix A proves the lemma, including the disjointness that justifies adding the leaf counts. **Proposition 6.4.** *For each fixed  $k \geq 2$ , the interpolation algorithm counts the satisfying assignments of a  $k$ -CNF on  $n \geq 20$  declared variables with  $m$  clauses in  $(n + m)^{O_k(1)} 2^{O_k(\rho(n))}$  bit operations and  $(n + m)^{O_k(1)}$  bits of space.*
+Appendix A proves the lemma, including the disjointness that justifies adding the leaf counts.
+
+<span id="page-42-1"></span>**Proposition 6.4.** *For each fixed  $k \geq 2$ , the interpolation algorithm counts the satisfying assignments of a  $k$ -CNF on  $n \geq 20$  declared variables with  $m$  clauses in  $(n + m)^{O_k(1)} 2^{O_k(\rho(n))}$  bit operations and  $(n + m)^{O_k(1)}$  bits of space.*
 
 *Proof.* We first normalize the input in  $(n + m)^{O_k(1)}$  time by deleting repeated literals, tautological clauses, duplicate clauses, and clauses containing another clause. We retain all  $n$  declared variables. An empty clause gives count zero, and a formula with no clauses gives count  $2^n$ . We handle  $n < 20$  by exhaustive search. For  $n \geq 20$ , we next select the sparsification parameter. Define
 
-$$\lambda_n = \lceil \log_2 n \rceil, \quad \nu_n = \lceil \log_2 \lambda_n \rceil, \quad s = \left\lceil \frac{\sqrt{\lambda_n}}{\nu_n^2} \right\rceil.$$
+$$\lambda_n = \lceil \log_2 n \rceil, \quad \nu_n = \lceil \log_2 \lambda_n \rceil, \quad s = \left\lfloor \frac{\sqrt{\lambda_n}}{\nu_n^2} \right\rfloor.$$
 
 We compute  $s$  by integer comparisons, taking the largest nonnegative integer satisfying  $s^2\nu_n^4 \leq \lambda_n$ . If  $s < 2$ , we use exhaustive search;  $\sqrt{\lambda_n}/\nu_n^2$  tends to infinity, so there are only finitely many such
 
@@ -1636,7 +1615,7 @@ Let  $H \cup P_1, \dots, H \cup P_z$  be all the width- $c$  clauses containing 
 
 <span id="page-44-0"></span>
 
-## FA = G ∧ H, FB = G ∧ ^ 1 Pa ∧ ℓ ^ {¬ℓ}. (A.2)
+$$F_A = G \wedge H, \qquad F_B = G \wedge \bigwedge_{a=1}^{z} P_a \wedge \bigwedge_{\ell \in H} \{\neg \ell\}. \qquad (A.2)$$
 
 We restore the antichain condition in each child by removing clauses made redundant by its new clauses. The sets  $P_a$  may overlap. The satisfying assignments of the children are disjoint:  $F_A$  requires some literal of  $H$  to be true, whereas  $F_B$  requires every literal of  $H$  to be false.
 
@@ -1674,7 +1653,7 @@ The first term counts clauses still present; the sum counts those that were dele
 
 $$\frac{T_j}{nM^{j-1}} \leq 4 + 2 \sum_{i=1}^{j-1} 4 \cdot 3^{i-1} = 4 \cdot 3^{j-1},$$
 
-as required. □
+as required.  $\square$
 
 **A.3. The size of the tree.** We now convert Lemma A.3 into a bound on the number of tree nodes. It controls both the length of a path and the number of times that path chooses the  $B$ -child in (A.2). Write these bounds as  $Cn$  and  $\Gamma n/M$ , respectively, where
 
@@ -1684,7 +1663,7 @@ Lemma A.3 gives depth at most  $Cn$ . A choice of child  $B$  with  $|P_a| = j$ 
 
 A path with few choices of  $B$  has a short description. Because the branching rule is deterministic, a node is determined by its depth and the positions at which its path chooses  $B$ ; every other position chooses  $A$ . For  $M \geq \Gamma$ , this bounds the number of nodes by
 
-(Cn + 1) X a⩽/M⌋  Cn a  ⩽ (Cn + 1)2 2 (Γn/M) log2 (4CM) . ⌊Γn
+$$(Cn + 1) \sum_{a \leqslant \lfloor \Gamma n/M \rfloor} \binom{Cn}{a} \leqslant (Cn + 1)^2 2^{(\Gamma n/M) \log_2 (4CM)}.$$
 
 Here  $\Gamma n/M \leq n \leq Cn/4$ . For a positive integer  $a$ , use  $\binom{Cn}{a} \leq (4Cn/a)^a$ ; this upper bound increases for  $a \leq Cn/4$ . There are at most  $Cn + 1$  summands. The case  $\Gamma n/M < 1$  is immediate.
 
@@ -1695,6 +1674,8 @@ $$\Gamma h \leq \sigma M.$$
 All comparisons are exact. Since  $C = O_k(M^{k-2})$  and  $\Gamma$  depends only on  $k$ , the first successful choice satisfies
 
 $$M = O_k(\sigma^{-1} \log(2/\sigma)).$$
+
+The tree therefore has at most  $(Cn + 1)^2 2^{\sigma n}$  nodes.
 
 <!-- page 47 -->
 
@@ -1710,7 +1691,7 @@ With  $L_\sigma$  as in Lemma 6.3, the parameter search examines  $O_k(L_\sigma)
 
 ## Appendix B. Exact arithmetic and space
 
-<span id="page-46-0"></span>Section 4 bounds the rational coefficients of the substitution rows  $\bar{P}_{f,v}(T)$ . We complete the bit-cost and space estimates in Proposition 5.3 by bounding the lifted factors, the sums used to compute the Taylor polynomials of  $H$ , and the final interpolation. The essential point is that each sum uses a fixed denominator. Its numerator grows with the number of summands, so its bit length grows only with the logarithm of that number. For any polynomial  $G = \sum_{\alpha} c_{\alpha} \vec{X}^{\alpha}$  in finitely many indeterminates, write  $\|G\|_1 = \sum_{\alpha} |c_{\alpha}|$  for its coefficient norm.
+<span id="page-46-0"></span>Section 4 bounds the rational coefficients of the substitution rows  $\vec{P}_{f,v}(T)$ . We complete the bit-cost and space estimates in Proposition 5.3 by bounding the lifted factors, the sums used to compute the Taylor polynomials of  $H$ , and the final interpolation. The essential point is that each sum uses a fixed denominator. Its numerator grows with the number of summands, so its bit length grows only with the logarithm of that number. For any polynomial  $G = \sum_{\alpha} c_{\alpha} \vec{X}^{\alpha}$  in finitely many indeterminates, write  $\|G\|_1 = \sum_{\alpha} |c_{\alpha}|$  for its coefficient norm.
 
 **B.1. Integer coefficients of the lifted indicator.** We first bound the coefficients of the parity polynomials supplied by Lemma 5.1. They occur in every equation factor  $\mathcal{B}_i$  in (5.4), so their sizes enter the bit-cost bounds for evaluating those factors. For an integer  $\ell \geq 1$ , recall  $h(Y) = Y(Y - 1)$  and the polynomials from Lemma 5.1:
 
@@ -1736,15 +1717,15 @@ $$\|p_\ell\|_1 \leq 2^\ell \binom{2\ell-1}{\ell-1} \leq 2^{3\ell}.$$
 
 **B.2. Bit complexity of the sums over Boolean assignments.** We now bound every intermediate value in the computation of  $\mathcal{H}_t(z) = H(t + z) \text{ mod } z^J$  from (3.13). Starting with the substitution rows  $\vec{P}_{f,v}(T)$ , we bound the substituted factors, their sums over each group of Boolean variables, and the accumulator  $T_t$  for the Taylor data in Proposition 5.3. Fix a polynomial system  $\mathcal{P}$  in  $n$  Boolean variables, with  $m_{\text{test}}$  equations of degree at most  $k$ , precision  $\ell$  such that  $2^\ell > 2^n$ , and a replacement design for its equation factors. Suppose the rows  $\vec{P}_{f,v}$ , partitions  $S_{t,g}$ , and matrices  $C_{t,g}$  satisfy Definition 3.1, with parameters  $Q, R, r, D, \tau$ . Recall the degree bound for  $H$  and the number of Taylor coefficients retained at each node:
 
-$$d_H = kR(m_{\text{test}} + 2(\ell - 1)), \quad J = \left| \frac{d_H}{Q} \right| + 1.$$
+$$d_H = kR(m_{\text{test}} + 2(\ell - 1)), \quad J = \left\lfloor \frac{d_H}{Q} \right\rfloor + 1.$$
 
-All polynomials in the Taylor variable z and the shared truncation marker V are stored in their unique representative modulo (z J , V ℓ ). Removing terms outside these degree ranges cannot increase the coefficient norm.
+All polynomials in the Taylor variable z and the shared truncation marker V are stored in their unique representative modulo  $(z^J, V^\ell)$ . Removing terms outside these degree ranges cannot increase the coefficient norm.
 
 The substitution rows have common denominator
 
 $$d_{\text{den}} = (R - 1)!Q!.$$
 
-We use an integer  $B_P \geq 1$  such that every integer coefficient of every row  $d_{\text{den}} \bar{P}_{f,v}(T)$  has absolute value at most  $2^{B_P}$ . Definition 3.1 gives  $B_P = O(Q \log Q + \log D)$ . At a fixed node  $t \in [Q]$  and for a fixed correction set  $U \subseteq [n]$ , the input to factor  $f$  at variable  $v$  is
+We use an integer  $B_P \geq 1$  such that every integer coefficient of every row  $d_{\text{den}} \vec{P}_{f,v}(T)$  has absolute value at most  $2^{B_P}$ . Definition 3.1 gives  $B_P = O(Q \log Q + \log D)$ . At a fixed node  $t \in [Q]$  and for a fixed correction set  $U \subseteq [n]$ , the input to factor  $f$  at variable  $v$  is
 
 $$\theta_{f,v}(z; x) = \langle \vec{P}_{f,v}(t), x \rangle + \langle \vec{P}_{f,v}(t + z) - \vec{P}_{f,v}(t), \mathbf{1}_U \rangle, \quad x \in \{0, 1\}^n.$$
 
@@ -1758,7 +1739,7 @@ Put  $\Delta = d_{\text{den}}^k$ . For a monomial of degree  $u \leq k$ , multip
 
 $$B = \max\{\Delta, SB_0^k\} \quad \text{satisfies} \quad \|\Delta L_i(z; x)\|_1 \leq B.$$
 
- $D = \max\{\Delta, SD_0\}$  satisfies  $\|\Delta L_t(z, x)\| \leq B$ . Consequently  $\log d_{\text{den}} = O(Q \log(Q + 2))$ ,  $\log B_0 = O(Q \log(Q + 2) + \log(nD + 2))$ , and  $\log B = O(k \log B_0 + \log(S + 2))$ .
+Consequently  $\log d_{\text{den}} = O(Q \log(Q + 2))$ ,  $\log B_0 = O(Q \log(Q + 2) + \log(nD + 2))$ , and  $\log B = O(k \log B_0 + \log(S + 2))$ .
 
 The substituted factor of equation i is
 
@@ -1776,7 +1757,7 @@ $$E_\ell = \max\{1, \|e_0\|_1, \dots, \|e_{\ell-1}\|_1\}, \quad B_1 = \ell E_\el
 
 For  $A_i = \Delta L_i$ , the two substituted factors have integer numerators  $\Delta e_j(L_i)$  and  $A_i(A_i - \Delta)$ , with norms at most  $E_\ell(B + \Delta)$  and  $B(B + \Delta)$ , respectively. Padding each term to denominator  $\Gamma$  therefore gives
 
-$$\|\Gamma B_i\|_1 \leq B_1, \quad B_1 \geq \Gamma, \quad \log B_1 = O(\ell^2 + \ell \log(B + \Delta + 2) + \log(\ell + 1)).$$
+$$\|\Gamma\mathcal{B}_i\|_1 \leq B_1, \quad B_1 \geq \Gamma, \quad \log B_1 = O(\ell^2 + \ell \log(B + \Delta + 2) + \log(\ell + 1)).$$
 
 We next apply these estimates to the actual group sums. Write  $S_g = S_{t,g}$  and  $C_g = C_{t,g}$ , and let  $c_g$  be the number of rows of  $C_g$ . Thus  $c = \sum_g c_g \leq 2\tau n$ , and every coordinate of a Boolean measurement  $C_g x_g$  lies in  $[-D, D] \cap \mathbb{Z}$ . Let  $m_{\text{test},g}$  be the number of equation factors assigned to group  $g$  at  $t$ , so  $\sum_g m_{\text{test},g} = m_{\text{test}}$ . Their product  $A_{g,U}(x; z)$  from (3.11) is represented in  $\mathbb{Q}[z, V]/(z^J, V^\ell)$ . It has denominator dividing  $\Gamma^{m_{\text{test},g}}$  and numerator norm, over that denominator, at most  $B_1^{m_{\text{test},g}}$ . The neutral constant-one factors do not affect this bound.
 
@@ -1784,22 +1765,25 @@ For a pair  $U \subseteq E \subseteq [n]$  with  $|E| < J$  and an attainable me
 
 $$\Sigma_g(\vec{y}) = \sum_{\substack{x_g \in \{0,1\}^{S_g} \\ C_g x_g = y_g \\ (x_g)_v = 1 \ (v \in E \cap S_g)}} A_{g,U} \left( x_g + \sum_{h \neq g} \bar{x}_h ; z \right).$$
 
-Here vectors on individual groups are extended by zero. The sum has at most 2 |Sg| terms, all over the same denominator, so
+Here vectors on individual groups are extended by zero. The sum has at most $2^{|S_g|}$ terms, all over the same denominator, so
 
-$$\|\Gamma^{m_{\text{test}},g} \Sigma_g(\vec{y})\|_1 \leq 2^{|S_g|} B_1^{m_{\text{test}},g}.$$
+$$\|\Gamma^{m_{\text{test},g}} \Sigma_g(\vec{y})\|_1 \leq 2^{|S_g|} B_1^{m_{\text{test},g}}.$$
 
 For  $1 \leq g \leq r$ , define the partial product  $\Pi_g(\vec{y}) = \prod_{h=1}^g \Sigma_h(\vec{y})$ , with truncation after each multiplication. Its denominator divides
 
-) can be placed  
- $\Omega = \Gamma^{m_{\text{test}}}$ ,
+$$\Gamma^{\sum_{h \leqslant g} m_{\text{test},h}}.$$
 
-Consequently every full contribution  $\Pi_r(\bar{y})$  can be placed over the fixed denominator
+Consequently every full contribution $\Pi_r(\vec{y})$ can be placed over the fixed denominator
+
+$$\Omega = \Gamma^{m_{\text{test}}},$$
+
+and it satisfies
 
 $$\|\Omega \Pi_r(\vec{y})\|_1 \leq 2^n B_1^{m_{\text{test}}}.$$
 
 Let  $T_t(z, V)$  be the accumulator that adds these full contributions with sign  $(-1)^{|E|-|U|}$  over all pairs and measurement tuples. By (3.13), its final value is the  $\mathcal{A}_\ell$ -valued Taylor polynomial  $\mathcal{H}_t(z)$ . The number  $M_*$  of signed updates at one node is bounded by
 
-min( 1,n) J− M∗ ⩽  X 2 s  n s (2D + 1)c ⩽ 3 n (2D + 1)c .
+$$M_* \leqslant \left( \sum_{s=0}^{\min(J-1,n)} 2^s \binom{n}{s} \right) (2D + 1)^c \leqslant 3^n (2D + 1)^c.$$
 
 Every intermediate value of  $T_t$ , not just its final value, therefore satisfies
 
@@ -1861,7 +1845,7 @@ is the exact count. Reusing the same workspace for successive coordinates, all  
 
 ## Corollary C.1. We have
 
-## $$E^{NP} \not\subseteq \text{SIZE}(O(n)).$$
+$$E^{NP} \not\subseteq \text{SIZE}(O(n)).$$
 
 Proof. Williams proved that if ETH is false, then E NP does not have linear-size circuits [Wil13, Theorem 6.1]. Apply this implication to the deterministic subexponential-time 3-SAT algorithm supplied by Theorem 1.1. □
 
@@ -1902,7 +1886,7 @@ This clause forbids exactly the local assignment  $\vec{\alpha}$ . If  $S_i$  is
 
 <!-- page 53 -->
 
-<span id="page-52-2"></span>further counting queries, which only changes the polynomial factor. Each query may be discarded before the next, preserving polynomial space. □
+<span id="page-52-2"></span>further counting queries, which only changes the polynomial factor. Each query may be discarded before the next, preserving polynomial space.  $\square$
 
 Conditional counts also allow an exactly uniform preimage to be sampled, when the preimage set is nonempty, with the same bound in expected time up to polynomial factors [JVV86]. In particular, the corollary applies to constant-locality versions of Goldreich’s candidate one-way functions, which evaluate local predicates on overlapping subsets of input bits [Gol00]. For polynomially many output bits, it gives a  $2^{o(n)}$ -time inversion algorithm for every output in the image, ruling out  $2^{\Omega(n)}$  inversion hardness for these families. This does not rule out one-wayness against polynomial-time algorithms.
 
@@ -1912,15 +1896,15 @@ Conditional counts also allow an exactly uniform preimage to be sampled, when th
 
 **D.1. Boolean tensor contraction.** A Boolean tensor network is a bipartite multigraph  $G$  in which each edge carries a single bit. Each vertex  $v$  has an ordered list  $\delta(v)$  of incident edges and a tensor  $T_v$  assigning a ring element to each Boolean assignment to those edges. Parallel edges have distinct ports. The *contraction* of the network is
 
-## $$Z = \sum_{x \in \{0,1\}^{E(G)}} \prod_{v \in V(G)} T_v(x|_{\delta(v)}).$$
+$$Z = \sum_{x \in \{0,1\}^{E(G)}} \prod_{v \in V(G)} T_v(x|_{\delta(v)}).$$
 
 An isolated vertex contributes its scalar entry. We measure the size of the network by its number of edges.
 
-<span id="page-52-1"></span>Theorem D.1 (Boolean tensor contraction). Fix positive constants C, A, b. Let s ⩾ 2 be an integer, and let L be the total length of the graph and tensor descriptions of a bipartite tensor network with at most Cs edges and maximum degree at most ⌈s 9/10⌉. Suppose that the number of vertices is bounded by a fixed polynomial in s, and that the entries belong to
+<span id="page-52-1"></span>**Theorem D.1** (Boolean tensor contraction). *Fix positive constants $C, A, b$. Let $s \geqslant 2$ be an integer, and let $\mathcal{L}$ be the total length of the graph and tensor descriptions of a bipartite tensor network with at most $Cs$ edges and maximum degree at most $\lceil s^{9/10} \rceil$. Suppose that the number of vertices is bounded by a fixed polynomial in $s$, and that the entries belong to*
 
 $$\mathcal{B}_{P_0, \ell} = (\mathbb{Z}/2^{P_0} \mathbb{Z})[V]/(V^\ell), \quad 1 \leq P_0, \ell \leq Cs.$$
 
-Suppose, uniformly for every vertex and Boolean choice of its ports, that its entry can be computed from the description in time (s+L) b2 As9/10 and space (s+L) b . Then the contraction can be computed deterministically in
+*Suppose, uniformly for every vertex and Boolean choice of its ports, that its entry can be computed from the description in time $(s + \mathcal{L})^b 2^{As^{9/10}}$ and space $(s + \mathcal{L})^b$. Then the contraction can be computed deterministically in*
 
 $$(s + \mathcal{L})^{O(1)} 2^{O(s/\sqrt{\log s})}$$
 
@@ -1988,7 +1972,7 @@ The union of the subsets over all pairs specifies a squarefree monomial of degre
 
 <!-- page 56 -->
 
-## and bars. Thus the number of wires M in the network for this array satisfies
+and bars. Thus the number of wires $M$ in the network for this array satisfies
 
 $$M \leq J^2 + \log_2 \prod_{a \in h} C_{gh} \leq J^2 + \log_2 \binom{N + K}{K}$$
 
@@ -2164,9 +2148,8 @@ Each factor of  $E_t(t+\alpha z)$  is a power of  $1+\alpha z/(t-q)$ . It is int
 
 Fix  $i = v_2(t)$  and  $D = D_t$ . Directly from the product,
 
-v2(Et(0)) = X qq  v2(q) − v2(t − q)  ̸=0,t
-
-<span id="page-60-0"></span>= D Xa−i 2 j j  q(i + j) − q(i)  ⩾ −6Dh. (D.10)
+<span id="page-60-0"></span>
+$$\begin{aligned} v_2(E_t(0)) &= \sum_{q \neq 0,t} q_q\big(v_2(q) - v_2(t - q)\big) \\ &= D \sum_{j=1}^{a-i} \frac{j}{2^j}\big(q(i + j) - q(i)\big) \ \geq -6Dh. \end{aligned} \quad (\text{D.10})$$
 
 To justify the second equality, points of valuation less than  $i$  contribute zero. For  $1 \leq j \leq a - i$ , there are  $D/2^j$  points with  $v_2(q) = i + j$ , and the same number with  $v_2(t - q) = i + j$ . The latter have  $v_2(q) = i$ , and these levels exhaust the points other than  $t$  with that valuation. These counts follow from the complete residue grid, whose nonzero integer differences have valuation at most  $a$ . Finally,  $q(i + j) - q(i) \geq -hj$  and  $\sum_{j \geq 1} j^2/2^j = 6$ .
 
@@ -2174,7 +2157,7 @@ Evaluation of a polynomial of degree below  $q_t$  at  $-t/\alpha$  loses at mos
 
 One can perform this last combination by rational arithmetic in the specified bases. The multipliers  $E_t(0)(-t/\alpha)^j$ ,  $j < q_t$ , are products of polynomially many rational factors of  $O(a)$  bits, counting multiplicity. Their numerator and denominator lengths are therefore polynomial in  $M, L, a$ . There are polynomially many such coefficients, so even a product of their denominators is an adequate polynomial-bit common denominator. After addition, cancel its powers of two and reduce the resulting integral coordinates modulo  $2^p$ . This proves the algorithmic assertion.  $\square$ 
 
-At a call with input precision  $p$ , apply this lemma with the parameters in (D.4). For every active  $t$ , obtain the entire polynomial  $F(t + \alpha z)$  modulo  $2^{pt}$  by evaluation at  $M(2L - 1) + 1$  distinct binary-coordinate lifts of residue-field elements and Lagrange interpolation. Lemma D.4 permits this interpolation over  $\mathcal{A}_{pt}$ . The number of points is less than  $s^4$  by (D.5). The evaluation algorithm below passes precision  $p_t$  to its children.
+At a call with input precision  $p$ , apply this lemma with the parameters in (D.4). For every active  $t$ , obtain the entire polynomial  $F(t + \alpha z)$  modulo  $2^{p_t}$  by evaluation at  $M(2L - 1) + 1$  distinct binary-coordinate lifts of residue-field elements and Lagrange interpolation. Lemma D.4 permits this interpolation over  $\mathcal{A}_{p_t}$ . The number of points is less than  $s^4$  by (D.5). The evaluation algorithm below passes precision  $p_t$  to its children.
 
 The input and child precisions satisfy
 
@@ -2183,19 +2166,19 @@ $$p \leq s\lambda^{O(1)} 2^{a_{d-1}}, \quad p_t = O_C(MD_t/u). \quad (\text{D.11
 
 The first assertion holds at the root since  $P_0 \leq Cs$ . Along a path, the increments in precision are  $8hD_t + 8M(a + 1)$ , with  $h \leq 4M/u$ ,  $M \leq Cs$ , and  $D_t \leq 2^{a_d}$ . Summing them over  $O(\log \lambda)$  depths proves the first assertion for every call, including leaves. For the second,  $q_t > 0$  implies  $i < u$  and hence
 
-$$D_t \geq 2^{a_d - u} = 2^{a_d - 1 + u}.$$
+$$D_t \geq 2^{a_d - u} = 2^{a_{d-1} + u}.$$
 
-Since  $M > H$  and  $u \geq \lambda^{4/5}$ , this extra factor  $2^u$  dominates every fixed power of  $\lambda$ . Thus the first bound on  $p$ , as well as  $8M(a + 1)$ , is  $O_C(MD_t/u)$ . The remaining increment  $8hD_t$  has that bound directly. All precisions remain polynomial in  $s$  because  $a_d \leq 4\epsilon\lambda$ .
+Since  $M > H$  and  $u \geq \lambda^{4/5}$ , this extra factor  $2^u$  dominates every fixed power of  $\lambda$ . Thus the first bound on  $p$ , as well as  $8M(a + 1)$ , is  $O_C(MD_t/u)$ . The remaining increment  $8hD_t$  has that bound directly. All precisions remain polynomial in  $s$  because  $a_d \leq 4\varepsilon\lambda$ .
 
 The taper accounts for the factor  $1/u$  in this estimate. For comparison, assign the same multiplicity  $q_* = \Theta(M)$  to every level below  $u$ , and zero to the remaining levels. At the last retained level  $i = u - 1$ , the identity (D.10) would give the loss
 
-$$-q_* D_t \sum_{i=1}^{a-i} \frac{j}{2^j} = -\Theta(M D_t).$$
+$$-q_* D_t \sum_{j=1}^{a-i} \frac{j}{2^j} = -\Theta(M D_t).$$
 
 Our multiplicities instead change by only  $h = \Theta(M/u)$  per level, giving loss  $O(MD_t/u)$ . The cumulative choice of  $a_d$  provides the additional factor  $2^u$  needed to absorb inherited precision and the evaluation loss. Thus the smaller bound holds at every retained level and every recursion depth.
 
 <!-- page 62 -->
 
-**D.4.5. Modes for interactions between groups.** Fix an active  $t$  and an interpolation value  $\zeta \in \mathcal{O}$  for  $z$ . In this subsection  $T = t + \alpha\zeta$  and all calculations are modulo  $2^{pt}$ . Put  $i = v_2(t) < u$  and  $D = L/2^i$ . Group vertices on both sides by their symbol in coordinate  $i$ . Entries of  $W(T)$  whose two ports have the same group are called local and are kept unchanged.
+**D.4.5. Modes for interactions between groups.** Fix an active  $t$  and an interpolation value  $\zeta \in \mathcal{O}$  for  $z$ . In this subsection  $T = t + \alpha\zeta$  and all calculations are modulo  $2^{p_t}$ . Put  $i = v_2(t) < u$  and  $D = L/2^i$ . Group vertices on both sides by their symbol in coordinate  $i$ . Entries of  $W(T)$  whose two ports have the same group are called local and are kept unchanged.
 
 This choice of coordinate makes  $W(t)$  local. Indeed,  $W_{xy}(t) = 0$  unless  $y - x = t$ . Adding an integer of valuation  $i$  flips bit  $i$ , so a surviving pair has different  $i$ th bits. When the packet's two symbols in that coordinate differ, this means that the row and column symbols agree. Equal pairs of symbols already lie in one group. Moving from  $t$  to  $t + \alpha\zeta$  introduces the crossing terms that we now expand.
 
@@ -2212,7 +2195,7 @@ Otherwise  $y_0$  would agree with  $x + 2^i \bmod 2^{i+1}$ , contrary to equali
 <span id="page-61-0"></span>
 $$W_{xy}(T) = \sum_{\substack{b \geq 0 \\ b+1 < p_t}} \frac{\mathcal{C}(T)}{\mathcal{C}'(0)(T - y_0 + x)} \left( \frac{2^{i+1}}{T - y_0 + x} \right)^b j^b \pmod{2^{p_t}}. \quad (\text{D.12})$$
 
-Indeed the first fraction has valuation at least  $a+1-i \geq 1$ , and the ratio raised to the  $b$ th power has valuation at least one before taking that power. The geometric remainder is divisible by  $2^{pt}$ . These expressions are computable by factoring the known powers of two and using only unit inverses.
+Indeed the first fraction has valuation at least  $a+1-i \geq 1$ , and the ratio raised to the  $b$ th power has valuation at least one before taking that power. The geometric remainder is divisible by  $2^{p_t}$ . These expressions are computable by factoring the known powers of two and using only unit inverses.
 
 For each such packet, tile, and  $b$  introduce a mode variable  $Z$  of weight  $w_Z = b + 1$ , to be replaced by
 
@@ -2237,39 +2220,34 @@ $$\exp\left(\theta p_t + \frac{6M}{D} \sum_{i \geq 1} -\ln(1 - e^{-\theta j}) \r
 
 Expanding the logarithm and summing the geometric series gives
 
-## j⩾1 X
-
 $$\sum_{j \geq 1} -\ln(1 - e^{-\theta j}) = \sum_{h \geq 1} \frac{1}{h(e^{\theta h} - 1)} \leq \frac{1}{\theta} \sum_{h \geq 1} \frac{1}{h^2}.$$
 
 Take  $\theta = \sqrt{M/(Dp_t)}$  and use (D.11). All mode variables and their exponents have polynomial-size descriptions. Tuples satisfying (D.14) can be enumerated with polynomial delay and space by ordering the variables and successively choosing each exponent subject to the remaining budget. Every feasible partial choice has the all-zero continuation, so the number of visited partial choices is at most the number of complete tuples times the number of variables, up to an additive constant.
 
-**D.4.6. *The child networks and their descriptions.*** For one tuple  $\beta$  in (D.14) construct a child network for each group  $g \in [r]$ . Place all current vertices in group  $g$ , from both sides of the current network, on one side of the child. Retain their ports and their chosen lifted entries, now reduced modulo  $2^{pt}$ . On the other side put one vertex for each packet, with an edge to every retained port of that packet. Its indices are precisely the row bits  $Y$  and column bits  $X$  of group  $g$  in the packet.
+**D.4.6. *The child networks and their descriptions.*** For one tuple  $\beta$  in (D.14) construct a child network for each group  $g \in [r]$ . Place all current vertices in group  $g$ , from both sides of the current network, on one side of the child. Retain their ports and their chosen lifted entries, now reduced modulo  $2^{p_t}$ . On the other side put one vertex for each packet, with an edge to every retained port of that packet. Its indices are precisely the row bits  $Y$  and column bits  $X$  of group  $g$  in the packet.
 
 To define this new packet tensor, form the product of the row factors  $l_{Y_x}$  for group  $g$  in the packet, with their arguments expressed in local column bits and formal modes. Extract the coefficient with exponents  $\beta_Z$  for all modes targeted at  $g$  in that packet. Multiply it by
 
-## Y LZ(X) βZ .
-
- $Z$  in this packet  
-source( $Z$ )= $g$ 
+$$\prod_{\substack{Z \text{ in this packet} \\ \operatorname{source}(Z) = g}} L_Z(X)^{\beta_Z}.$$
 
 Empty products equal one. If there are no target rows, the extracted coefficient is zero whenever a target exponent is positive. If the source tile of  $Z$  has no real column, then  $L_Z(X) = 0$  and its power contributes one for  $\beta_Z = 0$  and zero otherwise.
 
 Every mode has one target and one source. Coefficient extraction therefore factors over the packet-group row products, and the substitution for each mode depends only on bits in its source group. Distributing the product in (D.8), and then summing the independent bits within groups, proves the exact identity
 
 <span id="page-62-0"></span>
-$$F(t + \alpha\zeta) = \sum_{\beta: \sum w_Z \beta_Z < p_t} \prod_{g=1}^r Z_{g, \beta} \pmod{2^{pt}}, \quad (\text{D.16})$$
+$$F(t + \alpha\zeta) = \sum_{\beta: \sum w_Z \beta_Z < p_t} \prod_{g=1}^r Z_{g, \beta} \pmod{2^{p_t}}, \quad (\text{D.16})$$
 
-where Zg,β is the contraction of the child just defined. The omitted monomials vanish by their coefficient divisibility.
+where $Z_{g,\beta}$ is the contraction of the child just defined. The omitted monomials vanish by their coefficient divisibility.
 
 By Lemma D.3, a child has at most  $6M/r = 3M/32 < M/8$  edges. Old vertex degrees are unchanged, and a new packet vertex has at most  $2L \leq \Delta$  ports. Thus the invariants used in (D.5) hold inductively.
 
-All new tensors are given implicitly. To evaluate a packet tensor entry, expand its product of at most L affine row factors. Each factor has polynomially many terms in s, including its local term. Enumerating these choices, checking the desired exponents, and summing the resulting terms takes
+All new tensors are given implicitly. To evaluate a packet tensor entry, expand its product of at most $L$ affine row factors. Each factor has polynomially many terms in $s$, including its local term. Enumerating these choices, checking the desired exponents, and summing the resulting terms takes
 
 $$\exp(O(L \log s))$$
 
-time and polynomial space. The factors  $L_Z(X)^{\beta z}$  are computed by ordinary repeated squaring in  $\mathcal{A}_{p_t}$ . Because  $L \leq s^{1/1000}$ , this entry cost is  $\exp(O(s^{9/10}))$ .
+time and polynomial space. The factors  $L_Z(X)^{\beta_Z}$  are computed by ordinary repeated squaring in  $\mathcal{A}_{p_t}$ . Because  $L \leq s^{1/1000}$ , this entry cost is  $\exp(O(s^{9/10}))$ .
 
-A description of a new tensor consists of its packet data, the tuple β, the interpolation value, and the creation precision. These data and the local kernel suffice to compute its entry directly. A retained tensor is evaluated from its original description, or from its own creation-time description if it was created earlier in the recursion. Its residue at that precision is then canonically lifted to the current precision. The old descriptions are immutable and shared by reference. Thus no composition of entry routines builds up with the depth, and all entry routines continue to have the required time
+A description of a new tensor consists of its packet data, the tuple $\beta$, the interpolation value, and the creation precision. These data and the local kernel suffice to compute its entry directly. A retained tensor is evaluated from its original description, or from its own creation-time description if it was created earlier in the recursion. Its residue at that precision is then canonically lifted to the current precision. The old descriptions are immutable and shared by reference. Thus no composition of entry routines builds up with the depth, and all entry routines continue to have the required time
 
 <!-- page 64 -->
 

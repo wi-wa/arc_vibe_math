@@ -54,9 +54,7 @@ The two probability estimates combine without an independence assumption. On res
 
 Finally, a circuit with S total gates has at most S middle CNFs, each with at most S clauses, even when bottom gates are shared. Deleting clauses wider than k incurs total error at most S 22 −k . Section 6 chooses k at the square-root scale. The correlations of the truncated CNFs bound the acceptance probabilities of the original middle gates, up to the deletion error. Those probabilities are too small to cover the positive inputs of the hard slice. The constants in the analysis depend on A; the language and its polynomial-time machine do not.
 
-## 2
-
-## Clauses, correlation, and restrictions
+## 2 Clauses, correlation, and restrictions
 
 We record the clause and restriction conventions needed for both structural lemmas.
 
@@ -162,12 +160,9 @@ for this cylinder. Then  $\prod_h v_{i_h} = \mathbf{1}_{\mathcal{Z}_P}$ . An inc
 
 <!-- page 6 -->
 
-For a compatible path and each  $h$ , the function  $c_{U_h}$  is constant on  $\mathcal{Z}_p$ . Every clause in its defining sum uses only coordinates already fixed by  $\rho$  and the pattern on  $U_h$ . Denote this positive integer constant by  $c_h$ , and set
+For a compatible path and each  $h$ , the function  $c_{U_h}$  is constant on  $\mathcal{Z}_P$ . Every clause in its defining sum uses only coordinates already fixed by  $\rho$  and the pattern on  $U_h$ . Denote this positive integer constant by  $c_h$ , and set
 
 $$\omega(P) = \prod_{h=1}^j \frac{1}{c_h}. \quad (11)$$
-e
-
- $I_h = \{i : 0 < |E_i \cap (T \setminus U_h)| \leq b\}$ .
 
 On  $\mathcal{Z}_P$  we have  $a_{U_h} = c_h + w_h$ , where
 
@@ -177,20 +172,18 @@ Substitute both  $\rho$  and the final pattern  $\sigma_P$  into each clause ind
 We use the following elementary finite mixture. Given an indexed family of  $a$  clauses and an integer  $c \geq 1$ , uniformly permute the  $a$  clause objects and  $c$  distinct marker objects. Take the conjunction of the clauses appearing before the first marker. This finite uniform experiment defines a convex mixture of conjunctions of the indexed clauses. If an assignment violates exactly  $w$  of the indexed clauses, the sampled conjunction holds precisely when the first object among those  $w$  clauses and the  $c$  markers is a marker. By symmetry its expectation is
 
 $$\frac{c}{c + w}. \quad (12)$$
-The argument includes a = 0, w = 0, repeated clauses, and constant clauses.
+The argument includes $a = 0$, $w = 0$, repeated clauses, and constant clauses.
 
 Independently apply this mixture at each  $h$  to the reduced clauses indexed by  $I_h$ , with  $c = c_h$ . Form  $J_P$  by conjoining all sampled clauses,  $K$ , and the unit clauses prescribing  $\sigma_P$  on  $U_j$ . Every realization of  $J_P$  lies in  $\mathcal{C}_b(T)$ ; here the assumption  $b \geq 1$  permits the unit clauses. On the cylinder the independent mixtures have expected product  $\prod_h c_h / (c_h + w_h)$ , while off the cylinder  $J_P$  vanishes. Consequently, as functions on the entire live cube,
 
 <span id="page-5-0"></span>
-$$K \frac{\prod_{h=1}^j v_{i_h}}{\prod_{h=1}^j a_h l_h} = \omega(P) \mathbb{E}[J_P]. \quad (13)$$
+$$K \frac{\prod_{h=1}^j v_{i_h}}{\prod_{h=1}^j a_{U_h}} = \omega(P) \mathbb{E}[J_P]. \quad (13)$$
 
 The expectation here is over a finite auxiliary probability space. It does not involve the test function G.
 
 Define  $W_0(H, T, \rho) = 1$ , and, for  $j \geq 1$ , let
 
-$$W_j(H, T, \rho) = \sum_{P \in \mathcal{P}_j(T)} \omega(P), \quad W(H, T, \rho) = \sum_{j=0}^{\lfloor d/(b+1) \rfloor} W_j(H, T, \rho). \quad (14)$$
-
-P compatible with ρ
+$$W_j(H, T, \rho) = \sum_{\substack{P \in \mathcal{P}_j(T) \\ P \text{ compatible with } \rho}} \omega(P), \quad W(H, T, \rho) = \sum_{j=0}^{\lfloor d/(b+1) \rfloor} W_j(H, T, \rho). \quad (14)$$
 
 For each fixed restriction, combine (10) and (13), then take the correlation with  $G$  and use the triangle inequality. Since  $K$  and every realization of every  $J_P$  have width at most  $b$ , this gives (5). Both  $W$  and all the mixtures were chosen without reference to  $G$ , so the inequality holds simultaneously for every real-valued  $G$ .
 
@@ -274,7 +267,7 @@ $$H = \sum_{a=1}^q H_a, \quad q \leq 2^{\eta m},$$
 
 where the Ha are CNF indicators of width at most b, each represented by at most Mm clauses, and their satisfying sets are pairwise disjoint. The empty sum is permitted when H = 0.
 
-We use the classical sunflower bound of Erd˝os and Rado [3] to identify a branching step, and include its short proof. A sunflower is a collection of distinct sets whose pairwise intersections all equal a fixed set C, called its core. The sets obtained by removing C are its petals; they are pairwise disjoint.
+We use the classical sunflower bound of Erdős and Rado [3] to identify a branching step, and include its short proof. A sunflower is a collection of distinct sets whose pairwise intersections all equal a fixed set C, called its core. The sets obtained by removing C are its petals; they are pairwise disjoint.
 
 <span id="page-8-1"></span>**Lemma 4.2.** *Let  $s \geq 0$  and  $r \geq 2$  be integers. A family of more than  $s!(r - 1)^s$  distinct sets of cardinality  $s$  contains a sunflower with  $r$  members.*
 
@@ -306,14 +299,12 @@ Every clause in an insertion batch is new and remains active immediately after t
 
 Let  $F$  be the active CNF indicator before a step, and let  $F_0, F_1$  be the active indicators after its two updates, without side conditions. Subsumption deletion preserves the conjunction, so
 
-$$F_0 = F \mathbf{1}[\text{C is true}], \quad F_1 = F \prod_{i=1}^{r_i} \mathbf{1}[P_j \text{ is true}].$$
+$$F_0 = F \mathbf{1}[\text{C is true}], \quad F_1 = F \prod_{j=1}^{r_i} \mathbf{1}[P_j \text{ is true}].$$
 
 When C is false, the selected clauses in F require every petal to be true. Therefore
 
 <span id="page-9-1"></span>
-$$F = F_0 + \mathbf{1}[\text{C is false}]F_1,$$
-
-(21)
+$$F = F_0 + \mathbf{1}[\text{C is false}]F_1, \quad (21)$$
 
 with disjoint supports on the right. Multiplying by the accumulated side condition gives the corresponding disjoint identity for the state. Once we prove termination, iteration of this identity will give a partition into leaf indicators.
 
@@ -325,7 +316,7 @@ If the current size- $i$  clauses contain no eligible sunflower, each literal oc
 
 Call an active clause added if it was inserted in a branching step. At every state, for every size u and every literal, we claim
 
-<span id="page-9-0"></span> $\#\{\text{active added size-}u\text{ clauses containing this literal}\} \leq e_u + 1.$  (22)
+<span id="page-9-0"></span>$$\#\{\text{active added size-}u\text{ clauses containing this literal}\} \leq e_u + 1. \quad (22)$$
 
 Initially there are no added clauses. A step can increase this count only by inserting size- $u$  clauses, and such a step processes a size  $i > u$ . The smallest-size rule then guarantees that there is no eligible size- $u$  sunflower before the insertion. Thus the occurrence bound applies to all current size- $u$  clauses, giving at most  $e_u$  occurrences of each literal. The insertion adds at most one further occurrence, because it adds either one core or pairwise disjoint petals. Deletions only decrease the count. This proves the invariant; the initial family itself need not satisfy an occurrence bound.
 
@@ -399,9 +390,9 @@ $$r = \left\lceil d^{2/3} \right\rceil, \quad t = \max\{j \in \mathbb{N} \cup \{
 
 Reject if fewer than  $2d + (t + 2)r - 1$  input bits are available. Otherwise parse the input into the following consecutive blocks:
 
-1. 1.  $d$  data bits  $x = (x_1, \dots, x_d)$ ;
-2. 2.  $d + r - 1$  hash bits  $u_1, \dots, u_{d+r-1}$ ;
-3. 3.  $r$  bits  $p_0, \dots, p_{r-1}$ , encoding the monic polynomial
+1.  $d$  data bits  $x = (x_1, \dots, x_d)$ ;
+2.  $d + r - 1$  hash bits  $u_1, \dots, u_{d+r-1}$ ;
+3.  $r$  bits  $p_0, \dots, p_{r-1}$ , encoding the monic polynomial
 
 $$P(Z) = Z^r + \sum_{i=0}^{r-1} p_i Z^i \in \mathbb{F}_2[Z];$$
 

@@ -97,7 +97,7 @@ $$P_j = \frac{A_j + B_j}{2}, \quad M_j = \frac{A_j - B_j}{2}.$$
 
 Place all positive-sign indices in their original order, followed by all negative-sign indices in reverse original order. A partial sum in the first block is some  $P_j$ . In the second block, the unused indices are the negative-sign indices of an original prefix. Since the total sum is zero, the current partial sum is therefore some  $-M_j$ . This also covers either block being empty. Every new partial sum has norm at most  $(\beta + C\sqrt{d})/2$ . By minimality,
 
-## $$\beta \leq \frac{\beta + C\sqrt{d}}{2}, \quad \text{and hence} \quad \beta \leq C\sqrt{d}.$$
+$$\beta \leq \frac{\beta + C\sqrt{d}}{2}, \quad \text{and hence} \quad \beta \leq C\sqrt{d}.$$
 
 This permutes indices and so preserves all multiplicities.
 
@@ -275,22 +275,18 @@ Figure 1 illustrates the identity that completes the construction.
 
 <!-- page 8 -->
 
-## **Cancellation.** For this single final coefficient vector, $R_0 x = 0$ and
+**Cancellation.** For this single final coefficient vector, $R_0 x = 0$ and
 
 $$\begin{aligned} R_t x &= C_t R_{t-1} x + b_t x_{d+t} \\ &= (I - \eta_t b_t b_t^T) R_{t-1} x + b_t (\eta_t b_t^T R_{t-1} x + \varepsilon_t) \\ &= R_{t-1} x + \varepsilon_t b_t. \end{aligned}$$
 
-## Thus, simultaneously for every $0 \leq t \leq n$ ,
+Thus, simultaneously for every $0 \leq t \leq n$ ,
 
 <span id="page-7-2"></span>
 $$R_t x = \sum_{i=1}^t \varepsilon_i b_i. \quad (15)$$
 
 Since  $x \in 2D_*\mathcal{D}$ , all these states have norm less than  $2D_*A_0\sqrt{d}$ . Dividing (15) by  $\sigma$  proves Theorem 1.1 with the absolute constant  $C = 2D_*A_0/\sigma$ .  $\square$ 
 
-Ctr = r − ηtbtb t T r
-
-$$r + \varepsilon_t b_t$$
-
-$$b_t x_{d+t} = b_t (\eta_t b_t^T r + \varepsilon_t) \quad |$$
+*[Diagram: a block diagram. The input $r$ feeds two branches: the upper box $C_t r = r - \eta_t b_t b_t^T r$ and the lower box $b_t x_{d+t} = b_t(\eta_t b_t^T r + \varepsilon_t)$. Their outputs are added ($\oplus$), giving the output box $r + \varepsilon_t b_t$.]*
 
 <span id="page-7-1"></span>Figure 1: For the final coefficient vector, put  $r = R_{t-1}x$ . The predictor term in the incoming coordinate restores exactly the component removed by  $C_t$ , leaving the signed increment  $\varepsilon_t b_t$ .
 
@@ -425,7 +421,7 @@ These are compact convex sets, and  $A_\alpha \subset D_\alpha$ : indeed,  $A_\a
 
 Let  $W$  start at zero with Brownian covariance rate  $2Q$ . On a finite grid of positive times in  $[0, T]$ , its values form a Gaussian vector. Gaussian log-concavity [19, Theorem 2] shows that
 
-$$\mathbb{P}\{W \text{ lies in } A_\alpha \text{ on the grid\}\} \geq \prod \mathbb{P}\{W \text{ lies in } A_i \text{ on the grid\}^{\alpha_i}, \quad (\alpha_0, \alpha_1) = (1 - \alpha, \alpha).$$
+$$\mathbb{P}\{W \text{ lies in } A_\alpha \text{ on the grid}\} \geq \prod_{i=0}^1 \mathbb{P}\{W \text{ lies in } A_i \text{ on the grid}\}^{\alpha_i}, \qquad (\alpha_0, \alpha_1) = (1 - \alpha, \alpha).$$
 
 Here the Minkowski average of the two grid events is contained in the grid event for  $A_\alpha$ . Increase the grids to a dense subset of  $[0, T]$ . Closedness of the  $A_i$  and continuity of Brownian paths allow passage to the decreasing limits of these events. Since  $rD_i \subset A_i$  and  $A_\alpha \subset D_\alpha$ , it follows that
 
@@ -483,7 +479,7 @@ $$\|\Psi\|_2 = 1, \quad \int |\partial_{y_i} \Psi|^2 = \int |\partial_i f|^2 \le
 
 <!-- page 13 -->
 
-## Only derivatives in the horizontal variable y will be used.
+Only derivatives in the horizontal variable y will be used.
 
 Rearrange each nonnegative fiber  $\Psi(y, \cdot)$  into an even function nonincreasing in  $|s|$ , denoted  $\Psi^*(y, \cdot)$ . A jointly measurable version is obtained from the measurable superlevel lengths  $\mu(y, u) = |\{s : \Psi(y, s) > u\}|$  by replacing each superlevel set with its centered interval of length  $\mu(y, u)$ . This preserves the  $L^2$  norm. Since  $\Psi$  vanishes almost everywhere outside  $B$ , its rearrangement vanishes almost everywhere outside  $B^*$ .
 
@@ -499,23 +495,25 @@ Sobolev slicing and Fubini therefore imply that, for almost every  $s$ ,  $\Psi^
 
 We next show that the rearranged density puts enough mass at heights above one. Its mean absolute height is
 
-| M = ∫∫  s Ψ ∗ (y, s) 2 dy ds |         |                                 |      |
-|------------------------------|---------|---------------------------------|------|
-| = 8ℓ 1 ∫ ℓ ∫ ℓ ∫ m min{f(y   | + re) f | (y + r ′ e) 2 } dy dr dr′ . 2 , | (20) |
+$$\begin{aligned} M &= \iint |s|\Psi^*(y,s)^2\,dy\,ds \\ &= \frac{1}{8\ell}\int_{-\ell}^{\ell}\int_{-\ell}^{\ell}\int_{\mathbb{R}^m} \min\{f(y+re)^2, f(y+r'e)^2\}\,dy\,dr\,dr'. \end{aligned} \quad (20)$$
 
 <span id="page-12-0"></span>Indeed, a centered interval of length  $u$  has integral of  $|s|$  equal to  $u^2/4$ . Apply this to the superlevel intervals of  $\Psi^{*2}$  and use Tonelli; the factor  $(2\ell)^{-1}$  in  $\Psi^2$  gives the displayed normalization. For nonnegative translates  $u, v$  of  $f$ , both of norm one,
 
 $$\int \min(u^2, v^2) = 1 - \frac{1}{2} \|u^2 - v^2\|_1 \geq 1 - \|u - v\|_2.$$
 
-| Moreover,                 | \$\  f ( \cdot + r e ) - f ( \cdot + r ' e ) \  _ 2 \leq   r - r '   \  \partial _ e f \  _ 2 \leq 2 \ell \kappa .\$ |      |
-|---------------------------|----------------------------------------------------------------------------------------------------------------------|------|
-| It follows from (20) that | M ≥ ℓ 2 (1 − 2ℓκ) = 19 16 > 1.                                                                                       | (21) |
+Moreover,
+
+$$\|f(\cdot+re) - f(\cdot+r'e)\|_2 \leq |r-r'|\,\|\partial_e f\|_2 \leq 2\ell\kappa.$$
+
+It follows from (20) that
+
+$$M \geq \frac{\ell}{2}(1-2\ell\kappa) = \frac{19}{16} > 1. \quad (21)$$
 
 Under the probability density  $\Psi^{*2}(y, s)$ , we have  $|s| < b$  almost surely; hence  $M < b$ . In particular,  $D_1$  is nonempty.
 
 It remains to pass the derivative bounds to this particular section. Fix a positive definite diagonal  $Q$  and put  $h_Q(s) = \lambda_Q(D_s)$  for  $0 \leq s < b$ . This function is finite and nondecreasing. Convexity of  $B^*$ , domain monotonicity and Lemma 3.2 give
 
-$$\begin{aligned} h_Q((1-t)s + tr) &\leq \lambda_Q((1-t)D_s + tD_r) \\ &\leq (1-t)h_{\infty}(s) + th_{\infty}(r) \end{aligned}$$
+$$\begin{aligned} h_Q((1-t)s + tr) &\leq \lambda_Q((1-t)D_s + tD_r) \\ &\leq (1-t)h_Q(s) + th_Q(r), \end{aligned}$$
 
 <!-- page 14 -->
 
@@ -576,19 +574,12 @@ These two budgets are independent of the length of the sequence.
 
 Fix the following piecewise linear cutoff on  $(0, \infty)$ :
 
-|         | ⎪⎪ ⎧ 0,                 | 0 < x ≤ 2 1 ,                    |
-|---------|-------------------------|----------------------------------|
-| f0(x) = | x − 1, 1 ⎪⎪⎪⎪⎪⎨ 2 1 ⎪ , | 2 < x < 1, 1 ≤ x ≤ 2, 2 < x < 4, |
-|         | ⎪⎪⎪⎪ 2 − x 2 , ⎪⎪⎩ 0,   | x ≥ 4.                           |
+$$f_0(x) = \begin{cases} 0, & 0 < x \leq \frac{1}{2}, \\ 2x-1, & \frac{1}{2} < x < 1, \\ 1, & 1 \leq x \leq 2, \\ 2 - \frac{x}{2}, & 2 < x < 4, \\ 0, & x \geq 4. \end{cases}$$
 
 Thus  $0 \leq f_0 \leq 1$  and its Lipschitz constant is 2. We use the scalar functions
 
-$$a = \frac{3}{2}, \quad w(x) = \min\{x^a, x^{-1}\}, \quad p(x) = \int_0^x \frac{w(u)}{u} du,$$
-
-(24)
-
 <span id="page-14-1"></span>
-$$p_1(x) = \int_0^x \frac{u^{a-1}}{(1+u)^a} du, \quad \phi(x) = \min\{x^{a-1}, x^{-1}\}.$$
+$$\begin{aligned} a = \frac{3}{2}, \quad w(x) = \min\{x^a, x^{-1}\}, \quad p(x) = \int_0^x \frac{w(u)}{u}\, du, \\ p_1(x) = \int_0^x \frac{u^{a-1}}{(1+u)^a}\, du, \quad \phi(x) = \min\{x^{a-1}, x^{-1}\}. \end{aligned} \quad (24)$$
 
 The potential  $p$  will control changes of the cutoff between endpoint matrices, while  $p_1$  will control gains accumulated through intervening contractions. The function  $\phi$  measures the contribution of each spectral direction to the size of a scale. Matrix functions below are defined by spectral calculus.
 
@@ -608,7 +599,7 @@ $$\sum_{\theta \in 2^{\mathbb{Z}}} k_t(\theta) \leq Cd. \quad (25)$$
 Indeed, for each positive eigenvalue  $\lambda$  of  $L_t$ , the terms  $\phi(\lambda/\theta)$  on either side of  $\theta = \lambda$  form bounded geometric sums. On the support band of  $f_0$ , one has  $\phi \geq 1/4$ . It follows that
 
 <span id="page-14-2"></span>
-$$\begin{aligned} \operatorname{tr} f_0(X_t)^2 &\leq 4k_t, \quad \operatorname{tr}(X_t f_0(X_t)^2) \leq 16k_t, \quad \|F_t\|_{\text{op}} \leq 1, \\ F_t &\neq 0 \quad \longrightarrow \quad k_t > \frac{1}{4} \end{aligned} \quad (26)$$
+$$\begin{aligned} \operatorname{tr} f_0(X_t)^2 &\leq 4k_t, \quad \operatorname{tr}(X_t f_0(X_t)^2) \leq 16k_t, \quad \|F_t\|_{\text{op}} \leq 1, \\ F_t &\neq 0 \quad \Longrightarrow \quad k_t \geq \frac{1}{4} \end{aligned} \quad (26)$$
 
 Every eigenvalue of  $L_t$  lies between the smallest and largest diagonal entries of  $Q$ . Consequently only finitely many scales have  $F_t^\theta \neq 0$  for some  $t$ , and every such scale satisfies  $\theta \leq 2\|Q\|_{\text{op}}$ .
 
@@ -889,7 +880,7 @@ Throughout,  $\tau$  denotes Ornstein–Uhlenbeck time and  $t$  denotes the seq
 
 <span id="page-21-3"></span>
 
-## **Lemma 5.1.** *Let $D \subset \mathbb{R}^m$ be bounded, nonempty, open and convex. Define*
+**Lemma 5.1.** *Let $D \subset \mathbb{R}^m$ be bounded, nonempty, open and convex. Define*
 
 $$\lambda_Q^{\text{OU}}(D) = \inf_{0 \neq h \in H_0^1(D)} \frac{\int_D \langle Q \nabla h, \nabla h \rangle d\gamma_m}{\int_D h^2 d\gamma_m}.$$
 
@@ -1084,7 +1075,7 @@ $$\max_{0 \leq k \leq N} \left\| \sum_{i=1}^k v_{\pi(i)} \right\|_p \leq C d^{\m
 
 Here  $C$  is the same absolute constant as in Theorems 1.1 and 1.2, independent of  $p, d, N$ . For  $1 \leq p \leq 2$ , both bounds have sharp dimension order  $d^{1/p}$ : for every  $d$  there is a unit-ball sequence for which every signing has a prefix of norm at least  $d^{1/p}$ , and a finite indexed zero-sum unit-ball family for which every permutation has a prefix of norm at least  $\frac{1}{3}d^{1/p}$ .
 
-## *Proof.* For $1 \leq p \leq 2$ , the norm comparisons
+*Proof.* For $1 \leq p \leq 2$ , the norm comparisons
 
 $$\|x\|_2 \leq \|x\|_p \leq d^{1/p-1/2} \|x\|_2$$
 

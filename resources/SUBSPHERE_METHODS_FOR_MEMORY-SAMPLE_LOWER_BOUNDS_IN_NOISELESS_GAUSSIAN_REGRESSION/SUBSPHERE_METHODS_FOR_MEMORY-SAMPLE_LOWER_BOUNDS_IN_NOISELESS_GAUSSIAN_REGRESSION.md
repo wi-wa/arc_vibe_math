@@ -47,7 +47,7 @@ Corollary 1.3 (Guarantees for every signal). Under the memory assumption of Theo
 
 <span id="page-1-2"></span>
 
-## $$\mathbb{P}_s\{\arccos\langle \hat{s}, s \rangle \leq \epsilon\} \geq \frac{2}{3} \quad \text{for every } s \in S^{d-1},$$
+$$\mathbb{P}_s\{\arccos\langle \hat{s}, s \rangle \leq \epsilon\} \geq \frac{2}{3} \quad \text{for every } s \in S^{d-1},$$
 
 where Ps averages its observations and randomness at the fixed signal s. Then (1) holds at the same dimension threshold.
 
@@ -580,13 +580,21 @@ The use of replica moments and successive orthogonalization is related to Sharan
 
 <span id="page-16-2"></span><span id="page-16-1"></span>
 
-|                                                                                                                                                | \$\int f \, d \sigma _ E \leq A _ 0 ^ d \Lambda ,\$                                                                                       | (34) |
-|------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|------|
-|                                                                                                                                                | Z ∥−∥≤δ f(y) dσE(y) ≤ A 1Λδ d N−1−a (y0 ∈ S(E), δ > 0).                                                                                   | (35) |
-| If then                                                                                                                                        | N − 1 − a − (h − 1) − b ≥ 1,                                                                                                              | (36) |
-|                                                                                                                                                | \$\mathbb { E } _ L \left ( \int f \, d \sigma _ L \right ) ^ h \leq \left ( [ 4 \max \{ A _ 0 , 9 A _ 1 ) ] ^ d \Lambda \right ) ^ h .\$ |      |
-| For a nonempty family of at most W functions satisfying the same conditions with numbers Λv,                                                   |                                                                                                                                           |      |
-| \$\mathbb { E } _ L \max _ { \theta } \int f _ v d \sigma _ L \leq W ^ { 1 / h } [ 4 \max \{ A _ 0 , 9 A _ 1 \} ] ^ d \max _ 0 \Lambda _ v .\$ |                                                                                                                                           |      |
+$$\int f\, d\sigma_E \leq A_0^d \Lambda, \quad (34)$$
+
+$$\int_{\|y-y_0\| \leq \delta} f(y)\, d\sigma_E(y) \leq A_1^d \Lambda \delta^{N-1-a} \qquad (y_0 \in S(E),\ \delta > 0). \quad (35)$$
+
+If
+
+$$N - 1 - a - (h-1) - b \geq 1, \quad (36)$$
+
+then
+
+$$\mathbb{E}_L \left( \int f\, d\sigma_L \right)^h \leq \left( \left[4 \max\{A_0, 9A_1\}\right]^d \Lambda \right)^h. \quad (37)$$
+
+For a nonempty family of at most $W$ functions satisfying the same conditions with numbers $\Lambda_v$,
+
+$$\mathbb{E}_L \max_v \int f_v\, d\sigma_L \leq W^{1/h} \left[4 \max\{A_0, 9A_1\}\right]^d \max_v \Lambda_v. \quad (38)$$
 
 <span id="page-16-5"></span><span id="page-16-3"></span>In particular,  $A_0 = 1, A_1 = 4$  gives the constant  $144^d$ .
 
@@ -780,13 +788,13 @@ For  $h \geq 2(\log_2 C_* + \log_2 24)$ , this gives
 
 $$T \geq \frac{mh}{2 \log_2 C_*}, \quad m \geq d/32$$
 
-eventually. For smaller h, (20) gives the same dh rate with an absolute constant. This completes the all-affine proof, including its terminal dimension and bounded-precision cases.
+eventually. For smaller $h$, (20) gives the same dh rate with an absolute constant. This completes the all-affine proof, including its terminal dimension and bounded-precision cases.
 
 <span id="page-21-0"></span>
 
 ## 8 A fixed-length theorem in varying dimensions
 
-The same conditional direction law gives a different intermediate theorem. Instead of testing one continuation on every affine subsphere in R d , we compare learners in different ambient dimensions. The theorem allows an arbitrary Euclidean output and any positive error tolerance. A latitude is simulated by a smaller Gaussian learner, so the induction remains a statement about actual sample laws.
+The same conditional direction law gives a different intermediate theorem. Instead of testing one continuation on every affine subsphere in $\mathbb{R}^d$, we compare learners in different ambient dimensions. The theorem allows an arbitrary Euclidean output and any positive error tolerance. A latitude is simulated by a smaller Gaussian learner, so the induction remains a statement about actual sample laws.
 
 <span id="page-21-2"></span>**Proposition 8.1** (Dimension-parameterized success bound). *There are absolute constants  $C \geq 2$  and  $d_*$  such that the following holds for every integer  $d \geq d_*$ . Set*
 
@@ -795,9 +803,7 @@ $$k = p = \lfloor d/32 \rfloor, \quad \gamma = d/32.$$
 Let  $j \geq 0$  and  $m$  be integers with  $d/2 + 2j \leq m \leq d$ . Consider a fixed-length learner with  $jk$  independent exact Gaussian samples in dimension  $m$ , Borel rules, and at most  $2^{d^2}$  states at each layer. Its output may be any vector in  $\mathbb{R}^m$ . Its rules may use arbitrary fixed parameters independent of the target. Its randomized experiment, initialization, any shared rule seed, and fresh randomness obey the joint measurability, independence, and information restrictions in Definition 1.1, with  $m$  in place of  $d$ . If the target  $s$  is uniform on  $S^{m-1}$ , then for every  $\eta > 0$ ,
 
 <span id="page-21-1"></span>
-$$\mathbb{P}\{\|\text{output} - s\| \leq \eta\} \leq (C^{j+1} \eta)^\gamma.$$
-
-(55)
+$$\mathbb{P}\{\|\text{output} - s\| \leq \eta\} \leq (C^{j+1} \eta)^\gamma. \quad (55)$$
 
 Proof. We induct on j, simultaneously over all stated dimensions, learners, fixed parameters, and tolerances. All numerical factors introduced below are absolute and independent of the eventual choice of C. We may condition on the shared seed and start in a fixed state. The joint independence and measurability requirements then permit averaging the original conditional probabilities as in Lemma 2.1.
 
@@ -809,7 +815,7 @@ Equation (10) therefore bounds the success probability by  $K_0^d \eta^\gamma$ ,
 
 <!-- page 23 -->
 
-## Suppose $j \geq 1$ . Let $A$ be the first $k$ rows, let $R$ be their row span, and put
+Suppose $j \geq 1$ . Let $A$ be the first $k$ rows, let $R$ be their row span, and put
 
 $$N_0 = R^\perp, \quad u = P_R s, \quad r = \sqrt{1 - \|u\|^2}.$$
 

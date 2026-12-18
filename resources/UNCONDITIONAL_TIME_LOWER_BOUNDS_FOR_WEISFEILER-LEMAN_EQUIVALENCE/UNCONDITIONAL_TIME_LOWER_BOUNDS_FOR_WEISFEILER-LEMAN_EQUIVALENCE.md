@@ -12,9 +12,7 @@ September 25, 2026
 
 For every sufficiently large fixed  $k$ , deciding whether two  $n$ -vertex graphs are  $k$ -Weisfeiler-Leman equivalent requires  $n^{\Omega(k)}$  deterministic sequential time in the worst case. The bound holds at every sufficiently large graph order, even for simple connected uncolored graphs of diameter at most two, without a complexity assumption. Inputs are explicit adjacency matrices; the models are multitape Turing machines and sequential logarithmic-word RAMs with fixed polynomial-bit-time instructions. Both joint and separate replacement conventions are covered.
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 The refinement method originates in Weisfeiler and Leman’s work on graph canonization [16]. Its higher-dimensional form assigns colors to tuples of vertices by repeatedly recording their local extension patterns. For each fixed dimension  $k$ , stabilization gives a polynomial-time test of  $k$ -Weisfeiler–Leman equivalence. The direct algorithms have running time  $n^{O(k)}$ : there are  $n^k$  tuples, at most polynomially many refinement rounds in their number, and each round can be implemented in polynomial time in the tuple table. The question considered here is whether a growing exponent is necessary for *any* sequential algorithm deciding the equivalence relation, rather than just for an implementation of refinement.
 
@@ -236,9 +234,9 @@ A collection of blocks is *wrapping* if its corner graph has a closed walk trave
 
 <span id="page-8-0"></span>**Lemma 3.5** (Address recovery). *For block sets contained in a set  $U$  of size at most  $r + 1$ :*
 
-1. 1. *Every wrapping collection has at least  $r$  blocks.*
-2. 2. *A wrapping collection of size  $r$  has one block in every row, all in one component, and determines a consistent full address in the aligned coordinates of that component's type support.*
-3. 3. *All wrapping subcollections of  $U$  of size  $r$  lie in one component and determine the same aligned full address.*
+1. *Every wrapping collection has at least  $r$  blocks.*
+2. *A wrapping collection of size  $r$  has one block in every row, all in one component, and determines a consistent full address in the aligned coordinates of that component's type support.*
+3. *All wrapping subcollections of  $U$  of size  $r$  lie in one component and determine the same aligned full address.*
 
 *Proof.* For any closed walk, the parity of its horizontal traversals is the same in each row. Indeed, at each boundary the total incidence parity is zero, while vertical traversals contribute twice at that
 
@@ -294,9 +292,7 @@ Nonemptiness alone is not enough for the game. When  $V$  is the set of retained
 
 <span id="page-10-0"></span>**Lemma 3.6** (Exact projection). *For  $V \subseteq U$  with  $|U| \leq r + 1$ ,*
 
-$$\mathcal{H}_U |_V = \mathcal{H}_V.$$
-
-(3.7)
+$$\mathcal{H}_U\big|_V = \mathcal{H}_V. \quad (3.7)$$
 
 *Proof.* If  $V = U$  there is nothing to prove. Assume  $V \subsetneq U$ , so  $|V| \leq r$ . If a component of  $\Gamma_V$  wraps Lemma 3.5 requires at least  $r$  blocks. It therefore uses all  $r$  blocks of  $V$ , and there is at most one such component.
 
@@ -308,7 +304,9 @@ $$\mathcal{H}_U |_V = \mathcal{H}_V.$$
 
 $$\phi_{e,0}(Q_{P,\mathbf{a}}) = Q_{t,\mathbf{a}} = \phi_{e,1}(Q_{R,\boldsymbol{\sigma}_e(\mathbf{a})}).$$
 
-Using the equality for the endpoint reached by C, every admissible old scalar has an admissible real preimage, and every admissible real vector restricts to an admissible old scalar. After choosing the real preimage, assign the scalars on the other arms from that vector. These remain separate endpoint statements when P = R.
+Using the equality for the endpoint reached by C, every admissible old scalar has an admissible real preimage, and every admissible real vector restricts to an admissible old scalar. After choosing the real preimage, assign the scalars on the other arms from that vector. These remain separate endpoint statements when $P = R$.
+
+These cases are exhaustive, since a real type in  $D$  also belongs to  $C$ .
 
 <!-- page 12 -->
 
@@ -559,12 +557,12 @@ A word has at most one designation as a prefix: the initial unary field specifie
 
 <span id="page-19-0"></span>**Theorem 5.2** (A diagonal language). *For every integer  $s \geq 1$  there is a binary language  $H_s$  with the following properties.*
 
-1. 1. *There is a fixed deterministic one-tape decider  $M_s$  and a constant  $C_s$  such that, on every input of length  $m \geq 0$ , its running time is at most*
+1. *There is a fixed deterministic one-tape decider  $M_s$  and a constant  $C_s$  such that, on every input of length  $m \geq 0$ , its running time is at most*
 
 $$C_s(m + m^s + 2)^{20}.$$
 
-1. 2. *If  $D$  is any correct deterministic one-tape decider for  $H_s$ , then, for every sufficiently large integer  $m$ , the worst-case running time of  $D$  on inputs of length  $m$  is strictly greater than  $m^s$ .*
-2. 3. *After their decisions have been recorded, the accepting and rejecting configurations of  $M_s$  may be kept fixed forever. This gives a stationary extension of its computation suitable for the local update representation.*
+2. *If  $D$  is any correct deterministic one-tape decider for  $H_s$ , then, for every sufficiently large integer  $m$ , the worst-case running time of  $D$  on inputs of length  $m$  is strictly greater than  $m^s$ .*
+3. *After their decisions have been recorded, the accepting and rejecting configurations of  $M_s$  may be kept fixed forever. This gives a stationary extension of its computation suitable for the local update representation.*
 
 *Proof.* On an input  $w$  of length  $m$ , set  $t = m^s$ . If  $w$  has no valid designation as a prefix, put  $w \notin H_s$ . Otherwise let  $D_b$  be the designated machine and define
 

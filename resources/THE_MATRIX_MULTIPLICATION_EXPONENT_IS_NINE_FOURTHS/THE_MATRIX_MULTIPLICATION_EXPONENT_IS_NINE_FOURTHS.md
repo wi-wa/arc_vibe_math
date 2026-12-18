@@ -14,13 +14,11 @@ We prove that the exponent of square matrix multiplication is  $9/4$  over every
 
 <span id="page-0-1"></span>
 
-## 1
-
-## The exponent of matrix multiplication
+## 1 The exponent of matrix multiplication
 
 The product of two square matrices of side  $n$  has  $n^2$  entries. Computing the dot product for each entry separately takes order  $n^3$  arithmetic operations. Strassen's seven-product identity showed that sharing work among the entries can save a power of  $n$ . How far can those savings go? The conjecture  $\omega = 2$  asks whether, for every  $\varepsilon > 0$ , the product can be computed in  $O(n^{2+\varepsilon})$  operations. We show that the arithmetic exponent exceeds the exponent of the output size by exactly one quarter.
 
-<span id="page-0-0"></span>Theorem 1.1. Over every field F, the exponent of square matrix multiplication is ωF = 9/4.
+<span id="page-0-0"></span>**Theorem 1.1.** *Over every field  $F$ , the exponent of square matrix multiplication is  $\omega_F = 9/4$ .*
 
 Here  $\omega_F$  is the infimum of the real numbers  $s$  for which two  $n \times n$  matrices can be multiplied in  $O_{F,s}(n^s)$  scalar operations. We use formal arithmetic circuits. Their inputs are independent variables, their constants lie in  $F$ , and their gates can add, subtract, multiply or divide by a nonzero rational function. Each output must agree with the corresponding entry of the product as an identity of rational functions. This convention applies also over finite fields.
 
@@ -163,7 +161,7 @@ On the lower-bound side, Bläser proved that the ordinary rank of  $T_n$  is at 
 
 ## 2 The obstruction from list distinctness
 
-Fix a finite field k. Consider the test that accepts a list precisely when its records are pairwise distinct. Sorting gives one way to perform the test. Our lower bound applies to every tensor network computing it, even when a single network tests many lists at once. The contradiction will come from estimating the cost per input bit. A matrix multiplication exponent below 9/4 would drive that cost below the lower bound after a fixed number of compressions.
+Fix a finite field k. Consider the test that accepts a list precisely when its records are pairwise distinct. Sorting gives one way to perform the test. Our lower bound applies to every tensor network computing it, even when a single network tests many lists at once. The contradiction will come from estimating the cost per input bit. A matrix multiplication exponent below $9/4$ would drive that cost below the lower bound after a fixed number of compressions.
 
 ## 2.1 Two estimates for networks on bits
 
@@ -174,9 +172,7 @@ The first estimate starts with an arbitrary trivalent network. Its conclusion gi
 <span id="page-6-1"></span>**Theorem 2.1** (Compression of tensor powers). *Suppose  $\omega_k < 9/4$ . For every  $\eta > 0$  there is a  $\gamma > 0$  such that the following holds for all sufficiently large  $n$ . Write  $h = \lceil \log_2 n \rceil$ . If a trivalent  $k$ -network of size  $m \leq n^{1.05}$  with  $e \geq n$  exterior bits represents  $V$ , then for some integer  $d \geq 1$  its power  $V^{\otimes d}$  has a trivalent  $k$ -network with de distinct exterior bits and size at most*
 
 <span id="page-6-3"></span>
-$$d(mh^{-\gamma} + eh^{\eta}).$$
-
-(2.1)
+$$d(mh^{-\gamma} + eh^{\eta}). \quad (2.1)$$
 
 Here  $d \leq n^{o(1)}$  uniformly in the input network for fixed  $k, \eta$ .
 
@@ -186,7 +182,8 @@ For  $w \geq 1$ , let  $D_w$  be the zero-one tensor for a list of  $2^w$  words
 
 <span id="page-6-0"></span>**Theorem 2.2** (Volume of list distinctness). *There is a constant  $\sigma > 0$ , depending only on  $k$ , such that for all sufficiently large  $w$  and every integer  $1 \leq t \leq 2^w$ ,*
 
-<span id="page-6-4"></span>volk(D⊗t w ) > tnww σ . (2.2)
+<span id="page-6-4"></span>
+$$\mathrm{vol}_k(D_w^{\otimes t}) > t n_w w^\sigma. \quad (2.2)$$
 
 Section 4 proves Theorem 2.2. Its uniformity in t is essential because the replication factor in Theorem 2.1 is chosen by the compression.
 
@@ -337,7 +334,7 @@ The first  $D_w$  test checks the tags. Encode each  $j_i$  as  $(0, j_i, 0^{h+1
 
 The second  $D_w$  test checks the payloads. Its first  $N$  words are  $(j_i, 0, x_i, 0)$ . At the position for  $j$  in the second half, sum over two choices, the reserve word  $(j, 1, 0^h, 0)$  with weight 1 and the comparison word  $(j, 0, y_j, 0)$  with weight  $-1$ . For tags forming  $\pi$ , the only possible collision at address  $j$  is between the comparison word and the word from  $i = \pi^{-1}(j)$ . Thus the signed sum factors as
 
-j Y  1 − 1{xπ−1(j) ̸=yj}  = j Y 1{xπ−1(j)=yj} .
+$$\prod_j \left(1 - \mathbf{1}_{\{x_{\pi^{-1}(j)} \neq y_j\}}\right) = \prod_j \mathbf{1}_{\{x_{\pi^{-1}(j)} = y_j\}}.$$
 
 This identity holds in every characteristic. A summed selector bit for each address controls its word and its weight. Copying the tags, selecting the words, and pinning the constants
 
@@ -425,7 +422,7 @@ We shall construct prices using a convenient equivalent form of the direct-sum r
 
 Write  $q_i$  for the local dimensions of  $T$  and  $\nu_{\min}(T)$  for the minimum valuation of an entry.
 
-For T ̸= 0,
+For  $T \neq 0$ ,
 
 <span id="page-15-1"></span>
 $$-\nu_{\min}(T) \leq p(T) \leq -\nu_{\min}(T) + D \sum_i \log q_i. \quad (5.2)$$
@@ -568,17 +565,15 @@ First fix  $b$  at which  $b \mapsto p_b(T)$  is differentiable. For each  $n$ ,
 <span id="page-20-0"></span>
 $$\frac{H([x^h]T^{\otimes n}) - bh}{n} \leq p_b(T) - \delta \quad (|h - i| \geq \xi n). \quad (6.2)$$
 
-Along any asymptotically maximizing sequence with  $h/n \rightarrow v$ , comparison at  $b'$  gives  $p_{b'}(T) \geq p_b(T) - (b' - b)v$ . Differentiability forces  $v = -\frac{d}{ab}p_b(T)$ . Compactness of the interval of possible  $h/n$  gives both convergence of  $i/n$  to this number and the deficit in Equation (6.2).
+Along any asymptotically maximizing sequence with  $h/n \rightarrow v$ , comparison at  $b'$  gives  $p_{b'}(T) \geq p_b(T) - (b' - b)v$ . Differentiability forces  $v = -\frac{d}{db}p_b(T)$ . Compactness of the interval of possible  $h/n$  gives both convergence of  $i/n$  to this number and the deficit in Equation (6.2).
 
-At k = i + j, introduce a variable w and write
+At $k = i + j$, introduce a variable $w$ and write
 
-$$C_s = [x^k w^s](T((1 + w)x)^{\otimes n} \otimes U(x)^{\otimes n})$$
+$$\begin{aligned} C_s &= [x^k w^s]\big(T((1 + w)x)^{\otimes n} \otimes U(x)^{\otimes n}\big) \\ &= \sum_h \binom{h}{s} [x^h]T^{\otimes n} \otimes [x^{k-h}]U^{\otimes n}. \end{aligned}$$
 
-= X s h ! [x h ]T ⊗n ⊗ [x k−h ]U ⊗n .
+Changing $s$ changes the integer multipliers of the same coefficient products. Consecutive values of $s$ suffice to isolate any one index in a short interval in every characteristic.
 
-Changing s changes the integer multipliers of the same coefficient products. Consecutive values of s suffice to isolate any one index in a short interval in every characteristic.
-
-Fix  $0 < \eta < 1/4$ . Let  $I_n$  consist of the nonnegative indices within  $\eta m/3$  of  $i$ , and put  $m_n = |I_n|$ . For large  $n$ ,  $m_n - 1 \leq \eta n$ . The matrix  $(\binom{h}{s})_{0 \leq s < m_n}$ ,  $h \in I_n$  has determinant one over the integers. Indeed, its columns are the coefficients of consecutive powers of  $1 + w$  modulo  $w^{m_n}$ . Multiplication by the first power is unitriangular, and the powers with exponents  $0, \dots, m_n - 1$  form a unitriangular basis. Inverting this matrix over  $E$  gives a linear combination  $C$  of  $C_0, \dots, C_{m_n-1}$  with multiplier one at  $i$  and zero on  $I_n \setminus \{i\}$ . The isolated product has weighted size  $\exp(n(p_b(T) + p_b(U) + o(1))/D)$ . By Equation (6.2) with  $\xi = \eta/3$ , each of the  $O(n)$  remaining products has weighted size smaller by an exponential.
+Fix  $0 < \eta < 1/4$ . Let  $I_n$  consist of the nonnegative indices within  $\eta n/3$  of  $i$ , and put  $m_n = |I_n|$ . For large  $n$ ,  $m_n - 1 \leq \eta n$ . The matrix  $\left(\binom{h}{s}\right)_{0 \leq s < m_n,\ h \in I_n}$  has determinant one over the integers. Indeed, its columns are the coefficients of consecutive powers of  $1 + w$  modulo  $w^{m_n}$ . Multiplication by the first power is unitriangular, and the powers with exponents  $0, \dots, m_n - 1$  form a unitriangular basis. Inverting this matrix over  $E$  gives a linear combination  $C$  of  $C_0, \dots, C_{m_n-1}$  with multiplier one at  $i$  and zero on  $I_n \setminus \{i\}$ . The isolated product has weighted size  $\exp(n(p_b(T) + p_b(U) + o(1))/D)$ . By Equation (6.2) with  $\xi = \eta/3$ , each of the  $O(n)$  remaining products has weighted size smaller by an exponential.
 
 <!-- page 22 -->
 
@@ -682,15 +677,15 @@ $$K_0 = \text{Frac}(F(\mathcal{U})[t^{\mathbb{Q}}]), \quad \mathcal{O} = \{z : \
 
 with the lowest-exponent valuation and  $\nu(0) = +\infty$ . An indeterminate is *fresh* for finite data in  $K_0$  if it does not occur in those data. Consider a family of sites  $x_z$ ,  $z \in J$ , in a spectral space over  $F$ , subject to the following conditions.
 
-1. 1. Adding the same  $w \in J$  to all indices, and permuting  $\mathcal{U}$ , preserve the prices of all tensors over  $F$ .
-2. 2. For a nonzero tensor on any finite list of slots, let  $P(c)$  be its price at the sites  $x_{a_i+b_ic}$ , where  $a_i, b_i \in J$ . With  $u$  fresh,  $P(c) \leq P(u)$  for  $c \in \mathcal{O}$ . For  $c_j \in \mathcal{O}$  of distinct residues and positive rational lengths  $s_j, s_\infty$ , the same test satisfies
+1. Adding the same  $w \in J$  to all indices, and permuting  $\mathcal{U}$ , preserve the prices of all tensors over  $F$ .
+2. For a nonzero tensor on any finite list of slots, let  $P(c)$  be its price at the sites  $x_{a_i+b_ic}$ , where  $a_i, b_i \in J$ . With  $u$  fresh,  $P(c) \leq P(u)$  for  $c \in \mathcal{O}$ . For  $c_j \in \mathcal{O}$  of distinct residues and positive rational lengths  $s_j, s_\infty$ , the same test satisfies
 
 <span id="page-24-1"></span>
 $$\sum_j \frac{P(c_j + t^{s_j}u) - P(u)}{s_j} + \frac{P(t^{-s_\infty}u) - P(u)}{s_\infty} \geq 0 \quad (7.1)$$
 
 whenever the indices at the outer end lie in  $J$ . Here  $u$  is fresh also for the star data. Thus the price at the generic point of the disk is at most the weighted mean of its end prices, with weights proportional to the reciprocals of the corresponding lengths. The two comparisons are the ordinary-price versions of specialization and the submean inequality in Lemma 6.2.
 
-1. 3. Some two sites have positive distance, and  $d(x_0, x_z) \rightarrow 0$  as  $\nu(z) \rightarrow +\infty$ .
+3. Some two sites have positive distance, and  $d(x_0, x_z) \rightarrow 0$  as  $\nu(z) \rightarrow +\infty$ .
 
 The inequalities apply in particular to distances, by testing a two-site wire and dividing its price by the logarithm of its size.
 
@@ -786,9 +781,7 @@ The denominator is the rate of a single wire between two of the tips. We estimat
 
 On the arm toward  $z_i$ , let  $c = z_i + t^r u$  for  $0 \leq r \leq 2\ell$ . Increase the depths of  $i, 4$  by  $r/2$  and decrease those of the other pair by  $r/2$ . Take  $2\ell \leq 1$ , so all four depths remain in the tree. By (7.6) the two within-pair distances are  $h = 2\ell - r$ , and all four distances between pairs are  $2\ell$ . The path joining the pair midpoints grows by precisely the amount the within-pair distances shrink. Figure 3 depicts the collision with  $z_1$ . Relabeling gives the collision with  $z_3$  used in Section 8. When  $r = 2\ell$ , both pairs have merged. The grouped vectors  $e_j \otimes e_j$  are linearly independent at each end, so the label is equivalent under local maps to one size- $q$  wire. Its rate at the collision is exactly  $2\ell$ .
 
-|        |                    | 1, 4 | 2 ℓ   | 2, 3 |
-|--------|--------------------|------|-------|------|
-| h = 2ℓ | \$0 < h < 2 \ell\$ |      | h = 0 |      |
+*[Diagram: three small trees drawn left to right with arrows between them. Left, at $h = 2\ell$: tips 1, 2 at the top, 4, 3 at the bottom, with the four tips meeting at a single central vertex (the edge towards tip 1 is marked $\ell$). Middle, at $0 < h < 2\ell$: two internal vertices joined by an edge labelled $2\ell - h$, tips 1 and 4 on the left (the edge to tip 1 labelled $h/2$) and tips 2 and 3 on the right. Right, at $h = 0$: a single edge of length $2\ell$ joining the merged tips "1, 4" and "2, 3".]*
 
 <span id="page-28-0"></span>**Figure 3.** Collision of the fourth tip with the first. On the middle tree the distance inside each pair is  $h$ , and the segment between pair midpoints has length  $2\ell - h$ . At the right endpoint the common label is a single wire of length  $2\ell$ .
 
@@ -796,13 +789,15 @@ Across these three arms the depth slopes sum to  $-1/2$  at each of the first th
 
 <span id="page-28-1"></span>Figure 4 records the five depth changes in a single comparison. The sum down each column is zero, which is the harmonicity condition for the corresponding site.
 
-|    | 1  | 2     |   |      | 3 4 | end estimate |
-|----|----|-------|---|------|-----|--------------|
-|    |    | 1 −1  |   | −1   |     | 1 2ℓ         |
-| z2 | −1 |       |   | 1 −1 |     | 1 2ℓ         |
-| z3 |    | −1 −1 |   |      | 1   | 1 2ℓ         |
-| a  | 1  |       |   | 1 1  |     | 1 D3ℓ/2      |
-| ∞  | 0  |       | 0 | 0    |     | −4 D ℓ −     |
+*[Diagram: five arms leaving the generic point $u$: three solid arms towards $z_1$, $z_2$, $z_3$, a dashed arm labelled $a$, and an arm labelled $\infty$ pointing to the left.]*
+
+|          | 1  | 2  | 3  | 4  | end estimate |
+|----------|----|----|----|----|--------------|
+| $z_1$    | 1  | −1 | −1 | 1  | $2\ell$      |
+| $z_2$    | −1 | 1  | −1 | 1  | $2\ell$      |
+| $z_3$    | −1 | −1 | 1  | 1  | $2\ell$      |
+| $a$      | 1  | 1  | 1  | 1  | $D_{3\ell/2}$ |
+| $\infty$ | 0  | 0  | 0  | −4 | $D_\ell^-$   |
 
 **Figure 4.** The five arms based at the generic point  $u$  of the parameter disk. The three collision arms have length  $2\ell$ , the unused finite arm  $a$  and the outer arm have length  $\ell$ . The table gives twice the four depth slopes and an upper bound for the label rate at each end.
 
@@ -897,7 +892,7 @@ Take  $h/L < \delta/2$ . The correction then costs less than  $L$ , and  $D_\ell
 
 <!-- page 33 -->
 
-## independent of N. Sending N to infinity along the formats of Lemma 8.2 and then using Equation (7.8) at fixed h/L gives
+independent of N. Sending N to infinity along the formats of Lemma 8.2 and then using Equation (7.8) at fixed h/L gives
 
 $$\frac{D_{ABC} + D_{ABD'}}{2} + \frac{h}{4} \leq D_\ell(h) + \epsilon h \leq L + \left(\frac{1}{2} + \epsilon + o_{\ell\downarrow 0}(1)\right)h.$$
 
@@ -1581,25 +1576,19 @@ Take  $S \subset F^2$  with  $|S| \geq 2$ . For each  $i \in S$  choose a site  
 
 Suppose the legs for a subset  $C \subset S$  have widths  $a_i r_i$ . Sending them from a common site  $m$  to their destinations costs  $\sum_{i \in C} a_i r_i d(m, x_i)$ . By first variation at  $m = o$ , the supremum of the initial savings per unit distance, allowing the common site to stay at  $o$ , is
 
-$$K_C = \sup_{y \neq 0} \left( \sum_{i \in C} a_i r_i \cos \angle_o(x_i, y) \right)_+.$$
+$$K_C = \sup_{y \neq o} \left( \sum_{i \in C} a_i r_i \cos \angle_o(x_i, y) \right)_+.$$
 
 Here  $y \in X$ ,  $\angle_o$  is the Alexandrov angle and the summand is zero if  $r_i = 0$ . For a one-point space set  $K_C = 0$ . Write  $K_L = K_{S \cap L}$ . On a real line this is the absolute value of the secant sum above, with  $v_i = a_i(x_i - o)$ .
 
-<span id="page-55-3"></span>Theorem 15.1 (Incidence inequality). If F is algebraically closed and ωF < 9/4, then for every such finite configuration of affine points, weighted sites and secants,
+<span id="page-55-3"></span>**Theorem 15.1** (Incidence inequality). *If  $F$  is algebraically closed and  $\omega_F < 9/4$ , then for every such finite configuration of affine points, weighted sites and secants,*
 
 <span id="page-55-1"></span>
-
-| L∈L X K2 L ≤ i∈S X (ti − 1)a i 2 r i 2 | (15.1) |
-|----------------------------------------|--------|
-|----------------------------------------|--------|
+$$\sum_{L \in \mathcal{L}} K_L^2 \leq \sum_{i \in S} (t_i - 1) a_i^2 r_i^2. \quad (15.1)$$
 
 *Proof.* Write  $i = (u_i, v_i)$  and project the points to the sphere positions  $z_i(s) = u_i s + v_i$ . As  $s$  varies, a pair collides exactly once on  $\mathbb{P}^1(F)$ , with the projection  $i \mapsto u_i$  used at infinity. Let  $D$  consist of the finite collision parameters together with  $\infty$ . For each  $\alpha \in D$  let  $\mathcal{P}_\alpha$  be the partition into fibers of its projection. The nonsingleton fibers are precisely the intersections with secants, each occurring at the parameter for its direction. Thus  $i$  is a singleton at exactly  $|D| - t_i$  parameters, and  $K_{\{i\}} = a_i r_i$ . Adding these singleton contributions to both sides of (15.1) gives the equivalent estimate
 
 <span id="page-55-2"></span>
-
-| α∈D X C∈P X K2 C ≤ ( D  − 1)X i a i 2 r i 2 | (15.2) |
-|---------------------------------------------|--------|
-|---------------------------------------------|--------|
+$$\sum_{\alpha \in D} \sum_{C \in \mathcal{P}_\alpha} K_C^2 \leq (|D| - 1) \sum_i a_i^2 r_i^2. \quad (15.2)$$
 
 <!-- page 57 -->
 
@@ -1678,8 +1667,8 @@ Fix the finite field  $k$  from Section 2 and let  $n = 2^h$ . The tagged permut
 
 <span id="page-58-2"></span>**Theorem 16.1** (Conditional stable sorting). *Suppose  $\omega_k < 9/4$ , and let  $n = 2^h$ .*
 
-1. 1. For some  $1 < p < 2$ ,  $\text{Tag}(h, h)$  has an exact trivalent network over  $k$  of size  $O(nh^p)$ . The same bound holds for stable sorting of records of at most  $ch$  bits, for every fixed  $c$ .
-2. 2. For every  $\zeta > 0$  there is a  $a > 1$  such that, for every  $w \geq h^a$ , both  $\text{Tag}(h, w)$  and stable sorting of  $w$ -bit records have exact trivalent networks over  $k$  of size  $O_\zeta(nwh^\zeta)$ .
+1. For some  $1 < p < 2$ ,  $\text{Tag}(h, h)$  has an exact trivalent network over  $k$  of size  $O(nh^p)$ . The same bound holds for stable sorting of records of at most  $ch$  bits, for every fixed  $c$ .
+2. For every  $\zeta > 0$  there is a  $a > 1$  such that, for every  $w \geq h^a$ , both  $\text{Tag}(h, w)$  and stable sorting of  $w$ -bit records have exact trivalent networks over  $k$  of size  $O_\zeta(nwh^\zeta)$ .
 
 ## 16.1 Evaluating a table by sorting its queries
 
@@ -1731,8 +1720,8 @@ Fix a power  $q \geq 100$  of the characteristic of  $k$ . In a placement of a b
 
 <span id="page-60-1"></span>Lemma 17.1. Suppose ωk < 9/4. In any complete CAT(0) spectral space over k, consider a placement of either of the following graphs.
 
-1. 1. The points and lines of the projective space  $\text{PG}(\ell - 1, q)$ , where  $\ell \geq 3$ .
-2. 2. The points of  $\mathbb{F}_Q^2$  and the affine lines in the  $q + 1$  directions defined over  $\mathbb{F}_q$ , where  $Q = q^R$ .
+1. The points and lines of the projective space  $\text{PG}(\ell - 1, q)$ , where  $\ell \geq 3$ .
+2. The points of  $\mathbb{F}_Q^2$  and the affine lines in the  $q + 1$  directions defined over  $\mathbb{F}_q$ , where  $Q = q^R$ .
 
 Let o be the barycenter of the point sites. Let A and B be the mean squared distances to o on the point and line sides, respectively, with uniform weights on each side. Then
 
@@ -1802,9 +1791,7 @@ Let  $Q = q^R$ , where  $R \leq m$  will be chosen below. Use  $R$  auxiliary  $
 *A fixed center.* For  $d_*$  independent samples from the point-site distribution, form a successive geodesic mean by moving a fraction  $1/i$  toward sample  $i$  at step  $i$ . Its final value  $M_{d_*}$  satisfies
 
 <span id="page-63-0"></span>
-$$\mathbb{E} d(M_{d_*}, b_0)^2 \leq A/d_*.$$
-
-(17.3)
+$$\mathbb{E}\, d(M_{d_*}, b_0)^2 \leq A/d_*. \quad (17.3)$$
 
 Indeed, condition on the previous mean. Squared-distance convexity and the variance inequality at  $b_0$  bound the new expected squared error by  $(1 - 1/i)^2$  times the old error plus  $A/i^2$ .
 
@@ -1872,9 +1859,9 @@ Fix the core generators and the test parameters of Lemma 17.3. Write  $M = |\mat
 
 <span id="page-66-1"></span>**Proposition 18.1.** *Suppose  $\omega_k < 9/4$  and fix  $H \geq 1$ . For all sufficiently large  $h$ , every valid set of tags and every  $h \leq w \leq h^H$ , the associated permutation tensor for  $w$ -bit payloads is an exact sum over  $k$  of networks with the following properties.*
 
-1. 1. *Each label has a bounded number of fixed slots per core generator. A used slot carries  $O(w)$  bits to a neighbor along the generator or its inverse. Both ends belong to the same prescribed group of at most  $2^{th+O(1)}$  labels. The sum of the carried widths in any summand is at most  $Cnw$ , where  $C$  is independent of  $\ell$  and  $t$ .*
-2. 2. *At each label a fixed trivalent network of size  $O(w(1 + \log w)^{O(1)})$  implements the local maps. Its configuration consists of a bounded list of menu indices, widths and offsets.*
-3. 3. *A summand is specified by  $O(n \log(2w))$  bits. Given these bits and the tags, a deterministic controller computes the local configurations and matchings in  $nh^{O(1)}$  word operations. The exponents and slot capacities are independent of  $H$ . The running time may have a multiplicative constant depending on  $H$ .*
+1. *Each label has a bounded number of fixed slots per core generator. A used slot carries  $O(w)$  bits to a neighbor along the generator or its inverse. Both ends belong to the same prescribed group of at most  $2^{th+O(1)}$  labels. The sum of the carried widths in any summand is at most  $Cnw$ , where  $C$  is independent of  $\ell$  and  $t$ .*
+2. *At each label a fixed trivalent network of size  $O(w(1 + \log w)^{O(1)})$  implements the local maps. Its configuration consists of a bounded list of menu indices, widths and offsets.*
+3. *A summand is specified by  $O(n \log(2w))$  bits. Given these bits and the tags, a deterministic controller computes the local configurations and matchings in  $nh^{O(1)}$  word operations. The exponents and slot capacities are independent of  $H$ . The running time may have a multiplicative constant depending on  $H$ .*
 
 *Proof.* We use the local replacement argument of [42, Section 9]. A *request* for a commodity leaves that tensor to be supplied at specified legs. Its cap  $a_i$  bounds the cost of supplying it directly, by preparing the tensor at one site and sending its legs along designated core paths. We encode each leg in binary and pad its unused coordinates by zero. Multilinearity permits us to substitute a tensor identity for several requests at any stage of a contraction.
 
@@ -1888,15 +1875,15 @@ Indeed a spanning tree of binary core links supplies the full binary diagonal, o
 
 Choose an integer  $b_0$  and form the direct sum
 
-## U = M T j ⊗⌊b0L−/lj ⌋ .
+$$U = \bigoplus_j T_j^{\otimes \lfloor b_0 L_-/l_j \rfloor}.$$
 
-Rounding costs a bounded amount in log price. For sufficiently large  $b_0$ , every normalized spectral price gives  $U$  a higher value than  $D^{\otimes b_0}$ . Strict spectral comparison in Section 3 now gives an exact restriction of  $D^{\otimes b_0 r}$  from at most  $K(b_0)$  direct copies of  $U^{\otimes r}$  for every  $r \geq 1$ . Expand the direct sums and apply the restricting maps. The resulting ordinary sum supplies  $b = b_0 r$  copies of every demand. Each term uses supplies of total price at most  $b_0 L_-$ . Its index specifies a direct copy and an ordered word of  $r$  supply choices. With  $s$  supply types this takes at most  $\lceil \log_2(K(b_0)s^r) \rceil$  bits. The ratio of this length to  $b$  can be made arbitrarily small by first increasing  $b_0$  and then  $r$ .
+Rounding costs a bounded amount in log price. For sufficiently large  $b_0$ , every normalized spectral price gives  $U$  a higher value than  $D^{\otimes b_0}$ . Strict spectral comparison in Section 3 now gives an exact restriction of  $D^{\otimes b_0 r}$  from at most  $K(b_0)$  direct copies of  $U^{\otimes r}$  for every  $r \geq 1$ . Expand the direct sums and apply the restricting maps. The resulting ordinary sum supplies  $b = b_0 r$  copies of every demand. Each term uses supplies of total price at most  $bL_-$ . Its index specifies a direct copy and an ordered word of  $r$  supply choices. With  $s$  supply types this takes at most  $\lceil \log_2(K(b_0)s^r) \rceil$  bits. The ratio of this length to  $b$  can be made arbitrarily small by first increasing  $b_0$  and then  $r$ .
 
 Repeat the identity  $J$  times. Use only the *histogram* of the  $J$  term indices as the outer selector. This costs  $O(\log(2J))$  bits because the alphabet is fixed. Within the corresponding network a root sums over ordered words, sends each word along the core tree and enforces its prescribed histogram. The histogram fixes the number of copies of every supply. The word assigns these copies to the individual applications of the restricting maps. Each ordered word contributes exactly once with its original coefficient over  $k$ . Choose the rate of the term indices low enough that the tree transmission costs at most  $Jb(L - L_-)/2$ . The replacement thus saves a positive amount per block of demands, after paying for its own control bits.
 
 These demands remain positively priced, and the replacement retains a strict saving, throughout a neighborhood of the original array. There are finitely many ball types since the field, radius, degrees and formats are fixed. Compactness of the price arrays of discrepancy at least ρ/2 gives a finite menu of replacements. On this set, the saving per unit of demand and the selected demand prices both have uniform positive lower bounds.
 
-Bounding the total width. Follow one summand in the expansion. Let wzi be its integer stock of outstanding requests for commodity i, and let S be its installed core width divided by Mw. Give the summand the account S + F(z), where
+*Bounding the total width.* Follow one summand in the expansion. Let $wz_i$ be its integer stock of outstanding requests for commodity $i$, and let $S$ be its installed core width divided by $Mw$. Give the summand the account $S + F(z)$, where
 
 $$F(z) = \frac{1}{M} \max_{0 \leq x \leq a} \sum_i (z_i x_i - \frac{1}{2} \mu x_i^2).$$
 
@@ -2027,10 +2014,10 @@ Suppose there are at most  $W/(DT)$  occupied cells and at most  $W/(DT)$  immob
 
 <!-- page 74 -->
 
-1. 1. There are  $O(W/(DT))$  frozen stations, including the holders of the original external bits in their original cells. Their maximum arity is  $O(DT)$ , their squared arities sum to  $O(WT)$ , and their arities sum to  $O(W/\sqrt{D})$ .
-2. 2. All other stations, called the core, have arity at most  $D^{-\ell}T$  and total arity  $O(W(1 + \log D)^2)$ .
-3. 3. A common host replaces each original cell by  $D^{O(1)}$  positions, with possible contacts only within and between neighboring cells. The induced host on the core positions has absolute bounded degree. No two frozen stations touch by a wire. For some  $c = c(g, \ell, k)$  all active internal bundles can have width at least  $\lceil T/D^c \rceil$ , and the bounds in the first two conclusions continue to hold when every station is charged at least that arity.
-4. 4. The outer summation uses  $O_D(\log(T + 1))$  control bits per occupied cell. For its computational bound, represent each input table by a label and its ports by ordered bundles, one per station pair, specified by lengths and endpoint slots. Bits agree in order along a bundle. Any local reordering is part of the supplied table label. Given a fixed coloring with  $O_D(1)$  colors separating cells within a bounded distance depending on  $D, g$ , the validity of the indices, output layout, and tracking of exposed sublists can be determined in  $O_D(1)$  rounds of communication on the old host. With input labels of at most  $A$  bits, the work and communication per occupied cell are  $O_D(A + (1 + \log T)^{O(1)})$  bit operations and bits. Each output table has a label of length  $O_D(A + \log(T + 1))$  in a dictionary fixed by the input dictionary and the parameters.
+1. There are  $O(W/(DT))$  frozen stations, including the holders of the original external bits in their original cells. Their maximum arity is  $O(DT)$ , their squared arities sum to  $O(WT)$ , and their arities sum to  $O(W/\sqrt{D})$ .
+2. All other stations, called the core, have arity at most  $D^{-\ell}T$  and total arity  $O(W(1 + \log D)^2)$ .
+3. A common host replaces each original cell by  $D^{O(1)}$  positions, with possible contacts only within and between neighboring cells. The induced host on the core positions has absolute bounded degree. No two frozen stations touch by a wire. For some  $c = c(g, \ell, k)$  all active internal bundles can have width at least  $\lceil T/D^c \rceil$ , and the bounds in the first two conclusions continue to hold when every station is charged at least that arity.
+4. The outer summation uses  $O_D(\log(T + 1))$  control bits per occupied cell. For its computational bound, represent each input table by a label and its ports by ordered bundles, one per station pair, specified by lengths and endpoint slots. Bits agree in order along a bundle. Any local reordering is part of the supplied table label. Given a fixed coloring with  $O_D(1)$  colors separating cells within a bounded distance depending on  $D, g$ , the validity of the indices, output layout, and tracking of exposed sublists can be determined in  $O_D(1)$  rounds of communication on the old host. With input labels of at most  $A$  bits, the work and communication per occupied cell are  $O_D(A + (1 + \log T)^{O(1)})$  bit operations and bits. Each output table has a label of length  $O_D(A + \log(T + 1))$  in a dictionary fixed by the input dictionary and the parameters.
 
 The implicit constants in the first three conclusions can depend on k, g, ℓ, independently of D, T, W. A fixed change of the numerical input bound 100 changes only these constants.
 
@@ -2049,7 +2036,6 @@ Put  $c_0 = \pi/\sqrt{3}$ . For  $q > 0$  the single-species generating function
 intervals of length  $q$  gives  $\ln Z(q) \leq q^{-1} \int_0^\infty \ln(1 + \exp(-t)) dt = \pi^2/(12q)$ . For  $r$  species  $\dim V_e^{(r)} \leq \exp(qe) Z(q)^r$ . Minimizing over  $q$  for  $e > 0$ , and using the vacuum for  $e = 0$ , gives
 
 $$\dim V_e^{(r)} \leq \exp(c_0 \sqrt{re}). \quad (19.1)$$
-(19.1)
 
 We encode a leg by the binary index of its basis state, padding unused codes with zero weights.
 
@@ -2066,17 +2052,18 @@ $$I_{e'} : V_e^{(r)} \otimes V_m^{(r)} \longrightarrow V_{e'}^{(r)}.$$
 
 Only  $e' \geq 0$  with  $e' - e - m \in \mathbb{Z}$  occur. To compute  $I_{e'}$ , sum over partial internal pairings between the two sites at offsets 0, 1, translate the unmatched generators by expanding around zero, and wedge them in order at energy  $e'$ . More precisely, the translation at offset  $a$  replaces  $\psi_{s,d}$  by  $\sum_{f \geq d} \binom{f}{d} a^{f-d} \psi_{s,f}$ . This is the fusion formula of Proposition 13.1 extended to many species. Its proof decomposes a full matching into its internal and external pairs and applies species by species. As a function of any one position, the form has poles only at the other positions and is bounded at infinity.
 
-To join two spheres, contract the legs at two specified sites using equality on the wedge basis at an energy e. We call the pair a seam. To move an insertion through the seam, we need to transpose a fusion coefficient against this ordinary equality pairing.
+To join two spheres, contract the legs at two specified sites using equality on the wedge basis at an energy $e$. We call the pair a seam. To move an insertion through the seam, we need to transpose a fusion coefficient against this ordinary equality pairing.
 
 <span id="page-74-2"></span>**Lemma 19.2** (Transposition at a seam). *Let  $a, b$  be basis states at energies  $e, e',$  and  $x \in V_m^{(r)}$ . There are parity-preserving maps  $S_j : V_m^{(r)} \rightarrow V_j^{(r)}$  for  $j \leq m$ , independent of  $a, b$ , and a nonzero scalar  $\alpha = \alpha(e, e', m)$  such that*
 
-<span id="page-74-0"></span>[Ie ′(a, x)]b = α X [Ie(b, Sjx)]a. (19.2)
+<span id="page-74-0"></span>
+$$[I_{e'}(a, x)]_b = \alpha \sum_{j \leq m} [I_e(b, S_j x)]_a. \quad (19.2)$$
 
 The coefficient is taken in the indicated wedge basis.
 
-Proof. Include a square root i of −1 in the fixed extension of k. Use y as the local coordinate at infinity, so the position is 1/y. Before extracting a mode as a coefficient in y, multiply the kernel once for each generator there by i/y. The pairing between finite coordinate U and that chart is then i/(1 − Uy). Consequently the two-point form at zero and infinity pairs equal basis states of length d with coefficient
+*Proof.* Include a square root $i$ of $-1$ in the fixed extension of $k$. Use $y$ as the local coordinate at infinity, so the position is $1/y$. Before extracting a mode as a coefficient in $y$, multiply the kernel once for each generator there by $i/y$. The pairing between finite coordinate $U$ and that chart is then $i/(1 - Uy)$. Consequently the two-point form at zero and infinity pairs equal basis states of length $d$ with coefficient
 
-(−1)d(d−1)/2 i d = ( i d odd 1 d even,
+$$(-1)^{d(d-1)/2} i^d = \begin{cases} 1 & d \text{ even}, \\ i & d \text{ odd}, \end{cases}$$
 
 <!-- page 76 -->
 
@@ -2166,16 +2153,13 @@ Indeed, Lemma 20.1 gives  $s = \sum_i d_i/b = O_g(Da)$ . Concavity bounds the su
 At the corresponding  $B$  marks, take the direct sum  $S_\tau$  of all nonzero single-species sphere forms with energy at most  $C(bu_i)^2$  at site  $i$ , where  $C$  is an absolute constant chosen below. For sufficiently large  $b$  there is a constant  $c_\tau$  such that for every  $d \geq 1$  a product of local linear maps gives
 
 <span id="page-78-1"></span>
-
-| Mcτ S τ ⊗d −→ J τ ⊗d | (20.4) |
-|----------------------|--------|
-|----------------------|--------|
+$$\bigoplus_{s=1}^{c_\tau} S_\tau^{\otimes d} \longrightarrow J_\tau^{\otimes d}. \quad (20.4)$$
 
 The independence of  $c_\tau$  from  $d$  will let one selector index serve every occurrence of the type.
 
 For the comparison, take natural logarithms and work over the algebraic closure, where the exponent is still strictly below  $9/4$ . For a normalized spectral price at  $x_1, \dots, x_m$  put  $M_u = \inf_o \sum_i u_i d(o, x_i)$ . Preparing  $J_\tau$  at  $o$  and transporting its legs bounds its price by  $b(\log 2) \sum_i u_i d(o, x_i)$  by Equation (20.3). Taking the infimum gives  $b(\log 2) M_u$ . Applying the same transport bound to the size-two diagonal, whose price is  $\log 2$ , gives  $\inf_o \sum_i d(o, x_i) \geq 1$ . Hence  $M_u \geq \min_i u_i > 0$ . Apply Corollary 14.4 at scale  $N = b$  with width caps  $c_0 \sqrt{C} u_i$ . Its comparison tensor is precisely  $S_\tau$ , whose price is  $b(c_0 \sqrt{C} M_u + o(1))$  uniformly in the normalized price. Choose  $c_0 \sqrt{C} > 2 \log 2$ . For fixed  $D$  there are finitely many grid vectors and choices of  $A$  positions, all defined over a fixed finite extension. Taking  $P$ th roots permutes that field, so the possible  $B$  positions also range over a finite set as  $b$  varies. It follows that  $S_\tau$  strictly dominates  $J_\tau$  in every price for all sufficiently large characteristic powers  $b$ . The field-extension and strict comparison results of Section 3 give Equation (20.4) over the fixed field of definition. The maps extend to the field of the input tables.
 
-Fix the type word. For each type of multiplicity d > 0, expand the restriction in Equation (20.4) by choosing one copy index s and one B-energy tuple for each of the d factors. Assign the factors to private species in the original block order. Their product is the multispecies sphere form up to the sign for permuting the homogeneous lists. Each site map now supplies a local table coupling the A and B legs at that mark. It may act jointly on all blocks of a given type at that mark. Summing the choices and type words produces the required auxiliary tensor. The B legs at the original stations and seams stay in the vacuum.
+Fix the type word. For each type of multiplicity $d > 0$, expand the restriction in Equation (20.4) by choosing one copy index $s$ and one $B$-energy tuple for each of the $d$ factors. Assign the factors to private species in the original block order. Their product is the multispecies sphere form up to the sign for permuting the homogeneous lists. Each site map now supplies a local table coupling the $A$ and $B$ legs at that mark. It may act jointly on all blocks of a given type *at that mark*. Summing the choices and type words produces the required auxiliary tensor. The B legs at the original stations and seams stay in the vacuum.
 
 **Control and storage.** A *private selector* records the ordered type word, the per-block  $B$  energies and one index  $s$  per occurring type. A single table checks validity, including zero padding of unused slots, and supplies the permutation sign. The types and twice the energies cost  $O(m \log(2b))$  bits per block, since  $d_i \leq b$  and the doubled energies are  $O(b^2)$ . The copy indices cost  $O_{D,b}(1)$  bits in total. With  $R/b$  blocks, choosing first  $b$  and then  $T$  large makes the selector shorter than  $\epsilon T$  for any fixed  $\epsilon > 0$ .
 
@@ -2210,11 +2194,9 @@ Fix the branch of the outer sum and, for the following identity, the private sel
 contribute to order  $j = Pi + v$  of the contraction. At an insertion of weighted energy  $m_0$  the merged energy is
 
 <span id="page-80-0"></span>
-$$m_{\text{new}} = m_0 + m + j/P.$$
+$$m_{\text{new}} = m_0 + m + j/P. \quad (21.1)$$
 
-(21.1)
-
-Indeed each fusion adds its order to the two incident energies, by Proposition 13.1. Nonnegativity of the two output energies bounds i and v below. Thus the pole orders are bounded, and only finitely many pairs (i, v) contribute at each j.
+Indeed each fusion adds its order to the two incident energies, by Proposition 13.1. Nonnegativity of the two output energies bounds $i$ and $v$ below. Thus the pole orders are bounded, and only finitely many pairs $(i, v)$ contribute at each $j$.
 
 To reconstruct the value at the current position, use the following coefficients at the other marks of the cell.
 
@@ -2222,9 +2204,9 @@ To reconstruct the value at the current position, use the following coefficients
 - • at the designated vacuum collector, also the orders  $0, \dots, gL$ , even after this collector has absorbed a table;
 - • at each seam, only the orders  $j \leq -L$  within its pole bound.
 
-A function on which all these coefficients vanish has poles only at the at most g seams, of order at most L − 1 each. It has a zero of order at least gL + 1 at the designated collector and no pole at infinity. The degree of the divisor of a nonzero rational function on the projective line is zero, so this function vanishes identically. On the space with the prescribed pole bounds, evaluation at the mover’s position is therefore a linear combination of the listed coefficients. This combination acts entrywise, independently of the tables.
+A function on which all these coefficients vanish has poles only at the at most $g$ seams, of order at most $L - 1$ each. It has a zero of order at least $gL + 1$ at the designated collector and no pole at infinity. The degree of the divisor of a nonzero rational function on the projective line is zero, so this function vanishes identically. On the space with the prescribed pole bounds, evaluation at the mover’s position is therefore a linear combination of the listed coefficients. This combination acts entrywise, independently of the tables.
 
-A coefficient at an insertion is a sum over the compatible pairs (i, v). For each pair, apply the two fusion maps and contract them with the moving and stationary tables, including the sign of their chosen order. A collision with a collector ends the move. At any other insertion only j < 0 is used, so the combined table continues with at most the sum of the two original weighted energies. This step can absorb an auxiliary insertion, an original station awaiting its turn, or a private insertion left by an earlier crossing.
+A coefficient at an insertion is a sum over the compatible pairs $(i, v)$. For each pair, apply the two fusion maps and contract them with the moving and stationary tables, including the sign of their chosen order. A collision with a collector ends the move. At any other insertion only $j < 0$ is used, so the combined table continues with at most the sum of the two original weighted energies. This step can absorb an auxiliary insertion, an original station awaiting its turn, or a private insertion left by an earlier crossing.
 
 ## 21.2 Crossing a seam
 
@@ -2232,11 +2214,12 @@ Suppose the selected coefficient has order  $j \leq -L$  at a seam of energy  $e
 
 <span id="page-80-1"></span>
 $$e' = e + m_A + i \leq e + m_A - 2\mu \leq e - \mu. \quad (21.2)$$
+
 Terms with  $e' < 0$  vanish. With  $i$  fixed, interpolate the  $B$  Taylor coefficient using evaluations at fresh regular positions. Each resulting term has one private insertion of energy  $m_B$  left behind, with vacuum on  $A$ . Its index is carried to the original table by an ordinary equality wire. We call this private insertion the *residue* of the crossing.
 
 To identify the new moving table, fix its old  $A$ -state  $x$  by linearity. Let  $a, b$  range over wedge basis states of energies  $e, e'$ , respectively, and denote the two remaining sphere forms by  $C_{\text{near}}, C_{\text{far}}$ , suppressing their spectator arguments. Lemma 19.2 gives the identity
 
-X Cnear(b) X [Ie ′(a, x)]b Cfar(a) = α t X X b Cnear(b) X a [Ie(b, Stx)]a Cfar(a).
+$$\begin{aligned} &\sum_b C_{\text{near}}(b) \sum_a [I_{e'}(a, x)]_b\, C_{\text{far}}(a) \\ &= \alpha \sum_{t \leq m_A} \sum_b C_{\text{near}}(b) \sum_a [I_e(b, S_t x)]_a\, C_{\text{far}}(a). \end{aligned}$$
 
 <!-- page 82 -->
 
@@ -2296,9 +2279,7 @@ One arbitrary table implements the form at each cell and chunk on the first and,
 
 **Frozen stations.** The collectors become the frozen stations. At one collector of weighted energy  $e$ , the total width of its two sphere legs is  $O(T\sqrt{e/H}) + O(M)$  by Equations (20.2) and (22.1). The motion bounds give  $\sum e = O(WH/T)$  over all collectors and  $e = O(D^2H)$  at any one of them. Thus the energy term in the width has squared sum  $O(WT)$  and maximum  $O(DT)$ . The sum over collectors of the squares of their total external widths is controlled by the input bound, since every immobile retains its own external ports. All additional wires from motion and selectors together have total width  $O(D^{-2\ell}T)$  per cell. Their squared widths added at collectors cost at most  $O(D^{-4\ell}T^2)$  per cell, even if all end at the same collector. Additive rounding costs from constantly many chunks, with  $D$  fixed, obey the same bounds for sufficiently large  $T$ . Combining the three charges using  $(x + y + z)^2 \leq 3(x^2 + y^2 + z^2)$  proves the squared-arity bound, including the original external widths. The collector count and Cauchy–Schwarz give
 
-## $$\sum_{\text{frozen}} t_i \leq \left( O\left( \frac{W}{DT} \right) O(WT) \right)^{1/2} = O(W/\sqrt{D}).$$
-
-fro
+$$\sum_{\text{frozen}} t_i \leq \left( O\left( \frac{W}{DT} \right) O(WT) \right)^{1/2} = O(W/\sqrt{D}).$$
 
 **Core stations.** To bound the total arity at the chunk tables, first sum their port widths over all chunks. Untouched auxiliary insertions have total coded width  $O(DT(1 + \log D))$ 
 
@@ -2382,10 +2363,7 @@ where c is fixed throughout all repetitions of that step. Constants here may dep
 At the beginning of each round, every live occurrence holds one station. The host has degree bounded by an absolute constant, and external bits are fixed at specified ports. With  $T$  a dyadic width and  $L$  a total arity budget, the charged arity of each live station of actual arity  $s_v$  is  $z_v = \max(s_v, \theta T)$ , where  $\theta > 0$  is a small fixed dyadic constant chosen below. Our invariants are
 
 <span id="page-87-1"></span>
-
-| X zv ≤ L, X z v 2 ≤ LT, | max v zv ≤ DT /2. | (23.2) |
-|-------------------------|-------------------|--------|
-|-------------------------|-------------------|--------|
+$$\sum_v z_v \leq L, \qquad \sum_v z_v^2 \leq LT, \qquad \max_v z_v \leq DT/2. \quad (23.2)$$
 
 All three bounds cover all blocks of the summand. The first pays for surviving bits. The second is the input to the next local concentration, and the third lets us pack several stations without overflowing one cell. The floor  $\theta T$  also bounds how many table descriptions can enter a pack of a given charge. Remove every scalar station and retain its entry as a factor of the summand.
 
@@ -2393,7 +2371,7 @@ First replace the input by a graph of bounded degree. On the ports of each stati
 
 Choose a dyadic  $T_0 \in [4h^b, 8h^b]$ . Stack  $T_0$  copies of the network just constructed. At a station of arity  $s$  let  $v$  be the largest dyadic integer at most  $T_0/s$ . Divide the copies into consecutive intervals of length  $v$ . Give each interval its own position carrying the product of the corresponding tables. Its arity  $sv$  belongs to  $(T_0/2, T_0]$ . Comparable arities on the two ends of each old edge imply that each interval meets only boundedly many intervals at the other end. Each edge inherits the order of the old bundle and then of the copies, so its two endpoints use the same bit order. The stacked graph has bounded degree and  $H_0 = O(m \log(2 + h))$  positions, since a station of arity  $s$  gives at most  $2s$  intervals. The table at an interval is specified by the old table label, the interval length, and a bounded number of ordered port lengths.
 
-Take  $S$  blocks of this stack and pad  $H_0$  to order  $m \log(2 + h)$ . Include the  $dth$  power of the product of the removed input scalars as a factor of the final tensor. The starting parameters are
+Take  $S$  blocks of this stack and pad  $H_0$  to order  $m \log(2 + h)$ . Include the  $d$th power of the product of the removed input scalars as a factor of the final tensor. The starting parameters are
 
 <span id="page-87-2"></span>
 $$d = T_0 S, \quad T = T_0, \quad L = L_0 = C m T_0 S \log(2 + h). \quad (23.3)$$
@@ -2481,7 +2459,7 @@ The colony bound (24.1) and the slack condition with  $c_* \geq A$  give  $BQ = 
 
 Within each bin pair its matched thin units with distinct thick units. Use Lemma 24.2 with  $b_* = b$  and  $z = u/b_*$ , an integer by the subdivision hypothesis. In each pair the thick wire plays  $AB$ , with  $A$  its source, and the thin wire plays  $CD$ , with  $C$  its source. The sources share a colony. The destinations  $B, D$  belong to thick and thin packs, respectively, because a wire stays in one block and the color is common to that block. Introduce fresh auxiliary parties  $M, N'$  for each pair. Across all pairs, the two demanded widths have total  $2I$ , and the replacement wires have total width at most  $2\lambda I$  in each product summand.
 
-In one such summand, add the widths that survive the row contractions over all pairs. Do the same for the column contractions. Every replacement wire is internal to one of the two layouts, so the two totals sum to at most 2λI. Perform the cheaper contraction in every pair. Further identifications can only decrease the surviving width. The unmatched wires contribute at most X − 2I, hence
+In one such summand, add the widths that survive the row contractions over all pairs. Do the same for the column contractions. Every replacement wire is internal to one of the two layouts, so the two totals sum to at most $2\lambda I$. Perform the cheaper contraction in every pair. Further identifications can only decrease the surviving width. The unmatched wires contribute at most $X - 2I$, hence
 
 $$X' \leq X - (2 - \lambda)I \leq \rho X + C(Z + \sigma), \quad \rho = 1 - (2 - \lambda)/4 < 1.$$
 
@@ -2520,16 +2498,13 @@ capacity at a base is at most 2F B. Base lengths and capacities are fixed from t
 **Mixing.** Permute all block indices by one invertible binary matrix. Within the bases, mark dyadic subintervals (including possibly the bases themselves) of load above  $2FB$ , propagating with the same edge distances. Leaves have load at most  $2FB$ , length at least  $F$ , and the previous length-ratio bounds (base splits above the marked region already satisfy propagation by comparison of the base depths; propagate as in colony packing). Call a base bad if it splits or an incident core reservation overflows. For any  $\delta_* > 0$ , choosing  $F$  sufficiently large in terms of  $\Delta, Y, \delta_*$  gives a permutation with
 
 <span id="page-93-0"></span>
-
-| X load ≤ δ∗(M + σ). bad base | (24.2) |
-|------------------------------|--------|
-|------------------------------|--------|
+$$\sum_{\text{bad bases}} \text{load} \leq \delta_*(\mathcal{M} + \sigma). \quad (24.2)$$
 
 To prove this uniformly in the full degree, count how far one overloaded interval can propagate. For a given position having  $n_v = N_b/s_v$  bases, normalize old loads by  $FB$ , obtaining  $x_i \leq 1/F$ . At depth  $j$  below the bases let  $a_J$  be the normalized interval loads and  $\bar{a}$  their mean, at most  $2^{-j}$ . Both  $V_j = \sum_J (a_J - \bar{a})^2$  and  $U_j = \sum_J a_J^2 - \sum_i x_i^2$  bound the number of overloaded intervals and half their (normalized) load. The prefix collision probability for distinct indices under a random invertible binary matrix is at most the reciprocal of the number of intervals. Consequently
 
 $$\mathbb{E}V_j \leq \sum_i x_i^2 \leq n_v/F, \quad \mathbb{E}U_j \leq n_v 2^{-j}.$$
 
-A mark at depth  $j$  can force a base split only along paths with  $\sum s_e \leq 2j$ , since neighboring base depths change by at most half the edge distance. For this source mark, dyadic nesting gives at most one affected base at each reachable position. The path count used in (24.1) therefore bounds the number affected by  $2 \cdot 2^{j/8}$ . At depth  $j$ , use  $V_j$  if  $1/F \leq 2^{-j}$  and  $U_j$  otherwise. Weight this estimator by  $4 \cdot 2^{[j/8]}$ . Split the sum at  $j = \log_2 F$ . The expected charge is at most a constant times  $n_v \sum_{j \geq 0} 2^{j/8} \min\{F^{-1}, 2^{-j}\} = O(n_v F^{-7/8})$ . Bases with load above  $2FB$  are paid for directly by the depth-zero estimate. For core capacity overflows use the variance estimator for the contact width divided by  $FB$  at the depth of the base intersections. The  $FB/K_1$  buffer above the mean ensures that each overflow contributes at least  $1/K_1^2$ . Summing the unweighted variances in expectation over core edges costs at most  $X/(F^2 B)$ . Each overflow affects at most two bases. Those whose load exceeds  $2FB$  have already been paid for at depth zero, and every other affected base costs at most  $2FB$ . Let  $\Phi$  be the sum of the weighted interval estimators and  $K_1^2$  times the contact variances. We have bounded total bad load deterministically by  $O(FB\Phi)$  and have shown
+A mark at depth  $j$  can force a base split only along paths with  $\sum s_e \leq 2j$ , since neighboring base depths change by at most half the edge distance. For this source mark, dyadic nesting gives at most one affected base at each reachable position. The path count used in (24.1) therefore bounds the number affected by  $2 \cdot 2^{j/8}$ . At depth  $j$ , use  $V_j$  if  $1/F \leq 2^{-j}$  and  $U_j$  otherwise. Weight this estimator by  $4 \cdot 2^{\lceil j/8 \rceil}$ . Split the sum at  $j = \log_2 F$ . The expected charge is at most a constant times  $n_v \sum_{j \geq 0} 2^{j/8} \min\{F^{-1}, 2^{-j}\} = O(n_v F^{-7/8})$ . Bases with load above  $2FB$  are paid for directly by the depth-zero estimate. For core capacity overflows use the variance estimator for the contact width divided by  $FB$  at the depth of the base intersections. The  $FB/K_1$  buffer above the mean ensures that each overflow contributes at least  $1/K_1^2$ . Summing the unweighted variances in expectation over core edges costs at most  $X/(F^2 B)$ . Each overflow affects at most two bases. Those whose load exceeds  $2FB$  have already been paid for at depth zero, and every other affected base costs at most  $2FB$ . Let  $\Phi$  be the sum of the weighted interval estimators and  $K_1^2$  times the contact variances. We have bounded total bad load deterministically by  $O(FB\Phi)$  and have shown
 
 $$FB \mathbb{E} \Phi = O(F^{-7/8}(\mathcal{M} + \sigma) + K_1^2 X/F).$$
 
@@ -2567,7 +2542,7 @@ $$\log_2(4K_1) \leq C^{t+1} \leq C''(2 + c_0 + \log(2w_0))^{C'}.$$
 
 <!-- page 96 -->
 
-Here  $C, C', C''$  depend only on the incoming core degree and the subround constants. For  $Y = 2^y$ , Theorem 16.1 gives  $w_0 = \lceil y^{a^\zeta} \rceil$  and  $c_0 = O_\zeta(y^\zeta)$  for each  $\zeta > 0$ . Fix  $\zeta < 1/(2C')$ , then take  $y$  large. The displayed polynomial bound is at most  $y$ , so this rotor covers the required core degree.
+Here  $C, C', C''$  depend only on the incoming core degree and the subround constants. For  $Y = 2^y$ , Theorem 16.1 gives  $w_0 = \lceil y^{a_\zeta} \rceil$  and  $c_0 = O_\zeta(y^\zeta)$  for each  $\zeta > 0$ . Fix  $\zeta < 1/(2C')$ , then take  $y$  large. The displayed polynomial bound is at most  $y$ , so this rotor covers the required core degree.
 
 The number of subrounds  $t$ , the rotor,  $F$  and  $\delta_*$  depend only on the incoming core-degree bound and the conditional sorting construction. These parameters bound the growth of the maximum load. The full degree governs tether propagation and the number of host positions to reserve. All subrounds together divide  $u$  by  $b_*^t$ , and their polynomial degree bounds, followed by the reset, multiply  $\log(2\nabla)$  by at most a fixed factor.
 
@@ -2590,16 +2565,13 @@ beats the products of the per-beat increases of the maximum load, of the recipro
 We require  $ed \leq L/D$ . For each grouping in this round we also require
 
 <span id="page-95-1"></span>
-
-| HNbT /r ≤ cDL | (25.1) |
-|---------------|--------|
-|---------------|--------|
+$$H N_b T / r \leq c_D L. \quad (25.1)$$
 
 with  $c_D > 0$  sufficiently small, using the current host counts and the round's starting  $L, T$ . The choices of  $S, r$  meeting these conditions in every round are made below.
 
-Concentrating the squared arities. Group r blocks and apply the dyadic partition estimate (24.1) to the charged loads at absolute host degree, with maximum load DT /2 and capacity DT. By (25.1) there are O(L/(DT)) occupied intervals over all positions and groups. Regard each interval as one vertex of the graph to which we apply Lemma 19.1. Include all candidate intervals as positions, and allow an edge to an interval at an old neighbor only when the two intersect and satisfy the absolute length-ratio bound of the dyadic partition. All actual contacts are present. Dyadic nesting bounds the simple degree of this new host by an absolute constant.
+**Concentrating the squared arities.** Group $r$ blocks and apply the dyadic partition estimate (24.1) to the charged loads at absolute host degree, with maximum load $DT/2$ and capacity $DT$. By (25.1) there are $O(L/(DT))$ occupied intervals over all positions and groups. Regard each interval as one vertex of the graph to which we apply Lemma 19.1. Include all candidate intervals as positions, and allow an edge to an interval at an old neighbor only when the two intersect and satisfy the absolute length-ratio bound of the dyadic partition. All actual contacts are present. Dyadic nesting bounds the simple degree of this new host by an absolute constant.
 
-Inside each occupied interval retain each station of charged arity greater than T. Pack the other stations in their order, closing a pack when its total charged arity reaches T. The last pack can be smaller, and each pack has arity at most 2T. Its table is the product of its
+Inside each occupied interval retain each station of charged arity greater than $T$. Pack the other stations in their order, closing a pack when its total charged arity reaches $T$. The last pack can be smaller, and each pack has arity at most $2T$. Its table is the product of its
 
 <!-- page 97 -->
 
@@ -2635,8 +2607,6 @@ Together these bounds give charged arities  $z_v$  at the end of a round satisfy
 
 <span id="page-97-1"></span>
 $$\sum_v z_v = O(LD^{-2\epsilon}(\log D)^{O(1)}), \quad \sum_v z_v^2 = O(LT(\log D)^{O(1)}), \quad \max_v z_v = O(DT). \quad (25.2)$$
-
-5.2
 
 For frozen stations we kept the positive floor from Lemma 19.1. Every other remaining station meets a positive internal bundle of width at least  $T/D^{O(1)}$ . Thus all charges in (25.2) can respect a floor of this order. The constants and the powers of  $\log D$  in (25.2) are independent of  $D$ . In particular the term  $Z D^{0.04} = O(L D^{-0.46})$  fits the first estimate.
 
@@ -2680,20 +2650,20 @@ $$\begin{aligned} L_j &= O(md \log h h^{-a}), \quad T_j = O(h^{b+(1+\delta/3)a})
 
 The occurrence bound holds throughout, with a constant in  $O_D(a)$  independent of  $M, a, b, \beta$ . These scales also justify using a single working field. They range from  $T_0 \geq 4h^\beta$  to a fixed power of  $h$ . Choose the extension degree divisible by the degree of the fixed extension in Lemma 19.1, and large enough to meet the cardinality requirement at  $T_j$ . Its degree is  $O(\log h)$  and hence  $O(\log T_i)$  for every  $i$ .
 
-Descriptions of tables. An occurrence carries a label for its table, the widths of its bundles, and their positions in its port order. The cost of naming its incident host edges is bounded in terms of D because each edge can be named by its place in the local neighbor list. Constants indexed by D may depend on the round design. These local data have total length per occurrence at most
+**Descriptions of tables.** An occurrence carries a label for its table, the widths of its bundles, and their positions in its port order. The cost of naming its incident host edges is bounded in terms of D because each edge can be named by its place in the local neighbor list. Constants indexed by D may depend on the round design. These local data have total length per occurrence at most
 
-<span id="page-99-0"></span>C 3 j+1 (log h) O(1) = h OD(a)+o(1) .
+<span id="page-99-0"></span>
+$$C_3^{j+1} (\log h)^{O(1)} = h^{O_D(a)+o(1)}. \quad (25.6)$$
 
-(25.6)
 
-At initialization the stack at a position has a fixed table label, specified by its original table, its stack length and the locations of its ordered sublists. Its description has length (log h) O(1). Within one round the following facts bound the number of old labels that can enter any new label.
+At initialization the stack at a position has a fixed table label, specified by its original table, its stack length and the locations of its ordered sublists. Its description has length $(\log h)^{O(1)}$. Within one round the following facts bound the number of old labels that can enter any new label.
 
 - • A colony of capacity  $DT_i$  contains at most  $D/\theta$  live entering stations, since each is charged at least  $\theta T_i$ . The local expansion in Lemma 19.1 uses a bounded number of old labels, discrete choices and field elements in each output description. Its additional description length is  $O_D(\log h)$ .
 - • In a subround or reset, both the bound on load per leaf and the bound on the number of leaves contributing to one resulting pack are fixed multiples, depending on  $D$ , of  $T_i$  and 1, respectively. Each live core contributes at least one internal unit of width  $u \geq T_i/\text{poly}(D)$ . The charged load of an individual frozen station has the same kind of lower bound even after the fixed rescaling. Scalar stations are withdrawn as soon as they form. It follows that a contributing pack has a bounded number of old labels and a bounded number of units. Lists of unit pairings, rotor layers and ordered sublists at a port therefore have bounded numbers of entries. Each entry needs at most  $O_D(\log h + \log r)$  bits. This also describes the routing on the final trees at the frozen stations.
 
 Thus if  $A$  bounds the current label length, one step gives a bound  $C_4 A + C_4 (\log h)^{C_5}$ , including the descriptors of locally withdrawn scalar factors. The multiplicative constant counts old labels, independently of the field degree and the length of the input dictionary labels. Iteration through the  $sj$  steps proves Equation (25.6). Global host addresses enter the control of a whole position only. They never have to be appended to an individual table description.
 
-The tensor represented by the sum. Each term now consists of R surviving blocks and the scalar factors withdrawn along its history. Regrouping permutes the exterior lists along with their stations and preserves each product entry by entry. A local tensor identity replaces a product by a sum with the same entries on those ed named ports. Colorings, packings, and routings use fixed tie-breaking rules. Only choices from local tensor identities
+The tensor represented by the sum. Each term now consists of $R$ surviving blocks and the scalar factors withdrawn along its history. Regrouping permutes the exterior lists along with their stations and preserves each product entry by entry. A local tensor identity replaces a product by a sum with the same entries on those $ed$ named ports. Colorings, packings, and routings use fixed tie-breaking rules. Only choices from local tensor identities
 
 <!-- page 101 -->
 
@@ -2770,10 +2740,10 @@ For decisions shared by the host, each position computes its local contributions
 
 Checking the changes of host. Each of the operations in a round supplies its contacts from these neighbor lists and its common parameters from additive scores.
 
-1. 1. For colony packing, try the multipliers of the  $r$  slots, propagate the overloaded marks to ancestors and neighbors, and sum the candidate colony counts. A propagation moves upward by at least one dyadic level, so the radius is  $O_D(1 + \log r)$ . Relative interval endpoints, loads and dyadically scaled charges all have short encodings. Summing the local scores also chooses the affine coloring for whole-item pairing.
-2. 2. At a local concentration step, the colony interval and its old contacts give the possible neighbors of each sphere. In the checked color order, the movement and interpolation choices of Lemma 19.1 specify the new tables, withdrawn scalars and ordered bundles. Its description bounds pay for the choices and labels. The port orders identify the exposed sublists.
-3. 3. In a wire-saving subround the source colony and bin determine the seats of its matched units. Record one summand choice for each actual gadget. Sum the surviving replacement widths under each of the two contractions and take the same minimizer for all blocks. The widths before identifying coincident endpoints suffice for this decision. Bounded neighborhoods of the colonies then determine the new contacts, port orders and table labels.
-4. 4. For a reset, compute each position's mean load over the blocks. The smoothed mean has floor  $FB/r$  and a propagated contribution decays by at least a factor of two per edge. The starting load is at most  $B$ , so a neighborhood of radius  $O(1 + \log r)$  determines the bases and their capacities.
+1. For colony packing, try the multipliers of the  $r$  slots, propagate the overloaded marks to ancestors and neighbors, and sum the candidate colony counts. A propagation moves upward by at least one dyadic level, so the radius is  $O_D(1 + \log r)$ . Relative interval endpoints, loads and dyadically scaled charges all have short encodings. Summing the local scores also chooses the affine coloring for whole-item pairing.
+2. At a local concentration step, the colony interval and its old contacts give the possible neighbors of each sphere. In the checked color order, the movement and interpolation choices of Lemma 19.1 specify the new tables, withdrawn scalars and ordered bundles. Its description bounds pay for the choices and labels. The port orders identify the exposed sublists.
+3. In a wire-saving subround the source colony and bin determine the seats of its matched units. Record one summand choice for each actual gadget. Sum the surviving replacement widths under each of the two contractions and take the same minimizer for all blocks. The widths before identifying coincident endpoints suffice for this decision. Bounded neighborhoods of the colonies then determine the new contacts, port orders and table labels.
+4. For a reset, compute each position's mean load over the blocks. The smoothed mean has floor  $FB/r$  and a propagated contribution decays by at least a factor of two per edge. The starting load is at most  $B$ , so a neighborhood of radius  $O(1 + \log r)$  determines the bases and their capacities.
 
 For the common mixer, let  $x_i$  be the normalized load at a position or the normalized width at an edge in block  $i \in \mathbb{F}_2^{\log_2 N_b}$ . At prefix length  $s$  the part of the collision estimator of Section 24.3 that depends on a candidate matrix  $A$  is a multiple of
 
@@ -2786,7 +2756,7 @@ Compute the autocorrelations  $\sum_i x_i x_{i+z}$  simultaneously by squaring t
 
 local integers. Aggregate the coefficients by difference and prefix length. At the root one can enumerate all invertible matrices in dimension  $\log_2 N_b = O((\log h)^2)$  within  $2^{(\log h)^{O(1)}}$  bit operations. The first minimizer satisfies the bound proved by averaging. Positions permute their block arrays accordingly. The bounded length ratios of intersecting leaves and the bounded number of units per leaf then allow the terminal assignments, rotor settings and new labels to be determined from neighboring records.
 
-1. 5. The final splitting trees for tethers have bounded size, depending on  $D$ , per possible station and contact. Adjacent positions determine the active sublists. An edge between new children is supported by a bounded path between their parents. In the next phase the children use their own host adjacency, so every neighborhood collected is local to its current step.
+5. The final splitting trees for tethers have bounded size, depending on  $D$ , per possible station and contact. Adjacent positions determine the active sublists. An edge between new children is supported by a bounded path between their parents. In the next phase the children use their own host adjacency, so every neighborhood collected is local to its current step.
 
 Declare messages in a fixed order of phases, ports and blocks. Enforce each successive array and common host from the preceding data and the local summand choices. Each term of a local identity, including a term of weight zero, has one prescribed encoding. The intermediate arrays therefore introduce no further multiplicities.
 

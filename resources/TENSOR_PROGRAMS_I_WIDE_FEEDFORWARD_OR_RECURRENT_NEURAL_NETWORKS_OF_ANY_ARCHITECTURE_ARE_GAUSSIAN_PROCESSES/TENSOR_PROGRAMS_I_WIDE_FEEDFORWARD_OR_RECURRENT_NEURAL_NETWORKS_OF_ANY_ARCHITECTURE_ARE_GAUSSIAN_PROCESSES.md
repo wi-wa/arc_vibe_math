@@ -68,16 +68,16 @@ Before explaining our main results, we first review the argument from prior work
 
 $$h^1(x) = W^1 x + b^1 \quad \text{and} \quad h^l(x) = W^l \phi(h^{l-1}(x)) + b^l \text{ for } l \geq 2. \quad (1)$$
 
-At initialization time, suppose  $W_{\alpha\beta}^l \sim \mathcal{N}(0, \sigma_w^2/n^{l-1})$  for each  $\alpha \in [n^l], \beta \in [n^{l-1}]$ , and  $b_\alpha^l \sim \mathcal{N}(0, \sigma_b^2)$ . Consider two inputs  $x, x'$ . Conditioned on  $h^{l-1}(x)$  and  $h^{l-1}(x')$ , iid for each  $\alpha$ ,  $(h^l(x)_\alpha, h^l(x'))_\alpha$  is distributed as
+At initialization time, suppose  $W_{\alpha\beta}^l \sim \mathcal{N}(0, \sigma_w^2/n^{l-1})$  for each  $\alpha \in [n^l], \beta \in [n^{l-1}]$ , and  $b_\alpha^l \sim \mathcal{N}(0, \sigma_b^2)$ . Consider two inputs  $x, x'$ . Conditioned on  $h^{l-1}(x)$  and  $h^{l-1}(x')$ , iid for each  $\alpha$ ,  $(h^l(x)_\alpha, h^l(x')_\alpha)$  is distributed as
 
 $$\mathcal{N} \left( 0, \frac{\sigma_w^2}{n^{l-1}} \begin{pmatrix} \|\phi(h^{l-1}(x))\|^2 & \phi(h^{l-1}(x)) \cdot \phi(h^{l-1}(x')) \\ \phi(h^{l-1}(x)) \cdot \phi(h^{l-1}(x')) & \|\phi(h^{l-1}(x'))\|^2 \end{pmatrix} + \sigma_b^2 \right)$$
-If  $(h^{l-1}(x)_\alpha, h^{l-1}(x'))_\alpha$  is distributed as  $\mathcal{N}(0, \Sigma^{l-1})$ , iid for each  $\alpha$ , then by a law of large number argument, the covariance matrix above converges to a deterministic limit
+If  $(h^{l-1}(x)_\alpha, h^{l-1}(x')_\alpha)$  is distributed as  $\mathcal{N}(0, \Sigma^{l-1})$ , iid for each  $\alpha$ , then by a law of large number argument, the covariance matrix above converges to a deterministic limit
 
-Σ l def = σ 2 w E (zz0)∼N(0Σl−1)  φ(z)φ(z φ(z) 2 φ(z)φ(z 0 ) φ(z 0 ) 2 0 )  + σ b 2
+$$\Sigma^l \stackrel{\text{def}}{=} \sigma_w^2 \underset{(z, z') \sim \mathcal{N}(0, \Sigma^{l-1})}{\mathbb{E}} \begin{pmatrix} \phi(z)^2 & \phi(z)\phi(z') \\ \phi(z)\phi(z') & \phi(z')^2 \end{pmatrix} + \sigma_b^2$$
 
 as the width  $n^{l-1} \rightarrow \infty$ , making  $(h^l(x)_\alpha, h^l(x')_\alpha)$  Gaussian distributed as  $\mathcal{N}(0, \Sigma^l)$ . Iteratively applying this argument for each  $l$  yields the result for a deep MLP. A similar logic works for feedforward CNNs.
 
-Unfortunately, this argument breaks down if the weights  $\{W^l\}_l$  are tied, i.e. all  $W^l$  are equal to a common matrix  $W$ , as in the case of an RNN. In this case, when we condition on the preactivations  $h^{l-1}(x), h^l-1(x')$  of the previous layer,  $W$  is no longer conditionally an iid random Gaussian matrix, and all subsequent reasoning breaks down. We can repair this situation for RNNs in an ad hoc way via the Gaussian conditioning technique (Lemma G.7), but we prefer to set our sights wider, and deal with all standard architectures, and more, in one fell swoop. To this end, we develop a framework based on our new NETSOR language.
+Unfortunately, this argument breaks down if the weights  $\{W^l\}_l$  are tied, i.e. all  $W^l$  are equal to a common matrix  $W$ , as in the case of an RNN. In this case, when we condition on the preactivations  $h^{l-1}(x), h^{l-1}(x')$  of the previous layer,  $W$  is no longer conditionally an iid random Gaussian matrix, and all subsequent reasoning breaks down. We can repair this situation for RNNs in an ad hoc way via the Gaussian conditioning technique (Lemma G.7), but we prefer to set our sights wider, and deal with all standard architectures, and more, in one fell swoop. To this end, we develop a framework based on our new NETSOR language.
 
 <span id="page-2-0"></span>
 
@@ -101,23 +101,25 @@ To show that networks of all standard architectures converge to GPs, we first sh
 
 ## NETSOR program 1 MLP Computation on Network Input x
 
-| Input: W1x : G(n 1 )          | . layer 1 embedding of input     |
-|-------------------------------|----------------------------------|
-| Input: b 1 : G(n 1 )          | . layer 1 bias                   |
-| Input: W2 : A(n 2 , n1 )      | . layer 2 weights                |
-| Input: b 2 : G(n 2 )          | . layer 2 bias                   |
-| Input: v : G(n 2 )            | . readout layer weights          |
-| 1: h 1 := W1x + b 1 : G(n 1 ) | . layer 1 preactivation; LinComb |
-| 2: x 1 := φ(h 1 ) : H(n 1 )   | . layer 1 activation; Nonlin     |
-| 3: h˜2 := W2x 1 : G(n 2 )     | . MatMul                         |
+**Input:**  $W^1 x : \mathsf{G}(n^1)$  $\triangleright$ layer 1 embedding of input
 
-4:  $h^2 := \tilde{h}^2 + b^2 : \mathbf{G}(n^2)$ 
+**Input:**  $b^1 : \mathsf{G}(n^1)$  $\triangleright$ layer 1 bias
 
-. layer 2 preactivation; LinComb
+**Input:**  $W^2 : \mathsf{A}(n^2, n^1)$  $\triangleright$ layer 2 weights
 
-5:  $x^2 := \phi(h^2) : \underline{\mathbf{H}}(n^2)$ 
+**Input:**  $b^2 : \mathsf{G}(n^2)$  $\triangleright$ layer 2 bias
 
-. layer 2 activation; Nonlin
+**Input:**  $v : \mathsf{G}(n^2)$  $\triangleright$ readout layer weights
+
+&emsp;1:  $h^1 := W^1 x + b^1 : \mathsf{G}(n^1)$  $\triangleright$ layer 1 preactivation; `LinComb`
+
+&emsp;2:  $x^1 := \phi(h^1) : \mathsf{H}(n^1)$  $\triangleright$ layer 1 activation; `Nonlin`
+
+&emsp;3:  $\tilde{h}^2 := W^2 x^1 : \mathsf{G}(n^2)$  $\triangleright$ `MatMul`
+
+&emsp;4:  $h^2 := \tilde{h}^2 + b^2 : \mathsf{G}(n^2)$  $\triangleright$ layer 2 preactivation; `LinComb`
+
+&emsp;5:  $x^2 := \phi(h^2) : \mathsf{H}(n^2)$  $\triangleright$ layer 2 activation; `Nonlin`
 
 **Output:**  $v^\top x^2 / \sqrt{n^2}$ 
 
@@ -158,11 +160,63 @@ More generally, we can allow the nonlinearities in Nonlin to depend on parameter
 
 <span id="page-4-7"></span><span id="page-4-6"></span><span id="page-4-3"></span>
 
-| // Embeddings of two inputs sequences \$\mathbf { I n p u t : } \ U x ^ { 1 1 } , \ldots , U x ^ { t 1 } : G ( n )\$ Input: \$U x ^ { 1 2 } , \dots , U x ^ { r 2 } : \mathsf { G } ( n )\$                                                                                | \$\tilde { h } ^ { t 1 } : = W s ^ { t - 1 , 1 } : \mathsf { G } ( n )\$ h t1 := h˜t1 + Uxt1 + b : G(n) s t1 := φ(h t1 ) : H(n)                                                                                                                                                                                                          |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| // Weight and bias                                                                                                                                                                                                                                                         | // Computation on sequence 2                                                                                                                                                                                                                                                                                                             |
-| Input: W : A(n, n) Input: b : G(n) // Readout weights                                                                                                                                                                                                                      | h 12 := Ux12 + b : G(n) s 12 := φ(h 12) : H(n) h˜22 := W s12 : G(n)                                                                                                                                                                                                                                                                      |
-| Input: v : G(n) // Computation on sequence 1 h 11 := Ux11 + b : G(n) s 11 := φ(h 11) : H(n) \$\tilde { h } ^ { 2 1 } : = W s ^ { 1 1 } : \mathsf { G } ( n )\$ \$h ^ { 2 1 } : = \tilde { h } ^ { 2 1 } + U x ^ { 2 1 } + b : \mathsf { G } ( n )\$ s 21 := φ(h 21) : H(n) | h 22 := h˜22 + Ux22 + b : G(n) s 22 := φ(h 22) : H(n) h˜r2 := W sr−1,2 : G(n) \$h ^ { r 2 } : = \tilde { h } ^ { r 2 } + U x ^ { r 2 } + b : { \mathsf { G } } ( n )\$ s r2 := φ(h r2 ) : H(n) Output: (v >s 11/ √ n, . . . , v>s t1/ √ n, \$v ^ { \top } s ^ { 1 2 } / \sqrt { n } , \dots , v ^ { \top } s ^ { r 2 } / \sqrt { n } )\$ |
+&emsp;// *Embeddings of two inputs sequences*
+
+**Input:**  $Ux^{11}, \ldots, Ux^{t1} : \mathsf{G}(n)$
+
+**Input:**  $Ux^{12}, \ldots, Ux^{r2} : \mathsf{G}(n)$
+
+&emsp;// *Weight and bias*
+
+**Input:**  $W : \mathsf{A}(n, n)$
+
+**Input:**  $b : \mathsf{G}(n)$
+
+&emsp;// *Readout weights*
+
+**Input:**  $v : \mathsf{G}(n)$
+
+&emsp;// *Computation on sequence 1*
+
+&emsp;$h^{11} := Ux^{11} + b : \mathsf{G}(n)$
+
+&emsp;$s^{11} := \phi(h^{11}) : \mathsf{H}(n)$
+
+&emsp;$\tilde{h}^{21} := Ws^{11} : \mathsf{G}(n)$
+
+&emsp;$h^{21} := \tilde{h}^{21} + Ux^{21} + b : \mathsf{G}(n)$
+
+&emsp;$s^{21} := \phi(h^{21}) : \mathsf{H}(n)$
+
+&emsp;$\vdots$
+
+&emsp;$\tilde{h}^{t1} := Ws^{t-1,1} : \mathsf{G}(n)$
+
+&emsp;$h^{t1} := \tilde{h}^{t1} + Ux^{t1} + b : \mathsf{G}(n)$
+
+&emsp;$s^{t1} := \phi(h^{t1}) : \mathsf{H}(n)$
+
+&emsp;// *Computation on sequence 2*
+
+&emsp;$h^{12} := Ux^{12} + b : \mathsf{G}(n)$
+
+&emsp;$s^{12} := \phi(h^{12}) : \mathsf{H}(n)$
+
+&emsp;$\tilde{h}^{22} := Ws^{12} : \mathsf{G}(n)$
+
+&emsp;$h^{22} := \tilde{h}^{22} + Ux^{22} + b : \mathsf{G}(n)$
+
+&emsp;$s^{22} := \phi(h^{22}) : \mathsf{H}(n)$
+
+&emsp;$\vdots$
+
+&emsp;$\tilde{h}^{r2} := Ws^{r-1,2} : \mathsf{G}(n)$
+
+&emsp;$h^{r2} := \tilde{h}^{r2} + Ux^{r2} + b : \mathsf{G}(n)$
+
+&emsp;$s^{r2} := \phi(h^{r2}) : \mathsf{H}(n)$
+
+**Output:**  $(v^\top s^{11}/\sqrt{n}, \ldots, v^\top s^{t1}/\sqrt{n}, v^\top s^{12}/\sqrt{n}, \ldots, v^\top s^{r2}/\sqrt{n})$
 
 <span id="page-4-5"></span><span id="page-4-4"></span><span id="page-4-1"></span>**Nonlin<sup>+</sup>** Suppose  $x^1, \dots, x^k : \mathbf{G}(n)$  are G-vars with the same dimension  $n$  and  $\theta_1, \dots, \theta_t \in \mathbb{R}$  possibly depend on G-vars already defined. If  $\phi(-; -) : \mathbb{R}^k \times \mathbb{R}^t \rightarrow \mathbb{R}$ , then
 
@@ -199,9 +253,7 @@ holds for any  $m \in \mathbb{N}$ ,  $x_1, \dots, x_m \in X$ , and  $c_1, \dots,
 
 $$\mu(g) = \begin{cases} \mu^{\text{in}}(g) & \text{if } g \text{ is input} \\ \sum_i a_i \mu(y^i) & \text{if } g = \sum_i a_i y^i, \text{ introduced by } \text{LinComb}, \\ 0 & \text{otherwise} \end{cases}$$
 
-$$\Sigma(g, g') = \begin{cases} \Sigma^{\text{in}}(g, g') & \text{if } g, g' \text{ are inputs} \\ \sum_i a_i \Sigma(y^i, g') & \text{if } g = \sum_i a_i y^i, \text{ introduced by } \text{LinComb} \\ \sum_i a_i \Sigma(g, y^i) & \text{if } g' = \sum_i a_i y^i, \text{ introduced by } \text{LinComb} \\ \sigma_W^2 \mathbb{E}_Z \phi(Z) \bar{\phi}(Z) & \text{if } g = Wh, g' = Wh', \text{ introduced by } \text{MatMul w/ same A-var } W \\ 0 & \text{otherwise} \end{cases}$$
-
-(2)
+$$\Sigma(g, g') = \begin{cases} \Sigma^{\text{in}}(g, g') & \text{if } g, g' \text{ are inputs} \\ \sum_i a_i \Sigma(y^i, g') & \text{if } g = \sum_i a_i y^i, \text{ introduced by } \text{LinComb} \\ \sum_i a_i \Sigma(g, y^i) & \text{if } g' = \sum_i a_i y^i, \text{ introduced by } \text{LinComb} \\ \sigma_W^2 \mathbb{E}_Z \phi(Z) \bar{\phi}(Z) & \text{if } g = Wh, g' = Wh', \text{ introduced by } \text{MatMul w/ same A-var } W \\ 0 & \text{otherwise} \end{cases} \quad (2)$$
 
 where
 
@@ -242,7 +294,7 @@ Combining [Theorem 5.4](#) with [Proposition G.4](#), we can straightforwardly c
 
 then the output vector converges in distribution to  $\mathcal{N}(0, K)$  where
 
-$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \phi^i(Z) \phi^j(Z), \quad \text{with } \mu, \Sigma \text{ defined in [Eq. \(2\)](#).} \quad (3)$$
+$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \phi^i(Z) \phi^j(Z), \quad \text{with } \mu, \Sigma \text{ defined in Eq. (2).} \quad (3)$$
 
 Intuitively, this corollary follows from the fact that, for any finite  $n$ , the output vector is some Gaussian  $\mathcal{N}(0, \tilde{K})$  conditioned on  $x^1, \dots, x^k$ , and the covariance  $\tilde{K}$  converges to a deterministic covariance  $K$ , causing the output vector to converge in distribution to  $\mathcal{N}(0, K)$  as well. The case
 
@@ -272,9 +324,7 @@ Following Corollary 5.5 and its extensions below, the convergence of standard ar
 
 <span id="page-8-0"></span>
 
-| (A) | The brown fox jumps over the dog The quick brown fox jumps over the lazy dog | The brown fox over the dog The quick brown fox jumps over the lazy dog (B) jumps | The brown fox jumps over the dog The quick brown fox jumps over the lazy dog | (C) (D (E |
-|-----|------------------------------------------------------------------------------|----------------------------------------------------------------------------------|------------------------------------------------------------------------------|-----------|
-|-----|------------------------------------------------------------------------------|----------------------------------------------------------------------------------|------------------------------------------------------------------------------|-----------|
+*[Diagram: five panels labelled (A) to (E). Panels (A) RNN, (B) GRU and (C) transformer show heat maps of the theoretical correlation matrix between the words of the two sentences "The brown fox jumps over the dog" (sent1) and "The quick brown fox jumps over the lazy dog" (sent2), with a bright diagonal and repeated block structure. Panel (D) shows the theoretical correlation matrix of the BN+relu fully-connected network over CIFAR10 sample ids 0 to 63, with red lines at the batch split. Panel (E) plots the relative deviation from theory, 2 log2(‖K_em - K_th‖/‖K_th‖), against log2 width (4 to 12) for BN, GRU, transformer and simpleRNN; all four decrease roughly parallel to the dashed reference line of slope -1 labelled -log2 width.]*
 
 **Figure 3:** *Infinite-width GP kernels (more precisely, their correlation matrices) for which we provide reference implementations, and the deviation of finite-width simulations from the corresponding infinite-width limits.* (A) – (C) The correlation matrices of the GP kernels for the simple RNN (same as in Fig. 2; see Program 2 for the architecture and Appendix B.2 for derivation), GRU (Program 5; Appendix B.5), and transformer (Program 10; Appendix D.3), with input sequences given by the GloVe embeddings of (\*). (D) The correlation matrix of the GP kernel for a feedforward, fully-connected network with batchnorm+ReLU (batchnorm followed by ReLU) as nonlinearity (see Appendix B.3 for derivation). The inputs are the first 64 CIFAR10 images, split into two batches of 32 each. The red lines indicate the batch split. (E) For each architecture above, we independently randomly initialize 100 networks for each width among  $[2^5, 2^6, \dots, 2^{13}]$ . We calculate the empirical kernel of the network outputs and plot its (relative) Frobenius distance to the infinite-width kernel. This Frobenius distance drops like  $1/\sqrt{width}$  as one would expect from a central limit intuition. See our code<sup>2</sup> for Python implementations of these kernels and the code for generating this figure.
 
@@ -286,9 +336,7 @@ A Master Theorem for NETSOR+ can be similarly proved. This is stated in Appendix
 
 We also discuss different variants of NETSOR and NETSOR+ in Appendix E which trade off syntactical simplicity with ease of use, but are semantically equivalent to NETSOR or NETSOR+ . Appendix F discusses the case when the dimensions of a program need not be equal. With the appropriate setup, a Master Theorem in this case can be proved similarly (Theorem F.4).
 
-## 6
-
-## Related Works
+## 6 Related Works
 
 ## NN-GP Correspondence
 
@@ -345,28 +393,51 @@ S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, editors, Adva
 
 ## --- **NETSOR program 3** Batchnorm (with Fully Connected Layers) over Multiple Batches ---
 
-```
-// For  $\phi : \mathbb{R} \rightarrow \mathbb{R}, h \in \mathbb{R}^B$ ,
-// let  $\tilde{\phi}(h) = \phi((h - \nu(h))/\sigma(h))$ ,
-// where  $\nu(h) = \frac{1}{B} \sum_{i=1}^B h_i$ ,
-//  $\sigma(h) = \sqrt{\frac{1}{B} \sum_{i=1}^B (h_i - \nu(h))^2}$ .
-// Let  $\tilde{\phi}_i, i \in [B]$ , be the ith coordinate of  $\tilde{\phi}$ .
-// Embeddings of k batches of inputs
-// with ath batch having size  $B_a$ 
-Input:  $\{W^1 x^{ia} : G(n)\}_{a \in [k], i \in [B_a]}$ 
-Input:  $W^2, \dots, W^L : A(n, n)$ 
-// Readout layer
-Input:  $v : G(n)$ 
+&emsp;// *For $\phi : \mathbb{R} \rightarrow \mathbb{R}, h \in \mathbb{R}^B$,*
 
-for  $a \in [k]$  and  $i \in [B_a]$  do
-   $x^{1ia} := \tilde{\phi}_i(W^1 x^{1a}, \dots, W^l x^{Baa})$ 
-  :  $H(n)$ 
-end for for  $l = 2, \dots, L$  do for  $a \in [k]$  and  $i \in [B_a]$  do
-     $h^{lia} := W^l x^{l-1,ia} : G(n)$ 
-  end for for  $a \in [k]$  and  $i \in [B_a]$  do
-     $x^{lia} := \tilde{\phi}_i(h^{l1a}, \dots, h^{lBaa}) : H(n)$ 
-  end for end for Output:  $\{v^\top x^{Lia} / \sqrt{n}\}_{a \in [k], i \in [B_a]}$
-```
+&emsp;// *let $\tilde{\phi}(h) = \phi((h - \nu(h))/\sigma(h))$,*
+
+&emsp;// *where $\nu(h) = \frac{1}{B} \sum_{i=1}^B h_i$,*
+
+&emsp;// *$\sigma(h) = \sqrt{\frac{1}{B} \sum_{i=1}^B (h_i - \nu(h))^2}$.*
+
+&emsp;// *Let $\tilde{\phi}_i, i \in [B]$, be the ith coordinate of $\tilde{\phi}$.*
+
+&emsp;// *Embeddings of $k$ batches of inputs*
+
+&emsp;// *with $a$th batch having size $B_a$*
+
+**Input:**  $\{W^1 x^{ia} : \mathsf{G}(n)\}_{a \in [k], i \in [B_a]}$
+
+**Input:**  $W^2, \dots, W^L : \mathsf{A}(n, n)$
+
+&emsp;// *Readout layer*
+
+**Input:**  $v : \mathsf{G}(n)$
+
+&emsp;**for**  $a \in [k]$  and  $i \in [B_a]$  **do**
+
+&emsp;&emsp;$x^{1ia} := \tilde{\phi}_i(W^1 x^{1a}, \dots, W^1 x^{B_a a}) : \mathsf{H}(n)$
+
+&emsp;**end for**
+
+&emsp;**for**  $l = 2, \dots, L$  **do**
+
+&emsp;&emsp;**for**  $a \in [k]$  and  $i \in [B_a]$  **do**
+
+&emsp;&emsp;&emsp;$h^{lia} := W^l x^{l-1,ia} : \mathsf{G}(n)$
+
+&emsp;&emsp;**end for**
+
+&emsp;&emsp;**for**  $a \in [k]$  and  $i \in [B_a]$  **do**
+
+&emsp;&emsp;&emsp;$x^{lia} := \tilde{\phi}_i(h^{l1a}, \dots, h^{lB_a a}) : \mathsf{H}(n)$
+
+&emsp;&emsp;**end for**
+
+&emsp;**end for**
+
+**Output:**  $\{v^\top x^{Lia} / \sqrt{n}\}_{a \in [k], i \in [B_a]}$
 
 ---
 
@@ -403,19 +474,63 @@ producing  $B$  H-vars  $x^1, \dots, x^B : H(n)$ . [Program 3](#) expresses more
 
 ## NETSOR program 4 2-Layer Convolutional Network with Global Average Pooling
 
-## // Layer 2 Convolution
+**Input:**  $\{W_j^1 x_{i+j} : \mathsf{G}(n^1)\}_{\substack{j \in ker^1, i \in pos^1 \\ s.t.\ i+j \in pos^0}}$
 
-| Input: \$\{ W _ j ^ 1 x _ { i + j } : G ( n ^ 1 ) \} _ { j \in k e r ^ 1 , i \in p o s ^ 1 }\$ |              |                                              |
-|------------------------------------------------------------------------------------------------|--------------|----------------------------------------------|
-|                                                                                                | .t. i+j∈pos0 | for j ∈ ker2 , i ∈ pos1 s.t. i + j ∈ pos2 do |
+**Input:**  $\{W_j^2 : \mathsf{A}(n^2, n^1)\}_{j \in ker^2}$
 
-| \$\mathbf { I n p u t : } \ \{ W _ { j } ^ { 2 } : \mathsf { A } ( n ^ { 2 } , n ^ { 1 } ) \} _ { j \in k e r ^ { 2 } }\$ // Readout weights                                                                                                              | // Convolution Weights Multiplication                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Input: v : G(n 2 ) // Layer 1 Convolution for i ∈ pos1 do // Directly use input embeddings // LinComb // Sum is over all j ∈ ker1 such that // there is i 0 ∈ pos0 with i 0 = j + i h i 1 := P j W1 j xi+j : G(n 1 ) x i 1 := φ(h i 1 ) : H(n 1 ) end for | // MatMul h i;j 2 := W1 j x i+j 1 : G(n 2 ) end for for i ∈ pos2 do // Sum is over all j ∈ ker2 such that // there is i 0 ∈ pos1 with i 0 = j + i \$h _ { i } ^ { 2 } : = \sum _ { j } h _ { i , j } ^ { 2 } : { \bf G } ( n ^ { 2 } )\$ end for // Nonlinearity & Global Average Pooling \$\bar { x } ^ 2 : = \frac { 1 } {   p o s ^ 2   } \sum _ { i \in p o s ^ 2 } \phi ( h _ i ^ 2 ) : \mathsf { H } ( n ^ 2 )\$ Output: \$v ^ { \top } \bar { x } ^ 2 / \sqrt { n ^ 2 }\$ |
+&emsp;// *Readout weights*
 
-Then we can describe the weights of a stride-1 convolution as  $\{W_{i\alpha\beta}^l\}_{l \in [L], i \in \ker l, \alpha \in [n^l], \beta \in [n^{l-1}]}$ , so that for each  $i \in \ker l$ ,  $W_i^l \in \mathbb{R}^{n^l \times n^{l-1}}$  is a dense matrix. Further, suppose  $x$  is an image input to the network with pixel coordinates  $pos^0$  and  $n^0$  channels,  $\{x_{i\alpha}\}_{i \in pos^0, \alpha \in [n^0]}$ , so that  $x_i$  is a vector of dimension  $n^0$ . Then the application of the convolution  $W^1$  on  $x$  is given by
+**Input:**  $v : \mathsf{G}(n^2)$
 
- $h_i^1 := (W^1 * x)_i = \sum_j W_j^1 x_{i+j} \in \mathbb{R}^{n^1}, \quad h_{i\alpha}^1 = (W^1 * x)_{i\alpha} = \sum_{j\beta} W_{j\alpha\beta}^1 x_{i+j, \beta} \in \mathbb{R},$ 
+&emsp;// *Layer 1 Convolution*
+
+&emsp;**for**  $i \in pos^1$  **do**
+
+&emsp;&emsp;// *Directly use input embeddings*
+
+&emsp;&emsp;// *LinComb*
+
+&emsp;&emsp;// *Sum is over all*  $j \in ker^1$  *such that*
+
+&emsp;&emsp;// *there is*  $i' \in pos^0$  *with*  $i' = j + i$
+
+&emsp;&emsp;$h_i^1 := \sum_j W_j^1 x_{i+j} : \mathsf{G}(n^1)$
+
+&emsp;&emsp;$x_i^1 := \phi(h_i^1) : \mathsf{H}(n^1)$
+
+&emsp;**end for**
+
+&emsp;// *Layer 2 Convolution*
+
+&emsp;**for**  $j \in ker^2, i \in pos^1$  *s.t.*  $i + j \in pos^2$  **do**
+
+&emsp;&emsp;// *Convolution Weights Multiplication*
+
+&emsp;&emsp;// *MatMul*
+
+&emsp;&emsp;$h_{i;j}^2 := W_j^1 x_{i+j}^1 : \mathsf{G}(n^2)$
+
+&emsp;**end for**
+
+&emsp;**for**  $i \in pos^2$  **do**
+
+&emsp;&emsp;// *Sum is over all*  $j \in ker^2$  *such that*
+
+&emsp;&emsp;// *there is*  $i' \in pos^1$  *with*  $i' = j + i$
+
+&emsp;&emsp;$h_i^2 := \sum_j h_{i;j}^2 : \mathsf{G}(n^2)$
+
+&emsp;**end for**
+
+&emsp;// *Nonlinearity & Global Average Pooling*
+
+&emsp;$\bar{x}^2 := \frac{1}{|pos^2|} \sum_{i \in pos^2} \phi(h_i^2) : \mathsf{H}(n^2)$
+
+**Output:**  $v^\top \bar{x}^2 / \sqrt{n^2}$
+
+Then we can describe the weights of a stride-1 convolution as  $\{W_{i\alpha\beta}^l\}_{l \in [L], i \in \ker^l, \alpha \in [n^l], \beta \in [n^{l-1}]}$ , so that for each  $i \in \ker^l$ ,  $W_i^l \in \mathbb{R}^{n^l \times n^{l-1}}$  is a dense matrix. Further, suppose  $x$  is an image input to the network with pixel coordinates  $pos^0$  and  $n^0$  channels,  $\{x_{i\alpha}\}_{i \in pos^0, \alpha \in [n^0]}$ , so that  $x_i$  is a vector of dimension  $n^0$ . Then the application of the convolution  $W^1$  on  $x$  is given by
+
+$$h_i^1 := (W^1 * x)_i = \sum_j W_j^1 x_{i+j} \in \mathbb{R}^{n^1}, \quad h_{i\alpha}^1 = (W^1 * x)_{i\alpha} = \sum_{j\beta} W_{j\alpha\beta}^1 x_{i+j, \beta} \in \mathbb{R},$$
 
 where the sums are over  $j \in \ker^1, i + j \in \text{pos}^0$ , and  $\beta \in [n^0]$ . For higher layers we have similar formulas, with the only difference that we treat  $W_j^1 x_{i+j}$  as input G-vars but treat  $W_j^{l+1} x_{i+j}^l, l \geq 2$ , as a **MatMul** operation. Thus, our framework can express CNN computations by expressing the individual matrix multiplications  $W_j x_{i+j}$  and reusing the matrices  $W_j$ . **Program 4** shows a simple example program, and **Program 7** shows a full-fledged example over multiple inputs. Again, each “for-loop” is just shorthand for the corresponding unrolled program. Higher stride and general graph convolution can be expressed likewise.
 
@@ -515,9 +630,9 @@ $$\hat{x}_{j\alpha} := \max(\{x_{2j+i, \alpha}\}_{i \in \{0,1\} \times \{0,1\}, 
 
 // Unrolling  $h^T$  to a coordinatewise function of  $G$ -vars
 
- $h^T := h^0 \odot \odot_{i=1}^T (1 - \sigma(\tilde{z}^i)) + \sum_{j=1}^T \phi(\tilde{h}^j) \odot \sigma(\tilde{z}^j) \odot \odot_{l=j+1}^T (1 - \sigma(\tilde{z}^l)) : \mathbf{H}(n)$ 
+ $h^T := h^0 \odot \bigodot_{i=1}^T (1 - \sigma(\tilde{z}^i)) + \sum_{j=1}^T \phi(\tilde{h}^j) \odot \sigma(\tilde{z}^j) \odot \bigodot_{l=j+1}^T (1 - \sigma(\tilde{z}^l)) : \mathbf{H}(n)$ 
 
-**Output:**  $(v^T h^1 / \sqrt{n}, \dots, v^T h^T / \sqrt{n})$ 
+**Output:**  $(v^\top h^1 / \sqrt{n}, \dots, v^\top h^T / \sqrt{n})$ 
 
 <span id="page-17-2"></span><span id="page-17-1"></span>**Layernorm** Layernorm requires the extended rule  $\text{Nonlin}^+$  to express. Recall for  $x \in \mathbb{R}^n$  (thought of as the vector of activations with one entry per neuron in a layer; contrast with batchnorm),  $\text{Layernorm}(x) = \frac{x-\nu(x)}{\sigma(x)}$  where  $\nu(x) = \frac{1}{n} \sum_{\alpha} x_{\alpha}$  and  $\sigma(x) = \sqrt{\frac{1}{n} \sum_{\alpha=1}^n (x_{\alpha} - \nu(x))^2}$ . As we will see,  $\nu(x)$  and  $\sigma(x)$  will both converge a.s. to a deterministic limit. Thus  $\text{Layernorm}(x)$  is just a linear combination of  $x$  with the constant-1s vector (considered as a input G-var), with (roughly
 
@@ -525,7 +640,7 @@ $$\hat{x}_{j\alpha} := \max(\{x_{2j+i, \alpha}\}_{i \in \{0,1\} \times \{0,1\}, 
 
 deterministic) coefficients  $\mu(x)$  and  $\sigma(x)$ . This is expressible using the **Nonlin<sup>+</sup>** rule:
 
-## Layernorm(x) := ψ(x; ν(x), σ(x)), where ψ(x; θ1, θ2) def = x − θ1
+$$\text{Layernorm}(x) := \psi(x; \nu(x), \sigma(x)), \quad \text{where} \quad \psi(x; \theta_1, \theta_2) \stackrel{\text{def}}{=} \frac{x - \theta_1}{\theta_2}.$$
 
 Similarly, if layernorm is followed up by a nonlinearity φ, then we can express
 
@@ -533,29 +648,29 @@ $$\phi(\text{Layernorm}(x)) := \psi(x; \nu(x), \sigma(x)), \quad \text{where} \q
 
 If layernorm is preceded by a nonlinearity, then likewise we can write
 
-Layernorm(φ(x)) := ψ(x; ν(φ(x)), σ(φ(x))), where ψ(x; θ1, θ2) def = φ(x) − θ1 θ .
+$$\text{Layernorm}(\phi(x)) := \psi(x; \nu(\phi(x)), \sigma(\phi(x))), \quad \text{where} \quad \psi(x; \theta_1, \theta_2) \stackrel{\text{def}}{=} \frac{\phi(x) - \theta_1}{\theta_2}.$$
 
 **Scaled Attention** Scaled attention requires the extended rule **Nonlin<sup>+</sup>** to express. Consider the following version of scaled attention: Given a query vector  $q \in \mathbb{R}^n$ , keys  $k^i \in \mathbb{R}^n$  for each  $i \in [r]$ , and corresponding values  $v^i \in \mathbb{R}^m$ ,  $i \in [r]$ , we can define the following scaled attention
 
-Attention(q, {k i }i , {v i }i) def = Xr aiv i , ai def = SoftMax(q >k 1 /n, . . . , q>k r /n)i .
+$$\text{Attention}(q, \{k^i\}_i, \{v^i\}_i) \stackrel{\text{def}}{=} \sum_{i=1}^r a_i v^i, \qquad a_i \stackrel{\text{def}}{=} \text{SoftMax}(q^\top k^1/n, \dots, q^\top k^r/n)_i.$$
 
 If  $q, k^i$  are given as H-vars in a NETSOR program, then [Theorem 5.4](#) will show that  $q^\top k^i/n$  converges almost surely to a deterministic limit, so that each  $a_i$  converges likewise. If each  $v^i = \psi(g^i)$  for some G-var  $g^i$  and fixed nonlinearity  $\psi$ , then attention can be expressed as follows using **Nonlin<sup>+</sup>**:
 
 $$\text{Attention}(q, \{k^i\}_i, \{v^i\}_i) = \phi(g^1, \dots, g^r; a_1, \dots, a_r)$$
+
 where
 
 $$\phi(x^1, \dots, x^r; \theta_1, \dots, \theta_r) \stackrel{\text{def}}{=} \theta_1 \psi(x^1) + \dots + \theta_r \psi(x^r).$$
+
 More complicated variants, such as allowing  $\psi$  to take multiple G-vars as inputs, is likewise expressible. When used as part of a decoder, a mask needs to be placed on the pre-softmax values so that no attention is paid to tokens *in the future*. This is aptly called *masked attention* and is given by the following formula: for  $j \in [r]$ ,
 
-MaskedAttention<sub>j</sub>( $q, \{k^i\}_{i=1}^r, \{v^i\}_{i=1}^r) = \sum_{i=1}^r a_i^j v^i$ ,  
- where  $a_i^j = \text{SoftMax}(q^\top k^1/n, \dots, q^\top k^j/n, -\infty, \dots, -\infty)_i$ .  
- be expressed in NETSOR in the same fashion as (non-masked) atten-  
- ani et al. [55] scales the pre-softmax values by  $1/\sqrt{n}$  instead of  $1/n$   
- $a_i = \text{SoftMax}(q^\top k^1/\sqrt{n}, \dots, q^\top k^r/\sqrt{n})_i$ .
+$$\begin{aligned} \text{MaskedAttention}_j(q, \{k^i\}_{i=1}^r, \{v^i\}_{i=1}^r) &= \sum_{i=1}^r a_i^j v^i, \\ \text{where} \quad a_i^j &= \text{SoftMax}(q^\top k^1/n, \dots, q^\top k^j/n, -\infty, \dots, -\infty)_i. \end{aligned}$$
 
 It can obviously be expressed in NETSOR in the same fashion as (non-masked) attention.
 
 Note that Vaswani et al. [55] scales the pre-softmax values by  $1/\sqrt{n}$  instead of  $1/n$ :
+
+$$a_i = \text{SoftMax}(q^\top k^1/\sqrt{n}, \dots, q^\top k^r/\sqrt{n})_i.$$
 
 This is useful if  $q_\alpha k_\alpha^i$  has mean zero (averaged over  $\alpha$ ) for each  $i$ , so that  $q^\top k^i / \sqrt{n}$  becomes roughly Gaussian, whereas  $q^\top k^i / n$  converges to 0. However, when the zero-mean condition doesn't hold,  $q^\top k^i / \sqrt{n}$  would only blow up to infinity.
 
@@ -567,29 +682,29 @@ In this section, we show how to compute the GP kernel of different architecture,
 
 First, we review the V-transform of a nonlinearity.
 
-<span id="page-18-1"></span>Definition B.1. Given a multivariate nonlinearity Φ : R B → R B, its V-transform VΦ is a function taking B × B positive semidefinite matrices to B × B positive semidefinite matrices, and is given by the following formula
+<span id="page-18-1"></span>Definition B.1. Given a multivariate nonlinearity $\Phi : \mathbb{R}^B \rightarrow \mathbb{R}^B$, its V-transform $\mathrm{V}_\Phi$ is a function taking $B \times B$ positive semidefinite matrices to $B \times B$ positive semidefinite matrices, and is given by the following formula
 
-VΦ(K) def = E z∼N(0,K) Φ(z)Φ(z) >.
+$$\mathrm{V}_\Phi(K) \stackrel{\text{def}}{=} \underset{z \sim \mathcal{N}(0, K)}{\mathbb{E}} \Phi(z)\Phi(z)^\top.$$
 
-When  $\phi : \mathbb{R} \rightarrow \mathbb{R}$ , we take  $V_\phi$  to be  $V$ -transform of the  $\mathbb{R}^B \rightarrow \mathbb{R}^B$  function that applies  $\phi$  to each coordinate.
+When  $\phi : \mathbb{R} \rightarrow \mathbb{R}$ , we take  $\mathrm{V}_\phi$  to be  $\mathrm{V}$ -transform of the  $\mathbb{R}^B \rightarrow \mathbb{R}^B$  function that applies  $\phi$  to each coordinate.
 
 <!-- page 20 -->
 
 We collect below some of the common V-transforms. Here we describe the V-transforms using the function notation of kernels, but we shall freely switch between the function notation and the matrix notation in what follows.
 
-<span id="page-19-1"></span>Fact B.2 ([11]). For any kernel K,
+<span id="page-19-1"></span>Fact B.2 ([11]). For any kernel $K$,
 
-$$\begin{aligned} V_{\text{ReLU}}(K)(x, x') &= \frac{1}{2\pi} (\sqrt{1 - c^2} + (\pi - \arccos c)c) \sqrt{K(x, x)K(x', x')} \\ V_{\text{ReLU}'}(K)(x, x') &= \frac{1}{2\pi} (\pi - \arccos c) \end{aligned}$$
+$$\begin{aligned} \mathrm{V}_{\mathrm{ReLU}}(K)(x, x') &= \frac{1}{2\pi} (\sqrt{1 - c^2} + (\pi - \arccos c)c) \sqrt{K(x, x)K(x', x')} \\ \mathrm{V}_{\mathrm{ReLU}'}(K)(x, x') &= \frac{1}{2\pi} (\pi - \arccos c) \end{aligned}$$
 
 where  $c = K(x, x') / \sqrt{K(x, x)K(x', x')}$ .
 
-<span id="page-19-2"></span>Fact B.3 ([41]). For any kernel K,
+<span id="page-19-2"></span>Fact B.3 ([41]). For any kernel $K$,
 
-Verf(K)(x, x0 ) = 2 π arcsin p (K(x, x) + 0.5)(K(x K(x, x0 ) 0 , x0) + 0.5) 4 Verf 0 (K)(x, x0 ) = π p (1 + 2K(x, x))(1 + 2K(x 0 , x0)) − 4K(x, x0) 2 .
+$$\begin{aligned} \mathrm{V}_{\mathrm{erf}}(K)(x, x') &= \frac{2}{\pi} \arcsin \frac{K(x, x')}{\sqrt{(K(x, x) + 0.5)(K(x', x') + 0.5)}} \\ \mathrm{V}_{\mathrm{erf}'}(K)(x, x') &= \frac{4}{\pi \sqrt{(1 + 2K(x, x))(1 + 2K(x', x')) - 4K(x, x')^2}}. \end{aligned}$$
 
 **Fact B.4.** *Let  $\phi(x) = \exp(x/\sigma)$  for some  $\sigma > 0$ . For any kernel  $K$ ,*
 
-$$V_{\phi}(K)(x, x') = \exp\left(\frac{K(x, x) + 2K(x, x') + K(x', x')}{2\sigma^2}\right).$$
+$$\mathrm{V}_{\phi}(K)(x, x') = \exp\left(\frac{K(x, x) + 2K(x, x') + K(x', x')}{2\sigma^2}\right).$$
 
 In Appendix B.3, we will also discuss the V-transform of batchnorm (which has been derived in [65]).
 
@@ -605,7 +720,7 @@ The aim here is to illustrate step-by-step applications of Eq. (2) for **Program
 
 For simplicity, assume the nonlinearities  $\phi$  are ReLUs and the widths  $n^1 = n^2 = n$  to satisfy **Assumption 5.1**. By **Corollary 5.5**, we know that the output of the MLP,  $v^T x^2 / \sqrt{n}$ , is distributed as a Gaussian with mean 0 and variance of  $\sigma^2 \mathbb{E}_z \phi^2(z)$ , where  $z \sim \mathcal{N}(\mu(h^2), \Sigma(h^2, h^2))$ , and  $h^2$  is the layer 2 preactivation (also a G-var) in **Program 1**. Therefore, all we need is to compute  $\mu(h^2)$  and  $\Sigma(h^2, h^2)$  using (2), which requires the calculation of  $\mu$  and  $\Sigma$  for possibly all the other G-vars in **Program 1** due to the recursive nature of (2). In this example, we shall compute all entries of  $\mu$  and  $\Sigma$  explicitly as a demonstration. We do so for each G-var in the order of appearance in the NETSOR program. Explicitly, the ordering is  $\mathcal{G} = (W^1 x, b^1, b^2, v, h^1, \tilde{h}^2, h^2)$ . The input G-vars are  $W^1 x, b^1, b^2$ , and  $v$ , and the sole input A-var is  $W^2$ .
 
-Setup In the fashion of typical Glorot initializations, we shall sample the parameters W1 , W2 , b1 , b2 of the network as
+Setup In the fashion of typical Glorot initializations, we shall sample the parameters $W^1$, $W^2$, $b^1$, $b^2$ of the network as
 
 $$W_{\alpha\beta}^1 \sim \mathcal{N}(0, 1/\dim x), W_{\alpha\beta}^2 \sim \mathcal{N}(0, 1/n), v_{\alpha} \sim \mathcal{N}(0, 1), b_{\alpha}^1 \sim \mathcal{N}(0, 1), b_{\alpha}^2 \sim \mathcal{N}(0, 1).$$
 
@@ -642,24 +757,41 @@ $$\text{where } z \sim \mathcal{N}(\mu(h^1), \Sigma(h^1, h^1)) = \mathcal{N}(0, 
 
 ## NETSOR program 6 MLP Computation on a Set of Inputs
 
-```
-// Embeddings of inputs
-Input:  $W^1x^1, \dots, W^1x^B : \mathbf{G}(n)$ 
-// Biases across  $L$  layers
-Input:  $b^1, \dots, b^L : \mathbf{G}(n)$ 
-// Weights from layer 2 on
-Input:  $W^2, \dots, W^L : \mathbf{A}(n, n)$ 
-// Readout weights
-Input:  $v : \mathbf{G}(n)$ 
-    for  $i = 1, \dots, B$  do
-       $h^{1i} := W^1x^i + b^1 : \mathbf{G}(n)$ 
-       $x^{1i} := \phi(h^{1i}) : \mathbf{H}(n)$ 
-    for  $l = 2, \dots, L$  do
-       $\tilde{h}^{li} := W^lx^{l-1,i} : \mathbf{G}(n)$ 
-       $h^{li} := \tilde{h}^{li} + b^l : \mathbf{G}(n)$ 
-       $x^{li} := \phi(h^{li}) : \mathbf{H}(n)$ 
-    end for end for Output:  $(v^\top x^{L1} / \sqrt{n}, \dots, v^\top x^{LB} / \sqrt{n})$
-```
+&emsp;// *Embeddings of inputs*
+
+**Input:**  $W^1 x^1, \dots, W^1 x^B : \mathsf{G}(n)$
+
+&emsp;// *Biases across $L$ layers*
+
+**Input:**  $b^1, \dots, b^L : \mathsf{G}(n)$
+
+&emsp;// *Weights from layer 2 on*
+
+**Input:**  $W^2, \dots, W^L : \mathsf{A}(n, n)$
+
+&emsp;// *Readout weights*
+
+**Input:**  $v : \mathsf{G}(n)$
+
+&emsp;**for**  $i = 1, \dots, B$  **do**
+
+&emsp;&emsp;$h^{1i} := W^1 x^i + b^1 : \mathsf{G}(n)$
+
+&emsp;&emsp;$x^{1i} := \phi(h^{1i}) : \mathsf{H}(n)$
+
+&emsp;&emsp;**for**  $l = 2, \dots, L$  **do**
+
+&emsp;&emsp;&emsp;$\tilde{h}^{li} := W^l x^{l-1,i} : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;$h^{li} := \tilde{h}^{li} + b^l : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;$x^{li} := \phi(h^{li}) : \mathsf{H}(n)$
+
+&emsp;&emsp;**end for**
+
+&emsp;**end for**
+
+**Output:**  $(v^\top x^{L1} / \sqrt{n}, \dots, v^\top x^{LB} / \sqrt{n})$
 
 Thus,  $\tilde{h}^2$  can be thought of as “independent” from all other G-vars.
 
@@ -684,7 +816,7 @@ Here we will avoid computing out all values of Σ but only those that affect the
 
 $$K_{ij} \stackrel{\text{def}}{=} \text{Cov} \left( \frac{v^\top x^{Li}}{\sqrt{n}}, \frac{v^\top x^{Lj}}{\sqrt{n}} \right) = \sigma_v^2 \mathbb{E}_Z \phi(Z^{h^{Li}}) \phi(Z^{h^{Lj}}) \quad (6)$$
 
-where  $\sigma_v^2$  is the coordinatewise variance of  $v$ ,  $Z \sim \mathcal{N}(\mu, \Sigma)$ , and  $Z^{h^{L^i}}$  is the component of  $Z$  corresponding to  $h^{L^i}$  (likewise for  $Z^{h^{L^j}}$ ). Therefore, we need to compute  $\mu$  and  $\Sigma$  for the G-vars  $(g^{L^1}, L^1), \dots, (g^{L^B}, L^B)$ 
+where  $\sigma_v^2$  is the coordinatewise variance of  $v$ ,  $Z \sim \mathcal{N}(\mu, \Sigma)$ , and  $Z^{h^{Li}}$  is the component of  $Z$  corresponding to  $h^{Li}$  (likewise for  $Z^{h^{Lj}}$ ). Therefore, we need to compute  $\mu$  and  $\Sigma$  for the G-vars  $\{h^{L1}, \dots, h^{LB}\}$. 
 
 <!-- page 23 -->
 
@@ -745,9 +877,9 @@ Putting it all together, we recover the expression in the claim, as desired.  $\
 
 Consider an  $L$ -layer MLP with nonlinearity  $\phi$  at each layer. Suppose we have  $B$  network inputs  $x^1, \dots, x^B \in \mathbb{R}^m$ , as in [Program 6](#), and we sample the MLP parameters as in [Eq. \(7\)](#). Then the MLP converges in distribution to a GP on those  $B$  inputs, with kernel  $K$  computed as follows
 
-1. 1. Initialize  $K \in \mathbb{R}^{B \times B}$  by  $K_{ij} \leftarrow \sigma_w^2 x^{i\top} x^j / m$
-2. 2. For  $l = 1, \dots, L-1$ , do  $K \leftarrow \sigma_w^2 V_{\phi}(K) + \sigma_b^2$
-3. 3. Return  $K \leftarrow \sigma_v^2 V_{\phi}(K)$
+1. Initialize  $K \in \mathbb{R}^{B \times B}$  by  $K_{ij} \leftarrow \sigma_w^2 x^{i\top} x^j / m$
+2. For  $l = 1, \dots, L-1$ , do  $K \leftarrow \sigma_w^2 V_{\phi}(K) + \sigma_b^2$
+3. Return  $K \leftarrow \sigma_v^2 V_{\phi}(K)$
 
 <span id="page-23-0"></span>
 
@@ -779,10 +911,13 @@ They satisfy the following recurrence
 
 <span id="page-23-4"></span><span id="page-23-2"></span><span id="page-23-1"></span>
 
-| Lemma B.6. For any \$a , b \in \{ 1 , 2 \}\$ , we have |  |                                                                                                                                                                                                                                                                                                                             |                                                                                                  |                                |
-|--------------------------------------------------------|--|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|--------------------------------|
-|                                                        |  | \$\Sigma ( h ^ { i a } , h ^ { j b } ) = \Sigma ( \tilde { h } ^ { i a } , \tilde { h } ^ { j b } ) + \Sigma ^ { \mathrm { i n } } ( U x ^ { i a } , U x ^ { j b } ) + \sigma _ b ^ 2 ,\$ \$\Sigma ( \tilde { h } ^ { i a } , \tilde { h } ^ { j b } ) = \sigma _ W ^ { 2 } \mathbb { E } \phi ( z _ 1 ) \phi ( z _ 2 ) ,\$ |                                                                                                  | ∀1 (11) i, j j ≥ ≥ ∀i, 2, (12) |
-| where                                                  |  |                                                                                                                                                                                                                                                                                                                             | \$( z _ 1 , z _ 2 ) \sim \mathcal { N } ( 0 , \Sigma   _ { h ^ i - 1 , a , h ^ j - 1 , b } ) ,\$ |                                |
+**Lemma B.6.** *For any $a, b \in \{1, 2\}$, we have*
+
+$$\begin{aligned} \Sigma(h^{ia}, h^{jb}) &= \Sigma(\tilde{h}^{ia}, \tilde{h}^{jb}) + \Sigma^{\text{in}}(Ux^{ia}, Ux^{jb}) + \sigma_b^2, & \forall i, j \geq 1 \quad (11) \\ \Sigma(\tilde{h}^{ia}, \tilde{h}^{jb}) &= \sigma_W^2 \mathbb{E}\, \phi(z_1)\phi(z_2), & \forall i, j \geq 2, \quad (12) \end{aligned}$$
+
+*where*
+
+$$(z_1, z_2) \sim \mathcal{N}(0, \Sigma|_{h^{i-1,a}, h^{j-1,b}}),$$
 
 *and the base case  $\Sigma(\tilde{h}^{ia}, \tilde{h}^{jb}) = 0$  if  $i \leq 1$  or  $j \leq 1$ . Here,  $\Sigma|_{set}$  means the submatrix of  $\Sigma$  with rows and columns in set.*
 
@@ -841,23 +976,23 @@ $$\Sigma|_{H^{tr}} = \Sigma|_{\tilde{H}^{tr}}^0 + \Sigma^{\text{in}}|_{X^{tr}} +
 
 <!-- page 26 -->
 
-$$K = \sigma_v^2 V_{\phi} (\Sigma|_{H^{tr}}).$$
+**Computing the GP Kernel** Finally, given  $\Sigma|_{H^{tr}}$ , by Corollary 5.5, the covariance of the output of Program 2 in the large  $n$  limit is
+
+$$K = \sigma_v^2 \mathrm{V}_{\phi} \left( \Sigma|_{H^{tr}} \right).$$
 
 ## Computing RNN kernel
 
 Consider a simple RNN with nonlinearity  $\phi$ , as in [Program 2](#). Suppose we have 2 input sequences  $x^{11}, \dots, x^{t1}$  and  $x^{12}, \dots, x^{r2} \in \mathbb{R}^m$ . Assume we sample the RNN parameters as in [Eq. \(9\)](#). Then the outputs of the RNN converge jointly in distribution to a Gaussian with covariance computed as follows.
 
-1. Initialize Σ in according to Eq. (10).  
-2. Starting with p = q = 0, do notations) (b) Set p ← min(p + 1, t), q ← min(q + 1, r). (c) If p and q did not change, break.  
+1. Initialize  $\Sigma^{\text{in}}$  according to Eq. (10).
+2. Starting with  $p = q = 0$ , do
+   - (a)  $\Sigma|_{\tilde{H}^{p+1,q+1}} \leftarrow \sigma_w^2 \mathrm{V}_{\phi} \left( \Sigma|_{\tilde{H}^{pq}}^0 + \Sigma^{\text{in}}|_{X^{pq}} + \sigma_b^2 \right)$  (see Eqs. (13) and (14) for notations)
+   - (b) Set  $p \leftarrow \min(p+1, t), q \leftarrow \min(q+1, r)$ .
+   - (c) If  $p$  and  $q$  did not change, break.
+3. Compute  $\Sigma|_{H^{tr}} \leftarrow \Sigma|_{\tilde{H}^{tr}}^0 + \Sigma^{\text{in}}|_{X^{tr}} + \sigma_b^2$ .
 4. The output kernel is given by
 
-- (a)  $\Sigma|_{\tilde{H}^{p+1,q+1}} \leftarrow \sigma_w^2 V \phi \left( \Sigma|_{\tilde{H}^{pq}}^0 + \Sigma^{\text{in}}|_{X^{pq}} + \sigma_b^2 \right)$  (see Eqs. (13) and (14) for notations)
-- (b) Set  $p \leftarrow \min(p+1, t), q \leftarrow \min(q+1, r)$ .
-- (c) If  $p$  and  $q$  did not change, break.
-
-3. Compute  $\Sigma|_{H^{tr}} \leftarrow \Sigma|_{\tilde{H}^{tr}}^0 + \Sigma^{\text{in}}|_{X^{tr}} + \sigma_b^2$ .
-
-## K ← σ vVφ (Σ|Htr ). 2
+$$K \leftarrow \sigma_v^2 \mathrm{V}_{\phi} \left( \Sigma|_{H^{tr}} \right).$$
 
 See our repository github.com/thegregyang/GP4A for a reference implementation of this kernel.
 
@@ -881,11 +1016,11 @@ and  $\mu^{\text{in}} = 0$  identically.
 
 **Computing  $\mu$**  As before, from Eq. (2), it is easy to see that  $\mu^{\text{in}} = 0$  implies  $\mu = 0$ .
 
-## Computing Σ Applying Eq. (2) in the fashion of Lemma B.5, we get
+**Computing**  $\Sigma$  Applying Eq. (2) in the fashion of Lemma B.5, we get
 
 <span id="page-25-1"></span>**Lemma B.7.** For any  $a \in [k]$  and  $2 \leq l \leq L$ , let  $H^{la}$  denote the set  $\{h^{lia}\}_{i \in [B_a]}$ . Also write  $H^{1a} \stackrel{\text{def}}{=} \{W^1 x^{ia}\}_{i \in [B_a]}$ . Recall that  $\Sigma|_{\text{set}}$  denotes the square submatrix of  $\Sigma$  with rows and columns in set. Then for any  $a \in [k]$  and  $l = 1, \dots, L-1$ ,
 
-$$\Sigma|_{H^{l+1,a}} = \mathbb{E}_{\zeta \sim \mathcal{N}(0, \Sigma) \mid \eta_l^a} \tilde{\phi}(\zeta) \tilde{\phi}(\zeta)^\top = V_{\tilde{\phi}}(\Sigma|_{H^{l,a}}) \in \mathbb{R}^{B_a \times B_a}, \quad (16)$$
+$$\Sigma|_{H^{l+1,a}} = \underset{\zeta \sim \mathcal{N}(0, \Sigma|_{H^{la}})}{\mathbb{E}} \tilde{\phi}(\zeta) \tilde{\phi}(\zeta)^\top = \mathrm{V}_{\tilde{\phi}}(\Sigma|_{H^{la}}) \in \mathbb{R}^{B_a \times B_a}, \quad (16)$$
 
 <!-- page 27 -->
 
@@ -930,15 +1065,15 @@ and  $V_{\text{ReLU}}(\Pi)_{12}$  is the block of  $V_{\text{ReLU}}(\Pi)$  on th
 
 We compute the kernel of a  $L$ -layer fully-connected network where each layer has a batchnorm followed by ReLU, as shown in [Program 3](#). Let the input dimension be  $m$  and the common width of hidden layers be  $n$ . Sample the first layer weights  $W^1$  as  $W_{\alpha\beta}^1 \sim \mathcal{N}(0, \sigma_W^2/m)$  and each higher layer's weight matrix  $W^l$  as  $W_{\alpha\beta}^l \sim \mathcal{N}(0, \sigma_W^2/n)$  with  $\sigma_W = 1$  (since batchnorm is scale-invariant), and the readout layer as  $v_\alpha \sim \mathcal{N}(0, \sigma_v^2)$ . We omit biases since batchnorm is shift invariant. Suppose we have  $k$  batches of inputs  $\{x^{ib} : i \in [B_b], b \in [k]\}$ , with batch  $b$  containing  $B_b$  inputs. Then the outputs of the network converge jointly in distribution to a Gaussian  $\mathcal{N}(0, K)$  with  $K$  computed as follows.
 
-1. 1. Initialize  $\{K_{ab}^0 \in \mathbb{R}^{B_a \times B_b}\}_{a,b=1}^k$  by  $(K_{ab}^0)_{ij} \leftarrow x^{ia\top} x^{jb} / m$ .
-2. 2. For  $l = 1, \dots, L$ , do
+1. Initialize  $\{K_{ab}^0 \in \mathbb{R}^{B_a \times B_b}\}_{a,b=1}^k$  by  $(K_{ab}^0)_{ij} \leftarrow x^{ia\top} x^{jb} / m$ .
+2. For  $l = 1, \dots, L$ , do
    1. (a) For  $a = 1, \dots, k$ , do
       1. i.  $K_{aa}^l \leftarrow V_{\tilde{\phi}}(K_{aa}^{l-1})$  by evaluating a 1D integral according to Eq. (17).
    2. (b) For  $a, b \in [k]$ ,  $a \neq b$ , do
       1. i. Compute  $K_{ab}^l$  by using  $K_{ab}^{l-1}$ ,  $K_{aa}^{l-1}$ ,  $K_{bb}^{l-1}$  and evaluating a 2D integral according to Eq. (18).
-3. 3. Return
+3. Return
 
-$$K \leftarrow \sigma_v^2 \begin{pmatrix} K_{11}^L & \cdots & K_{1k}^L \\ \vdots & \ddots & \vdots \\ K^L & & K^L \end{pmatrix} \in \mathbb{R}^{\sum_a B_a \times \sum_a B_a}$$
+$$K \leftarrow \sigma_v^2 \begin{pmatrix} K_{11}^L & \cdots & K_{1k}^L \\ \vdots & \ddots & \vdots \\ K_{k1}^L & \cdots & K_{kk}^L \end{pmatrix} \in \mathbb{R}^{\sum_a B_a \times \sum_a B_a}$$
 Vectorized Implementation In our repo github.com/thegregyang/GP4A, we show how to implement single- and multi-batch BN using the quadpy [48] package for vectorized quadrature integration, and by using eigendecomposition to simplify the computation of the integrand in the integrals above.
 
 ## B.4 Convolution and Pooling (Program 4)
@@ -1014,53 +1149,81 @@ $$\Sigma(h_{i;j}^{la}, h_{i';j'}^{la'}) = \sigma_w^2 \mathbb{E}_{z_1, z_2} \phi(
 
 ## NETSOR program 7 L-layer Convolutional Network with Global Average Pooling
 
-**Input:**  $\{W_j^1 x_{i+j}^a : \mathbf{G}(n^1)\} \quad a \in [B],$   
- $j \in \ker^1, i \in \text{pos}^1$   
- $\text{s.t.} \quad i + j \in \text{pos}^0$ 
+**Input:**  $\{W_j^1 x_{i+j}^a : \mathsf{G}(n^1)\}_{\substack{a \in [B], \\ j \in ker^1, i \in pos^1 \\ s.t.\ i + j \in pos^0}}$
 
-**Input:**  $\{W_j^l : A(n^l, n^{l-1})\}_{2 \leq l \leq L, j \in \ker^l}$   
-*// Readout weights*
+**Input:**  $\{W_j^l : \mathsf{A}(n^l, n^{l-1})\}_{2 \leq l \leq L, j \in ker^l}$
 
-```
-Input:  $v : \mathbf{G}(n^L)$ 
-for  $a \in [B]$  do
-  // Layer 1 convolution
-for  $i \in \text{pos}^1$  do
-  // Directly use input embeddings // LinComb // Sum is over all  $j \in \ker^1$  such that // there is  $i' \in \text{pos}^0$  with  $i' = j + i$ 
-   $h_i^{1a} := \sum_j W_j^1 x_{i+j}^a : \mathbf{G}(n^1)$ 
-end for
-// Higher layer convolutions
-for  $l = 2, \dots, L$  do for  $i \in \text{pos}^{l-1}$  do
-     $x_i^{l-1,a} := \phi(h_i^{l-1,a}) : \mathbf{H}(n^{l-1})$ 
-  end for for  $j \in \ker^l, i \in \text{pos}^l \text{ s.t. } i + j \in \text{pos}^{l-1}$  do
-    // MatMul
-     $h_{i;j}^{la} := W_j^l x_{i+j}^{l-1,a} : \mathbf{G}(n^l)$ 
-  end for for  $i \in \text{pos}^l$  do
-    // Sum is over all  $j \in \ker^l$  such that // there is  $i' \in \text{pos}^{l-1}$  with  $i' = j + i$ 
-     $h_i^{la} := \sum_j h_{i;j}^{la} : \mathbf{G}(n^l)$ 
-  end for end for
-// Nonlinearity & Global Average Pooling
- $\bar{x}^{La} := \frac{1}{|\text{pos}^L|} \sum_{i \in \ker^L} \phi(h_i^{La}) : \mathbf{H}(n^L)$ 
-end for
-```
+&emsp;// *Readout weights*
 
-**Output:**  $v^\top \bar{x}^{L1} / \sqrt{n^L}, \dots, v^\top \bar{x}^{LB} / \sqrt{n^L}$ 
+**Input:**  $v : \mathsf{G}(n^L)$
 
-where  $(z_1, z_2) \sim \mathcal{N} \left( 0, \Sigma \mid_{h_i^{l-1,a}, h_{i'}^{l-1,a'}} \right)$ . Finally, for any  $i, i' \in \text{pos}^l$ ,
+&emsp;**for**  $a \in [B]$  **do**
 
-$$\Sigma(h_i^{la}, h_{i'}^{la'}) = \sum_j \Sigma(h_{i;j}^{la}, h_{i';j'}^{la'}) \quad (21)$$
+&emsp;&emsp;// *Layer 1 convolution*
 
-where the sum is over all  $j, j' \in \ker l$  such that  $i + j, i' + j' \in \text{pos}^{l-1}$ .
+&emsp;&emsp;**for**  $i \in pos^1$  **do**
+
+&emsp;&emsp;&emsp;// *Directly use input embeddings*
+
+&emsp;&emsp;&emsp;// *LinComb*
+
+&emsp;&emsp;&emsp;// *Sum is over all*  $j \in ker^1$  *such that*
+
+&emsp;&emsp;&emsp;// *there is*  $i' \in pos^0$  *with*  $i' = j + i$
+
+&emsp;&emsp;&emsp;$h_i^{1a} := \sum_j W_j^1 x_{i+j}^a : \mathsf{G}(n^1)$
+
+&emsp;&emsp;**end for**
+
+&emsp;&emsp;// *Higher layer convolutions*
+
+&emsp;&emsp;**for**  $l = 2, \dots, L$  **do**
+
+&emsp;&emsp;&emsp;**for**  $i \in pos^{l-1}$  **do**
+
+&emsp;&emsp;&emsp;&emsp;$x_i^{l-1,a} := \phi(h_i^{l-1,a}) : \mathsf{H}(n^{l-1})$
+
+&emsp;&emsp;&emsp;**end for**
+
+&emsp;&emsp;&emsp;**for**  $j \in ker^l, i \in pos^l$  *s.t.*  $i + j \in pos^{l-1}$  **do**
+
+&emsp;&emsp;&emsp;&emsp;// *MatMul*
+
+&emsp;&emsp;&emsp;&emsp;$h_{i;j}^{la} := W_j^l x_{i+j}^{l-1,a} : \mathsf{G}(n^l)$
+
+&emsp;&emsp;&emsp;**end for**
+
+&emsp;&emsp;&emsp;**for**  $i \in pos^l$  **do**
+
+&emsp;&emsp;&emsp;&emsp;// *Sum is over all*  $j \in ker^l$  *such that*
+
+&emsp;&emsp;&emsp;&emsp;// *there is*  $i' \in pos^{l-1}$  *with*  $i' = j + i$
+
+&emsp;&emsp;&emsp;&emsp;$h_i^{la} := \sum_j h_{i;j}^{la} : \mathsf{G}(n^l)$
+
+&emsp;&emsp;&emsp;**end for**
+
+&emsp;&emsp;**end for**
+
+&emsp;&emsp;// *Nonlinearity & Global Average Pooling*
+
+&emsp;&emsp;$\bar{x}^{La} := \frac{1}{|pos^L|} \sum_{i \in ker^L} \phi(h_i^{La}) : \mathsf{H}(n^L)$
+
+&emsp;**end for**
+
+**Output:**  $v^\top \bar{x}^{L1} / \sqrt{n^L}, \dots, v^\top \bar{x}^{LB} / \sqrt{n^L}$
+
+where  $(z_1, z_2) \sim \mathcal{N} \left( 0, \Sigma|_{h_i^{l-1,a}, h_{i'}^{l-1,a'}} \right)$ . Finally, for any  $i, i' \in \text{pos}^l$ ,
+
+$$\Sigma(h_i^{la}, h_{i'}^{la'}) = \sum_{j,j'} \Sigma(h_{i;j}^{la}, h_{i';j'}^{la'}) \quad (21)$$
+
+where the sum is over all  $j, j' \in ker^l$  such that  $i + j, i' + j' \in \text{pos}^{l-1}$ .
 
 These equations are all we need to compute the GP kernel K.
 
 <span id="page-29-1"></span>**Computing the GP kernel  $K$**  By Corollary 5.5, the output of the CNN converges in distribution to  $\mathcal{N}(0, K)$  where  $K \in \mathbb{R}^{B \times B}$  is given by
 
-$$K_{aa'} \stackrel{\text{def}}{=} \lim_{n \rightarrow \infty} \text{Cov} \left( \frac{v^\top \bar{x}^{La}}{\sqrt{n}}, \frac{v^\top \bar{x}^{La'}}{\sqrt{n}} \right) = \sigma_v^2 \mathbb{E} \left( \frac{1}{|pos^L|} \sum_i \phi(Z^{h_i^{La}}) \right) \left( \frac{1}{|pos^L|} \sum_i \phi(Z^{h_i^{La'}}) \right)$$
-
-$$= \sigma_v^2 \mathbb{E}_{i,i' \in \text{pos}^L} \mathbb{E}_Z \phi(Z^{h_i^{L^a}}) \phi(Z^{h_{i'^{L^a}}'})$$
-
-(22)
+$$\begin{aligned} K_{aa'} &\stackrel{\text{def}}{=} \lim_{n \rightarrow \infty} \text{Cov} \left( \frac{v^\top \bar{x}^{La}}{\sqrt{n}}, \frac{v^\top \bar{x}^{La'}}{\sqrt{n}} \right) = \sigma_v^2 \underset{Z}{\mathbb{E}} \left( \frac{1}{|pos^L|} \sum_i \phi(Z^{h_i^{La}}) \right) \left( \frac{1}{|pos^L|} \sum_i \phi(Z^{h_i^{La'}}) \right) \\ &= \sigma_v^2 \underset{i,i' \in pos^L}{\mathbb{E}} \underset{Z}{\mathbb{E}} \phi(Z^{h_i^{La}}) \phi(Z^{h_{i'}^{La'}}) \end{aligned} \quad (22)$$
 
 where  $Z \sim \mathcal{N}(\mu, \Sigma)$  and where in the last expression,  $i, i'$  are sampled independently and uniformly from  $pos^L$ . Since  $\Sigma(h_i^{La}, h_{i'}^{La'})$  can be obtained recursively via [Lemma B.10](#), one can compute  $K$  easily via recursion. But we can do better by vectorizing the whole computation.
 
@@ -1068,26 +1231,30 @@ where  $Z \sim \mathcal{N}(\mu, \Sigma)$  and where in the last expression,  $i,
 
 <span id="page-30-1"></span>**Vectorized Implementation** Let us define the 4-tensor
 
-$$\Sigma^l = \{ \Sigma_{aa'ii'}^l : a, a' \in [B], i, i' \in pos^l \}$$
+$$\boldsymbol{\Sigma}^l = \{ \boldsymbol{\Sigma}_{aa'ii'}^l : a, a' \in [B], i, i' \in pos^l \}$$
 by
 
-$$\Sigma_{aa'ii'}^l \stackrel{\text{def}}{=} \Sigma(h_i^{la}, h_{i'}^{la'}).$$
+$$\boldsymbol{\Sigma}_{aa'ii'}^l \stackrel{\text{def}}{=} \Sigma(h_i^{la}, h_{i'}^{la'}).$$
 Then Eq. (19) corresponds to
 
-Σ1 aa0ii0 = σ 2 w X x i+j a >x i a 0+j 0 0/m
+$$\boldsymbol{\Sigma}_{aa'ii'}^1 = \sigma_w^2 \sum_{j,j'} {x_{i+j}^a}^\top x_{i'+j'}^{a'} / m$$
 
-where the sum is over all  $j, j' \in \ker^1$  such that  $i + j, i' + j' \in pos^0$ . For  $l = 2, \dots, L-1$ , **Eqs. (20) and (21) can be vectorized as**
+where the sum is over all  $j, j' \in ker^1$  such that  $i + j, i' + j' \in pos^0$ . For  $l = 2, \dots, L-1$ , **Eqs. (20) and (21) can be vectorized as**
 
-$$\begin{aligned} \Sigma_{aa'}^l &= \kappa^l * \hat{\Sigma}_{aa'}^l, \quad \text{where} \quad \hat{\Sigma}^l = \sigma_w^2 V_\phi(\Sigma^{l-1}), \\ \text{treating } \Sigma^{l-1} &\text{ as a } (B \cdot pos^{l-1}) \times (B \cdot pos^{l-1}) \text{ matrix, and } \kappa^l * \text{ is the “convolution”} \\ (\kappa^l * \hat{\Sigma}_{aa'}^l)_{ii'} &= \sum_{\substack{j, j' \in \ker^1 \\ i+j \in pos^{l-1} \\ i'+j' \in pos^{l-1}}} (\hat{\Sigma}_{aa'}^l)_{i+j, i'+j'}. \end{aligned} \quad (23)$$
+$$\boldsymbol{\Sigma}_{aa'}^l = \kappa^l * \hat{\boldsymbol{\Sigma}}_{aa'}^l, \quad \text{where} \quad \hat{\boldsymbol{\Sigma}}^l = \sigma_w^2 \mathrm{V}_\phi(\boldsymbol{\Sigma}^{l-1}),$$
+
+treating  $\boldsymbol{\Sigma}^{l-1}$  as a  $(B \cdot pos^{l-1}) \times (B \cdot pos^{l-1})$  matrix, and  $\kappa^l *$  is the “convolution”
+
+$$(\kappa^l * \hat{\boldsymbol{\Sigma}}_{aa'}^l)_{ii'} = \sum_{\substack{j, j' \in ker^l \\ i+j \in pos^{l-1} \\ i'+j' \in pos^{l-1}}} (\hat{\boldsymbol{\Sigma}}_{aa'}^l)_{i+j, i'+j'}. \quad (23)$$
 This  $\kappa^l$  convolution can indeed be implemented as a (CUDA) convolutional operation, vectorized over all  $a, a'$ .
 
 Finally, to obtain the infinite-width GP kernel  $K$  of the CN output, we can vectorize Eq. (22) as
 
-$$K_{aa'} = \sigma_v^2 E * \hat{\mathbf{\Sigma}}^L, \quad \text{where} \quad \hat{\mathbf{\Sigma}}^L = V_{\phi}(\mathbf{\Sigma}^{L-1}),$$
+$$K_{aa'} = \sigma_v^2 E * \hat{\boldsymbol{\Sigma}}^L, \quad \text{where} \quad \hat{\boldsymbol{\Sigma}}^L = \mathrm{V}_{\phi}(\boldsymbol{\Sigma}^{L-1}),$$
 and  $E*$  denotes the spacial averaging
 
-$$(E * \hat{\Sigma}^L)_{aa'} \stackrel{\text{def}}{=} \mathbb{E}_{i.i' \in \text{pos}^L} \hat{\Sigma}^L_{aa'ii'}. \quad (24)$$
-Again, E∗ can be implemented as a convolution operator vectorized over all a, a0 .
+$$(E * \hat{\boldsymbol{\Sigma}}^L)_{aa'} \stackrel{\text{def}}{=} \underset{i,i' \in pos^L}{\mathbb{E}} \hat{\boldsymbol{\Sigma}}^L_{aa'ii'}. \quad (24)$$
+Again,  $E*$  can be implemented as a convolution operator vectorized over all  $a, a'$ .
 
 In summary,
 
@@ -1095,12 +1262,12 @@ Computing CNN Kernel
 
 Suppose we have an  $L$ -layer convolutional neural network with coordinatewise nonlinearity  $\phi$  but no bias, as in [Program 7](#), that takes images with  $m$  channels and of size  $pos^0 \times pos^0$ . Suppose we have a set of inputs  $x^1, \dots, x^B$  where each input  $x^a$  is given as  $x^a = \{x_i^a \in \mathbb{R}^m\}_{i \in pos^0}$ . Then the CNN outputs converge in distribution to a Gaussian  $\mathcal{N}(0, K)$  where  $K \in \mathbb{R}^{B \times B}$  can be calculated as follows.
 
-1. 1. Initialize  $\mathbf{\Sigma}^1 \in \mathbb{R}^{B \times B \times pos^1 \times pos^1}$  by
-   $$\mathbf{\Sigma}_{aa'ii'}^1 = \sigma_w^2 \sum_{j,j'} x_{i+j}^a x_{i'+j'}^{a'} / m$$
+1. Initialize  $\boldsymbol{\Sigma}^1 \in \mathbb{R}^{B \times B \times pos^l \times pos^l}$  by
+   $$\boldsymbol{\Sigma}_{aa'ii'}^1 = \sigma_w^2 \sum_{j,j'} {x_{i+j}^a}^\top x_{i'+j'}^{a'} / m$$
    where the sum is over all  $j, j' \in ker^1$  such that  $i + j, i' + j' \in pos^0$ .
-2. 2. For  $l = 2, \dots, L - 1$ , do
-   1. (a)  $\mathbf{\Sigma}^l \leftarrow \sigma_w^2 \kappa^l * V_{\phi}(\mathbf{\Sigma}^{l-1})$  (see [Eq. \(23\)](#) for  $\kappa^l$ 's definition)
-3. 3. return  $K \leftarrow \sigma_v^2 E * V_{\phi}(\mathbf{\Sigma}^{L-1})$  (see [Eq. \(24\)](#) for  $E$ 's definition)
+2. For  $l = 2, \dots, L - 1$ , do
+   1. (a)  $\boldsymbol{\Sigma}^l \leftarrow \sigma_w^2 \kappa^l * \mathrm{V}_{\phi}(\boldsymbol{\Sigma}^{l-1})$  (see [Eq. \(23\)](#) for  $\kappa^l$ 's definition)
+3. return  $K \leftarrow \sigma_v^2 E * \mathrm{V}_{\phi}(\boldsymbol{\Sigma}^{L-1})$  (see [Eq. \(24\)](#) for  $E$ 's definition)
 
 <span id="page-30-0"></span>
 
@@ -1154,33 +1321,57 @@ $$\mathbb{E} \left[ \sigma(Z^{\tilde{z}^i}) \prod_{p=i+1}^t (1 - \sigma(Z^{\tild
 
 ## NETSOR program 8 GRU, Multiple Input Sequences
 
-```
-// Embeddings of B input sequences
-// with ath sequence having length  $T_a$ 
-Input:  $\{U_z x^{ta} : \mathbf{G}(n)\}_{a \in [B], t \in [T_a]}$ 
-Input:  $\{U_r x^{ta} : \mathbf{G}(n)\}_{a \in [B], t \in [T_a]}$ 
-Input:  $\{U_h x^{ta} : \mathbf{G}(n)\}_{a \in [B], t \in [T_a]}$ 
-// Parameters
-Input:  $W_z, W_r, W_h : \mathbf{A}(n, n)$ 
-Input:  $b_z, b_r, b_h : \mathbf{G}(n)$ 
-// Initial GRU state
-Input:  $h^0 : \mathbf{G}(n)$ 
-// Readout layer
-Input:  $v : \mathbf{G}(n)$ 
-for  $a \in [B]$  do for  $t \in [T_a]$  do
-     $h_z^{ta} := W_z h^{t-1,a} : \mathbf{G}(n)$ 
-     $\tilde{z}^{ta} := h_z^{ta} + U_z x^{ta} + b_z : \mathbf{G}(n)$ 
-     $h_r^{ta} := W_r h^{t-1,a} : \mathbf{G}(n)$ 
-     $\tilde{r}^{ta} := h_r^{ta} + U_r x^{ta} + b_r : \mathbf{G}(n)$ 
-    // Morally,  $\hat{h}^{t-1,a} = \sigma(\tilde{r}^{t-1,a}) \odot h^{t-1,a}$ , but we need to unroll  $h^{t-1,a}$  to apply Nonlin
-     $\hat{h}^{t-1,a} := \sigma(\tilde{r}^{t-1,a}) \odot$ 
-     $\left( h^0 \odot \odot_{i=1}^{t-1} (1 - \sigma(\tilde{z}^{ia})) + \sum_{j=1}^{t-1} \phi(\tilde{h}^{ja}) \odot \sigma(\tilde{z}^{ja}) \odot \odot_{l=j+1}^{t-1} (1 - \sigma(\tilde{z}^{la})) \right) : \mathbf{H}(n)$ 
-     $h_h^{ta} := W_h \hat{h}^{t-1,a} : \mathbf{G}(n)$ 
-     $\tilde{h}^{ta} := h_h^{ta} + U_h x^{ta} + b_h : \mathbf{G}(n)$ 
-    // Unrolling  $h^t$  to a coordinatewise function of G-vars
-     $h^t := h^0 \odot \odot_{i=1}^t (1 - \sigma(\tilde{z}^{ia})) + \sum_{j=1}^t \phi(\tilde{h}^{ja}) \odot \sigma(\tilde{z}^{ja}) \odot \odot_{l=j+1}^t (1 - \sigma(\tilde{z}^{la})) : \mathbf{H}(n)$ 
-  end for end for
-```
+&emsp;// *Embeddings of $B$ input sequences*
+
+&emsp;// *with $a$th sequence having length $T_a$*
+
+**Input:**  $\{U_z x^{ta} : \mathsf{G}(n)\}_{a \in [B], t \in [T_a]}$
+
+**Input:**  $\{U_r x^{ta} : \mathsf{G}(n)\}_{a \in [B], t \in [T_a]}$
+
+**Input:**  $\{U_h x^{ta} : \mathsf{G}(n)\}_{a \in [B], t \in [T_a]}$
+
+&emsp;// *Parameters*
+
+**Input:**  $W_z, W_r, W_h : \mathsf{A}(n, n)$
+
+**Input:**  $b_z, b_r, b_h : \mathsf{G}(n)$
+
+&emsp;// *Initial GRU state*
+
+**Input:**  $h^0 : \mathsf{G}(n)$
+
+&emsp;// *Readout layer*
+
+**Input:**  $v : \mathsf{G}(n)$
+
+&emsp;**for**  $a \in [B]$  **do**
+
+&emsp;&emsp;**for**  $t \in [T_a]$  **do**
+
+&emsp;&emsp;&emsp;$h_z^{ta} := W_z h^{t-1,a} : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;$\tilde{z}^{ta} := h_z^{ta} + U_z x^{ta} + b_z : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;$h_r^{ta} := W_r h^{t-1,a} : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;$\tilde{r}^{ta} := h_r^{ta} + U_r x^{ta} + b_r : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;// *Morally, $\hat{h}^{t-1,a} = \sigma(\tilde{r}^{t-1,a}) \odot h^{t-1,a}$, but we need to unroll $h^{t-1,a}$ to apply* `Nonlin`
+
+&emsp;&emsp;&emsp;$\hat{h}^{t-1,a} := \sigma(\tilde{r}^{t-1,a}) \odot \left( h^0 \odot \bigodot_{i=1}^{t-1} (1 - \sigma(\tilde{z}^{ia})) + \sum_{j=1}^{t-1} \phi(\tilde{h}^{ja}) \odot \sigma(\tilde{z}^{ja}) \odot \bigodot_{l=j+1}^{t-1} (1 - \sigma(\tilde{z}^{la})) \right) : \mathsf{H}(n)$
+
+&emsp;&emsp;&emsp;$h_h^{ta} := W_h \hat{h}^{t-1,a} : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;$\tilde{h}^{ta} := h_h^{ta} + U_h x^{ta} + b_h : \mathsf{G}(n)$
+
+&emsp;&emsp;&emsp;// *Unrolling $h^t$ to a coordinatewise function of G-vars*
+
+&emsp;&emsp;&emsp;$h^t := h^0 \odot \bigodot_{i=1}^t (1 - \sigma(\tilde{z}^{ia})) + \sum_{j=1}^t \phi(\tilde{h}^{ja}) \odot \sigma(\tilde{z}^{ja}) \odot \bigodot_{l=j+1}^t (1 - \sigma(\tilde{z}^{la})) : \mathsf{H}(n)$
+
+&emsp;&emsp;**end for**
+
+&emsp;**end for**
 
 **Output:**  $\{v^\top h^{ta} / \sqrt{n}\}_{a \in [B], t \in [T_a]}$ 
 
@@ -1302,24 +1493,24 @@ In this section, we state the Master Theorem for NETSOR<sup>+</sup>. Its proof c
 
 We first need to extend the notion of *controlled functions* (Definition 5.3) to functions with parameters, and additionally require a smoothness assumption.
 
-<span id="page-36-7"></span><span id="page-36-6"></span><span id="page-36-1"></span>**Definition C.1.** We say a parametrized function  $\phi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  is *parameter-controlled* at  $\hat{\Theta} \in \mathbb{R}^l$  if
+<span id="page-36-7"></span><span id="page-36-6"></span><span id="page-36-1"></span>**Definition C.1.** We say a parametrized function  $\phi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  is *parameter-controlled* at  $\mathring{\Theta} \in \mathbb{R}^l$  if
 
-1. 1.  $\phi(-; \hat{\Theta})$  is controlled, and
-2. 2. there are some controlled  $\bar{\phi} : \mathbb{R}^k \rightarrow \mathbb{R}$  and some function  $f : \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that has  $f(\hat{\Theta}) = 0$  and that is continuous at  $\hat{\Theta}$ , such that, for all  $x^1, \dots, x^k \in \mathbb{R}$  and  $\Theta \in \mathbb{R}^l$ ,
+1.  $\phi(-; \mathring{\Theta})$  is controlled, and
+2. there are some controlled  $\bar{\phi} : \mathbb{R}^k \rightarrow \mathbb{R}$  and some function  $f : \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that has  $f(\mathring{\Theta}) = 0$  and that is continuous at  $\mathring{\Theta}$ , such that, for all  $x^1, \dots, x^k \in \mathbb{R}$  and  $\Theta \in \mathbb{R}^l$ ,
 
-$$|\phi(x^1, \dots, x^k; \Theta) - \phi(x^1, \dots, x^k; \hat{\Theta})| \leq f(\Theta) \bar{\phi}(x^1, \dots, x^k).$$
+$$|\phi(x^1, \dots, x^k; \Theta) - \phi(x^1, \dots, x^k; \mathring{\Theta})| \leq f(\Theta) \bar{\phi}(x^1, \dots, x^k).$$
 
-Note that  $f$  and  $\bar{\phi}$  here can depend on  $\hat{\Theta}$ .
+Note that  $f$  and  $\bar{\phi}$  here can depend on  $\mathring{\Theta}$ .
 
-<span id="page-36-5"></span>*Example C.2.* Any function that is (pseudo-)Lipschitz<sup>11</sup> in  $x^1, \dots, x^k$  and  $\Theta$  is parameter-controlled. An example of a discontinuous function that is parameter-controlled is  $\phi(x; \theta) = \operatorname{step}(\theta x)$ . Then for  $\hat{\theta} \neq 0$ ,
+<span id="page-36-5"></span>*Example C.2.* Any function that is (pseudo-)Lipschitz<sup>11</sup> in  $x^1, \dots, x^k$  and  $\Theta$  is parameter-controlled. An example of a discontinuous function that is parameter-controlled is  $\phi(x; \theta) = \operatorname{step}(\theta x)$ . Then for  $\mathring{\theta} \neq 0$ ,
 
-$$|\phi(x; \theta) - \phi(x; \hat{\theta})| \leq \frac{|\hat{\theta} - \theta|}{|\hat{\theta}|},$$
+$$|\phi(x; \theta) - \phi(x; \mathring{\theta})| \leq \frac{|\mathring{\theta} - \theta|}{|\mathring{\theta}|},$$
 
-so we can set  $f(\theta) = \frac{|\hat{\theta} - \theta|}{|\hat{\theta}|}$  and  $\bar{\phi} = 1$  in Definition C.1.
+so we can set  $f(\theta) = \frac{|\mathring{\theta} - \theta|}{|\mathring{\theta}|}$  and  $\bar{\phi} = 1$  in Definition C.1.
 
-<span id="page-36-3"></span>**Assumption C.3 (Rank Stability).** For any  $W : A(n, m)$  and any collection  $\mathcal{S} \subseteq \{(h : H(m)) \mid \exists(g : G(n)), g := Wh\}$ , let  $H \in \mathbb{R}^{m \times |\mathcal{S}|}$  be the matrix whose columns are  $h \in \mathcal{S}$ . If  $\frac{1}{m} H^\top H \in \mathbb{R}^{|\mathcal{S}| \times |\mathcal{S}|}$  converges almost surely to some  $\hat{C}$  as  $n, m \rightarrow \infty$  with convergent ratio  $n/m \rightarrow \alpha$ , then almost surely  $\operatorname{rank} H = \operatorname{rank} \hat{C}$  for all large  $n$  and  $m$ .
+<span id="page-36-3"></span>**Assumption C.3 (Rank Stability).** For any  $W : A(n, m)$  and any collection  $\mathcal{S} \subseteq \{(h : H(m)) \mid \exists(g : G(n)), g := Wh\}$ , let  $H \in \mathbb{R}^{m \times |\mathcal{S}|}$  be the matrix whose columns are  $h \in \mathcal{S}$ . If  $\frac{1}{m} H^\top H \in \mathbb{R}^{|\mathcal{S}| \times |\mathcal{S}|}$  converges almost surely to some  $\mathring{C}$  as  $n, m \rightarrow \infty$  with convergent ratio  $n/m \rightarrow \alpha$ , then almost surely  $\operatorname{rank} H = \operatorname{rank} \mathring{C}$  for all large  $n$  and  $m$ .
 
-Note that a common situation where rank stability holds is when all limit  $\hat{C}$  matrices are full rank. By the lower semi-continuity of rank,  $\operatorname{rank} H = \operatorname{rank} \hat{C}$  must hold asymptotically.
+Note that a common situation where rank stability holds is when all limit  $\mathring{C}$  matrices are full rank. By the lower semi-continuity of rank,  $\operatorname{rank} H = \operatorname{rank} \mathring{C}$  must hold asymptotically.
 
 $$|\phi(x) - \phi(y)| \leq C\|x - y\|(\|x\|^p + \|y\|^q + 1)$$
 
@@ -1331,20 +1522,22 @@ for some constants  $C, p, q \geq 0$ . Roughly speaking, pseudo-Lipschitz functi
 
 <!-- page 38 -->
 
-**Theorem C.4.** Fix any NETSOR<sup>+</sup> program satisfying *Assumption 5.1* and *Assumption C.3*. Suppose for each parametrized nonlinearity  $\phi(-; \Theta)$  in the program (appearing as part of *Nonlin<sup>+</sup>*), the parameters  $\Theta$  are instantiated with random variables that converge almost surely to some deterministic vector  $\hat{\Theta}$  as  $n \rightarrow \infty$ , and assume  $\phi$  is parameter-controlled at  $\hat{\Theta}$ . If  $g^1, \dots, g^M$  are all of the  $G$ -vars (including all input  $G$ -vars), then for any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\hat{\Theta}$ , as  $n \rightarrow \infty$ , and for any  $\psi : \mathbb{R}^M \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ ,
+**Theorem C.4.** Fix any NETSOR<sup>+</sup> program satisfying *Assumption 5.1* and *Assumption C.3*. Suppose for each parametrized nonlinearity  $\phi(-; \Theta)$  in the program (appearing as part of *Nonlin<sup>+</sup>*), the parameters  $\Theta$  are instantiated with random variables that converge almost surely to some deterministic vector  $\mathring{\Theta}$  as  $n \rightarrow \infty$ , and assume  $\phi$  is parameter-controlled at  $\mathring{\Theta}$ . If  $g^1, \dots, g^M$  are all of the  $G$ -vars (including all input  $G$ -vars), then for any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\mathring{\Theta}$ , as  $n \rightarrow \infty$ , and for any  $\psi : \mathbb{R}^M \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ ,
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^M; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z; \hat{\Theta}), \quad (34)$$
-where  $\xrightarrow{\text{a.s.}}$  means almost sure convergence,  $Z \in \mathbb{R}^M$ , and  $\mu \in \mathbb{R}^M$  and  $\Sigma \in \mathbb{R}^{M \times M}$  are given in Eq. (2), calculated by replacing each parametrized  $\phi(-; \Theta)$  with parameterless nonlinearity  $\phi(-; \hat{\Theta})$ .
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^M; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z; \mathring{\Theta}), \quad (34)$$
+where  $\xrightarrow{\text{a.s.}}$  means almost sure convergence,  $Z \in \mathbb{R}^M$ , and  $\mu \in \mathbb{R}^M$  and  $\Sigma \in \mathbb{R}^{M \times M}$  are given in Eq. (2), calculated by replacing each parametrized  $\phi(-; \Theta)$  with parameterless nonlinearity  $\phi(-; \mathring{\Theta})$ .
 
 The proof of this theorem can be found in Appendix I.
 
-| We will be instantiating the coordinates of Θ typically with “empirical moments”                                           |      |
-|----------------------------------------------------------------------------------------------------------------------------|------|
-| n 1 Xn =1 ψ(g 1 α, . . . , gM α )                                                                                          | (35) |
-| for some controlled ψ, since such “moments” should converge to a deterministic value by Theorem C.4; or even, recursively, |      |
-| n 1 Xn 1 ψ(g 1 α, . . . , gM α ; Θ0 )                                                                                      | (36) |
+We will be instantiating the coordinates of  $\Theta$  typically with “empirical moments”
 
-for some sequence of random vectors  $\Theta'$  that converge a.s. to  $\hat{\Theta}'$  and for  $\psi$  parameter-controlled at  $\hat{\Theta}'$ . One can keep recursing by replacing  $\Theta'$  with further empirical moments.
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^M) \quad (35)$$
+
+for some controlled  $\psi$ , since such “moments” should converge to a deterministic value by Theorem C.4; or even, recursively,
+
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^M; \Theta') \quad (36)$$
+
+for some sequence of random vectors  $\Theta'$  that converge a.s. to  $\mathring{\Theta}'$  and for  $\psi$  parameter-controlled at  $\mathring{\Theta}'$ . One can keep recursing by replacing  $\Theta'$  with further empirical moments.
 
 However, there is a slight complication: we are using Theorem C.4 both for the convergence of the parameters in Nonlin+ rules in the program, as well as for the convergence Eq. (34), in what seems like could be circular logic. It turns out not hard to straighten out this reasoning, but it requires a bit more notation and setup to state the result. We do this in the next section Appendix C.1, with main theorem Theorem C.11 that will be our primary tool concerning NETSOR+ programs in practice.
 
@@ -1355,9 +1548,9 @@ To finish up this section, we make several remarks on the assumptions made in Th
 Now, if  $g : \mathbf{G}(n)$  is sampled like  $g_\alpha \sim \mathcal{N}(0, 1)$ , then
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha; \theta) \xrightarrow{\text{a.s.}} 1$$
-if  $\theta = 1/n$  so that  $\theta \rightarrow \hat{\theta} = 0$ , but
+if  $\theta = 1/n$  so that  $\theta \rightarrow \mathring{\theta} = 0$ , but
 
-Z∼N(µΣ) E ψ(Z;˚θ) = E 0 = 0.
+$$\underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z; \mathring{\theta}) = \mathbb{E}\, 0 = 0.$$
 
 So our Master Theorem can’t hold in this case.
 
@@ -1371,7 +1564,7 @@ $$\frac{1}{n} \sum_{\alpha=1}^n \psi(\bar{g}_\alpha^1, \bar{g}_\alpha^2) \xright
 
 but
 
-Z∼N(µ,Σ) E ψ(Z g¯ 1 , Zg¯ 2 ) = E 0 = 0.
+$$\mathop{\mathbb{E}}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z^{\bar{g}^1}, Z^{\bar{g}^2}) = \mathbb{E}\, 0 = 0.$$
 
 Remark C.7 (Rank Stability Already Holds for NETSOR Programs). It turns out that, as long as we only have parameterless nonlinearities, we get rank stability Assumption C.3 for free. This is formulated explicitly in Lemma H.4. It is as a result of our proof of Theorem 5.4 that interleaves an inductive proof of this rank stability (more generally, the inductive hypothesis CoreSet) with an inductive proof of the “empirical moment” convergence (the inductive hypothesis Moments).
 
@@ -1405,11 +1598,11 @@ where  $\phi(-; \theta_1, \dots, \theta_l)$  acts coordinatewise.
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \phi(x_{\alpha}^1, \dots, x_{\alpha}^k; \theta_1, \dots, \theta_l) : \mathbf{C}.$$
 
-## Output Same as in Definition 4.1.
+**Output** Same as in Definition 4.1.
 
 The self-parametrized NETSOR+ programs we are concerned will have all of its C-vars convergent to a deterministic constant. We thus need this to be true for the input C-vars at the very least. We encapsulate this requirement below.
 
-<span id="page-38-3"></span>**Assumption C.9.** Fix a self-parametrized NETSOR<sup>+</sup> program satisfying *Assumption 5.1*. Assume each input  $C$ -var  $\theta$  is sampled in a way such that  $\theta \xrightarrow{\text{a.s.}} \hat{\theta}$  as  $n \rightarrow \infty$  for some deterministic scalar  $\hat{\theta} \in \mathbb{R}$ .
+<span id="page-38-3"></span>**Assumption C.9.** Fix a self-parametrized NETSOR<sup>+</sup> program satisfying *Assumption 5.1*. Assume each input  $C$ -var  $\theta$  is sampled in a way such that  $\theta \xrightarrow{\text{a.s.}} \mathring{\theta}$  as  $n \rightarrow \infty$  for some deterministic scalar  $\mathring{\theta} \in \mathbb{R}$ .
 
 <span id="page-38-2"></span>
 
@@ -1425,17 +1618,17 @@ Now, we shall define  $\mu$  and  $\Sigma$  for self-parametrized NETSOR<sup>+</
 
 Likewise, for each C-var  $\theta$  introduced by [Moment](#), we introduce the notations  $\varphi^\theta, \Theta^\theta, \vartheta_i^\theta, \ell^\theta$  as follows: denote the associated parametrized nonlinearity by  $\varphi^\theta(-; -) : \mathbb{R}^M \times \mathbb{R}^{\ell^\theta} \rightarrow \mathbb{R}$  (implicitly padded so that it has as many input slots as G-vars in the program) and its parameters by  $\Theta^\theta = (\vartheta_1^\theta, \dots, \vartheta_{\ell^\theta}^\theta) \in \mathbb{R}^{\ell^\theta}$  with length  $\ell^\theta$ .
 
-*Extending the ( ) notation from [Assumption C.9](#) and the Recursive Definition of  $\mu$  and  $\Sigma$*  Given  $\mu^{\text{in}}$  and  $\Sigma^{\text{in}}$  as in [Assumption 5.1](#), we define  $\mu$  and  $\Sigma$  on G-vars, along with “limit scalars”  $\hat{\theta}$  for each C-var  $\theta$  (extending  $\hat{\theta}$  given by [Assumption C.9](#) for input  $\theta$ ), as follows: For any pair of G-vars  $g, g'$  (among  $g^1, \dots, g^M$ ), we define recursively
+*Extending the ( ) notation from [Assumption C.9](#) and the Recursive Definition of  $\mu$  and  $\Sigma$*  Given  $\mu^{\text{in}}$  and  $\Sigma^{\text{in}}$  as in [Assumption 5.1](#), we define  $\mu$  and  $\Sigma$  on G-vars, along with “limit scalars”  $\mathring{\theta}$  for each C-var  $\theta$  (extending  $\mathring{\theta}$  given by [Assumption C.9](#) for input  $\theta$ ), as follows: For any pair of G-vars  $g, g'$  (among  $g^1, \dots, g^M$ ), we define recursively
 
 $$\mu(g) \stackrel{\text{def}}{=} \begin{cases} \mu^{\text{in}}(g) & \text{if } g \text{ is input} \\ \sum_i a_i \mu(y^i) & \text{if } g = \sum_i a_i y^i, (\text{LinComb}) \\ 0 & \text{otherwise} \end{cases}$$
 
-$$\Sigma(g, g') \stackrel{\text{def}}{=} \begin{cases} \Sigma^{\text{in}}(g, g') & \text{if } g, g' \text{ are inputs} \\ \sum_i a_i \Sigma(y^i, g') & \text{if } g = \sum_i a_i y^i, (\text{LinComb}) \\ \sum_i a_i \Sigma(g, y^i) & \text{if } g' = \sum_i a_i y^i, (\text{LinComb}) \\ \sigma_W^2 \mathbb{E}_Z \varphi^h(Z; \hat{\Theta}^h) \varphi^{h'}(Z; \hat{\Theta}^{h'}) & \text{if } g = Wh, g' = Wh', (\text{MatMul}) \\ 0 & \text{otherwise} \end{cases} \quad (37)$$
+$$\Sigma(g, g') \stackrel{\text{def}}{=} \begin{cases} \Sigma^{\text{in}}(g, g') & \text{if } g, g' \text{ are inputs} \\ \sum_i a_i \Sigma(y^i, g') & \text{if } g = \sum_i a_i y^i, (\text{LinComb}) \\ \sum_i a_i \Sigma(g, y^i) & \text{if } g' = \sum_i a_i y^i, (\text{LinComb}) \\ \sigma_W^2 \mathbb{E}_Z \varphi^h(Z; \mathring{\Theta}^h) \varphi^{h'}(Z; \mathring{\Theta}^{h'}) & \text{if } g = Wh, g' = Wh', (\text{MatMul}) \\ 0 & \text{otherwise} \end{cases} \quad (37)$$
 
 (this is the same as [Eq. \(2\)](#) except the [MatMul](#) case) and for each C-var  $\theta$  introduced by [Moment](#),
 
-$$\hat{\theta} \stackrel{\text{def}}{=} \mathbb{E}_Z \varphi^\theta(Z; \hat{\Theta}^\theta). \quad (38)$$
+$$\mathring{\theta} \stackrel{\text{def}}{=} \mathbb{E}_Z \varphi^\theta(Z; \mathring{\Theta}^\theta). \quad (38)$$
 
-In all of the equations above,  $Z \sim \mathcal{N}(\mu, \Sigma)$  is a random Gaussian vector with an entry for each G-var in the program, and  $\hat{\Theta}^u$  denotes  $(\vartheta_1^u, \dots, \vartheta_{\ell^u}^u)$ , for H-var or C-var  $u$ .
+In all of the equations above,  $Z \sim \mathcal{N}(\mu, \Sigma)$  is a random Gaussian vector with an entry for each G-var in the program, and  $\mathring{\Theta}^u$  denotes  $(\vartheta_1^u, \dots, \vartheta_{\ell^u}^u)$ , for H-var or C-var  $u$ .
 
 Note that since  $\varphi^h, \varphi^{h'}$ , and  $\varphi^\theta$  only depend on entries of  $Z$  corresponding to G-vars previous to  $h, h'$ , or  $\theta$ , the expectations involving  $Z$  only depend on entries of  $\mu$  and  $\Sigma$  already defined, so there is no circular logic in this recursive definition of  $\mu$  and  $\Sigma$ .
 
@@ -1443,54 +1636,53 @@ Note that the notation  $\varphi^h$  will be overloaded in a semantically consis
 
 We are finally ready to formulate the Master Theorem for self-parametrized NETSOR<sup>+</sup> programs, which basically is just [Theorem C.4](#) but explicitly allowing parameters of the form [Eq. \(35\)](#) (“empirical moments”) in [Nonlin<sup>+</sup>](#).
 
-<span id="page-39-0"></span>**Theorem C.11** (Self-Parametrized NETSOR<sup>+</sup> Master Theorem). *Fix any self-parametrized NETSOR<sup>+</sup> program satisfying [Assumption C.9](#) and [Assumption C.3](#). For H-var or C-var  $u$ , adopt the notation  $\varphi^u, \Theta^u, \ell^u$  from [Definition C.10](#) and also let  $\mu, \Sigma, \hat{\theta}$  be as computed in [Definition C.10](#). Let  $g^1, \dots, g^M$  be all of the G-vars in the program (including all input G-vars).*
+<span id="page-39-0"></span>**Theorem C.11** (Self-Parametrized NETSOR<sup>+</sup> Master Theorem). *Fix any self-parametrized NETSOR<sup>+</sup> program satisfying [Assumption C.9](#) and [Assumption C.3](#). For H-var or C-var  $u$ , adopt the notation  $\varphi^u, \Theta^u, \ell^u$  from [Definition C.10](#) and also let  $\mu, \Sigma, \mathring{\theta}$  be as computed in [Definition C.10](#). Let  $g^1, \dots, g^M$  be all of the G-vars in the program (including all input G-vars).*
 
-*Suppose for every H-var or C-var  $u$ ,  $\varphi^u(-; \Theta^u)$  is parameter-controlled at  $\hat{\Theta}^u$ .*
+*Suppose for every H-var or C-var  $u$ ,  $\varphi^u(-; \Theta^u)$  is parameter-controlled at  $\mathring{\Theta}^u$ .*
 
 <!-- page 41 -->
 
-I. Then for any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\hat{\Theta}$ , as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^M \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ ,
+1. Then for any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\mathring{\Theta}$ , as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^M \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ ,
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^M; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z; \hat{\Theta}),$$
-where a.s. −−→ means almost sure convergence.
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^M; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z; \mathring{\Theta}),$$
+where $\xrightarrow{\text{a.s.}}$ means almost sure convergence.
 
 2. In addition, for each C-var θ in the program,
 
-θ a.s. −−→ ˚θ.
+$$\theta \xrightarrow{\text{a.s.}} \mathring{\theta}.$$
 
-This theorem almost trivially follows from [Theorem C.4](#), since the parameter vectors  $\Theta^h$  intuitively should converge to deterministic limits  $\hat{\Theta}^h$ . The only slight complication is that this convergence intuitvely follows from [Theorem C.4](#) itself in what may be a circular logic, so we need to be slightly careful to unwind this logic into a valid inductive argument. We do so below, assuming [Theorem C.4](#) (which is proved in [Appendix I](#)).
+This theorem almost trivially follows from [Theorem C.4](#), since the parameter vectors  $\Theta^h$  intuitively should converge to deterministic limits  $\mathring{\Theta}^h$ . The only slight complication is that this convergence intuitvely follows from [Theorem C.4](#) itself in what may be a circular logic, so we need to be slightly careful to unwind this logic into a valid inductive argument. We do so below, assuming [Theorem C.4](#) (which is proved in [Appendix I](#)).
 
-*Proof.* Notice that the 2nd claim about  $\theta \xrightarrow{\text{a.s.}} \hat{\theta}$  follows immediately from the 1st claim, so we will prove the 1st claim here.
+*Proof.* Notice that the 2nd claim about  $\theta \xrightarrow{\text{a.s.}} \mathring{\theta}$  follows immediately from the 1st claim, so we will prove the 1st claim here.
 
 Assume that the G-vars  $g^1, \dots, g^M$  are in order of appearance in the program, and that  $g^1, \dots, g^{m_0}$  (with  $m_0 \leq M$ ) are all of the input G-vars. We perform simultaneous induction on two claims **Moments**( $m$ ) and **CVarLimits**( $m$ ) in  $m$ , defined below
 
-<span id="page-40-0"></span>**Moments(m)** For any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\hat{\Theta}$  as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^m \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ ,
+<span id="page-40-0"></span>**Moments(m)** For any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\mathring{\Theta}$  as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^m \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ ,
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu|_m, \Sigma|_m)} \psi(Z; \hat{\Theta})$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu|_m, \Sigma|_m)} \psi(Z; \mathring{\Theta})$$
 where  $\mu|_m$  and  $\Sigma|_m$  are the restriction of  $\mu$  and  $\Sigma$  to  $g^1, \dots, g^m$ .
 
 **CVarLimits(m)** For each  $C$ -var  $\theta$  introduced before  $g^m$ ,
 
-$$\theta \xrightarrow{\text{a.s.}} \hat{\theta}$$
-<span id="page-40-1"></span>CVarLimits(m) For each C-var θ introduced before g m,
+$$\theta \xrightarrow{\text{a.s.}} \mathring{\theta}$$
 
-as  $n \rightarrow \infty$ , where  $\hat{\theta}$  is as computed in *Definition C.10*.
+<span id="page-40-1"></span>as  $n \rightarrow \infty$ , where  $\mathring{\theta}$  is as computed in *Definition C.10*.
 
-When m = M, we would have Theorem C.11 by Moments(M).
+When $m = M$, we would have Theorem C.11 by Moments($M$).
 
-Base case: m = m0 (input G-vars only). Moments(m0) trivially follows from Theorem C.4.
+Base case: $m = m_0$ (input G-vars only). Moments($m_0$) trivially follows from Theorem C.4.
 
-CVarLimits(m0) follows from Assumption C.9.
+CVarLimits($m_0$) follows from Assumption C.9.
 
-Now suppose Moments(m) and CVarLimits(m) are true; we aim to show Moments(m + 1) and CVarLimits(m + 1).
+Now suppose Moments($m$) and CVarLimits($m$) are true; we aim to show Moments($m + 1$) and CVarLimits($m + 1$).
 
-**Inductive case: CVarLimits** $(m + 1)$  By **CVarLimits** $(m)$ , it suffices to show  $\theta \xrightarrow{\text{a.s.}} \bar{\theta}$  for all  $\theta$  introduced after  $g^m$  but before  $g^{m+1}$ . We do so by another induction (an *inner induction*) in order of C-var appearance.
+**Inductive case: CVarLimits** $(m + 1)$  By **CVarLimits** $(m)$ , it suffices to show  $\theta \xrightarrow{\text{a.s.}} \mathring{\theta}$  for all  $\theta$  introduced after  $g^m$  but before  $g^{m+1}$ . We do so by another induction (an *inner induction*) in order of C-var appearance.
 
 **The inner base case** is the first C-var  $\theta$  introduced after  $g^m$ . Its parameters  $\Theta^\theta$  are among those introduced before  $g^m$ , so by induction hypothesis **CVarLimits**( $m$ ),
 
-Θ θ a.s. −−→ Θ˚θ .
+$$\Theta^\theta \xrightarrow{\text{a.s.}} \mathring{\Theta}^\theta.$$
 
-By the assumption of [Theorem C.11](#) that  $\varphi^\theta$  is parameter-controlled at  $\hat{\Theta}^\theta$ , we have
+By the assumption of [Theorem C.11](#) that  $\varphi^\theta$  is parameter-controlled at  $\mathring{\Theta}^\theta$ , we have
 
 $$\theta = \frac{1}{n} \sum_{\alpha=1}^n \varphi^\theta(g_\alpha^1, \dots, g_\alpha^m; \Theta^\theta) \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu|_m, \Sigma|_m)} \varphi^\theta(Z; \mathring{\Theta}^\theta) = \mathring{\theta}$$
 by induction hypothesis **Moments**( $m$ ) (where we have explicitly truncated the input slots of  $\varphi^\theta$  to reflect its dependence only on  $g^1, \dots, g^m$ ). The **inner inductive case**, for a later  $\theta$ , follows the same logic, once we assume the inner inductive hypothesis that each  $\theta'$  introduced before  $\theta$  has  $\theta' \xrightarrow{\text{a.s.}} \mathring{\theta}$ .
@@ -1501,7 +1693,7 @@ by induction hypothesis **Moments**( $m$ ) (where we have explicitly truncated t
 
 $$g^{m+1} := Wh$$
 
-where  $h : H(n)$  is an H-var with associated nonlinearity  $\varphi^h$  and parameters  $\Theta^h$  as defined in **Definition C.10**. By the claim **CVarLimits**( $m+1$ ) we proved above,  $\Theta^h \xrightarrow{\text{a.s.}} \hat{\Theta}^h$ . By the assumption of **Theorem C.11**,  $\varphi^h$  is parameter-controlled at the parameter limit  $\hat{\Theta}^h$ . Thus, the subprogram up to and including the introduction of  $g^{m+1}$  satisfies the assumptions of **Theorem C.4**. Consequently, **Moments**( $m+1$ ) is true by **Theorem C.4**.
+where  $h : H(n)$  is an H-var with associated nonlinearity  $\varphi^h$  and parameters  $\Theta^h$  as defined in **Definition C.10**. By the claim **CVarLimits**( $m+1$ ) we proved above,  $\Theta^h \xrightarrow{\text{a.s.}} \mathring{\Theta}^h$ . By the assumption of **Theorem C.11**,  $\varphi^h$  is parameter-controlled at the parameter limit  $\mathring{\Theta}^h$ . Thus, the subprogram up to and including the introduction of  $g^{m+1}$  satisfies the assumptions of **Theorem C.4**. Consequently, **Moments**( $m+1$ ) is true by **Theorem C.4**.
 
 This completes the simultaneous induction of **Moments** and **CVarLimits** and thus the proof of **Theorem C.11**.  $\square$ 
 
@@ -1512,24 +1704,24 @@ We can generalize the Gaussian process behavior (**Corollary 5.5**) to cases inv
 **Corollary C.12** (Computing the GP Kernel for NETSOR<sup>+</sup> programs). *Adopt the same assumptions and notations as in **Theorem C.4**. Suppose the program outputs  $(v^\top x^1 / \sqrt{n}, \dots, v^\top x^k / \sqrt{n})$ , where*
 
 - •  $v : G(n), v_\alpha \sim \mathcal{N}(0, \sigma_v^2)$ , is an input  $G$ -var not used elsewhere in the program and is sampled independently from all other  $G$ -vars, and
-- •  $x^i$  was introduced as  $x^i := \phi^i(g^1, \dots, g^M; \Theta^i)$  for parametrized nonlinearity  $\phi^i$  and parameter vector  $\Theta^i$  that converges a.s. to a deterministic vector  $\hat{\Theta}^i$  as  $n \rightarrow \infty$ . Assume  $\phi^i$  is parameter-controlled at  $\hat{\Theta}^i$ .
+- •  $x^i$  was introduced as  $x^i := \phi^i(g^1, \dots, g^M; \Theta^i)$  for parametrized nonlinearity  $\phi^i$  and parameter vector  $\Theta^i$  that converges a.s. to a deterministic vector  $\mathring{\Theta}^i$  as  $n \rightarrow \infty$ . Assume  $\phi^i$  is parameter-controlled at  $\mathring{\Theta}^i$ .
 
 Then the output vector converges in distribution to  $\mathcal{N}(0, K)$  where
 
-$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \phi^i(Z; \hat{\Theta}^i) \phi^j(Z; \hat{\Theta}^j) \quad (39)$$
+$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \phi^i(Z; \mathring{\Theta}^i) \phi^j(Z; \mathring{\Theta}^j) \quad (39)$$
 
-with  $\mu, \Sigma$  computed by replacing each parametrized  $\phi(-; \Theta)$  with the parameterless  $\phi(-; \hat{\Theta}^i)$  in **Eq. (2)**, as in **Theorem C.4**.
+with  $\mu, \Sigma$  computed by replacing each parametrized  $\phi(-; \Theta)$  with the parameterless  $\phi(-; \mathring{\Theta}^i)$  in **Eq. (2)**, as in **Theorem C.4**.
 
 The proof is a straightforward application of **Theorem E.8** and **Proposition G.4**. Likewise, for self-parametrized programs, we have a similar result:
 
 <span id="page-41-1"></span>**Corollary C.13** (Computing the GP Kernel for self-parametrized NETSOR<sup>+</sup> programs). *Adopt the same assumptions and notations as in **Theorem C.11**. Suppose the program outputs  $(v^\top x^1 / \sqrt{n}, \dots, v^\top x^k / \sqrt{n})$ , where*
 
 - •  $v : G(n), v_\alpha \sim \mathcal{N}(0, \sigma_v^2)$ , is an input  $G$ -var not used elsewhere in the program and is sampled independently from all other  $G$ -vars, and
-- •  $x^i$  was introduced as  $x^i := \varphi^{x^i}(g^1, \dots, g^M; \Theta^{x^i})$  for self-parametrized nonlinearity  $\varphi^{x^i}$  and parameter vector  $\Theta^{x^i}$  (composed of  $C$ -vars) as defined in **Definition C.10**. Let  $\hat{\Theta}^{x^i}$  be the limit parameter as in **Definition C.10**. Note that  $\varphi^{x^i}$  is parameter-controlled at  $\hat{\Theta}^{x^i}$  by assumption of **Theorem C.11**.
+- •  $x^i$  was introduced as  $x^i := \varphi^{x^i}(g^1, \dots, g^M; \Theta^{x^i})$  for self-parametrized nonlinearity  $\varphi^{x^i}$  and parameter vector  $\Theta^{x^i}$  (composed of  $C$ -vars) as defined in **Definition C.10**. Let  $\mathring{\Theta}^{x^i}$  be the limit parameter as in **Definition C.10**. Note that  $\varphi^{x^i}$  is parameter-controlled at  $\mathring{\Theta}^{x^i}$  by assumption of **Theorem C.11**.
 
 Then the output vector converges in distribution to  $\mathcal{N}(0, K)$  where
 
-$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \varphi^{x^i}(Z; \hat{\Theta}^{x^i}) \varphi^{x^j}(Z; \hat{\Theta}^{x^j}), \quad \text{with } \mu, \Sigma \text{ defined in **Eq. (37)**.} \quad (40)$$
+$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \varphi^{x^i}(Z; \mathring{\Theta}^{x^i}) \varphi^{x^j}(Z; \mathring{\Theta}^{x^j}), \quad \text{with } \mu, \Sigma \text{ defined in **Eq. (37)**.} \quad (40)$$
 
 <span id="page-41-0"></span>
 
@@ -1547,43 +1739,99 @@ Consider the example layernorm network in **Program 9**. This is a self-parametr
 
 ## Self-parametrized NETSOR+ program 9 Layernorm Network
 
-| Input: W1x, W1x 0 : G(n) Input: W2 : G(n) Input: v : G(n) // Mean and variance of W1x // Moment ν 1 := n 1 Pn α=1(W1x)α : C var1 := n 1 Pn α=1(W1x) 2 α − (ν 1 ) 2 : C // Nonlin+ x 1 := ReLU  (W1x)−ν √ var1 11  : H(n) h 2 := W2x 1 : G(n) | // Same thing for x 0 // Mean and variance of W1x 0 // Moment ν 10 := var10 := n 1 α=1 Pn (W1x α 0 ) 2 − (ν 10 ) 2 : C // Nonlin+ x 10 := ReLU  (W1x √ var10 0 )−ν 101  : H(n) h 20 := W2x 10 : G(n) // Mean and variance of h 20 // Moment |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| // Mean and variance of h 2 // Moment ν 2 := n 1 Pn α=1 h 2 α : C var2 := n 1 Pn α=1(h 2 α) 2 − (ν 2 ) 2 : C // Nonlin+ x 2 := ReLU  h √ 2−ν var2 2 1  : H(n)                                                                                | var20 ν := := n 1 P α=1 Pn 1(h α : 2 0 ) 2 − (ν 20 ) 2 : C // Nonlin+ x 20 := ReLU  h 20−ν √ var20 20 1  : H(n) Output: (v >x 2/ √ n, v>x 20/ √ n)                                                                                          |
+**Input:**  $W^1 x, W^1 x' : \mathsf{G}(n)$
+
+**Input:**  $W^2 : \mathsf{G}(n)$
+
+**Input:**  $v : \mathsf{G}(n)$
+
+// Mean and variance of  $W^1 x$
+
+// *Moment*
+
+$\nu^1 := \frac{1}{n} \sum_{\alpha=1}^n (W^1 x)_\alpha : \mathsf{C}$
+
+$var^1 := \frac{1}{n} \sum_{\alpha=1}^n (W^1 x)_\alpha^2 - (\nu^1)^2 : \mathsf{C}$
+
+// *Nonlin*$^+$
+
+$x^1 := \text{ReLU}\left(\frac{(W^1 x) - \nu^1 \mathbf{1}}{\sqrt{var^1}}\right) : \mathsf{H}(n)$
+
+$h^2 := W^2 x^1 : \mathsf{G}(n)$
+
+// Mean and variance of  $h^2$
+
+// *Moment*
+
+$\nu^2 := \frac{1}{n} \sum_{\alpha=1}^n h_\alpha^2 : \mathsf{C}$
+
+$var^2 := \frac{1}{n} \sum_{\alpha=1}^n (h_\alpha^2)^2 - (\nu^2)^2 : \mathsf{C}$
+
+// *Nonlin*$^+$
+
+$x^2 := \text{ReLU}\left(\frac{h^2 - \nu^2 \mathbf{1}}{\sqrt{var^2}}\right) : \mathsf{H}(n)$
+
+// Same thing for  $x'$
+
+// Mean and variance of  $W^1 x'$
+
+// *Moment*
+
+$\nu^{1\prime} := \frac{1}{n} \sum_{\alpha=1}^n (W^1 x')_\alpha : \mathsf{C}$
+
+$var^{1\prime} := \frac{1}{n} \sum_{\alpha=1}^n (W^1 x')_\alpha^2 - (\nu^{1\prime})^2 : \mathsf{C}$
+
+// *Nonlin*$^+$
+
+$x^{1\prime} := \text{ReLU}\left(\frac{(W^1 x') - \nu^{1\prime} \mathbf{1}}{\sqrt{var^{1\prime}}}\right) : \mathsf{H}(n)$
+
+$h^{2\prime} := W^2 x^{1\prime} : \mathsf{G}(n)$
+
+// Mean and variance of  $h^{2\prime}$
+
+// *Moment*
+
+$\nu^{2\prime} := \frac{1}{n} \sum_{\alpha=1}^n h_\alpha^{2\prime} : \mathsf{C}$
+
+$var^{2\prime} := \frac{1}{n} \sum_{\alpha=1}^n (h_\alpha^{2\prime})^2 - (\nu^{2\prime})^2 : \mathsf{C}$
+
+// *Nonlin*$^+$
+
+$x^{2\prime} := \text{ReLU}\left(\frac{h^{2\prime} - \nu^{2\prime} \mathbf{1}}{\sqrt{var^{2\prime}}}\right) : \mathsf{H}(n)$
+
+**Output:**  $(v^\top x^2 / \sqrt{n}, v^\top x^{2\prime} / \sqrt{n})$
 
 **Setup** Suppose the inputs  $x, x' \neq 0$  are in  $\mathbb{R}^m$ . The network has parameters  $W^1 \in \mathbb{R}^{n \times m}, W^2 \in \mathbb{R}^{n \times n},$  and  $v \in \mathbb{R}^n$ . Let us sample them as follows
 
 $$W_{\alpha\beta}^1 \sim \mathcal{N}(0, \sigma_w^2/m), \quad W_{\alpha\beta}^2 \sim \mathcal{N}(0, \sigma_w^2/n), \quad v_{\alpha} \sim \mathcal{N}(0, \sigma_v^2),$$
 
-for σw, σv > 0. This corresponds to the NETSOR+ sampling data µ in = 0 and Σ in given as
+for $\sigma_w, \sigma_v > 0$. This corresponds to the NETSOR+ sampling data $\mu^{\text{in}} = 0$ and $\Sigma^{\text{in}}$ given as
 
  $\Sigma^{\text{in}}(W^1 x, W^1 x) = \sigma_w^2 \|x\|^2 / m$ ,  $\Sigma^{\text{in}}(W^1 x, W^1 x') = \sigma_w^2 x^\top x' / m$ ,  $\Sigma^{\text{in}}(W^1 x', W^1 x') = \sigma_w^2 \|x'\|^2 / m$ ,  $\Sigma^{\text{in}}(v, v) = \sigma_v^2$ , and  $\Sigma^{\text{in}}(g, g') = 0$  for any other pairs of input G-vars  $g, g'$ .
 
 ### **D.1.1 Computing $\mu$ , $\Sigma$ , and Limit Parameters $\mathring{\theta}$**
 
-Let's compute the values of  $\mu$ ,  $\Sigma$ ,  $\hat{\theta}$  in order of the appearance of the variables, according to **Definition C.10**. For each C-var or H-var  $u$ , we also show that  $\varphi^u$  is parameter-controlled at  $\hat{\vartheta}^u$ .
+Let's compute the values of  $\mu$ ,  $\Sigma$ ,  $\mathring{\theta}$  in order of the appearance of the variables, according to **Definition C.10**. For each C-var or H-var  $u$ , we also show that  $\varphi^u$  is parameter-controlled at  $\mathring{\vartheta}^u$ .
 
-First, one can quickly notice that  $\mu(g) = 0$  for all G-vars  $g$ , so we shall focus on computing  $\Sigma$  and  $\hat{\theta}$ .
+First, one can quickly notice that  $\mu(g) = 0$  for all G-vars  $g$ , so we shall focus on computing  $\Sigma$  and  $\mathring{\theta}$ .
 
 **C-var**  $\nu^1$  Here we have introduced  $\nu^1$  via **Moment** by
 
-$$\nu^1 := \frac{1}{n} \sum_{n=1}^n \varphi^{\nu^1}((W^1 x)_{\alpha}), \quad \text{where } \varphi^{\nu^1}(z) = z,$$
+$$\nu^1 := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{\nu^1}((W^1 x)_{\alpha}), \quad \text{where } \varphi^{\nu^1}(z) = z,$$
 
 and there are no parameters. The function  $\varphi^{\nu^1}$  is then obviously controlled and trivially parameter-controlled. Finally, by Eq. (38), we set
 
-| ˚ν 1 def = z∼ | E N(0,σ2 wkxk2/m) z = 0. |
-|---------------|--------------------------|
-|---------------|--------------------------|
+$$\mathring{\nu}^1 \stackrel{\text{def}}{=} \underset{z \sim \mathcal{N}(0, \sigma_w^2\|x\|^2/m)}{\mathbb{E}} z = 0.$$
 
-## C-var var1 Note here
+**C-var**  $var^1$  Note here
 
-var1 := n 1 Xn 1 ϕ var1 ((W1x)α; ν 1 ), where ϕ var1 (z; θ) def = z 2 − θ 2 .
+$$var^1 := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{var^1}((W^1 x)_\alpha; \nu^1), \quad \text{where } \varphi^{var^1}(z; \theta) \stackrel{\text{def}}{=} z^2 - \theta^2.$$
 
-(Here superscript-2 denotes square, not an index). Since  $\varphi^{var^1}(-; -)$  is pseudo-Lipschitz in both its inputs and its parameter jointly, it is parameter-controlled at  $\theta = \hat{\nu}^1 = 0$  by [Example C.2](#).
+(Here superscript-2 denotes square, not an index). Since  $\varphi^{var^1}(-; -)$  is pseudo-Lipschitz in both its inputs and its parameter jointly, it is parameter-controlled at  $\theta = \mathring{\nu}^1 = 0$  by [Example C.2](#).
 
-In addition,  $v_{\bar{a}r}^1$  is computed by Eq. (38) as
+In addition,  $v\mathring{a}r^1$  is computed by Eq. (38) as
 
-var ˚ 1 def = E z∼N(0,σ2 wkxk2/m) ϕ var1 (z;˚ν 1 ) = E z∼N(0,σ2 wkxk2/m) z 2 = σ m 2 w kxk 2 .
+$$v\mathring{a}r^1 \stackrel{\text{def}}{=} \underset{z \sim \mathcal{N}(0, \sigma_w^2\|x\|^2/m)}{\mathbb{E}} \varphi^{var^1}(z; \mathring{\nu}^1) = \underset{z \sim \mathcal{N}(0, \sigma_w^2\|x\|^2/m)}{\mathbb{E}} z^2 = \frac{\sigma_w^2}{m} \|x\|^2.$$
 
 <!-- page 44 -->
 
@@ -1595,17 +1843,17 @@ where  $\varphi^{x^1}(-; -) : \mathbb{R} \times \mathbb{R}^2 \rightarrow \mathbb
 
 $$\varphi^{x^1}(z; \theta_1, \theta_2) \stackrel{\text{def}}{=} \text{ReLU} \left( \frac{z - \theta_1}{\sqrt{\theta_2}} \right).$$
 
-Since  $\sigma_w > 0$  and  $x \neq 0$ , we have  $v\hat{a}r^1 \neq 0$ , and we claim that  $\varphi^{x^1}$  is parameter-controlled at  $(\hat{\nu}^1, v\hat{a}r^1) = \left( 0, \frac{\sigma_w^2}{m} \|x\|^2 \right)$ .
+Since  $\sigma_w > 0$  and  $x \neq 0$ , we have  $v\mathring{a}r^1 \neq 0$ , and we claim that  $\varphi^{x^1}$  is parameter-controlled at  $(\mathring{\nu}^1, v\mathring{a}r^1) = \left( 0, \frac{\sigma_w^2}{m} \|x\|^2 \right)$ .
 
-Indeed,  $\varphi^{x^1}(-; \hat{\nu}^1, v\hat{a}r^1)$  is obviously controlled, so that condition 1 of **Definition C.1** is satisfied. In addition, for any  $z \in \mathbb{R}$ ,
+Indeed,  $\varphi^{x^1}(-; \mathring{\nu}^1, v\mathring{a}r^1)$  is obviously controlled, so that condition 1 of **Definition C.1** is satisfied. In addition, for any  $z \in \mathbb{R}$ ,
 
-$$\begin{aligned} \left| \varphi^{x^1}(z; \theta_1, \theta_2) - \varphi^{x^1}(z; \hat{\nu}^1, v\hat{a}r^1) \right| &= \left| \text{ReLU} \left( \frac{z - \theta_1}{\sqrt{\theta_2}} \right) - \text{ReLU} \left( \frac{z - \hat{\nu}^1}{\sqrt{v\hat{a}r^1}} \right) \right| \\ &\leq \left| \frac{z - \theta_1}{\sqrt{\theta_2}} - \frac{z - \hat{\nu}^1}{\sqrt{v\hat{a}r^1}} \right| \\ &= \left| z \left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\hat{a}r^1}} \right) - \left( \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\hat{\nu}^1}{\sqrt{v\hat{a}r^1}} \right) \right| \\ &\leq \left| z \left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\hat{a}r^1}} \right) \right| + \left| \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\hat{\nu}^1}{\sqrt{v\hat{a}r^1}} \right| \\ &\leq \sqrt{\left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\hat{a}r^1}} \right)^2 + \left( \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\hat{\nu}^1}{\sqrt{v\hat{a}r^1}} \right)^2} \sqrt{z^2 + 1} \end{aligned}$$
+$$\begin{aligned} \left| \varphi^{x^1}(z; \theta_1, \theta_2) - \varphi^{x^1}(z; \mathring{\nu}^1, v\mathring{a}r^1) \right| &= \left| \text{ReLU} \left( \frac{z - \theta_1}{\sqrt{\theta_2}} \right) - \text{ReLU} \left( \frac{z - \mathring{\nu}^1}{\sqrt{v\mathring{a}r^1}} \right) \right| \\ &\leq \left| \frac{z - \theta_1}{\sqrt{\theta_2}} - \frac{z - \mathring{\nu}^1}{\sqrt{v\mathring{a}r^1}} \right| \\ &= \left| z \left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\mathring{a}r^1}} \right) - \left( \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\mathring{\nu}^1}{\sqrt{v\mathring{a}r^1}} \right) \right| \\ &\leq \left| z \left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\mathring{a}r^1}} \right) \right| + \left| \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\mathring{\nu}^1}{\sqrt{v\mathring{a}r^1}} \right| \\ &\leq \sqrt{\left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\mathring{a}r^1}} \right)^2 + \left( \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\mathring{\nu}^1}{\sqrt{v\mathring{a}r^1}} \right)^2} \sqrt{z^2 + 1} \end{aligned}$$
 
-by Cauchy-Schwarz. Note that  $\sqrt{\left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\hat{a}r^1}} \right)^2 + \left( \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\hat{\nu}^1}{\sqrt{v\hat{a}r^1}} \right)^2}$  equals 0 and is continuous at  $(\theta_1, \theta_2) = (\hat{\nu}^1, v\hat{a}r^1)$  because  $v\hat{a}r^1 \neq 0$ . Then since  $\sqrt{z^2 + 1}$  is controlled in  $z$ ,  $\varphi^{x^1}$  satisfies property 2 of **Definition C.1**. Altogether, we have shown that  $\varphi^{x^1}$  is indeed parameter-controlled at  $(\hat{\nu}^1, v\hat{a}r^1)$ .
+by Cauchy-Schwarz. Note that  $\sqrt{\left( \frac{1}{\sqrt{\theta_2}} - \frac{1}{\sqrt{v\mathring{a}r^1}} \right)^2 + \left( \frac{\theta_1}{\sqrt{\theta_2}} - \frac{\mathring{\nu}^1}{\sqrt{v\mathring{a}r^1}} \right)^2}$  equals 0 and is continuous at  $(\theta_1, \theta_2) = (\mathring{\nu}^1, v\mathring{a}r^1)$  because  $v\mathring{a}r^1 \neq 0$ . Then since  $\sqrt{z^2 + 1}$  is controlled in  $z$ ,  $\varphi^{x^1}$  satisfies property 2 of **Definition C.1**. Altogether, we have shown that  $\varphi^{x^1}$  is indeed parameter-controlled at  $(\mathring{\nu}^1, v\mathring{a}r^1)$ .
 
 **G-var  $h^2$**  By the **MatMul** case of **Eq. (37)**,
 
-$$\Sigma(h^2, h^2) = \sigma_w^2 \mathbb{E}_z \phi(z; \hat{\nu}^1, v\hat{a}r^1)^2, \quad \Sigma(h^2, W^1 x) = \Sigma(h^2, W^1 x') = 0,$$
+$$\Sigma(h^2, h^2) = \sigma_w^2 \mathbb{E}_z \phi(z; \mathring{\nu}^1, v\mathring{a}r^1)^2, \quad \Sigma(h^2, W^1 x) = \Sigma(h^2, W^1 x') = 0,$$
 
 where  $z \sim \mathcal{N}(\mu(W^1 x), \Sigma(W^1 x, W^1 x)) = \mathcal{N}(0, \frac{\sigma_w^2}{m} \|x\|^2)$ , and
 
@@ -1621,7 +1869,7 @@ $$\nu^2 := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{\nu^2}(h_{\alpha}^2), \quad \t
 
 and there are no parameters. The function  $\varphi^{\nu^2}$  is then obviously controlled and trivially parameter-controlled. Finally, by **Eq. (38)**, we set
 
-$$\hat{\nu}^2 \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(\mu(h^2), \Sigma(h^2, h^2))} z = \mathbb{E}_{z \sim \mathcal{N}(0, \frac{1}{2} \sigma_w^2)} z = 0.$$
+$$\mathring{\nu}^2 \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(\mu(h^2), \Sigma(h^2, h^2))} z = \mathbb{E}_{z \sim \mathcal{N}(0, \frac{1}{2} \sigma_w^2)} z = 0.$$
 
 <!-- page 45 -->
 
@@ -1629,11 +1877,11 @@ $$\hat{\nu}^2 \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(\mu(h^2), 
 
 $$var^2 := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{var^2}(h_\alpha^2; \nu^2), \quad \text{where } \varphi^{var^2}(z; \theta) \stackrel{\text{def}}{=} z^2 - \theta^2.$$
 
-(Here  $z^2$  and  $\theta^2$  are the squares of  $z$  and  $\theta$ ). Since  $\varphi^{var^2}(-; -)$  is pseudo-Lipschitz in both its inputs and its parameter jointly, it is parameter-controlled at  $\theta = \hat{\nu}^2 = 0$  by **Example C.2**.
+(Here  $z^2$  and  $\theta^2$  are the squares of  $z$  and  $\theta$ ). Since  $\varphi^{var^2}(-; -)$  is pseudo-Lipschitz in both its inputs and its parameter jointly, it is parameter-controlled at  $\theta = \mathring{\nu}^2 = 0$  by **Example C.2**.
 
-In addition,  $\hat{var}^2$  is computed by **Eq. (38)** as
+In addition,  $v\mathring{a}r^2$  is computed by **Eq. (38)** as
 
-$$\hat{var}^2 \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(\mu(h^2), \Sigma(h^2, h^2))} \varphi^{var^2}(z; \hat{\nu}^2) = \mathbb{E}_{z \sim \mathcal{N}(0, \frac{1}{2}\sigma_w^2)} z^2 = \frac{1}{2} \sigma_w^2.$$
+$$v\mathring{a}r^2 \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(\mu(h^2), \Sigma(h^2, h^2))} \varphi^{var^2}(z; \mathring{\nu}^2) = \mathbb{E}_{z \sim \mathcal{N}(0, \frac{1}{2}\sigma_w^2)} z^2 = \frac{1}{2} \sigma_w^2.$$
 
 **H-var**  $x^2$  Similar to the case of  $x^1$ , we can express  $x^2$  via **Nonlin<sup>+</sup>** by
 
@@ -1643,21 +1891,21 @@ where  $\varphi^{x^2}(-; -) : \mathbb{R} \times \mathbb{R}^2 \rightarrow \mathbb
 
 $$\varphi^{x^2}(z; \theta_1, \theta_2) \stackrel{\text{def}}{=} \text{ReLU} \left( \frac{z - \theta_1}{\sqrt{\theta_2}} \right).$$
 
-Since  $\sigma_w > 0$ , we also have  $\hat{var}^2 > 0$ . Then by the same reasoning as in the case of  $x^1$ ,  $\varphi^{x^2}$  is parameter-controlled at  $\hat{\Theta}^{x^2} = (\hat{\nu}^2, \hat{var}^2)$ .
+Since  $\sigma_w > 0$ , we also have  $v\mathring{a}r^2 > 0$ . Then by the same reasoning as in the case of  $x^1$ ,  $\varphi^{x^2}$  is parameter-controlled at  $\mathring{\Theta}^{x^2} = (\mathring{\nu}^2, v\mathring{a}r^2)$ .
 
 **C-vars**  $\nu^{1'}, var^{1'}$  and **H-var**  $x^{1'}$  These calculations proceed similarly to those for  $\nu^1, var^1$  and  $x^1$ . We end up with
 
-$$\hat{\nu}^{1'} = 0, \quad \hat{var}^{1'} = \frac{\sigma_w^2}{m} \|x'|^2,$$
+$$\mathring{\nu}^{1'} = 0, \quad v\mathring{a}r^{1'} = \frac{\sigma_w^2}{m} \|x'\|^2,$$
 
 and, for each  $u \in \{\nu^{1'}, var^{1'}, x^{1'}\}$ , the associated nonlinearity  $\varphi^u$  is parameter-controlled at limit parameter  $\Theta^u$ .
 
 <span id="page-44-0"></span>**G-var**  $h^{2'}$  By the **MatMul** case of **Eq. (37)**,
 
-$$\Sigma(h^2, h^{2'}) = \sigma_w^2 \mathbb{E}_{z, z'} \phi(z; \hat{\nu}^1, \hat{var}^1) \phi(z; \hat{\nu}^{1'}, \hat{var}^{1'}), \quad \Sigma(h^{2'}, h^{2'}) = \sigma_w^2 \mathbb{E}_{z'} \phi(z'; \hat{\nu}^{1'}, \hat{var}^{1'})^2$$
+$$\Sigma(h^2, h^{2'}) = \sigma_w^2 \mathbb{E}_{z, z'} \phi(z; \mathring{\nu}^1, v\mathring{a}r^1) \phi(z; \mathring{\nu}^{1'}, v\mathring{a}r^{1'}), \quad \Sigma(h^{2'}, h^{2'}) = \sigma_w^2 \mathbb{E}_{z'} \phi(z'; \mathring{\nu}^{1'}, v\mathring{a}r^{1'})^2$$
 
 and  $\Sigma(h^{2'}, g) = 0$  for all other G-var  $g$  (by the “otherwise” case of **Eq. (37)**), where
 
-$$(z, z') \sim \mathcal{N}(\mu|_{W^1 x, W^1 x'}, \Sigma|_{W^1 x, W^1 x'}) = \mathcal{N} \left( 0, \frac{\sigma_w^2}{m} \begin{pmatrix} \|x\|^2 & x^\top x' \\ x^\top x' & \|x'|^2 \end{pmatrix} \right)$$
+$$(z, z') \sim \mathcal{N}(\mu|_{W^1 x, W^1 x'}, \Sigma|_{W^1 x, W^1 x'}) = \mathcal{N} \left( 0, \frac{\sigma_w^2}{m} \begin{pmatrix} \|x\|^2 & x^\top x' \\ x^\top x' & \|x'\|^2 \end{pmatrix} \right)$$
 
 and
 
@@ -1665,9 +1913,9 @@ $$\phi(z; \theta_1, \theta_2) \stackrel{\text{def}}{=} \varphi^{x^1}(z; \theta_1
 
 We can simplify
 
-$$\begin{aligned} \Sigma|_{h^2, h^{2'}} &= \sigma_w^2 \mathbb{E}_{\tilde{z}, \tilde{z}'} \text{ReLU}(\tilde{z}) \text{ReLU}(\tilde{z}'), \quad (\tilde{z}, \tilde{z}') \sim \mathcal{N} \left( 0, \begin{pmatrix} 1 & \frac{x^\top x'}{\|x\|x'|} \\ \frac{x^\top x'}{\|x\|x'|} & 1 \end{pmatrix} \right) \\ &= \sigma_w^2 \text{V}_{\text{ReLU}} \begin{pmatrix} 1 & \frac{x^\top x'}{\|x\|x'|} \\ \frac{x^\top x'}{\|x\|x'|} & 1 \end{pmatrix}, \end{aligned}$$
+$$\begin{aligned} \Sigma|_{h^2, h^{2'}} &= \sigma_w^2 \mathbb{E}_{\tilde{z}, \tilde{z}'} \text{ReLU}(\tilde{z}) \text{ReLU}(\tilde{z}'), \quad (\tilde{z}, \tilde{z}') \sim \mathcal{N} \left( 0, \begin{pmatrix} 1 & \frac{x^\top x'}{\|x\|\|x'\|} \\ \frac{x^\top x'}{\|x\|\|x'\|} & 1 \end{pmatrix} \right) \\ &= \sigma_w^2 \text{V}_{\text{ReLU}} \begin{pmatrix} 1 & \frac{x^\top x'}{\|x\|\|x'\|} \\ \frac{x^\top x'}{\|x\|\|x'\|} & 1 \end{pmatrix}, \end{aligned}$$
 
-where  $\text{V}_{\text{ReLU}}$  is as given in **Fact B.2**. In particular, with  $c \stackrel{\text{def}}{=} \frac{x^\top x'}{\|x\|x'|}$ , this yields
+where  $\text{V}_{\text{ReLU}}$  is as given in **Fact B.2**. In particular, with  $c \stackrel{\text{def}}{=} \frac{x^\top x'}{\|x\|\|x'\|}$ , this yields
 
 $$\Sigma(h^{2'}, h^{2'}) = \Sigma(h^2, h^2) = \frac{1}{2} \sigma_w^2, \quad \Sigma(h^2, h^{2'}) = \frac{\sigma_w^2}{2\pi} (\sqrt{1 - c^2} + (\pi - \arccos c)c). \quad (41)$$
 
@@ -1675,7 +1923,7 @@ $$\Sigma(h^{2'}, h^{2'}) = \Sigma(h^2, h^2) = \frac{1}{2} \sigma_w^2, \quad \Sig
 
 **C-vars**  $\nu^{2'}, var^{2'}$  and **H-var**  $x^{2'}$ . These calculations proceed similarly to those for  $\nu^2, var^2$  and  $x^2$ . We end up with
 
-$$\hat{\nu}^{2'} = 0, \quad v\hat{a}r^{2'} = \frac{1}{2}\sigma_w^2,$$
+$$\mathring{\nu}^{2'} = 0, \quad v\mathring{a}r^{2'} = \frac{1}{2}\sigma_w^2,$$
 
 and, for each  $u \in \{\nu^{2'}, var^{2'}, x^{2'}\}$ , the associated nonlinearity  $\varphi^u$  is parameter-controlled at limit parameter  $\Theta^u$ .
 
@@ -1683,9 +1931,9 @@ and, for each  $u \in \{\nu^{2'}, var^{2'}, x^{2'}\}$ , the associated nonlinear
 
 It is easy to see that the set of H-vars are all linearly independent almost surely. Therefore we may apply [Corollary C.13](#). By [Corollary C.13](#),  $(v^\top x^2 / \sqrt{n}, v^\top x^{2'} / \sqrt{n})$  converges in distribution to  $\mathcal{N}(0, K)$  where
 
-$$K = \sigma_v^2 \mathbb{E} \begin{pmatrix} \phi(z; \hat{\Theta}^{x^2})^2 & \phi(z; \hat{\Theta}^{x^2})\phi(z; \hat{\Theta}^{x^{2'}}) \\ \phi(z; \hat{\Theta}^{x^2})\phi(z; \hat{\Theta}^{x^{2'}}) & \phi(z'; \hat{\Theta}^{x^{2'}})^2 \end{pmatrix}$$
+$$K = \sigma_v^2 \mathbb{E}_{z, z'} \begin{pmatrix} \phi(z; \mathring{\Theta}^{x^2})^2 & \phi(z; \mathring{\Theta}^{x^2})\phi(z; \mathring{\Theta}^{x^{2'}}) \\ \phi(z; \mathring{\Theta}^{x^2})\phi(z; \mathring{\Theta}^{x^{2'}}) & \phi(z'; \mathring{\Theta}^{x^{2'}})^2 \end{pmatrix}$$
 
-where  $\phi(z; \theta_1, \theta_2) \stackrel{\text{def}}{=} \text{ReLU} \left( \frac{z - \theta_1}{\sqrt{\theta_2}} \right)$  and  $(z, z') \sim \mathcal{N}(\mu|_{h^2, h^{2'}}, \Sigma|_{h^2, h^{2'}})$  with  $\mu|_{h^2, h^{2'}} = 0$  and  $\Sigma|_{h^2, h^{2'}}$  given in [Eq. \(41\)](#). Since  $\hat{\vartheta}_1^{x^2} = \hat{\nu}^2 = \hat{\vartheta}_1^{x^{2'}} = \hat{\nu}^{2'} = 0$  and  $\hat{\vartheta}_2^{x^2} = v\hat{a}r^2 = \hat{\vartheta}_2^{x^{2'}} = v\hat{a}r^{2'} = \frac{1}{2}\sigma_w^2$ , we can simplify
+where  $\phi(z; \theta_1, \theta_2) \stackrel{\text{def}}{=} \text{ReLU} \left( \frac{z - \theta_1}{\sqrt{\theta_2}} \right)$  and  $(z, z') \sim \mathcal{N}(\mu|_{h^2, h^{2'}}, \Sigma|_{h^2, h^{2'}})$  with  $\mu|_{h^2, h^{2'}} = 0$  and  $\Sigma|_{h^2, h^{2'}}$  given in [Eq. \(41\)](#). Since  $\mathring{\vartheta}_1^{x^2} = \mathring{\nu}^2 = \mathring{\vartheta}_1^{x^{2'}} = \mathring{\nu}^{2'} = 0$  and  $\mathring{\vartheta}_2^{x^2} = v\mathring{a}r^2 = \mathring{\vartheta}_2^{x^{2'}} = v\mathring{a}r^{2'} = \frac{1}{2}\sigma_w^2$ , we can simplify
 
 $$K = \sigma_v^2 \text{V}_{\text{ReLU}} ((\sigma_w^2/2)^{-1} \Sigma|_{h^2, h^{2'}}) = \frac{2\sigma_v^2}{\sigma_w^2} \text{V}_{\text{ReLU}} (\Sigma|_{h^2, h^{2'}}).$$
 
@@ -1693,7 +1941,7 @@ $$K = \sigma_v^2 \text{V}_{\text{ReLU}} ((\sigma_w^2/2)^{-1} \Sigma|_{h^2, h^{2'
 
 As mentioned in [Appendix A](#), layernorm in general can be implemented with [Nonlin<sup>+</sup>](#).
 
-Suppose  $y^1, \dots, y^k : H(n)$  are H-vars defined by  $y^i := \phi^i(g^1, \dots, g^M; \Theta^i)$  for (possibly self-)parametrized nonlinearities  $\phi^i(-; -) : \mathbb{R}^m \rightarrow \mathbb{R}, i \in [k]$  and parameters  $\Theta^i$  (possibly dependent on previous G-vars). Suppose that each  $\Theta^i$  converges almost surely to a deterministic vector  $\hat{\Theta}^i$ , and suppose each  $\phi^i$  is parameter-controlled at  $\hat{\Theta}^i$ . Each of  $y^i$  has mean
+Suppose  $y^1, \dots, y^k : H(n)$  are H-vars defined by  $y^i := \phi^i(g^1, \dots, g^M; \Theta^i)$  for (possibly self-)parametrized nonlinearities  $\phi^i(-; -) : \mathbb{R}^m \rightarrow \mathbb{R}, i \in [k]$  and parameters  $\Theta^i$  (possibly dependent on previous G-vars). Suppose that each  $\Theta^i$  converges almost surely to a deterministic vector  $\mathring{\Theta}^i$ , and suppose each  $\phi^i$  is parameter-controlled at  $\mathring{\Theta}^i$ . Each of  $y^i$  has mean
 
 $$\nu(y^i) \stackrel{\text{def}}{=} \frac{1}{n} \sum_{\alpha=1}^n y_\alpha^i = \frac{1}{n} \sum_{\alpha=1}^n \phi^i(g_\alpha^1, \dots, g_\alpha^M; \Theta^i)$$
 
@@ -1703,15 +1951,15 @@ $$\sigma^2(y^i) \stackrel{\text{def}}{=} \frac{1}{n} \sum_{\alpha=1}^n (y_\alpha
 
 Under generic conditions (i.e. [Assumption C.3](#) and parameter-control), [Theorem C.4](#) or [Theorem C.11](#) applies, so that
 
-$$\nu(y^i) \xrightarrow{\text{a.s.}} \hat{\nu}(y^i) \stackrel{\text{def}}{=} \mathbb{E}_Z \phi^i \left( Z; \hat{\Theta}^i \right), \text{ and } \sigma^2(y^i) \xrightarrow{\text{a.s.}} \hat{\sigma}^2(y^i) \stackrel{\text{def}}{=} \mathbb{E}_Z \phi^i \left( Z; \hat{\Theta}^i \right)^2 - \left[ \mathbb{E}_Z \phi^i \left( Z; \hat{\Theta}^i \right) \right]^2$$
+$$\nu(y^i) \xrightarrow{\text{a.s.}} \mathring{\nu}(y^i) \stackrel{\text{def}}{=} \mathbb{E}_Z \phi^i \left( Z; \mathring{\Theta}^i \right), \text{ and } \sigma^2(y^i) \xrightarrow{\text{a.s.}} \mathring{\sigma}^2(y^i) \stackrel{\text{def}}{=} \mathbb{E}_Z \phi^i \left( Z; \mathring{\Theta}^i \right)^2 - \left[ \mathbb{E}_Z \phi^i \left( Z; \mathring{\Theta}^i \right) \right]^2$$
 
 where  $Z \sim \mathcal{N}(\mu, \Sigma)$ . Layernorm  $(y^i)$  can then be expressed via a self-parametrized ([Definition C.8](#)) [Nonlin<sup>+</sup>](#) rule like so
 
 $$\text{Layernorm}(y^i) = \psi(y^i; \nu(y^i), \sigma^2(y^i)), \quad \text{where } \psi(z; a, b) \stackrel{\text{def}}{=} (z - a) / \sqrt{b}.$$
 
-It's easy to check that  $\psi(z; a, b)$  is parameter-controlled at  $\hat{a}, \hat{b}$  as long as  $\hat{b} \neq 0$ . Assuming rank stability ([Assumption C.3](#)) is not violated by the new variables, [Theorem C.4](#) holds, so that, intuitively, this application of [Nonlin<sup>+</sup>](#) can be replaced with a straightforward application of [Nonlin:](#)
+It's easy to check that  $\psi(z; a, b)$  is parameter-controlled at  $\mathring{a}, \mathring{b}$  as long as  $\mathring{b} \neq 0$ . Assuming rank stability ([Assumption C.3](#)) is not violated by the new variables, [Theorem C.4](#) holds, so that, intuitively, this application of [Nonlin<sup>+</sup>](#) can be replaced with a straightforward application of [Nonlin:](#)
 
-$$\text{“Layernorm}(y^i) = \psi(y^i; \nu(y^i), \sigma^2(y^i))”} \rightarrow \text{“Layernorm}(y^i) = \psi(y^i; \hat{\nu}(y^i), \hat{\sigma}^2(y^i))”}.$$
+$$\text{``Layernorm}(y^i) = \psi(y^i; \nu(y^i), \sigma^2(y^i))\text{''} \rightarrow \text{``Layernorm}(y^i) = \psi(y^i; \mathring{\nu}(y^i), \mathring{\sigma}^2(y^i))\text{''}.$$
 
 Therefore, if we define the kernel matrices
 
@@ -1721,30 +1969,28 @@ $$\begin{aligned} \Omega_{ij} &= \lim_{n \rightarrow \infty} y^{i\top} y^j / n \
 
 then
 
-$$\begin{aligned}\bar{\Omega}_{ij} &= \lim_{n \rightarrow \infty} \frac{1}{n} \frac{(y_i - \nu(y^i))^\top (y_j - \nu(y^j))}{\sqrt{\sigma^2(y^i) \sigma^2(y^j)}} \\ &= \lim_{n \rightarrow \infty} \frac{y_i^\top y_j / n - \nu(y^i) \nu(y^j)}{\sqrt{\sigma^2(y^i) \sigma^2(y^j)}} \\ &= \lim_{n \rightarrow \infty} \frac{y_i^\top y_j / n - \hat{\nu}(y^i) \hat{\nu}(y^j)}{\sqrt{\hat{\sigma}^2(y^i) \hat{\sigma}^2(y^j)}} \\ \bar{\Omega} &= D^{-1/2} (\Omega - \hat{\nu} \hat{\nu}^\top) D^{-1/2},\end{aligned}$$
+$$\begin{aligned}\bar{\Omega}_{ij} &= \lim_{n \rightarrow \infty} \frac{1}{n} \frac{(y_i - \nu(y^i))^\top (y_j - \nu(y^j))}{\sqrt{\sigma^2(y^i) \sigma^2(y^j)}} \\ &= \lim_{n \rightarrow \infty} \frac{y_i^\top y_j / n - \nu(y^i) \nu(y^j)}{\sqrt{\sigma^2(y^i) \sigma^2(y^j)}} \\ &= \lim_{n \rightarrow \infty} \frac{y_i^\top y_j / n - \mathring{\nu}(y^i) \mathring{\nu}(y^j)}{\sqrt{\mathring{\sigma}^2(y^i) \mathring{\sigma}^2(y^j)}} \\ \bar{\Omega} &= D^{-1/2} (\Omega - \mathring{\nu} \mathring{\nu}^\top) D^{-1/2},\end{aligned}$$
 
-where  $\hat{\nu}$  is the column vector  $(\hat{\nu}(y^1), \dots, \hat{\nu}(y^k))^\top$  and  $D = \text{Diag}(\Omega - \hat{\nu}\hat{\nu}^\top)$ .
+where  $\mathring{\nu}$  is the column vector  $(\mathring{\nu}(y^1), \dots, \mathring{\nu}(y^k))^\top$  and  $D = \text{Diag}(\Omega - \mathring{\nu}\mathring{\nu}^\top)$ .
 
 In summary,
 
 ## Computing Layernorm Kernel
 
-Suppose  $y^1, \dots, y^k : \mathbf{H}(n)$  are H-vars defined by  $y^i := \phi^i(g^1, \dots, g^M; \Theta^i)$  for (possibly) self-)-parametrized nonlinearities  $\phi^i(-; -) : \mathbb{R}^m \rightarrow \mathbb{R}, i \in [k]$  and parameters  $\Theta^i$ . Assume that each  $\Theta^i$  converges almost surely to a deterministic vector  $\hat{\Theta}^i$ , and that each  $\phi^i$  is parameter-controlled at  $\hat{\Theta}^i$ . If we define the kernel matrices
+Suppose  $y^1, \dots, y^k : \mathbf{H}(n)$  are H-vars defined by  $y^i := \phi^i(g^1, \dots, g^M; \Theta^i)$  for (possibly) self-)-parametrized nonlinearities  $\phi^i(-; -) : \mathbb{R}^m \rightarrow \mathbb{R}, i \in [k]$  and parameters  $\Theta^i$ . Assume that each  $\Theta^i$  converges almost surely to a deterministic vector  $\mathring{\Theta}^i$ , and that each  $\phi^i$  is parameter-controlled at  $\mathring{\Theta}^i$ . If we define the kernel matrices
 
 $$\begin{aligned}\Omega_{ij} &= \lim_{n \rightarrow \infty} y^{i\top} y^j/n \\\bar{\Omega}_{ij} &= \lim_{n \rightarrow \infty} \text{Layernorm}(y^i)^\top \text{Layernorm}(y^j)/n,\end{aligned}$$
 ric conditions (see main text above),
 
-$$\bar{\Omega} = D^{-1/2}(\Omega - \hat{\nu}\hat{\nu}^\top)D^{-1/2},$$
+$$\bar{\Omega} = D^{-1/2}(\Omega - \mathring{\nu}\mathring{\nu}^\top)D^{-1/2},$$
 
 $$s_{ij} = \min_{n \rightarrow \infty} \text{Layernorm}(y) \text{ Layernorm}(x_n) \text{, then, assuming generic conditions (see main text above),}$$
 
-where  $D = \text{Diag}(\Omega - \nu \hat{\nu}^\top)$  and  $\hat{\nu}$  is the vector given by  $\hat{\nu}_i = \mathbb{E} \phi^i(Z; \hat{\Theta}^i), Z \sim \mathcal{N}(\mu, \Sigma)$ .
+where  $D = \text{Diag}(\Omega - \nu \mathring{\nu}^\top)$  and  $\mathring{\nu}$  is the vector given by  $\mathring{\nu}_i = \mathbb{E} \phi^i(Z; \mathring{\Theta}^i), Z \sim \mathcal{N}(\mu, \Sigma)$ .
 
 <span id="page-46-0"></span>
 
-## D.3
-
-## Transformer (Program 10)
+## D.3 Transformer (Program 10)
 
 <span id="page-46-1"></span>**The Transformer Variant, in Mathematical Terms** We'll work with the following transformer model. Let  $x_1^0, \dots, x_t^0$  be a sequence of inputs (the superscript will be layer index, and the subscript will be token index). Then each layer  $l$  of our transformer works like the following
 
@@ -1760,9 +2006,9 @@ Note that we make the following simplifications for ease of presentation, but al
 
 1. We are forgoing positional embeddings
 
-1. 2. The keys, values, and queries here are the same, compared to the standard version, where they are different linear projections of  $x_i^{l-1}$
-2. 3. There is only 1 head, compared to the standard multi-head attention
-3. 4. The skip connection has base  $W^{l2}h_i^l$  instead of just  $h_i^l$
+2. The keys, values, and queries here are the same, compared to the standard version, where they are different linear projections of  $x_i^{l-1}$
+3. There is only 1 head, compared to the standard multi-head attention
+4. The skip connection has base  $W^{l2}h_i^l$  instead of just  $h_i^l$
 
 <!-- page 48 -->
 
@@ -1775,48 +2021,52 @@ Note that we make the following simplifications for ease of presentation, but al
 **Input:**  $\forall l = 2, \dots, L : U^l : \mathbf{A}(n, n)$   
 **Input:**  $\forall l = 1, \dots, L : b^{l1}, b^{l2} : \mathbf{G}(n)$ 
 
-| Input: v : G(n) |                                                                                                                                                                                       |
-|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1:              | for l = 1, . . . , L do                                                                                                                                                               |
-| 2:              | for i = 1, . . . , t do                                                                                                                                                               |
-| 3:              | // if l = 1, apply LinComb                                                                                                                                                            |
-| 4:              | // if l ≥ 2, apply MatMul                                                                                                                                                             |
-| 5:              | k i l := U lx l−1 i : G(n)                                                                                                                                                            |
-| 6:              | end for                                                                                                                                                                               |
-| 7:              | for i = 1, . . . , t do                                                                                                                                                               |
-| 8:              | for j = 1, . . . , t do                                                                                                                                                               |
-| 9:              | // Moment                                                                                                                                                                             |
-| 10:             | cij := k i l >k l j /n : C                                                                                                                                                            |
-| 11:             | end for                                                                                                                                                                               |
-| 12:             | // With a i j being shorthand for                                                                                                                                                     |
-| 13:             | // SoftMax(ci1, . . . , cii, −∞, . . . , −∞)j                                                                                                                                         |
-| 14:             | // Mean, post attention                                                                                                                                                               |
-| 15:             | \$\nu _ { i } : = \frac { 1 } { n } \sum _ { \alpha = 1 } ^ { n } ( k _ { i } ^ { l } + \sum _ { j = 1 } ^ { t } a _ { j } ^ { i } k _ { j } ^ { l } ) _ { \alpha } : \mathsf { C }\$ |
-| 16:             | // Variance, post attention                                                                                                                                                           |
-| 17:             | vari = n 1 Pn α=1(k i l + Pt j=1 a i j k l j ) 2 α − ν i 2 : C                                                                                                                        |
-| 18:             | // applying Nonlin+ to express attention+layernorm                                                                                                                                    |
-| 19:             | h l i := (k i l + Pt j=1 a i j k l j − νi1)/ √ vari : H(n)                                                                                                                            |
-| 20:             | end for                                                                                                                                                                               |
-| 21:             | for i = 1, . . . , t do                                                                                                                                                               |
-| 22:             | y i l1 := Wl1h l i : G(n)                                                                                                                                                             |
-| 23:             | yˆ i l1 := y i l1 + b l1 : G(n)                                                                                                                                                       |
-| 24:             | xˆ l1 i := ReLU(ˆy i l1 ) : H(n)                                                                                                                                                      |
-| 25:             | y i l2 := Wl2xˆ l1 i : G(n)                                                                                                                                                           |
-| 26:             | yˆ i l2 := y i l2 + b l2 : G(n)                                                                                                                                                       |
-| 27:             | // Layernorm mean and variance                                                                                                                                                        |
-| 28:             | \$\nu _ { i } ^ { \prime } : = \frac { 1 } { n } \sum _ { \alpha = 1 } ^ { n } ( \hat { y } _ { i } ^ { l 2 } ) _ { \alpha } + ( y _ { i } ^ { l 1 } ) _ { \alpha } : \mathsf { C }\$ |
-| 29:             | var0 i := n 1 Pn α=1((ˆy i l2 )α + (y i l1 )α) 2 − (ν i 0 ) 2 : C                                                                                                                     |
-| 30:             | // Layernorm                                                                                                                                                                          |
-| 31:             | x l i := (ˆy i l2 + y i l1 − ν i1)/ 0 p var0 i : H(n)                                                                                                                                 |
-| 32:             | end for                                                                                                                                                                               |
-| 33: end for     |                                                                                                                                                                                       |
-|                 | Output: \$( v ^ \top x _ 1 ^ L / \sqrt { n } , \dots , v ^ \top x _ t ^ L / \sqrt { n } )\$                                                                                           |
+**Input:**  $v : \mathsf{G}(n)$
+
+| 1: | **for**  $l = 1, \dots, L$  **do** |
+|-----|-----|
+| 2: | &emsp;**for**  $i = 1, \dots, t$  **do** |
+| 3: | &emsp;&emsp;// if  $l = 1$ , apply *LinComb* |
+| 4: | &emsp;&emsp;// if  $l \geq 2$ , apply *MatMul* |
+| 5: | &emsp;&emsp; $k_i^l := U^l x_i^{l-1} : \mathsf{G}(n)$ |
+| 6: | &emsp;**end for** |
+| 7: | &emsp;**for**  $i = 1, \dots, t$  **do** |
+| 8: | &emsp;&emsp;**for**  $j = 1, \dots, t$  **do** |
+| 9: | &emsp;&emsp;&emsp;// *Moment* |
+| 10: | &emsp;&emsp;&emsp; $c_{ij} := k_i^{l\top} k_j^l / n : \mathsf{C}$ |
+| 11: | &emsp;&emsp;**end for** |
+| 12: | &emsp;&emsp;// With  $a_j^i$  being shorthand for |
+| 13: | &emsp;&emsp;// $\text{SoftMax}(c_{i1}, \dots, c_{ii}, -\infty, \dots, -\infty)_j$ |
+| 14: | &emsp;&emsp;// Mean, post attention |
+| 15: | &emsp;&emsp; $\nu_i := \frac{1}{n} \sum_{\alpha=1}^n (k_i^l + \sum_{j=1}^t a_j^i k_j^l)_\alpha : \mathsf{C}$ |
+| 16: | &emsp;&emsp;// Variance, post attention |
+| 17: | &emsp;&emsp; $var_i = \frac{1}{n} \sum_{\alpha=1}^n (k_i^l + \sum_{j=1}^t a_j^i k_j^l)_\alpha^2 - \nu_i^2 : \mathsf{C}$ |
+| 18: | &emsp;&emsp;// applying *Nonlin*$^+$ to express attention+layernorm |
+| 19: | &emsp;&emsp; $h_i^l := (k_i^l + \sum_{j=1}^t a_j^i k_j^l - \nu_i \mathbf{1}) / \sqrt{var_i} : \mathsf{H}(n)$ |
+| 20: | &emsp;**end for** |
+| 21: | &emsp;**for**  $i = 1, \dots, t$  **do** |
+| 22: | &emsp;&emsp; $y_i^{l1} := W^{l1} h_i^l : \mathsf{G}(n)$ |
+| 23: | &emsp;&emsp; $\hat{y}_i^{l1} := y_i^{l1} + b^{l1} : \mathsf{G}(n)$ |
+| 24: | &emsp;&emsp; $\hat{x}_i^{l1} := \text{ReLU}(\hat{y}_i^{l1}) : \mathsf{H}(n)$ |
+| 25: | &emsp;&emsp; $y_i^{l2} := W^{l2} \hat{x}_i^{l1} : \mathsf{G}(n)$ |
+| 26: | &emsp;&emsp; $\hat{y}_i^{l2} := y_i^{l2} + b^{l2} : \mathsf{G}(n)$ |
+| 27: | &emsp;&emsp;// Layernorm mean and variance |
+| 28: | &emsp;&emsp; $\nu_i' := \frac{1}{n} \sum_{\alpha=1}^n (\hat{y}_i^{l2})_\alpha + (y_i^{l1})_\alpha : \mathsf{C}$ |
+| 29: | &emsp;&emsp; $var_i' := \frac{1}{n} \sum_{\alpha=1}^n ((\hat{y}_i^{l2})_\alpha + (y_i^{l1})_\alpha)^2 - (\nu_i')^2 : \mathsf{C}$ |
+| 30: | &emsp;&emsp;// Layernorm |
+| 31: | &emsp;&emsp; $x_i^l := (\hat{y}_i^{l2} + y_i^{l1} - \nu_i' \mathbf{1}) / \sqrt{var_i'} : \mathsf{H}(n)$ |
+| 32: | &emsp;**end for** |
+| 33: | **end for** |
+|  | **Output:**  $(v^\top x_1^L / \sqrt{n}, \dots, v^\top x_t^L / \sqrt{n})$ |
 
 **Setup** assume for all  $\alpha, \beta \in [n]$ ,
 
-|       | • \$W _ { \alpha \beta } ^ { L 1 } , W _ { \alpha \beta } ^ { l 2 } \sim \mathcal { N } ( 0 , \sigma _ { w } ^ 2 / n )\$ for all \$l \geq 1\$ • \$U _ { \alpha \beta } ^ l \sim \mathcal { N } ( 0 , \sigma _ u ^ 2 / n )\$ for all \$l \geq 2\$ and \$U _ { \alpha \beta } ^ 1 \sim \mathcal { N } ( 0 , \sigma _ u ^ 2 / m )\$ • b l1 α , bl2 α ∼ N (0, σ2 b ) for all l. • vα ∼ N (0, σ2 v ) |
-|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| D.3.1 | Expressing the Composition of Attention, Skip Connection, and Layernorm via Nonlin+ and Moment                                                                                                                                                                                                                                                                                                  |
+- •  $W_{\alpha\beta}^{l1}, W_{\alpha\beta}^{l2} \sim \mathcal{N}(0, \sigma_w^2/n)$  for all  $l \geq 1$
+- •  $U_{\alpha\beta}^l \sim \mathcal{N}(0, \sigma_u^2/n)$  for all  $l \geq 2$  and  $U_{\alpha\beta}^1 \sim \mathcal{N}(0, \sigma_u^2/m)$
+- •  $b_\alpha^{l1}, b_\alpha^{l2} \sim \mathcal{N}(0, \sigma_b^2)$  for all  $l$ .
+- •  $v_\alpha \sim \mathcal{N}(0, \sigma_v^2)$
+
+## D.3.1 Expressing the Composition of Attention, Skip Connection, and Layernorm via Nonlin+ and Moment
 
 **Program 10** captures the computation of this transformer on an input sequence. Let us explain how **Eq. (42)** is expressed in **Program 10**. Throughout the below, we will use the easy observation that  $\mu(g) = 0$  for all G-vars  $g$ . For any layer  $l$ , we proceed as follows.
 
@@ -1824,49 +2074,57 @@ Note that we make the following simplifications for ease of presentation, but al
 
 <span id="page-48-2"></span>**Attention Weights** First,  $c_{ij}$  in Line 10 represents a pre-SoftMax logit for the attention weights.
 
-## They are introduced via Moment by
+They are introduced via Moment by
 
 $$c_{ij} := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{c_{ij}}((k_i^l)_{\alpha}, (k_j^l)_{\alpha}), \quad \text{where } \varphi^{c_{ij}}(z_1, z_2) = z_1 z_2.$$
 This implies
 
-$$\dot{c}_{ij} = \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} Z^{k_i^l} Z^{k_j^l} = \Sigma(k_i^l, k_j^l), \quad (44)$$
+$$\mathring{c}_{ij} = \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} Z^{k_i^l} Z^{k_j^l} = \Sigma(k_i^l, k_j^l), \quad (44)$$
 
 where we used  $\mu(g) = 0$  for all G-vars  $g$ .
 
 <span id="page-48-0"></span>**Layernorm Mean and Variance** Next,  $\nu_i$  in [Line 15](#) and  $var_i$  in [Line 17](#) represent the mean and variance of the post-attention embedding of the  $i$ th token. They are introduced via [Moment](#) by
 
-$$\nu_i := \frac{1}{n} \sum_{s=1}^n \varphi^{\nu_i} ((k_1^l)_\alpha, \dots, (k_t^l)_\alpha; c_{i1}, \dots, c_{ii})$$
+$$\nu_i := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{\nu_i}((k_1^l)_\alpha, \dots, (k_t^l)_\alpha; c_{i1}, \dots, c_{ii})$$
 
-where
+$$var_i := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{var_i}((k_1^l)_\alpha, \dots, (k_t^l)_\alpha; c_{i1}, \dots, c_{ii}, \nu_i)$$
 
-$$var_i := \frac{1}{n} \sum_{\alpha=1}^n \varphi^{var_i}((k_1^l)_{\alpha}, \dots, (k_t^l)_{\alpha}; c_{i1}, \dots, c_{ii}, \nu_i)$$
 where
 
 $$\varphi^{\nu_i}(z_1, \dots, z_t; \theta_1, \dots, \theta_i) \stackrel{\text{def}}{=} z_i + \sum_{j=1}^t a_j z_j,$$
-where  $(a_1, \dots, a_t) = \text{SoftMax}(\theta_1, \dots, \theta_i, -\infty, \dots, -\infty),$  (45)
+
+$$\text{where } (a_1, \dots, a_t) = \text{SoftMax}(\theta_1, \dots, \theta_i, -\infty, \dots, -\infty), \quad (45)$$
 
 and similarly,
 
-$$\varphi^{var_i}(z_1, \dots, z_t; \theta_1, \dots, \theta_i, \nu) \stackrel{\text{def}}{=} (z_i + \sum_{j=1}^t a_j z_j)^2 - \nu^2,$$
+$$\varphi^{var_i}(z_1, \dots, z_t; \theta_1, \dots, \theta_i, \nu) \stackrel{\text{def}}{=} \left(z_i + \sum_{j=1}^t a_j z_j\right)^2 - \nu^2,$$
+
 where  $(a_1, \dots, a_t)$  are as in Eq. (45).
 
 Note that both  $\varphi^{\nu_i}$  and  $\varphi^{var_i}$  are pseudo-Lipschitz in both their inputs and parameters jointly, so that they are parameter-controlled by [Example C.2](#).
 
 Their limit parameters can be computed as
 
-$$\begin{aligned}\dot{\nu}_i &= \mu(k_i^l) + \sum_{j=1}^t \dot{a}_j \mu(k_j^l) = 0 \\ \text{where } (\dot{a}_1, \dots, \dot{a}_t) &= \text{SoftMax}(\hat{\theta}_1, \dots, \hat{\theta}_i, -\infty, \dots, -\infty), \\ \text{since } \mu &= 0 \text{ identically, and} \\ v\dot{a}r_i &= \Sigma(k_i^l, k_i^l) + 2 \sum_j \dot{a}_j \Sigma(k_i^l, k_j^l) + \sum_j \dot{a}_j \dot{a}_{j'} \Sigma(k_j^l, k_{j'}^l) \end{aligned} \quad (47)$$
+$$\mathring{\nu}_i = \mu(k_i^l) + \sum_{j=1}^t \mathring{a}_j \mu(k_j^l) = 0$$
 
-with  $\hat{a}_j$  same as in Eq. (46).
+$$\text{where } (\mathring{a}_1, \dots, \mathring{a}_t) = \text{SoftMax}(\mathring{\theta}_1, \dots, \mathring{\theta}_i, -\infty, \dots, -\infty), \quad (46)$$
+
+since  $\mu = 0$  identically, and
+
+$$v\mathring{a}r_i = \Sigma(k_i^l, k_i^l) + 2 \sum_j \mathring{a}_j \Sigma(k_i^l, k_j^l) + \sum_{j,j'} \mathring{a}_j \mathring{a}_{j'} \Sigma(k_j^l, k_{j'}^l) \quad (47)$$
+
+with  $\mathring{a}_j$  same as in Eq. (46).
 
 <span id="page-48-1"></span>**Putting Them All Together** Finally,  $h_i^l$  in **Line 19** represents the post-layernorm activations and is introduced via **Nonlin<sup>+</sup>** by
 
 $$h_i^l := \varphi^{h_i^l}(k_1^l, \dots, k_t^l; c_{i1}, \dots, c_{ii}, \nu_i, var_i)$$
 where
 
-$$\varphi^{h_i!}(z_1, \dots, z_t; \theta_1, \dots, \theta_i, \nu, var) := (z_i + \sum_{j=1}^i a_j z_j - \nu) / \sqrt{var} \quad (48)$$
+$$\varphi^{h_i^l}(z_1, \dots, z_t; \theta_1, \dots, \theta_i, \nu, var) := \left(z_i + \sum_{j=1}^t a_j z_j - \nu\right) / \sqrt{var} \quad (48)$$
+
 where  $(a_1, \dots, a_t)$  are as in Eq. (45).
 
-If  $v\hat{a}r_i > 0$ , then one can show that  $\varphi^{h_i^l}$  is parameter-controlled at  $(\hat{c}_{i1}, \dots, \hat{c}_{ii}, \hat{v}_i, v\hat{a}r_i)$  via the same reasoning as in **Appendix D**. When is  $v\hat{a}r_i > 0$ ? From **Eq. (47)**, because the  $a_i$  are all nonnegative,  $v\hat{a}r_i = 0$  implies that  $\Sigma(k_i^l, k_i^l) = 0$ . This is impossible if all of the input tokens  $x_i$  are nonzero and the weight variances satisfy  $\sigma_w, \sigma_u > 0$ , as one can easily see.
+If  $v\mathring{a}r_i > 0$ , then one can show that  $\varphi^{h_i^l}$  is parameter-controlled at  $(\mathring{c}_{i1}, \dots, \mathring{c}_{ii}, \mathring{\nu}_i, v\mathring{a}r_i)$  via the same reasoning as in **Appendix D**. When is  $v\mathring{a}r_i > 0$ ? From **Eq. (47)**, because the  $a_i$  are all nonnegative,  $v\mathring{a}r_i = 0$  implies that  $\Sigma(k_i^l, k_i^l) = 0$ . This is impossible if all of the input tokens  $x_i$  are nonzero and the weight variances satisfy  $\sigma_w, \sigma_u > 0$ , as one can easily see.
 
 <!-- page 50 -->
 
@@ -1874,21 +2132,23 @@ If  $v\hat{a}r_i > 0$ , then one can show that  $\varphi^{h_i^l}$  is parameter-
 
 By [Corollary C.13](#), the output vector converges in distribution to  $\mathcal{N}(0, K)$ , where  $K \in \mathbb{R}^{t \times t}$ , and
 
-$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \varphi^{x_i^L}(Z; \hat{\Theta}^{x_i^L}) \varphi^{x_j^L}(Z; \hat{\Theta}^{x_j^L}).$$
-Here Θx i = {ν L i 0 , var0 i } as given in Lines 28 and 29, and
+$$K_{ij} = \sigma_v^2 \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \varphi^{x_i^L}(Z; \mathring{\Theta}^{x_i^L}) \varphi^{x_j^L}(Z; \mathring{\Theta}^{x_j^L}).$$
+
+Here $\Theta^{x_i^L} = \{\nu'_i, var'_i\}$ as given in Lines 28 and 29, and
+
+<span id="page-49-1"></span>
+$$\varphi^{x_i^L}(Z; \nu, var) = (Z^{\hat{y}_i^{L2}} + Z^{y_i^{l1}} - \nu) / \sqrt{var}.$$
 
 Simultaneously,
 
-<span id="page-49-1"></span>
-$$\varphi^{x_i^L}(Z; \nu, var) = (Z^{\hat{y}_i^{L2}} + Z^{y_i^{11}} - \nu) / \sqrt{var}.$$
-$$\hat{\nu}'_i = \mathbb{E}_Z Z^{\hat{y}_i^{L2}} + Z^{y_i^{L1}}, \quad var_i' = \mathbb{E}_Z (Z^{\hat{y}_i^{L2}} + Z^{y_i^{L1}})^2 - (\hat{\nu}'_i)^2.$$
+$$\mathring{\nu}'_i = \mathbb{E}_Z Z^{\hat{y}_i^{L2}} + Z^{y_i^{L1}}, \quad v\mathring{a}r'_i = \mathbb{E}_Z (Z^{\hat{y}_i^{L2}} + Z^{y_i^{L1}})^2 - (\mathring{\nu}'_i)^2.$$
 
-Thus, to compute  $K$ , it suffices to compute the restriction  $\Sigma|_{y_1^{L^1}, \dots, y_t^{L^1}, \hat{y}_1^{L^2}, \dots, \hat{y}_t^{L^2}}$ , from which  $K$  can be computed by the equations above.
+Thus, to compute  $K$ , it suffices to compute the restriction  $\Sigma|_{y_1^{L1}, \dots, y_t^{L1}, \hat{y}_1^{L2}, \dots, \hat{y}_t^{L2}}$ , from which  $K$  can be computed by the equations above.
 
 However, notice that by the “otherwise” case Eq. (37),  $\Sigma(h_i^{L2}, h_i^{L1}) = 0$  because  $\hat{h}_i^{L2}$  and  $h_i^{L1}$  are introduced by MatMul with different A-vars, and consequently  $\Sigma(\hat{h}_i^{L2}, h_i^{L1}) = \Sigma(h_i^{L2}, h_i^{L1}) + \Sigma(b^{L2}, h_i^{L1}) = 0$ . Therefore, we only need to compute  $\Sigma|_{y_1^{L1}, \dots, y_t^{L1}}$  and  $\Sigma|_{\hat{y}_1^{L2}, \dots, \hat{y}_t^{L2}}$  separately. Then  $K$  is given by
 
 $$K = \sigma_v^2 D^{-1/2} (\Sigma|_{y_1^{L1}, \dots, y_t^{L1}} + \Sigma|_{\hat{y}_1^{L2}, \dots, \hat{y}_t^{L2}}) D^{-1/2}, \quad (49)$$
-where  $D$  is the diagonal matrix with diagonal equal to the diagonal of  $\sum_{|y_1^{L1}, \dots, y_t^{L1}} + \sum_{|\hat{y}_1^{L2}, \dots, \hat{y}_t^{L2}}$ .
+where  $D$  is the diagonal matrix with diagonal equal to the diagonal of  $\Sigma|_{y_1^{L1}, \dots, y_t^{L1}} + \Sigma|_{\hat{y}_1^{L2}, \dots, \hat{y}_t^{L2}}$ .
 
 ## D.3.3 Computing Σ
 
@@ -1901,10 +2161,12 @@ In this section, we shall describe equations tying together  $\Sigma^{\hat{y}^{l
 
 **Computing  $\Sigma^{y^{l1}}$  from  $\Sigma^{k^l}$ .** The G-var  $y_i^{l1}$  is introduced as  $y_i^{l1} := W^{l1} h_i^l$ . Then given Eq. (48), we have, for any  $i, i' \in [t]$ ,
 
-$$\Sigma(y_i^{l1}, y_{i'}^{l1}) = \frac{\sigma_w^2}{\sqrt{v\hat{a}r_i v\hat{a}r'_{i'}}} \left( \Sigma(k_i^l, k_{i'}^l) + \sum_j \hat{a}_j^i \Sigma(k_j^l, k_{i'}^l) + \sum_{j'} \hat{a}_{j'}^{i'} \Sigma(k_i^l, k_{j'}^l) + \sum_{j, j'} \hat{a}_j^i \hat{a}_{j'}^{i'} \Sigma(k_j^l, k_{j'}^l) \right), \quad (50)$$
+$$\Sigma(y_i^{l1}, y_{i'}^{l1}) = \frac{\sigma_w^2}{\sqrt{v\mathring{a}r_i v\mathring{a}r_{i'}}} \left( \Sigma(k_i^l, k_{i'}^l) + \sum_j \mathring{a}_j^i \Sigma(k_j^l, k_{i'}^l) + \sum_{j'} \mathring{a}_{j'}^{i'} \Sigma(k_i^l, k_{j'}^l) + \sum_{j, j'} \mathring{a}_j^i \mathring{a}_{j'}^{i'} \Sigma(k_j^l, k_{j'}^l) \right), \quad (50)$$
 
 <span id="page-49-0"></span>
-$$\begin{aligned} (\hat{a}_1^i, \dots, \hat{a}_t^i) &= \text{SoftMax}(\hat{c}_{i1}, \dots, \hat{c}_{ii}, -\infty, \dots, -\infty) \\ &= \text{SoftMax}(\Sigma(k_i^l, k_1^l), \dots, \Sigma(k_i^l, k_i^l), -\infty, \dots, -\infty) \end{aligned}$$
+
+where
+$$\begin{aligned} (\mathring{a}_1^i, \dots, \mathring{a}_t^i) &= \text{SoftMax}(\mathring{c}_{i1}, \dots, \mathring{c}_{ii}, -\infty, \dots, -\infty) \\ &= \text{SoftMax}(\Sigma(k_i^l, k_1^l), \dots, \Sigma(k_i^l, k_i^l), -\infty, \dots, -\infty) \end{aligned}$$
 
 by Eq. (44), and likewise for  $i'$ . This reduces computing  $\Sigma^{y^{l1}}$  to computing  $\Sigma^{k^l}$ .
 
@@ -1916,9 +2178,9 @@ $$\Sigma^{y^{l2}} = \sigma_w^2 \text{V}_{\text{ReLU}} \left( \Sigma^{y^{l1}} + \
 
 **Computing  $\Sigma^{k^{l+1}}$  from  $\Sigma^{\hat{y}^{l2}}$ .** Finally, following the same reasoning as in [Appendix D.1](#), we get
 
-$$\dot{\nu}'_i = 0, \quad v\dot{a}r'_i = \Sigma(\hat{y}_i^{l2}, \hat{y}_i^{l2}) + \Sigma(y_i^{l1}, y_i^{l1}),$$
+$$\mathring{\nu}'_i = 0, \quad v\mathring{a}r'_i = \Sigma(\hat{y}_i^{l2}, \hat{y}_i^{l2}) + \Sigma(y_i^{l1}, y_i^{l1}),$$
 
- $\varphi^{x_i^l}$  is parameter-controlled at  $\hat{\Theta}^{x_i^l}$  as long as  $\text{var}'_i' > 0$ , and
+$\varphi^{x_i^l}$ is parameter-controlled at $\mathring{\Theta}^{x_i^l}$ as long as $v\mathring{a}r'_i > 0$, and
 
 <span id="page-50-0"></span>
 $$\Sigma^{k^{l+1}} = \sigma_u^2 D^{-1/2} (\Sigma^{\hat{y}^{l2}} + \Sigma^{y^{l1}}) D^{-1/2} \quad (52)$$
@@ -1957,9 +2219,9 @@ Suppose we have  $p$  input sequences  $\{(x_{1a}, \dots, x_{ta})\}_{a=1}^p$ , e
 
 Then the transformer's outputs, one scalar for each input token, converge in distribution to a Gaussian  $\mathcal{N}(0, K)$  where  $K \in \mathbb{R}^{pt \times pt}$  can be computed as follows:
 
-1. 1. Initialize  $\Sigma^0 \in \mathbb{R}^{t \times p \times t \times p}$  by  $\Sigma_{iajb}^0 \leftarrow \sigma_u^2 x_{ia}^\top x_{jb} / m$  for all  $a, b \in [p]$  and  $i, j \in [t]$ .
+1. Initialize  $\Sigma^0 \in \mathbb{R}^{t \times p \times t \times p}$  by  $\Sigma_{iajb}^0 \leftarrow \sigma_u^2 x_{ia}^\top x_{jb} / m$  for all  $a, b \in [p]$  and  $i, j \in [t]$ .
 
-1. 2. For  $l = 1, \dots, L$ , do
+2. For  $l = 1, \dots, L$ , do
    1. (a) For  $a = 1, \dots, p$ , do
       1. i.  $\Sigma^{l-1,a} \leftarrow \Sigma_{\bullet a \bullet a}^{l-1}$  be the  $a$ th “diagonal block”
       2. ii.  $\Delta^{la} \leftarrow \text{SoftMax}(\text{Mask}(\Sigma^{l-1,a}))$ , where Mask replaces the upper triangular portion (above the diagonal) with  $-\infty$ , and SoftMax is applied row-wise.
@@ -1969,7 +2231,7 @@ Then the transformer's outputs, one scalar for each input token, converge in dis
    5. (e)  $\hat{\Sigma}^l \leftarrow \sigma_w^2 D^{-1/2} \hat{\Sigma}^l D^{-1/2}$ , where  $D = \text{Diag}(\Sigma^l)$
    6. (f)  $\Sigma^l \leftarrow \sigma_w^2 V_{\text{ReLU}}(\hat{\Sigma}^l + \sigma_b^2) + \sigma_b^2$
    7. (g)  $\Sigma^l \leftarrow \sigma_u^2 D^{-1/2} (\Sigma^l + \hat{\Sigma}^l) D^{-1/2}$ , where  $D = \text{Diag}(\Sigma^l + \hat{\Sigma}^l)$
-2. 3. Return  $\frac{\sigma_u^2}{\sigma_w^2} \Sigma^L$
+3. Return  $\frac{\sigma_u^2}{\sigma_w^2} \Sigma^L$
 
 See our repo github.com/thegregyang/GP4A for an implementation of this algorithm.
 
@@ -2018,7 +2280,7 @@ $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^M) \xrightarrow
 
 where  $\xrightarrow{\text{a.s.}}$  means almost sure convergence,  $Z = (Z^{g^1}, \dots, Z^{g^M}) \in \mathbb{R}^M$ , and  $\mu = \{\mu(g^i)\}_{i=1}^M \in \mathbb{R}^M$  and  $\Sigma = \{\Sigma(g^i, g^j)\}_{i, j=1}^M \in \mathbb{R}^{M \times M}$  are given in **Eq. (53)**. See **Fig. 1** for an illustration.
 
-<span id="page-52-2"></span>**Theorem E.8.** *Fix any NETSOR $\circ^+$  program satisfying **Assumption 5.1** and **Assumption C.3**. Suppose for each parametrized unwinded nonlinearity  $\varphi^h(-; \Theta)$ , the parameters  $\Theta$  are instantiated with random variables that converge almost surely to some deterministic vector  $\hat{\Theta}$  as  $n \rightarrow \infty$ , and assume  $\varphi^h$  is parameter-controlled at  $\hat{\Theta}$ . If  $g^1, \dots, g^M$  are all of the G-vars (including all input G-vars), then for any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector*
+<span id="page-52-2"></span>**Theorem E.8.** *Fix any NETSOR $\circ^+$  program satisfying **Assumption 5.1** and **Assumption C.3**. Suppose for each parametrized unwinded nonlinearity  $\varphi^h(-; \Theta)$ , the parameters  $\Theta$  are instantiated with random variables that converge almost surely to some deterministic vector  $\mathring{\Theta}$  as  $n \rightarrow \infty$ , and assume  $\varphi^h$  is parameter-controlled at  $\mathring{\Theta}$ . If  $g^1, \dots, g^M$  are all of the G-vars (including all input G-vars), then for any  $l$ , for any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector*
 
 <!-- page 54 -->
 
@@ -2098,16 +2360,25 @@ where  $\xrightarrow{\text{a.s.}}$  means almost sure convergence,  $Z = (Z^{g^1
 
 // Time step 3
 
-$$h^t := (1 - \sigma(\tilde{z}^t)) \odot h^{t-1} + \sigma(\tilde{z}^t) \odot \phi(\tilde{h}^t) : \mathbf{H}(n)$$
-**Output:**  $(v^\top h^1 / \sqrt{n}, \dots, v^\top h^t / \sqrt{n})$ 
+ $\vdots$
 
-// Time step t // Define z˜ t , r˜ t , h˜t just like above // No longer need to unwind ht − 1 as in Program 5
+// Time step $t$
 
- $\hat{\Theta}$ , as  $n \rightarrow \infty$ , and for any  $\psi : \mathbb{R}^M \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ ,
+// Define  $\tilde{z}^t, \tilde{r}^t, \tilde{h}^t$  just like above
 
-n 1 α=1 Xn ψ(g 1 α, . . . , gM α ; Θ) a.s. −−→ E Z∼N(µ,Σ) ψ(Z; Θ) ˚ ,
+ $\vdots$
 
-where  $\xrightarrow{\text{a.s.}}$  means almost sure convergence,  $Z \in \mathbb{R}^M$ , and  $\mu \in \mathbb{R}^M$  and  $\Sigma \in \mathbb{R}^{M \times M}$  are given in Eq. (53), calculated by replacing each parametrized unwinded nonlinearity  $\varphi(-; \Theta)$  with parameter-less nonlinearity  $\varphi(-; \hat{\Theta})$ .
+// No longer need to unwind ht − 1 as in *Program 5*
+
+ $h^t := (1 - \sigma(\tilde{z}^t)) \odot h^{t-1} + \sigma(\tilde{z}^t) \odot \phi(\tilde{h}^t) : \mathbf{H}(n)$
+
+**Output:**  $(v^\top h^1 / \sqrt{n}, \dots, v^\top h^t / \sqrt{n})$
+
+$\mathring{\Theta}$ , as  $n \rightarrow \infty$ , and for any  $\psi : \mathbb{R}^M \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ ,
+
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^M; \Theta) \xrightarrow{\text{a.s.}} \underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z; \mathring{\Theta}),$$
+
+where  $\xrightarrow{\text{a.s.}}$  means almost sure convergence,  $Z \in \mathbb{R}^M$ , and  $\mu \in \mathbb{R}^M$  and  $\Sigma \in \mathbb{R}^{M \times M}$  are given in Eq. (53), calculated by replacing each parametrized unwinded nonlinearity  $\varphi(-; \Theta)$  with parameter-less nonlinearity  $\varphi(-; \mathring{\Theta})$ .
 
 <!-- page 55 -->
 
@@ -2286,14 +2557,14 @@ We present a few helper lemmas to facilitate our reasoning with  $\alpha$ -contr
 
 **Lemma G.9.** Let  $\phi : \mathbb{R}^k \rightarrow \mathbb{R}$ . The following are equivalent
 
-1. 1.  $\phi$  is  $\alpha$ -controlled
-2. 2. For some  $p \geq 1$  and some  $g(x) = o_{\|x\|_p \rightarrow \infty} (\|x\|_p^\alpha)$ ,  $C, c > 0$ ,  $|\phi(x)| \leq e^{C\|x\|_p^\alpha + g(x)}$
-3. 3. For all  $p \geq 1$ , there is some  $C, c > 0$ ,  $|\phi(x)| \leq e^{C\|x\|_p^\alpha + c}$
+1.  $\phi$  is  $\alpha$ -controlled
+2. For some  $p \geq 1$  and some  $g(x) = o_{\|x\|_p \rightarrow \infty} (\|x\|_p^\alpha)$ ,  $C, c > 0$ ,  $|\phi(x)| \leq e^{C\|x\|_p^\alpha + g(x)}$
+3. For all  $p \geq 1$ , there is some  $C, c > 0$ ,  $|\phi(x)| \leq e^{C\|x\|_p^\alpha + c}$
 
 <span id="page-57-0"></span>**Lemma G.10.** Let  $C_\alpha^k : \mathbb{R}^{\geq 0} \rightarrow \mathbb{R}$ ,  $c \mapsto \mathbb{E}_{z \sim \mathcal{N}(0, I_k)} e^{c\|z\|_2^\alpha}$ . Then
 
-1. 1.  $C_\alpha^k < \infty$  iff  $\alpha < 2$
-2. 2. for  $\alpha \geq 1$ ,
+1.  $C_\alpha^k < \infty$  iff  $\alpha < 2$
+2. for  $\alpha \geq 1$ ,
 
 $$\mathbb{E}_{z \sim \mathcal{N}(\mu, \Sigma)} e^{C\|z\|_2^\alpha} \leq e^{C\|\mu\|_2^\alpha} C_\alpha^k (C\alpha \|\Sigma\|_2^{\alpha/2})$$
 
@@ -2303,18 +2574,16 @@ where  $\|\Sigma\|_2$  denotes the spectral norm of  $\Sigma$ .
 
 3. for any  $\alpha$ -controlled  $\phi : \mathbb{R}^k \rightarrow \mathbb{R}$  with  $\alpha \geq 1$ , there is  $C > 0$  such that for all  $\mu \in \mathbb{R}^k$  and  $k \times k$  PSD matrix  $\Sigma$ ,
 
-$$\mathbb{E}_{z \sim \mathcal{N}(\mu, \Sigma)} |\phi(z)| \leq C e^{C\|\mu\|_2^\alpha} \mathbf{C}_\alpha^k (C\alpha\|\Sigma\|_2^{\alpha/2})$$
-where kΣk2 denotes the spectral norm of Σ.
+$$\underset{z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} |\phi(z)| \leq C e^{C\|\mu\|_2^\alpha} \mathsf{C}_\alpha^k (C\alpha\|\Sigma\|_2^{\alpha/2})$$
+where $\|\Sigma\|_2$ denotes the spectral norm of $\Sigma$.
 
-Note that the RHS is a montonic function in kµk2 and kΣk2, in the sense that if kµk2 and kΣk2 don’t decrease, then the RHS will not decrease either.
+Note that the RHS is a montonic function in $\|\mu\|_2$ and $\|\Sigma\|_2$, in the sense that if $\|\mu\|_2$ and $\|\Sigma\|_2$ don’t decrease, then the RHS will not decrease either.
 
 Proof. The first claim is obvious and the third follows from the second easily. For the second,
 
-| N E | e Ckzk 2 ≤ α | E N                      | e Ck √ Σz+µk 2 α |                             |
-|-----|--------------|--------------------------|------------------|-----------------------------|
-|     |              | ≤ z∼N(0I) E              |                  | e Cα(k √ Σzk 2 α +kµk 2 α ) |
-|     |              | ≤ e Ckµk 2 α             |                  | E e CαkΣk 2 α/2 kzk 2 α     |
-|     |              | = e Ckµk 2 α C k α(CαkΣk | 2 α/2 ).         |                             |
+$$\begin{aligned} \underset{z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} e^{C\|z\|_2^\alpha} &\leq \underset{z \sim \mathcal{N}(0, I)}{\mathbb{E}} e^{C\|\sqrt{\Sigma} z + \mu\|_2^\alpha} \\ &\leq \underset{z \sim \mathcal{N}(0, I)}{\mathbb{E}} e^{C\alpha\left(\|\sqrt{\Sigma} z\|_2^\alpha + \|\mu\|_2^\alpha\right)} \\ &\leq e^{C\|\mu\|_2^\alpha} \underset{z \sim \mathcal{N}(0, I)}{\mathbb{E}} e^{C\alpha\|\Sigma\|_2^{\alpha/2} \|z\|_2^\alpha} \\ &= e^{C\|\mu\|_2^\alpha} \mathsf{C}_\alpha^k (C\alpha\|\Sigma\|_2^{\alpha/2}). \end{aligned}$$
+
+$\square$
 
 <span id="page-58-0"></span>
 
@@ -2322,9 +2591,9 @@ Proof. The first claim is obvious and the third follows from the second easily. 
 
 In this section, we prove Theorem E.3, i.e. the Master Theorem for programs without LinComb. By Remark E.2, this would also show Theorem 5.4.
 
-A Bit of Notation and Terminology Note that, for each n, the randomness of our program specified by Theorem 5.4 comes from the sampling of the input variables. Let U be the product space obtained from multiplying together the corresponding probability space for each n. Each sample from this product probability space thus correspond to a sequence {S(n)}n of instantiatiations of input variables. Below, when we say “almost surely” (often abbreviated “a.s.”), we mean “almost surely over the probability of U.” We will also often make statements of the form
+A Bit of Notation and Terminology Note that, for each n, the randomness of our program specified by Theorem 5.4 comes from the sampling of the input variables. Let $\mathcal{U}$ be the product space obtained from multiplying together the corresponding probability space for each n. Each sample from this product probability space thus correspond to a sequence $\{S(n)\}_n$ of instantiatiations of input variables. Below, when we say “almost surely” (often abbreviated “a.s.”), we mean “almost surely over the probability of U.” We will also often make statements of the form
 
-almost surely (or, a.s.), for all large n, A(n) is true
+$$\text{almost surely (or, a.s.), for all large } n, \quad \mathcal{A}(n) \text{ is true}$$
 
 where  $\mathcal{A}(n)$  is a claim parametrized by  $n$ . This means that for all but a  $\mathcal{U}$ -probability-zero set of sequences  $\{S(n)\}_n$  of input variable instantiations,  $\mathcal{A}(n)$  is true for large enough  $n$ . Note that the order of the qualifiers is very important here.
 
@@ -2332,7 +2601,7 @@ We induct, but on what? A natural way of going about proving Theorem 5.4 is by i
 
 <span id="page-58-2"></span>**Moments**( $m$ ) For any controlled  $\psi : \mathbb{R}^m \rightarrow \mathbb{R}$ , as  $n \rightarrow \infty$ ,
 
-n 1 α=1 Xn ψ(g 1 α, . . . , gm α ) a.s. −−→ E Z∼N(µ,Σ) ψ(Z).
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) \xrightarrow{\text{a.s.}} \underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z).$$
 
 <span id="page-58-1"></span>**CoreSet( $m$ )**    There exists a “core set”  $\mathcal{M} \subseteq [m]$  such that,
 
@@ -2348,19 +2617,23 @@ In other words, the values  $\{g_\alpha^i\}_{\alpha \in \mathcal{M}}$  of the co
 Let us explain in brief why we need to consider CoreSet satisfying Basis and NullAvoid.
 
 - • **Basis** reduces the consideration of **Moments** to only the core set G-vars, since every other G-var is asymptotically a linear combination of them.
-- • When we apply the Gaussian conditioning technique **Proposition G.2**, we need to reason about the pseudo-inverse  $\Lambda^+$  of some submatrix  $\Lambda$  of a covariance matrix. Each entry of  $\Lambda$  is of the form  $\frac{1}{n} \sum_{\alpha=1}^n \phi_i(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}) \phi_j(g_{\alpha}^1, \dots, g_{\alpha}^{m-1})$  for a collection of controlled scalar functions  $\{\phi_i\}_i$ . This  $\Lambda$  will be a random variable which converges a.s. to a deterministic limit  $\tilde{\Lambda}$  as  $n \rightarrow \infty$ . It should be generically true that  $\Lambda^+ \xrightarrow{\text{a.s.}} \tilde{\Lambda}^+$  as well, which is essential to make the Gaussian conditioning argument go through. But in general, this is guaranteed only if  $\Lambda$ 's rank doesn't drop suddenly in the  $n \rightarrow \infty$  limit. We thus need to guard against the possibility that  $g^1, \dots, g^m$ , in the limit, suddenly concentrate on a small set on which  $\{\phi_i(g^1, \dots, g^m)\}_i$  are linearly dependent. This is where **NullAvoid** comes in. It tells us that  $g^1, \dots, g^m$  will avoid any such small set asymptotically, so that indeed the rank of  $\Lambda$  will not drop in the limit.
+- • When we apply the Gaussian conditioning technique **Proposition G.2**, we need to reason about the pseudo-inverse  $\Lambda^+$  of some submatrix  $\Lambda$  of a covariance matrix. Each entry of  $\Lambda$  is of the form  $\frac{1}{n} \sum_{\alpha=1}^n \phi_i(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}) \phi_j(g_{\alpha}^1, \dots, g_{\alpha}^{m-1})$  for a collection of controlled scalar functions  $\{\phi_i\}_i$ . This  $\Lambda$  will be a random variable which converges a.s. to a deterministic limit  $\mathring{\Lambda}$  as  $n \rightarrow \infty$ . It should be generically true that  $\Lambda^+ \xrightarrow{\text{a.s.}} \mathring{\Lambda}^+$  as well, which is essential to make the Gaussian conditioning argument go through. But in general, this is guaranteed only if  $\Lambda$ 's rank doesn't drop suddenly in the  $n \rightarrow \infty$  limit. We thus need to guard against the possibility that  $g^1, \dots, g^m$ , in the limit, suddenly concentrate on a small set on which  $\{\phi_i(g^1, \dots, g^m)\}_i$  are linearly dependent. This is where **NullAvoid** comes in. It tells us that  $g^1, \dots, g^m$  will avoid any such small set asymptotically, so that indeed the rank of  $\Lambda$  will not drop in the limit.
 
 Proof organization We will show that Moments and CoreSet are true for input variables, as the base case, and
 
 **Moments**( $m - 1$ ) and **CoreSet**( $m - 1$ )  $\implies$  **Moments**( $m$ ) and **CoreSet**( $m$ )
 
-as the inductive step. By induction, we obtain Moments(M), which is Theorem 5.4.
+as the inductive step. By induction, we obtain Moments($M$), which is Theorem 5.4.
 
 The base cases are easy and we will dispatch with them immediately after this in Appendix H.1, but the inductive step is much more complicated, and we will need to set up notation in Appendix H.2. During this setup, we prove some basic limit theorems using the induction hypothesis. However, the full generality of these claims requires some consequences of CoreSet, which we call “rank stability” and “zero stability” (related to Assumption C.3). These notions are introduced and proved in Appendix H.3.
 
-We would then finally be able to handle the inductive steps at this point. We first prove Moments(m − 1) and CoreSet(m − 1) =⇒ CoreSet(m) in Appendix H.4 because it is easier. Then we prove
+We would then finally be able to handle the inductive steps at this point. We first prove
 
-Moments(m − 1) and CoreSet(m − 1) =⇒ Moments(m)
+$$\text{Moments}(m - 1) \text{ and } \text{CoreSet}(m - 1) \implies \text{CoreSet}(m)$$
+
+in Appendix H.4 because it is easier. Then we prove
+
+$$\text{Moments}(m - 1) \text{ and } \text{CoreSet}(m - 1) \implies \text{Moments}(m)$$
 
 in Appendix H.5.
 
@@ -2370,11 +2643,11 @@ in Appendix H.5.
 
 **Base case: Moments(input vars)** Suppose the input variables are  $x^1, \dots, x^k: \mathbf{G}(n)$  (so that  $\mu^{\text{in}} \in \mathbb{R}^k, \Sigma^{\text{in}} \in \mathbb{R}^{k \times k}$ ). We need to show that for any controlled function  $\psi: \mathbb{R}^k \rightarrow \mathbb{R}$ ,
 
-n 1 α=1 Xn ψ(x 1 α, . . . , xk α) a.s. −−→ E Z∼N(µ,Σ) ψ(Z),
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(x_\alpha^1, \dots, x_\alpha^k) \xrightarrow{\text{a.s.}} \underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z),$$
 
 where  $\psi$  on the RHS ignores all coordinates corresponding to non-input G-vars. Since  $\mu$  and  $\Sigma$  restricted to input variables are just  $\mu^{\text{in}}$  and  $\Sigma^{\text{in}}$  (see [Eq. \(2\)](#)), the RHS expectation is just
 
-Z∼N(µ,Σ) E ψ(Z) = E Zin∼N(µin,Σin) ψ(Z in)
+$$\underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z) = \underset{Z^{\text{in}} \sim \mathcal{N}(\mu^{\text{in}}, \Sigma^{\text{in}})}{\mathbb{E}} \psi(Z^{\text{in}})$$
 
 and the almost sure convergence we desire is just a result of the law of large numbers.
 
@@ -2408,18 +2681,18 @@ For brevity, we will define the following matrices and vectors of fixed dimensio
 
 $$\hat{\Lambda} \stackrel{\text{def}}{=} \hat{H}^\top \hat{H} / n \in \mathbb{R}^{r \times r}, \quad \hat{\eta} \stackrel{\text{def}}{=} \hat{H}^\top h / n \in \mathbb{R}^r. \quad (60)$$
 
-Suppose  $\hat{h}^i$  was introduced by  $\hat{h}^i := \hat{\phi}^i(g^1, \dots, g^M)$ , where  $\hat{\phi}^i$  depends at most on  $g^1, \dots, g^{m-1}$ . By induction hypothesis **Moments**  $(m - 1)$ ,  $\hat{\Lambda}$  and  $\hat{\eta}$  all converge a.s. to corresponding limit values  $\hat{\Lambda}$  and  $\hat{\eta}$ , since their entries are moments of  $Z^1, \dots, Z^{m-1}$ :
+Suppose  $\hat{h}^i$  was introduced by  $\hat{h}^i := \hat{\phi}^i(g^1, \dots, g^M)$ , where  $\hat{\phi}^i$  depends at most on  $g^1, \dots, g^{m-1}$ . By induction hypothesis **Moments**  $(m - 1)$ ,  $\hat{\Lambda}$  and  $\hat{\eta}$  all converge a.s. to corresponding limit values  $\mathring{\hat{\Lambda}}$  and  $\mathring{\hat{\eta}}$ , since their entries are moments of  $Z^1, \dots, Z^{m-1}$ :
 
 <span id="page-60-5"></span><span id="page-60-4"></span><span id="page-60-2"></span>
 $$\begin{aligned}\hat{\Lambda}_{ij} &\xrightarrow{\text{a.s.}} \mathring{\hat{\Lambda}}_{ij} \stackrel{\text{def}}{=} \mathbb{E} \hat{\phi}^i(Z) \hat{\phi}^j(Z) = (\sigma_A)^{-2} \Sigma(\hat{g}^i, \hat{g}^j) \\ \hat{\eta}_i &\xrightarrow{\text{a.s.}} \mathring{\hat{\eta}}_i \stackrel{\text{def}}{=} \mathbb{E} \hat{\phi}^i(Z) \phi(Z) = (\sigma_A)^{-2} \Sigma(\hat{g}^i, g).\end{aligned}$$
 
-<span id="page-60-1"></span>It turns out that, as a consequence of [Lemma H.4](#) below, a.s. for all large enough  $n$ ,  $\text{rank } \hat{\Lambda} = \text{rank } \hat{\Lambda}$ . Therefore, as pseudoinverse is continuous on matrices of fixed rank, we get the following proposition.
+<span id="page-60-1"></span>It turns out that, as a consequence of [Lemma H.4](#) below, a.s. for all large enough  $n$ ,  $\text{rank } \hat{\Lambda} = \text{rank } \mathring{\hat{\Lambda}}$ . Therefore, as pseudoinverse is continuous on matrices of fixed rank, we get the following proposition.
 
-**Proposition H.1.**  $\hat{\Lambda}^+ \xrightarrow{\text{a.s.}} \hat{\Lambda}^+$ .
+**Proposition H.1.**  $\hat{\Lambda}^+ \xrightarrow{\text{a.s.}} \mathring{\hat{\Lambda}}^+$ .
 
 <span id="page-60-3"></span>Using this proposition, we compute the limits of the conditional mean  $\omega$  and variance  $\sigma^2$ .
 
-**Lemma H.2.**  $\sigma^2 \xrightarrow{\text{a.s.}} \hat{\sigma}^2 \stackrel{\text{def}}{=} \Sigma(g, g) - \Sigma(g, \hat{G})\Sigma(\hat{G}, \hat{G}) + \Sigma(\hat{G}, g)$ 
+**Lemma H.2.**  $\sigma^2 \xrightarrow{\text{a.s.}} \mathring{\sigma}^2 \stackrel{\text{def}}{=} \Sigma(g, g) - \Sigma(g, \hat{G})\Sigma(\hat{G}, \hat{G})^+ \Sigma(\hat{G}, g)$ 
 
 Proof. Note that
 
@@ -2427,13 +2700,13 @@ $$\sigma^2 = \frac{\sigma_A^2}{n} (h^\top h - h^\top \Pi_{\hat{H}} h) = \frac{\s
 Because  $\phi$  is polynomially-bounded, so is  $\phi(z)^2$  as well. By induction hypothesis,
 
 $$\frac{1}{n} h^\top h = \frac{1}{n} \sum_{\alpha=1}^n \phi(g_\alpha^1, \dots, g_\alpha^{m-1})^2 \xrightarrow{\text{a.s.}} \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \phi(Z)^2 = \sigma_A^{-2} \Sigma(g, g).$$
-Likewise,  $\hat{\eta} \xrightarrow{\text{a.s.}} \hat{\eta}^\dagger$  and  $\hat{\Lambda} \xrightarrow{\text{a.s.}} \hat{\Lambda}^\dagger$ . By [Proposition H.1](#),  $\hat{\Lambda}^+ \xrightarrow{\text{a.s.}} \hat{\Lambda}^+$ . Combining all of these limits together yields the desired claim.  $\square$ 
+Likewise,  $\hat{\eta} \xrightarrow{\text{a.s.}} \mathring{\hat{\eta}}$  and  $\hat{\Lambda} \xrightarrow{\text{a.s.}} \mathring{\hat{\Lambda}}$ . By [Proposition H.1](#),  $\hat{\Lambda}^+ \xrightarrow{\text{a.s.}} \mathring{\hat{\Lambda}}^+$ . Combining all of these limits together yields the desired claim.  $\square$ 
 
 <!-- page 62 -->
 
-**Lemma H.3.** *Let  $v \stackrel{\text{def}}{=} \hat{\Lambda}^+ \hat{\eta}$ , so that  $v \xrightarrow{\text{a.s.}} \hat{v} \stackrel{\text{def}}{=} \hat{\hat{\Lambda}}^+ \hat{\hat{\eta}}^+$ . Then for some vector  $\hat{\epsilon} \in \mathbb{R}^r$  that go to 0 a.s. with  $n, \omega = Eh = \hat{G}(\hat{v} + \hat{\epsilon})$* 
+**Lemma H.3.** *Let  $v \stackrel{\text{def}}{=} \hat{\Lambda}^+ \hat{\eta}$ , so that  $v \xrightarrow{\text{a.s.}} \mathring{v} \stackrel{\text{def}}{=} \mathring{\hat{\Lambda}}^+ \mathring{\hat{\eta}}$ . Then for some vector  $\hat{\varepsilon} \in \mathbb{R}^r$  that go to 0 a.s. with  $n$ ,  $\omega = Eh = \hat{G}(\mathring{v} + \hat{\varepsilon})$*
 
-*Proof.* Using **Eq. (60)**, we can re-express  $\omega$  as  $\omega = \hat{G} \hat{\Lambda}^+ \hat{\eta}$ . By **Proposition H.1**,  $\hat{\Lambda}^+ \xrightarrow{\text{a.s.}} \hat{\hat{\Lambda}}^+$ , so that setting  $\hat{\epsilon} \stackrel{\text{def}}{=} v - \hat{v}$ , we get  $\hat{\epsilon} \xrightarrow{\text{a.s.}} 0$ . Thus,  $\omega = \hat{G}(\hat{v} + \hat{\epsilon})$  as desired.  $\square$ 
+*Proof.* Using **Eq. (60)**, we can re-express  $\omega$  as  $\omega = \hat{G} \hat{\Lambda}^+ \hat{\eta}$ . By **Proposition H.1**,  $\hat{\Lambda}^+ \xrightarrow{\text{a.s.}} \mathring{\hat{\Lambda}}^+$ , so that setting  $\hat{\varepsilon} \stackrel{\text{def}}{=} v - \mathring{v}$ , we get  $\hat{\varepsilon} \xrightarrow{\text{a.s.}} 0$ . Thus,  $\omega = \hat{G}(\mathring{v} + \hat{\varepsilon})$  as desired.  $\square$
 
 <span id="page-61-1"></span>
 
@@ -2443,20 +2716,18 @@ Likewise,  $\hat{\eta} \xrightarrow{\text{a.s.}} \hat{\eta}^\dagger$  and  $\hat
 
 **Lemma H.4** (Rank Stability). *For any collection of controlled functions  $\{\psi_j : \mathbb{R}^{m-1} \rightarrow \mathbb{R}\}_{j=1}^l$ , let  $K \in \mathbb{R}^{l \times l}$  be the random matrix (depending on  $n$ ) defined by*
 
-Kij = n 1 Xn ψi(g 1 α, . . . , gm−1 α )ψj (g 1 α, . . . , gm−1 α ).
+$$K_{ij} = \frac{1}{n} \sum_{\alpha=1}^n \psi_i(g_\alpha^1, \dots, g_\alpha^{m-1}) \psi_j(g_\alpha^1, \dots, g_\alpha^{m-1}).$$
 
-## By Moments(m − 1),
-
-for some matrix  $\mathring{K} \in \mathbb{R}^{l \times l}$ .
+*By **Moments**$(m - 1)$,*
 
 $$K \xrightarrow{\text{a.s.}} \mathring{K}$$
-$$\ker K = \ker \hat{K}, \quad \text{im } K = \text{im } \hat{K}, \quad \text{and} \quad \text{rank } K = \text{rank } \hat{K}.$$
-*Here  $\ker$  denotes null space and  $\text{im}$  denotes image space.*
 
-1. 1. Then, almost surely, for large enough  $n$ ,  
+*for some matrix  $\mathring{K} \in \mathbb{R}^{l \times l}$ .*
+
+1. Then, almost surely, for large enough  $n$ ,  
    $$\ker K = \ker \mathring{K}, \quad \text{im } K = \text{im } \mathring{K}, \quad \text{and} \quad \text{rank } K = \text{rank } \mathring{K}.$$
    Here  $\ker$  denotes null space and  $\text{im}$  denotes image space.
-2. 2. Suppose  $I \subseteq [l]$  is any subset such that  $\mathring{K}|_I$ , the restriction of  $\mathring{K}$  to rows and columns corresponding to  $I$ , satisfies  
+2. Suppose  $I \subseteq [l]$  is any subset such that  $\mathring{K}|_I$ , the restriction of  $\mathring{K}$  to rows and columns corresponding to  $I$ , satisfies  
    $$|I| = \text{rank } \mathring{K}|_I = \text{rank } \mathring{K}.$$
    There are unique coefficients  $\{F_{ij}\}_{i \in [l], j \in I}$  that expresses each row of  $\mathring{K}$  as linear combinations of rows corresponding to  $I$ :
 
@@ -2477,9 +2748,9 @@ $$\psi(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}) = 0$$
 
 We give the proof of Lemma H.4 now, assuming Lemma H.5.
 
-*Proof.* Let  $v \in \mathbb{R}^l$  be in the null space of  $\hat{K}$ , i.e.  $v^\top \hat{K}v = 0$ . Then we also have  $v^\top Kv \stackrel{\text{a.s..}}{=} v^\top \hat{K}v = 0$ . But
+*Proof.* Let  $v \in \mathbb{R}^l$  be in the null space of  $\mathring{K}$ , i.e.  $v^\top \mathring{K}v = 0$ . Then we also have  $v^\top Kv \xrightarrow{\text{a.s.}} v^\top \mathring{K}v = 0$ . But
 
-$$v^\top Kv = \frac{1}{n} \sum_{\alpha=1}^n \Psi(g_\alpha^1, \dots, g_\alpha^{m-1}), \quad \text{where} \quad \Psi(g_\alpha^1, \dots, g_\alpha^{m-1}) \stackrel{\text{def}}{=} \left( \sum_{i=1}^n v_i \psi_i(g_\alpha^1, \dots, g_\alpha^{m-1}) \right)^2$$
+$$v^\top Kv = \frac{1}{n} \sum_{\alpha=1}^n \Psi(g_\alpha^1, \dots, g_\alpha^{m-1}), \quad \text{where} \quad \Psi(g_\alpha^1, \dots, g_\alpha^{m-1}) \stackrel{\text{def}}{=} \left( \sum_{i=1} v_i \psi_i(g_\alpha^1, \dots, g_\alpha^{m-1}) \right)^2$$
 
 <!-- page 63 -->
 
@@ -2487,17 +2758,17 @@ and  $\Psi$  is a nonnegative function. By [Lemma H.5](#), we have that: almost 
 
 $$\Psi(g_\alpha^1, \dots, g_\alpha^{m-1}) = 0 \quad \text{for all } \alpha \in [n] \quad \implies v^\top K v = 0$$
 
-*Claim 1.* If we apply this argument to a basis  $\{v^1, \dots, v^t\}$  of  $\ker \hat{K}$ , then we get,
+*Claim 1.* If we apply this argument to a basis  $\{v^1, \dots, v^t\}$  of  $\ker \mathring{K}$ , then we get,
 
-$$\text{a.s. for all large } n, \quad \ker \hat{K} \subseteq \ker K,$$
+$$\text{a.s. for all large } n, \quad \ker \mathring{K} \subseteq \ker K,$$
 
 so that
 
-$$\text{a.s. for all large } n, \quad \text{rank } \hat{K} \geq \text{rank } K.$$
+$$\text{a.s. for all large } n, \quad \text{rank } \mathring{K} \geq \text{rank } K.$$
 
-Because the rank function is lower semicontinuous (i.e. the rank can drop suddenly, but cannot increase suddenly), and  $K \xrightarrow{\text{a.s.}} \hat{K}$ , we also have
+Because the rank function is lower semicontinuous (i.e. the rank can drop suddenly, but cannot increase suddenly), and  $K \xrightarrow{\text{a.s.}} \mathring{K}$ , we also have
 
-$$\text{a.s. for all large } n, \quad \text{rank } \hat{K} \leq \text{rank } K.$$
+$$\text{a.s. for all large } n, \quad \text{rank } \mathring{K} \leq \text{rank } K.$$
 
 Combined with the above, this gives the desired result on rank. The equality of null space then follows from the equality of rank, and the equality of image space follows immediately, as the image space is the orthogonal complement of the null space.
 
@@ -2535,17 +2806,17 @@ Repeating this argument for all  $i \in [m-1]$  implies that  $\{Z^j\}_{j \in \m
 
 <!-- page 64 -->
 
-## Now we show Lemma H.5.
+Now we show Lemma H.5.
 
-## Proof of Lemma H.5. By Moments(m − 1),
+Proof of Lemma H.5. By Moments($m - 1$),
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^{m-1}) \rightarrow \mathbb{E}_{Z \sim \mathcal{N}(\mu|_{m-1}, \Sigma|_{m-1})} \psi(Z).$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^{m-1}) \rightarrow \underset{Z \sim \mathcal{N}(\mu|_{m-1}, \Sigma|_{m-1})}{\mathbb{E}} \psi(Z).$$
 
 By [Proposition H.6](#), if  $Z \sim \mathcal{N}(\mu|_{m-1}, \Sigma|_{m-1})$  and  $Z|_{\mathcal{M}}$  is the part of  $Z$  corresponding to  $\mathcal{M}$ , then  $Z|_{\mathcal{M}}$  **has density**. The law of  $Z|_{\mathcal{M}}$  (namely  $\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})$ , where  $\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}}$  are the restriction of  $\mu$  and  $\Sigma$  to  $\mathcal{M}$ ) is absolutely continuous against the Lebesgue measure of  $\mathbb{R}^{\mathcal{M}}$  and vice versa, so that a set of Lebesgue measure zero is measure zero under  $\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})$ , and vice versa; and
 
  $Z|_{\mathcal{M}}$  **is basis of**  $Z$ . [Basis](#) yields a linear function  $\lambda$  such that  $\lambda(\{g_{\alpha}^j\}_{j \in \mathcal{M}}) = \{g_{\alpha}^i\}_{i=1}^{m-1}$  for all  $\alpha$ , almost surely asymptotically, and  $\lambda(Z|_{\mathcal{M}}) \stackrel{\text{d}}{=} Z$ , so that
 
-$$\mathbb{E}_{Z \sim \mathcal{N}(\mu|_{m-1}, \Sigma|_{m-1})} \psi(Z) = \mathbb{E}_{Z' \sim \mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})} \psi \circ \lambda(Z').$$
+$$\underset{Z \sim \mathcal{N}(\mu|_{m-1}, \Sigma|_{m-1})}{\mathbb{E}} \psi(Z) = \underset{Z' \sim \mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})}{\mathbb{E}} \psi \circ \lambda(Z').$$
 This expectation is 0 by our premise.
 
 Because  $\psi$ , and thus  $\psi \circ \lambda$ , is a nonnegative function, the nullity of the expectation implies that, other than a set  $U$  of  $\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})$ -measure zero,  $\psi \circ \lambda$  is 0. This set  $U$  also has Lebesgue measure zero as  $Z|_{\mathcal{M}}$  has density, by our reasoning above.
@@ -2565,15 +2836,15 @@ In this section, we show
 
 More explicitly, we need to think about whether to add  $m$  to the core set  $\mathcal{M}$  of  $[m - 1]$  in order to maintain the **Basis** and **NullAvoid** properties.
 
-We proceed by casework on whether  $\hat{\sigma} = 0$ .
+We proceed by casework on whether  $\mathring{\sigma} = 0$ .
 
-### **H.4.1** If $\dot{\sigma} = 0$
+### **H.4.1** If $\mathring{\sigma} = 0$
 
-We will show that the core set properties are maintained if we don’t add m to the core set.
+We will show that the core set properties are maintained if we don’t add $m$ to the core set.
 
-Consider the space  $\mathcal{L} \stackrel{\text{def}}{=} L^2(\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}}))$  of square-integrable real functions against the measure  $\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})$  defined on  $\mathbb{R}^{\mathcal{M}}$ . Let  $\langle \phi, \psi \rangle = \mathbb{E}_Y \sim \mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}}) \phi(Y) \psi(Y)$  be the inner product of this space. Just like in a finite-dimensional inner product space, given a finite collection of functions  $S = \{\psi^i\}_{i=1}^k$ , the orthogonal projection operator  $\Pi_S$  to the span of  $S$  (inside  $\mathcal{L}$ ) is given by
+Consider the space  $\mathcal{L} \stackrel{\text{def}}{=} L^2(\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}}))$  of square-integrable real functions against the measure  $\mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})$  defined on  $\mathbb{R}^{\mathcal{M}}$ . Let  $\langle \phi, \psi \rangle = \mathbb{E}_{Y \sim \mathcal{N}(\mu|_{\mathcal{M}}, \Sigma|_{\mathcal{M}})} \phi(Y) \psi(Y)$  be the inner product of this space. Just like in a finite-dimensional inner product space, given a finite collection of functions  $S = \{\psi^i\}_{i=1}^k$ , the orthogonal projection operator  $\Pi_S$  to the span of  $S$  (inside  $\mathcal{L}$ ) is given by
 
-## ΠSφ = i=1 X k aiψ i ,
+$$\Pi_S \phi = \sum_{i=1}^k a_i \psi^i,$$
 
 for any  $\phi \in \mathcal{L}$ , where
 
@@ -2593,9 +2864,9 @@ for some functions  $\underline{\phi}, \hat{\underline{\phi}}^i \in \mathcal{L}$
 
 One can see then, as in the proof of Lemma H.2,
 
-$$\dot{\sigma}^2 = \sigma_A^2 (\mathbb{E} \phi(Z)^2 - \mathring{\eta}^\top \mathring{\Lambda}^+ \mathring{\eta}) = \sigma_A^2 (\langle \underline{\phi}, \underline{\phi} \rangle - \langle \underline{\phi}, \Pi_S \underline{\phi} \rangle)$$
+$$\mathring{\sigma}^2 = \sigma_A^2 (\mathbb{E} \phi(Z)^2 - \mathring{\eta}^\top \mathring{\Lambda}^+ \mathring{\eta}) = \sigma_A^2 (\langle \underline{\phi}, \underline{\phi} \rangle - \langle \underline{\phi}, \Pi_S \underline{\phi} \rangle)$$
 
-by expanding the definition of  $\hat{\eta}$  and  $\hat{\Lambda}$ . Therefore,  $\hat{\sigma} = 0$  implies that
+by expanding the definition of  $\mathring{\eta}$  and  $\mathring{\Lambda}$ . Therefore,  $\mathring{\sigma} = 0$  implies that
 
 $$\langle \underline{\phi}, \underline{\phi} \rangle = \langle \underline{\phi}, \Pi_S \underline{\phi} \rangle$$
 
@@ -2611,15 +2882,15 @@ and therefore, under the same condition, (recall  $A$  is the matrix giving rise
 $$g = A\phi(g^1, \dots, g^\alpha) = \sum_{i \in [r]} c_i A\hat{\phi}^i(g^1, \dots, g^\alpha) = \sum_{i \in [r]} c_i \hat{g}^i.$$
 This shows that, if we keep the core set as  $\mathcal{M}$ , then **Basis** is still satisfied. Since the core set is not changing, **NullAvoid** just follows from the induction hypothesis.
 
-<span id="page-64-1"></span>For usage later in the proof of **Moments**( $m$ ), we record our observation here as follows. **Lemma H.7.** *If  $\hat{\sigma} = 0$ , then there are coefficients  $\{c_i\}_{i=1}^r$  such that a.s. for large enough  $n$ ,*
+<span id="page-64-1"></span>For usage later in the proof of **Moments**( $m$ ), we record our observation here as follows. **Lemma H.7.** *If  $\mathring{\sigma} = 0$ , then there are coefficients  $\{c_i\}_{i=1}^r$  such that a.s. for large enough  $n$ ,*
 
 $$g = \sum_{i \in [r]} c_i \hat{g}^i.$$
 
-## H.4.2 If ˚σ > 0
+## H.4.2 If $\mathring{\sigma} > 0$
 
 It's clear that  $g$  cannot be in the linear span of  $\{\hat{g}^i\}_{i \in [r]}$  asymptotically, so we will add  $g$  to the core set, and the **Basis** property follows immediately. In the below, we shall write  $\mathcal{M}$  for the old core set, and  $\mathcal{M}' \stackrel{\text{def}}{=} \mathcal{M} \cup \{g\}$  for the new one.
 
-It remains to show **NullAvoid** for  $\mathcal{M}'$ . Because the conditional variance of  $g_\alpha^m$  given  $g^1, \dots, g^{m-1}$  is  $\sigma^2$ , and because  $\hat{\sigma} > 0$ , this assumption implies that, a.s. for all large enough  $n$ ,
+It remains to show **NullAvoid** for  $\mathcal{M}'$ . Because the conditional variance of  $g_\alpha^m$  given  $g^1, \dots, g^{m-1}$  is  $\sigma^2$ , and because  $\mathring{\sigma} > 0$ , this assumption implies that, a.s. for all large enough  $n$ ,
 
 $$g_\alpha^m |g^1, \dots, g^{m-1} \text{ has density for all } \alpha \in [n]. \quad (61)$$
 By “has density” here, we in particular mean that any Lesbegue measure zero set in  $\mathbb{R}$  has zero probability under the conditional distribution of  $g_\alpha^m$  given  $g^1, \dots, g^{m-1}$ .
@@ -2639,13 +2910,13 @@ $$\forall \alpha \in [n], \{g_\alpha^i\}_{i \in \mathcal{M}} \notin B_{n\alpha}$
 **Lemma H.8.** *Assume **Moments**  $(m - 1)$ . Suppose  $\psi : \mathbb{R}^{m-1} \rightarrow \mathbb{R}$  is controlled. Then as  $n \rightarrow \infty$ ,*
 
 $$\frac{1}{n^p} \max_{\alpha \in [n]} |\psi(g_\alpha^1, \dots, g_\alpha^{m-1})| \xrightarrow{\text{a.s.}} 0$$
-for any p > 0.
+for any $p > 0$.
 
-Proof. For any q > 0, we have the elementary bound
+Proof. For any $q > 0$, we have the elementary bound
 
-$$\max_{\alpha \in [n]} |\psi(g_\alpha^1, \dots, g_\alpha^{m-1})| \leq \sqrt{\sum_{\alpha \in [n]} |\psi(g_\alpha^1, \dots, g_\alpha^{m-1})|^q}.$$
+$$\max_{\alpha \in [n]} |\psi(g_\alpha^1, \dots, g_\alpha^{m-1})| \leq \sqrt[q]{\sum_{\alpha \in [n]} |\psi(g_\alpha^1, \dots, g_\alpha^{m-1})|^q}.$$
 
-Thus, for any q > 0,
+Thus, for any $q > 0$,
 
 $$\frac{1}{n^p} \max_{\alpha \in [n]} |\psi(g_{\alpha}^1, \dots, g_{\alpha}^{m-1})| \leq \frac{1}{n^{p-1/q}} \sqrt[q]{\frac{1}{n} \sum_{\alpha \in [n]} |\psi(g_{\alpha}^1, \dots, g_{\alpha}^{m-1})|^q}.$$
 
@@ -2653,70 +2924,72 @@ Because, by **Moments**  $(m - 1)$ ,  $\frac{1}{n} \sum_{\alpha \in [n]} |\psi(g
 
 <span id="page-65-0"></span>
 
-## H.5 Inductive Step: Moments(m)
+## H.5 Inductive Step: Moments($m$)
 
 In this section, we show
 
-Moments(m − 1) and CoreSet(m − 1) =⇒ Moments(m).
+$$\text{Moments}(m - 1) \text{ and } \text{CoreSet}(m - 1) \implies \text{Moments}(m).$$
 
 More specifically, we will show that for any controlled  $\psi : \mathbb{R}^m \rightarrow \mathbb{R}$ ,
 
-n 1 α=1 Xn ψ(g 1 α, . . . , gm α ) a.s. −−→ E Z∼N(µ,Σ) ψ(Z)
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) \xrightarrow{\text{a.s.}} \underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z)$$
 
-where again on the RHS  $\psi$  ignores all coordinates  $Z^{m+1}, \dots, Z^M$  (corresponding to  $g^{m+1}, \dots, g^M$ ). By [Lemma H.7](#), if  $\hat{\sigma} = 0$ , then almost surely, for large enough  $n$ ,  $g = g^m$  is just a (fixed) linear combination of  $g^1, \dots, g^{m-1}$ , so [Moments](#) is trivially true. Therefore, in the below, we assume
+where again on the RHS  $\psi$  ignores all coordinates  $Z^{m+1}, \dots, Z^M$  (corresponding to  $g^{m+1}, \dots, g^M$ ). By [Lemma H.7](#), if  $\mathring{\sigma} = 0$ , then almost surely, for large enough  $n$ ,  $g = g^m$  is just a (fixed) linear combination of  $g^1, \dots, g^{m-1}$ , so [Moments](#) is trivially true. Therefore, in the below, we assume
 
-$$\hat{\sigma} > 0. \quad (\star)$$
+$$\mathring{\sigma} > 0. \quad (\star)$$
 This assumption will be crucial for our arguments involving smoothness induced by Gaussian averaging.
 
-To clarify notation in the following, we will write EX [expression] to denote the expectation over only the randomization in X, and E [ expression| B] to denote the expectation taken over all randomness except those in B.
+To clarify notation in the following, we will write $\mathbb{E}_X [\mathit{expression}]$ to denote the expectation over only the randomization in $X$, and $\mathbb{E} [\mathit{expression} \mid \mathcal{B}]$ to denote the expectation taken over all randomness except those in  $\mathcal{B}$ .
 
 <span id="page-65-1"></span>Proof Plan Note that
 
-$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) - \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z) \right| \leq A + B + C \quad (62)$$
+$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) - \underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z) \right| \leq \mathsf{A} + \mathsf{B} + \mathsf{C} \quad (62)$$
 
 where
 
-A def = n 1 α=1 Xn ψ(g 1 α, . . . , gm α ) − E z ψ  g 1 α, . . . , gm−1 α , ωα + σz
-
-B def = n 1 Xn E z ψ  g 1 α, . . . , gm−1 α , ωα + σz − E z ψ g 1 α, . . . , gm−1 α , Xr ˚vigˆ i α + ˚σz!
-
-C def = n 1 α=1 Xn E z ψ g 1 α, . . . , gm−1 α , i=1 Xr ˚vigˆ i α + ˚σz! − E Z∼N(µ,Σ) ψ(Z)
+$$\begin{aligned}
+\mathsf{A} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) - \underset{z}{\mathbb{E}} \psi\left(g_\alpha^1, \dots, g_\alpha^{m-1}, \omega_\alpha + \sigma z\right) \right| \\
+\mathsf{B} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \underset{z}{\mathbb{E}} \psi\left(g_\alpha^1, \dots, g_\alpha^{m-1}, \omega_\alpha + \sigma z\right) - \underset{z}{\mathbb{E}} \psi\left(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i + \mathring{\sigma} z\right) \right| \\
+\mathsf{C} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \underset{z}{\mathbb{E}} \psi\left(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i + \mathring{\sigma} z\right) - \underset{Z \sim \mathcal{N}(\mu, \Sigma)}{\mathbb{E}} \psi(Z) \right|
+\end{aligned}$$
 
 <!-- page 67 -->
 
-with  $z \sim \mathcal{N}(0, 1)$ . Note that B and C are random variables in  $\mathcal{B}$ . We will show that each of A, B, C goes to 0 almost surely, which would finish the proof of [Theorem 5.4](#).
+with  $z \sim \mathcal{N}(0, 1)$ . Note that $\mathsf{B}$ and $\mathsf{C}$ are random variables in  $\mathcal{B}$ . We will show that each of $\mathsf{A}, \mathsf{B}, \mathsf{C}$ goes to 0 almost surely, which would finish the proof of [Theorem 5.4](#).
 
-Roughly speaking,  $A \xrightarrow{\text{a.s.}} 0$  because of a law of large number,  $B \xrightarrow{\text{a.s.}} 0$  because of the smoothness in  $\mathbb{E}_z \psi$  induced by Gaussian averaging, and  $C \xrightarrow{\text{a.s.}} 0$  by induction hypothesis. We start with the last item, since it's the easiest.
+Roughly speaking,  $\mathsf{A} \xrightarrow{\text{a.s.}} 0$  because of a law of large number,  $\mathsf{B} \xrightarrow{\text{a.s.}} 0$  because of the smoothness in  $\mathbb{E}_z \psi$  induced by Gaussian averaging, and  $\mathsf{C} \xrightarrow{\text{a.s.}} 0$  by induction hypothesis. We start with the last item, since it's the easiest.
 
-## H.5.1 C Converges Almost Surely to 0
+## H.5.1 $\mathsf{C}$ Converges Almost Surely to 0
 
-In this section we show that  $C \xrightarrow{\text{a.s.}} 0$  by a straightforward reduction to the inductive hypothesis. Let  $\hat{Z}^1, \dots, \hat{Z}^r$  be the components of  $Z \sim \mathcal{N}(\mu, \Sigma)$  corresponding to  $\hat{g}^1, \dots, \hat{g}^r$ , and let  $\hat{Z}$  be the column vector with these entries. Note that, by [Proposition G.2](#),  $Z^m$  (corresponding to  $g^m$ ), conditioned on  $Z^1, \dots, Z^{m-1}$ , is distributed as a Gaussian with mean  $\Sigma(g, \hat{G})\Sigma(\hat{G}, \hat{G})^+ \hat{Z} = \hat{\eta}^\top \hat{\Lambda} + \hat{Z} = \hat{v}^\top \hat{Z}$  and variance  $\Sigma(g, g) - \Sigma(g, \hat{G})\Sigma(\hat{G}, \hat{G})^+ \Sigma(\hat{G}, g) = \hat{\sigma}^2$ . Thus
+In this section we show that  $\mathsf{C} \xrightarrow{\text{a.s.}} 0$  by a straightforward reduction to the inductive hypothesis. Let  $\hat{Z}^1, \dots, \hat{Z}^r$  be the components of  $Z \sim \mathcal{N}(\mu, \Sigma)$  corresponding to  $\hat{g}^1, \dots, \hat{g}^r$ , and let  $\hat{Z}$  be the column vector with these entries. Note that, by [Proposition G.2](#),  $Z^m$  (corresponding to  $g^m$ ), conditioned on  $Z^1, \dots, Z^{m-1}$ , is distributed as a Gaussian with mean  $\Sigma(g, \hat{G})\Sigma(\hat{G}, \hat{G})^+ \hat{Z} = \mathring{\hat{\eta}}^\top \mathring{\hat{\Lambda}}^+ \hat{Z} = \mathring{v}^\top \hat{Z}$  and variance  $\Sigma(g, g) - \Sigma(g, \hat{G})\Sigma(\hat{G}, \hat{G})^+ \Sigma(\hat{G}, g) = \mathring{\sigma}$ . Thus
 
-E Z ψ(Z) = E Z1,...,Zm−1 E[ψ(Z)|Z 1 , . . . , Zm−1 ] = E Z1,...,Zm−1 z∼N(0,1) E ψ(Z 1 , . . . , Zm−1 ,˚v >Zˆ + ˚σz) = E Z1Zm−1 Ψ(Z 1 , . . . , Zm−1 )
+$$\begin{aligned} \underset{Z}{\mathbb{E}} \psi(Z) &= \underset{Z^1, \dots, Z^{m-1}}{\mathbb{E}} \mathbb{E}[\psi(Z) \mid Z^1, \dots, Z^{m-1}] \\ &= \underset{Z^1, \dots, Z^{m-1}}{\mathbb{E}} \underset{z \sim \mathcal{N}(0,1)}{\mathbb{E}} \psi(Z^1, \dots, Z^{m-1}, \mathring{v}^\top \hat{Z} + \mathring{\sigma} z) \\ &= \underset{Z^1, \dots, Z^{m-1}}{\mathbb{E}} \Psi(Z^1, \dots, Z^{m-1}) \end{aligned}$$
 
-where we have set Ψ(Z 1 , . . . , Zm−1 ) def = Ez∼N(0,1) ψ(Z 1 , . . . , Zm−1 ,˚v >Zˆ +˚σz). Ψ is a controlled function since ψ is. Applying the induction hypothesis to Ψ, we obtain
+where we have set  $\Psi(Z^1, \dots, Z^{m-1}) \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(0,1)} \psi(Z^1, \dots, Z^{m-1}, \mathring{v}^\top \hat{Z} + \mathring{\sigma} z)$ .  $\Psi$  is a controlled function since  $\psi$  is. Applying the induction hypothesis to  $\Psi$ , we obtain
 
 $$\begin{aligned}
-& \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \hat{v}_i \hat{g}_{\alpha}^i + \hat{\sigma} z \right) \\
-&= \frac{1}{n} \sum_{\alpha=1}^n \Psi (g_{\alpha}^1, \dots, g_{\alpha}^{m-1}) \\
-&\xrightarrow{\text{a.s.}} \mathbb{E}_{Z^1, \dots, Z^{m-1}} \Psi(Z^1, \dots, Z^{m-1}) \\
+& \frac{1}{n} \sum_{\alpha=1}^n \underset{z}{\mathbb{E}} \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_{\alpha}^i + \mathring{\sigma} z \right) \\
+&= \frac{1}{n} \sum_{\alpha=1}^n \Psi \left(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}\right) \\
+&\xrightarrow{\text{a.s.}} \underset{Z^1, \dots, Z^{m-1}}{\mathbb{E}} \Psi(Z^1, \dots, Z^{m-1}) \\
 &\quad \text{by induction hypothesis} \\
-&= \mathbb{E}_{Z^1, \dots, Z^{m-1}} \mathbb{E}_{z \sim \mathcal{N}(0,1)} \psi(Z^1, \dots, Z^{m-1}, \hat{v}^{\top} \hat{Z} + \hat{\sigma} z) \\
-&= \mathbb{E}_Z \psi(Z)
+&= \underset{Z^1, \dots, Z^{m-1}}{\mathbb{E}} \underset{z \sim \mathcal{N}(0,1)}{\mathbb{E}} \psi(Z^1, \dots, Z^{m-1}, \mathring{v}^{\top} \hat{Z} + \mathring{\sigma} z) \\
+&= \underset{Z}{\mathbb{E}} \psi(Z)
 \end{aligned}$$
 
 as desired.
 
-## H.5.2 A Converges Almost Surely to 0
+## H.5.2 $\mathsf{A}$ Converges Almost Surely to 0
 
-In this section we show  $A \xrightarrow{\text{a.s.}} 0$  by a bounding moments of  $A$  and then finishing with Lemma G.1. For each  $\alpha \in [n]$ , let  $\psi_\alpha(x) \stackrel{\text{def}}{=} \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \omega_\alpha + \sigma x)$ , with  $\omega$  and  $\sigma$  defined in Eq. (58). This is a random function depending on the randomness of  $g_\alpha^1, \dots, g_\alpha^{m-1}$ , and it changes with  $n$  as well. Note by Eq. (59),
+In this section we show  $\mathsf{A} \xrightarrow{\text{a.s.}} 0$  by a bounding moments of  $\mathsf{A}$  and then finishing with Lemma G.1. For each  $\alpha \in [n]$ , let  $\psi_\alpha(x) \stackrel{\text{def}}{=} \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \omega_\alpha + \sigma x)$ , with  $\omega$  and  $\sigma$  defined in Eq. (58). This is a random function depending on the randomness of  $g_\alpha^1, \dots, g_\alpha^{m-1}$ , and it changes with  $n$  as well. Note by Eq. (59),
 
-$$A \stackrel{d}{=} \mathcal{B} \frac{1}{n} \sum_{\alpha=1}^n \psi_{\alpha}(\xi_{\alpha}) - \mathbb{E}_{\xi'} \psi_{\alpha}(\xi'_{\alpha})$$
+$$\mathsf{A} \stackrel{\mathrm{d}}{=}_{\mathcal{B}} \frac{1}{n} \sum_{\alpha=1}^n \psi_{\alpha}(\xi_{\alpha}) - \underset{\xi'}{\mathbb{E}} \psi_{\alpha}(\xi'_{\alpha})$$
+
 where  $\xi, \xi' \sim \mathcal{N}(0, I)$ .
 
-Now the  $2k$ -moment of  $A$  for any integer  $k \geq 1$  satisfies
+Now the  $2k$ -moment of  $\mathsf{A}$  for any integer  $k \geq 1$  satisfies
 
-$$\mathbb{E}[A^{2k} \mid \mathcal{B}] = \frac{1}{n^{2k}} \mathbb{E} \left[ \sum_{\alpha=1}^n \left( \psi_\alpha(\xi_\alpha) - \mathbb{E}_{\xi'} \psi_\alpha(\xi'_\alpha) \right)^{2k} + \cdots \mid \mathcal{B} \right]$$
+$$\mathbb{E}[\mathsf{A}^{2k} \mid \mathcal{B}] = \frac{1}{n^{2k}} \mathbb{E} \left[ \sum_{\alpha=1}^n \left( \psi_\alpha(\xi_\alpha) - \underset{\xi'}{\mathbb{E}} \psi_\alpha(\xi'_\alpha) \right)^{2k} + \cdots \,\middle|\, \mathcal{B} \right]$$
+
 where the  $\cdots$  include only terms that involve only powers of  $\psi_\alpha(\xi_\alpha) - \mathbb{E}_{\xi'} \psi_\alpha(\xi'_\alpha)$  greater than 1 for each  $\alpha$ . Indeed, other terms are killed by the conditional mean, since each  $\psi_\alpha(\xi_\alpha) - \mathbb{E}_{\xi'} \psi_\alpha(\xi'_\alpha)$  has
 
 <!-- page 68 -->
@@ -2738,7 +3011,7 @@ where  $R = C_\lambda^1(Cq2^\lambda \sigma^\lambda) > 0$  is deterministic and  
 
 $$|\omega_\alpha|^\lambda = \left| \sum_{i=1}^r v_i \hat{g}_\alpha^i \right|^\lambda \leq r^\lambda \sum_{i=1}^r |v_i|^\lambda |\hat{g}_\alpha^i|^\lambda.$$
 
-Additionally, almost surely,  $|v_i| < |\hat{v}_i| + 1$ , for all  $i \in [r]$  simultaneously, for large enough  $n$  because  $v_i \xrightarrow{\text{a.s.}} \hat{v}_i$ . Let  $L = Cq2^\lambda r^\lambda \max_{i=1}^r (|\hat{v}_i| + 1)$  and  $L' = cq$ , where  $C, c$  are as in [Eq. \(64\)](#). Then, almost surely, for large enough  $n$ , for all  $z^1, \dots, z^{m-1} \in \mathbb{R}$ ,
+Additionally, almost surely,  $|v_i| < |\mathring{v}_i| + 1$ , for all  $i \in [r]$  simultaneously, for large enough  $n$  because  $v_i \xrightarrow{\text{a.s.}} \mathring{v}_i$ . Let  $L = Cq2^\lambda r^\lambda \max_{i=1}^r (|\mathring{v}_i| + 1)$  and  $L' = cq$ , where  $C, c$  are as in [Eq. \(64\)](#). Then, almost surely, for large enough  $n$ , for all  $z^1, \dots, z^{m-1} \in \mathbb{R}$ ,
 
 $$e^{Cq2^\lambda((|\sum_{i=1}^r v_i z^i|^\lambda + \sum_{i=1}^{m-1} |z^i|^\lambda) + cq)} \leq e^{L' + L \sum_{i=1}^{m-1} |z^i|^\lambda} \stackrel{\text{def}}{=} \hat{\psi}(z^1, \dots, z^{m-1}).$$
 
@@ -2752,7 +3025,7 @@ as  $n \rightarrow \infty$ , by induction hypothesis, where  $Z \sim \mathcal{N}
 
 ### H.5.3 B Converges Almost Surely to 0
 
-In this section we show  $\mathbf{B} \xrightarrow{\text{a.s.}} 0$ . The main insight here is integrating a function against Gaussian induces smoothness in the function. We will assume that  $\hat{\sigma} > 0$ , so that  $\sigma > 0$  almost surely for large enough  $n$ . This is because  $\hat{\sigma} = 0$  implies that  $g^m$  is in the linear span of  $\{g^1, \dots, g^{m-1}\}$  almost surely by [Lemma H.4](#), and [Moments\(m\)](#) then holds trivially.
+In this section we show  $\mathbf{B} \xrightarrow{\text{a.s.}} 0$ . The main insight here is integrating a function against Gaussian induces smoothness in the function. We will assume that  $\mathring{\sigma} > 0$ , so that  $\sigma > 0$  almost surely for large enough  $n$ . This is because  $\mathring{\sigma} = 0$  implies that  $g^m$  is in the linear span of  $\{g^1, \dots, g^{m-1}\}$  almost surely by [Lemma H.4](#), and [Moments\(m\)](#) then holds trivially.
 
 For each  $\alpha \in [n]$ ,  $w \in \mathbb{R}$ ,  $\tau \geq 0$ , let
 
@@ -2786,19 +3059,19 @@ $$\begin{aligned} &|\Psi_\alpha(w; \tau^2) - \Psi_\alpha(w + \epsilon; \tau^2)| 
 
 Therefore, with  $z \sim \mathcal{N}(0, 1)$ ,
 
-$$\begin{aligned} &\left| \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r v_i \hat{g}_\alpha^i + \sigma z) \right] - \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \hat{v}_i \hat{g}_\alpha^i + \sigma z) \right] \right| \\ &= \left| \Psi_\alpha \left( \sum_{i=1}^r v_i \hat{g}_\alpha^i; \sigma^2 \right) - \Psi_\alpha \left( \sum_{i=1}^r \hat{v}_i \hat{g}_\alpha^i; \sigma^2 \right) \right| \\ &\leq \sigma^{-1} R(\sigma) \hat{\Psi}(g_\alpha^1, \dots, g_\alpha^{m-1}) e^{C4^\lambda(|\sum_{i=1}^r \hat{v}_i \hat{g}_\alpha^i|^\lambda + |\epsilon|^\lambda)} |\epsilon|_\alpha, \end{aligned}$$
+$$\begin{aligned} &\left| \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r v_i \hat{g}_\alpha^i + \sigma z) \right] - \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i + \sigma z) \right] \right| \\ &= \left| \Psi_\alpha \left( \sum_{i=1}^r v_i \hat{g}_\alpha^i; \sigma^2 \right) - \Psi_\alpha \left( \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i; \sigma^2 \right) \right| \\ &\leq \sigma^{-1} R(\sigma) \hat{\Psi}(g_\alpha^1, \dots, g_\alpha^{m-1}) e^{C4^\lambda(|\sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i|^\lambda + |\epsilon|^\lambda)} |\epsilon|_\alpha, \end{aligned}$$
 
-where  $\epsilon_\alpha \stackrel{\text{def}}{=} \sum_{i=1}^r (v_i - \hat{v}_i) \hat{g}_\alpha^i$ . Because  $\hat{\Psi}$  is  $\lambda$ -controlled,
+where  $\epsilon_\alpha \stackrel{\text{def}}{=} \sum_{i=1}^r (v_i - \mathring{v}_i) \hat{g}_\alpha^i$ . Because  $\hat{\Psi}$  is  $\lambda$ -controlled,
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \hat{\Psi}(g_\alpha^1, \dots, g_\alpha^{m-1})$$
 
-converges almost surely to a deterministic limit. At the same time, since  $v_i \xrightarrow{\text{a.s.}} \hat{v}_i$ , we also have  $\epsilon_\alpha \xrightarrow{\text{a.s.}} 0$  as  $n \rightarrow \infty$ , so that
+converges almost surely to a deterministic limit. At the same time, since  $v_i \xrightarrow{\text{a.s.}} \mathring{v}_i$ , we also have  $\epsilon_\alpha \xrightarrow{\text{a.s.}} 0$  as  $n \rightarrow \infty$ , so that
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \left| \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r v_i \hat{g}_\alpha^i + \sigma z) \right] - \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \hat{v}_i \hat{g}_\alpha^i + \sigma z) \right] \right| \xrightarrow{\text{a.s.}} 0.$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \left| \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r v_i \hat{g}_\alpha^i + \sigma z) \right] - \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i + \sigma z) \right] \right| \xrightarrow{\text{a.s.}} 0.$$
 
-A similar argument shows that we can replace  $\sigma$  with  $\hat{\sigma}$ :
+A similar argument shows that we can replace  $\sigma$  with  $\mathring{\sigma}$ :
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \left| \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \hat{v}_i \hat{g}_\alpha^i + \sigma z) \right] - \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \hat{v}_i \hat{g}_\alpha^i + \hat{\sigma} z) \right] \right| \xrightarrow{\text{a.s.}} 0.$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \left| \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i + \sigma z) \right] - \mathbb{E}_z \left[ \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \sum_{i=1}^r \mathring{v}_i \hat{g}_\alpha^i + \mathring{\sigma} z) \right] \right| \xrightarrow{\text{a.s.}} 0.$$
 
 By triangular inequality, these limits show that  $B \xrightarrow{\text{a.s.}} 0$  as desired.
 
@@ -2822,64 +3095,53 @@ By **Remark C.6**, we see that rank stability assumption is necessary for the NE
 
 ## I.3 Fluctuation of the Parameters
 
-When we have parameters in nonlinearities, Eq. (62) needs to be modified to contain an additional term D:
+When we have parameters in nonlinearities, Eq. (62) needs to be modified to contain an additional term $\mathsf{D}$:
 
-$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \mathbb{E}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z; \hat{\Theta}) \right| \leq D + A + B + C$$
+$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \mathop{\mathbb{E}}_{Z \sim \mathcal{N}(\mu, \Sigma)} \psi(Z; \mathring{\Theta}) \right| \leq \mathsf{D} + \mathsf{A} + \mathsf{B} + \mathsf{C}$$
 
 where
 
-D def = n 1 Xn 1 ψ(g 1 α, . . . , gm α ; Θ) − ψ(g 1 α, . . . , gm α ; Θ) ˚
+$$\mathsf{D} \stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \mathring{\Theta}) \right|$$
 
-and A, B, C are as in Eq. (62) but replacing  $\psi(-)$  there with  $\psi(-; \hat{\Theta})$ . Because  $\psi(-; -)$  is parameter-controlled at  $\hat{\Theta}$  by assumption,  $\psi(-; \hat{\Theta})$  is controlled, and A, B, C  $\xrightarrow{\text{a.s.}} 0$  with the same arguments as before (except using rank stability assumption Assumption C.3 where appropriate, instead of CoreSet).
+and $\mathsf{A}, \mathsf{B}, \mathsf{C}$ are as in Eq. (62) but replacing  $\psi(-)$  there with  $\psi(-; \mathring{\Theta})$ . Because  $\psi(-; -)$  is parameter-controlled at  $\mathring{\Theta}$  by assumption,  $\psi(-; \mathring{\Theta})$  is controlled, and $\mathsf{A}, \mathsf{B}, \mathsf{C}$  $\xrightarrow{\text{a.s.}} 0$ with the same arguments as before (except using rank stability assumption Assumption C.3 where appropriate, instead of CoreSet).
 
-## Now, by the other property of parameter-control, we have
+Now, by the other property of parameter-control, we have
 
-$$\begin{aligned} D &\leq \frac{1}{n} \sum_{\alpha=1}^n \left| \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \hat{\Theta}) \right| \\ &\leq \frac{1}{n} \sum_{\alpha=1}^n f(\Theta) \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m) \end{aligned}$$
+$$\begin{aligned} \mathsf{D} &\leq \frac{1}{n} \sum_{\alpha=1}^n \left| \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \mathring{\Theta}) \right| \\ &\leq \frac{1}{n} \sum_{\alpha=1}^n f(\Theta) \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m) \\ &= f(\Theta) \frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m) \end{aligned}$$
 
-$$= f(\Theta) \frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$$
+for some controlled  $\bar{\psi} : \mathbb{R}^m \rightarrow \mathbb{R}$  and some  $f : \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that is continuous at  $\mathring{\Theta}$  and has  $f(\mathring{\Theta}) = 0$  (where  $\bar{\psi}$  and  $f$  can both depend on  $\mathring{\Theta}$ ). Since  $\Theta \xrightarrow{\text{a.s.}} \mathring{\Theta}$ , we have  $f(\Theta) \xrightarrow{\text{a.s.}} 0$ . In addition, by **Moments**,  $\frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$  converges a.s. as well to a finite constant. Therefore,
 
-for some controlled  $\bar{\psi} : \mathbb{R}^m \rightarrow \mathbb{R}$  and some  $f : \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that is continuous at  $\dot{\Theta}$  and has  $f(\dot{\Theta}) = 0$  (where  $\bar{\psi}$  and  $f$  can both depend on  $\dot{\Theta}$ ). Since  $\Theta \xrightarrow{\text{a.s.}} \dot{\Theta}$ , we have  $f(\Theta) \xrightarrow{\text{a.s.}} 0$ . In addition, by **Moments**,  $\frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$  converges a.s. as well to a finite constant. Therefore,
+$$\mathsf{D} \xrightarrow{\text{a.s.}} 0$$
 
-D a.s. −−→ 0
+as desired.
 
 <!-- page 71 -->
 
-```
-program := stmt* stmt := Input var :: type
-  | var := expr :: type
-expr := MatMul (var, var )
-  | fun( var* )
-var := ⟨ id ⟩ fun := ⟨ function  $\mathbb{R}^k \rightarrow \mathbb{R}$  for some  $k \geq 0$  ⟩ type := G(nat) | H(nat) | A(nat, nat) nat := ⟨ any integer  $\geq 1$  ⟩
-```
+$$\begin{aligned} \mathit{program} &::= \mathit{stmt}^* \\ \mathit{stmt} &::= \mathbf{Input}\ \mathit{var} \mathbin{::} \mathit{type} \\ &\quad\ |\ \mathit{var} \mathbin{:=} \mathit{expr} \mathbin{::} \mathit{type} \\ \mathit{expr} &::= \mathbf{MatMul}\,(\mathit{var}, \mathit{var}) \\ &\quad\ |\ \mathit{fun}(\mathit{var}^*) \\ \mathit{var} &::= \langle\, \text{id}\, \rangle \\ \mathit{fun} &::= \langle\, \text{function } \mathbb{R}^k \rightarrow \mathbb{R} \text{ for some } k \geq 0\, \rangle \\ \mathit{type} &::= \mathbf{G}(\mathit{nat})\ |\ \mathbf{H}(\mathit{nat})\ |\ \mathbf{A}(\mathit{nat}, \mathit{nat}) \\ \mathit{nat} &::= \langle\, \text{any integer} \geq 1\, \rangle \end{aligned}$$
 
 <span id="page-70-1"></span>
 
 Figure 4: NETSOR− Grammar; see Definition E.1.
 
-| expr : type                                                                                                                                                                                                                         | var := expr :: type |                                                                               |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|-------------------------------------------------------------------------------|
-| var : type                                                                                                                                                                                                                          |                     |                                                                               |
-| a: \$\mathbf { A } ( n _ 1 , n _ 2 ) \quad \mathbf { h } : \mathbf { H } ( n _ 2 ) \quad \underline { \mathbf { g } _ 1 , \dots , \mathfrak { g } _ k : \mathbf { G } ( n ) \quad f : \mathbb { R } ^ k \rightarrow \mathbb { R }\$ |                     |                                                                               |
-| MatMul(a, h) : G(n1)                                                                                                                                                                                                                |                     | \$f ( \mathbf { g } _ 1 , \dots , \mathbf { g } _ k ) : \mathbf { H } ( n )\$ |
+$$\frac{\mathsf{expr} : \mathsf{type} \qquad \mathsf{var} \mathbin{:=} \mathsf{expr} \mathbin{::} \mathsf{type}}{\mathsf{var} : \mathsf{type}}$$
+
+$$\frac{\mathsf{a} : \mathbf{A}(n_1, n_2) \qquad \mathsf{h} : \mathbf{H}(n_2)}{\mathbf{MatMul}(\mathsf{a}, \mathsf{h}) : \mathbf{G}(n_1)} \qquad \frac{\mathsf{g}_1, \dots, \mathsf{g}_k : \mathbf{G}(n) \qquad \mathsf{f} : \mathbb{R}^k \rightarrow \mathbb{R}}{\mathsf{f}(\mathsf{g}_1, \dots, \mathsf{g}_k) : \mathbf{H}(n)}$$
 
 Figure 5: NETSOR− Inference Rules
 
 ## I.4 Summary
 
-The proof of [Theorem C.4](#), WLOG for programs without [LinComb](#), would proceed as follows: We induct on [Moments](#) with the same setup as [Appendix H.2](#), except using [Assumption C.3](#) for [Proposition H.1](#). Then we prove the inductive step for [Moments](#) as in [Appendix H.5](#). We modify [Eq. \(62\)](#) to add a term  $D$  as in [Appendix I.3](#), which goes to 0 a.s. as argued there. The same arguments for  $A, B, C$   $\xrightarrow{\text{a.s.}} 0$ , exhibited in [Appendix H.5](#) still hold, except that in the proof of  $B$   $\xrightarrow{\text{a.s.}} 0$ , we apply [Assumption C.3](#) (instead of [Lemma H.4](#)) to allow us to assume  $\hat{\sigma} > 0$  and  $\sigma > 0$  almost surely.
+The proof of [Theorem C.4](#), WLOG for programs without [LinComb](#), would proceed as follows: We induct on [Moments](#) with the same setup as [Appendix H.2](#), except using [Assumption C.3](#) for [Proposition H.1](#). Then we prove the inductive step for [Moments](#) as in [Appendix H.5](#). We modify [Eq. \(62\)](#) to add a term  $D$  as in [Appendix I.3](#), which goes to 0 a.s. as argued there. The same arguments for  $A, B, C$   $\xrightarrow{\text{a.s.}} 0$ , exhibited in [Appendix H.5](#) still hold, except that in the proof of  $B$   $\xrightarrow{\text{a.s.}} 0$ , we apply [Assumption C.3](#) (instead of [Lemma H.4](#)) to allow us to assume  $\mathring{\sigma} > 0$  and  $\sigma > 0$  almost surely.
 
 <span id="page-70-0"></span>
 
-## J
-
-## Formal Specification of Tensor Programs
+## J Formal Specification of Tensor Programs
 
 In the main text, we have adopted an informal approach to specifying the NETSOR language and its siblings, in order to make the material accessible to a wide audience. Here we give the formal specifications for NETSOR− (Figs. 4 to 6), NETSOR (Figs. 7 to 9), and self-parametrized NETSOR+ (Figs. 10 to 12). For ease of presentation, we have represented matrix multiplication explicitly via an operation MatMul (likewise for Moment in self-parametrized NETSOR+ ), and have we used double colon :: instead of single colon : for type annotation.
 
 <span id="page-70-2"></span>
-$$\frac{[\mathbf{a}] = W \in \mathbb{R}^{n_1 \times n_2} \quad [\mathbf{h}] = v \in \mathbb{R}^{n_2}}{\forall i \in [k], [\mathbf{g}_i] = v_i \in \mathbb{R}^n} \quad \frac{[\mathbf{f}] = f : \mathbb{R}^k \rightarrow \mathbb{R}}{\forall i \in [k], [\mathbf{g}_i] = v_i \in \mathbb{R}^n}$$
+$$\frac{[\![\mathsf{a}]\!] = W \in \mathbb{R}^{n_1 \times n_2} \qquad [\![\mathsf{h}]\!] = v \in \mathbb{R}^{n_2}}{[\![\mathbf{MatMul}(\mathsf{a}, \mathsf{h})]\!] = Wv} \qquad \frac{\forall i \in [k], [\![\mathsf{g}_i]\!] = v_i \in \mathbb{R}^n \qquad [\![\mathsf{f}]\!] = f : \mathbb{R}^k \rightarrow \mathbb{R}}{[\![\mathsf{f}(\mathsf{g}_1, \dots, \mathsf{g}_k)]\!] = u \in \mathbb{R}^n \text{ with } u_\alpha = f(v_{1\alpha}, \dots, v_{k\alpha})}$$
 
-$$\frac{[\text{MatMul}(a, h)]] = Wv}{[\text{f}(g_1, \dots, g_k)]] = u \in \mathbb{R}^n \text{ with } u_\alpha = f(v_{1\alpha}, \dots, v_{k\alpha})}$$
 Figure 6: NETSOR<sup>-</sup> Semantics
 
 <!-- page 72 -->

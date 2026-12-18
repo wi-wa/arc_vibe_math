@@ -56,7 +56,7 @@ The graph and coefficients may depend on  $n$ , but not on the input. Coefficien
 
 <span id="page-2-1"></span>
 
-## Theorem 1.1. In this model,
+**Theorem 1.1.** *In this model,*
 
 $$\liminf_{n \rightarrow \infty} \frac{L(n)}{n \log_2 n} = 0.$$
 
@@ -86,9 +86,7 @@ The companion manuscript An explicit power saving for the exact discrete Fourier
 
 <span id="page-3-0"></span>
 
-## 1.3
-
-## The mechanism of the proof
+## 1.3 The mechanism of the proof
 
 For an invertible  $q \times q$  matrix  $A$ , the usual computation of  $A^{\otimes b}$  uses  $bq^{b-1}$  calls to  $A$ , acting along tensor fibers. Call a strict improvement a *finite win*: an exact word on  $q^b$  coordinates, using fewer calls, with permutations and invertible diagonal maps allowed between them. The matrix  $A$  must be nonmonomial. This intermediate convention is confined to matrix words. Every scalar multiplication is charged when such a word is implemented as a circuit.
 
@@ -107,15 +105,14 @@ state. Repeat this construction on many tensor axes. The cost of correcting the 
 Finally, normalize a nontrivial elementary shear to have price one. A legal exchange of one input basis member with one output basis member preserves price, provided both exchanged lists remain bases. Applying these exchanges to signed bit-coordinate matrices gives a family of involutions, with integer parameter  $d$ , width  $w = w(d)$ , and price  $dw$ . The constructed  $+1$  eigenspace is the graph of an invertible matrix. From the orthogonal reflection  $R$  in that graph, we can recover the involution's price at an additional cost of only  $O(w)$ . The same subspace is the kernel of a real symmetric matrix with at most  $(d/2 + 1)w$  supported off-diagonal pairs. A product of diagonal and two-coordinate perturbations has this sparse matrix as its derivative at zero. At generic parameter values, each dense pair costs at most  $3/2$ . Feedback adds only  $O(w)$ , and two algebraic specializations carry the bound to  $R$ . Thus the two descriptions give
 
 $$dw - O(w) \leq p(R) \leq \frac{3d}{4}w + O(w),$$
+
 with absolute implied constants. They are incompatible for sufficiently large d.
 
 These parts meet at one precise interface: the finite word of Theorem 2.1. The transfer in Theorem 3.4 works for any word satisfying that definition, while Theorem 8.3 establishes that at least one exists. In particular, the proof does not require a finite win for every nonmonomial matrix.
 
 <span id="page-4-0"></span>
 
-## 1.4
-
-## Conventions and order of the argument
+## 1.4 Conventions and order of the argument
 
 All matrices and scalar coefficients are over C, except where real symmetry and real orthogonality are explicitly used. Tensor products are ordinary Kronecker products. For an invertible square matrix A, its width is denoted by |A|. A matrix call acts on an ordered tuple of distinct coordinates and fixes every other coordinate. Zero-dimensional blocks may be omitted. A superscript T denotes ordinary transpose, not conjugate transpose.
 
@@ -349,6 +346,7 @@ $$M = \sum_{l>0} S_a^l E(S_e^T)^l.$$
 For one outer product  $vw^\top$  its summand matrix has entries  $\sum_{l \geq 0} v_{u-l} w_{j-l}$ , with both vectors zero-extended. It applies to  $x \in \mathbb{C}^e$  by the two maps
 
 $$b_l = \sum_{j=l}^{e-1} w_{j-l} x_j \quad (0 \leq l < e), \quad c_u = \sum_{l=0}^{e-1} v_{u-l} b_l \quad (0 \leq u < a). \quad (3.5)$$
+
 The first is a convolution after reversing the input and selecting coefficients; the second is a truncated convolution. Sum the at most three resulting vectors. The preceding binary-FFT construction therefore supplies a DAG for  $Mx$  satisfying, for absolute constants  $C_0, C_1, \delta_0$ ,
 
 $$\ell \leq C_0(a + e) \log_2(2 + a + e), \quad H \leq C_1 \log_2(2 + a + e), \quad \delta \leq \delta_0. \quad (3.6)$$
@@ -552,24 +550,24 @@ $$\eta \sum_{r: \sigma(r)=\sigma} \lambda_r \leq \frac{1}{2} \beta_\sigma \quad 
 
 All quantities on the right have already been fixed and are positive. For comparison r, select
 
-$$m_r(w) = H \left| \frac{\eta \lambda_r w^b}{H} \right|$$
+$$m_r(w) = H \left\lfloor \frac{\eta \lambda_r w^b}{H} \right\rfloor$$
 
 sectors of pattern σ(r). Equation (4.11) ensures that all selections can be disjoint, including selections of different comparisons having the same pattern. Run the comparison’s word on each selected sector. On every other sector run the standard axis program. Sectors containing only identity species require no operation, and no such sector was selected.
 
 The standard sector programs would use  $G_i^0 = bk_i w^{b-1}$  calls to  $A_i$ : choose the axis, one of its  $k_i$  copies of  $A_i$ , and one coordinate on each remaining axis. The programs after replacement use
 
-$$G_i = bk_i w^{b-1} - \sum m_r(w) \Delta_i^{(r)}$$
-
-= (bρi − ξi)w b + Ei(w), ξi = ηsi > 0, (4.12)
+$$\begin{aligned} G_i &= bk_i w^{b-1} - \sum_r m_r(w) \Delta_i^{(r)} \\ &= (b\rho_i - \xi_i) w^b + E_i(w), \qquad \xi_i = \eta s_i > 0, \end{aligned} \quad (4.12)$$
 
 where  $|E_i(w)| \leq H \sum_r |\Delta_i^{(r)}|$ . In particular  $G_i$  is a nonnegative integer divisible by  $H$ . There are only finitely many possible standard sector patterns and replacement words. Hence there is a fixed integer  $L \geq 1$  bounding the number of nonmonomial calls in every such program, independently of  $w$ . Monomials before, between, and after these calls are retained as part of the program.
 
 Choose a fixed  $\varepsilon > 0$  such that
 
 $$0 < \varepsilon < \min(1, b/2), \quad \varepsilon \rho_i < \xi_i/4 \quad (1 \leq i \leq m),$$
+
 and set
 
 $$T = \lfloor (b - \varepsilon)w^{b-1} \rfloor, \quad F = T - L + 1.$$
+
 For all sufficiently large  $w$ ,  $F > 0$  and
 
 $$k_i - \frac{G_i}{F} = \frac{\xi_i - \varepsilon \rho_i}{b - \varepsilon} w + O(w^{2-b}).$$
@@ -700,17 +698,18 @@ The construction also applies when one or both factors are monomial: we may keep
 Finally define
 
 $$p(A) = \frac{1}{4}(p_0(A) + p_0(A^{-1}) + p_0(A^{\top}) + p_0(A^{-\top})). \quad (4.18)$$
+
 Inversion and transposition commute and each has order two, so this function has both symmetries. Each of the four summands retains product subadditivity: transposition or inversion may reverse the order of  $AB$ , but the scalar upper bound is still  $p_0(A) + p_0(B)$  with the corresponding transforms. They retain both exact laws because inverse and transpose act componentwise on tensor products and direct sums. They retain monomial invariance, and are positive exactly on nonmonomials, because these operations preserve the class of monomial matrices. Also  $U^{-1}$  is conjugate to  $U$  by  $\text{diag}(1, -1)$ , and  $U^{\top}$  is conjugate to  $U$  by the two-coordinate swap. Thus every summand in Equation (4.18) has value one at  $U$ . This proves Theorem 4.1. All subsequent arguments use this symmetric  $p$  and its proved laws, without imposing additional comparison constraints on the average.
 
-<span id="page-21-1"></span>Corollary 4.3 (Shears, pairs, and embedded words). Every nontrivial elementary coordinate shear has price one, including with any number of untouched coordinates. Every invertible 2 ×2 matrix has price at most two. If a word on w coordinates implements G, using nonmonomial calls A1, . . . , Al and monomials, then
+<span id="page-21-1"></span>Corollary 4.3 (Shears, pairs, and embedded words). Every nontrivial elementary coordinate shear has price one, including with any number of untouched coordinates. Every invertible  $2 \times 2$  matrix has price at most two. If a word on  $w$  coordinates implements  $G$ , using nonmonomial calls  $A_1, \dots, A_l$  and monomials, then
 
 $$p(G) \leq \sum_{j=1}^l p(A_j).$$
 
-If the word instead implements G ⊕ Is, the same bound holds for p(G), with no restriction on the initial values of the s coordinates restored by the word.
+If the word instead implements  $G \oplus I_s$ , the same bound holds for  $p(G)$ , with no restriction on the initial values of the  $s$  coordinates restored by the word.
 
 *Proof.* A shear adding a nonzero multiple of one coordinate into another is a monomial conjugate of  $U \oplus I$ , so its price is one by Equations (4.1), (4.4) and (4.6). For an invertible pair matrix, first permute rows if needed to make its upper-left entry nonzero. With entries  $\alpha, \beta, \gamma, \delta$  and determinant  $D \neq 0$ , it factors as
 
-γ δ! α β = γ/α 1 1 0 ! α 0 0 D/α! 1 β/α 0 1 ! .
+$$\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ \gamma/\alpha & 1 \end{pmatrix} \begin{pmatrix} \alpha & 0 \\ 0 & D/\alpha \end{pmatrix} \begin{pmatrix} 1 & \beta/\alpha \\ 0 & 1 \end{pmatrix}.$$
 
 <!-- page 23 -->
 
@@ -792,13 +791,13 @@ $$p\left(\begin{pmatrix} M & C \\ 0 & D \end{pmatrix}\right) \geq p(M) + p(D). \
 
 *Proof.* Write  $K = \begin{pmatrix} M & C \\ 0 & D \end{pmatrix}$  and fix  $k \geq 1$ . The usual computation of  $Y = D^{\otimes k}$  on  $R = r^k$  bottom coordinates applies  $D$  along axes  $1, \dots, k$ , using  $u = kr^{k-1}$  calls. Replace each call by a  $K$  call, supplying a fresh group of  $n$  data coordinates for its  $M$  side. Since these groups are used only once and do not affect the bottom coordinates, the resulting matrix is
 
-## $$\begin{pmatrix} I_u \otimes M & E \\ 0 & Y \end{pmatrix}, \quad p \left( \begin{pmatrix} I_u \otimes M & E \\ 0 & Y \end{pmatrix} \right) \leq up(K).$$
+$$\begin{pmatrix} I_u \otimes M & E \\ 0 & Y \end{pmatrix}, \quad p \left( \begin{pmatrix} I_u \otimes M & E \\ 0 & Y \end{pmatrix} \right) \leq up(K).$$
 
 We will compress the  $u$  whole  $n \times R$  row blocks of  $EY^{-1}$ . No independent change of its individual scalar rows is used.
 
-Label a call by its axis  $j$  and fiber indices  $\mathbf{i} = (i_\ell)_{\ell \neq j}$ . For  $1 \leq a \leq n$  and a bottom multi-index  $\ell = (\ell_1, \dots, \ell_k)$ , its row block  $R_{j, \mathbf{i}}$  in  $EY^{-1}$  has entries
+Label a call by its axis  $j$  and fiber indices  $\mathbf{i} = (i_\ell)_{\ell \neq j}$ . For  $1 \leq a \leq n$  and a bottom multi-index  $\boldsymbol{\ell} = (\ell_1, \dots, \ell_k)$ , its row block  $R_{j, \mathbf{i}}$  in  $EY^{-1}$  has entries
 
-<span id="page-24-0"></span>(Rj,i)a,ℓ = (CD−1 )a,ℓj h<j Y δih,ℓh h>j Y (D−1 )ih,ℓh . (5.6)
+<span id="page-24-0"></span>$$(R_{j,\mathbf{i}})_{a,\boldsymbol{\ell}} = (CD^{-1})_{a,\ell_j} \prod_{h<j} \delta_{i_h,\ell_h} \prod_{h>j} (D^{-1})_{i_h,\ell_h}. \quad (5.6)$$
 
 To see this, the call's contamination uses  $C$  at axis  $j$ , with  $D$  already applied on axes  $h < j$  and identity on axes  $h > j$ . Multiplication by  $Y^{-1}$  cancels the earlier  $D$  factors, leaves  $CD^{-1}$  locally, and introduces  $D^{-1}$  on the later axes.
 
@@ -881,21 +880,19 @@ The constant is independent of t, k, and any scalars used for coefficient interp
 
 *Proof.* If  $r = 0$ , the state is absent and  $H = M = K$  is constant. The exact tensor and direct-sum laws already give the assertion. Suppose  $r \geq 1$  and introduce polynomial matrices and scalar polynomials
 
-| F(z) = a(z)M + | zCB | et R (I ( z) r | , b(z) | = det F(z)J(z) r | , = adj F(z) |
-|----------------|-----|----------------|--------|------------------|--------------|
-|----------------|-----|----------------|--------|------------------|--------------|
+$$\begin{aligned} a(z) &= \det(I_r - zD), & R(z) &= \operatorname{adj}(I_r - zD), \\ F(z) &= a(z)M + zCR(z)B, & b(z) &= \det F(z), & J(z) &= \operatorname{adj} F(z). \end{aligned}$$
 
 Then  $H = F/a$ ,  $H^{-1} = aJ/b$ ,  $a(0) = 1$ , and  $b(0) = \det M \neq 0$ . We have
 
 $$\deg a \leq r, \quad \deg R \leq r-1, \quad \deg F \leq r, \quad \deg b \leq nr, \quad \deg J \leq (n-1)r.$$
 
-For n = 1 the adjugate J is the constant 1, as required by these formulas. Cancelling the later-axis responses in Equation (5.8) gives
+For  $n = 1$  the adjugate J is the constant 1, as required by these formulas. Cancelling the later-axis responses in Equation (5.8) gives
 
 $$H_k^{-1} E_j = (H^{-1})^{\otimes(j-1)} \otimes (JCR/b) \otimes I_n^{\otimes(k-j)}.$$
 
 Thus  $q_k = b^k$  clears the entire matrix  $H_k^{-1}E$ . Its  $j$ th cleared block is the following explicit polynomial map  $W_j \rightarrow \mathbb{C}^N$ :
 
-<span id="page-26-0"></span>Qk,j (z) = a(z) j−1 b(z) k−j  J(z) ⊗(j−1) ⊗  J(z)CR(z)  ⊗ I n ⊗(k−j)  . (5.10)
+<span id="page-26-0"></span>$$Q_{k,j}(z) = a(z)^{j-1} b(z)^{k-j} \left( J(z)^{\otimes(j-1)} \otimes (J(z) C R(z)) \otimes I_n^{\otimes(k-j)} \right). \quad (5.10)$$
 
 Its degree is at most
 
@@ -981,9 +978,11 @@ $$A_G = \mathcal{T}_t(G(z)^{\otimes k}).$$
 Then
 
 $$|p(W) - p(A_G)| \leq C_G N(t \log(2t) + (k+1)^6). \quad (6.1)$$
+
 The constant is independent of  $k, t, \ell$  and of the magnitudes of the coefficients of  $\ell$ . In particular, for
 
 $$t = t(k) = 2^{\lceil 8 \log_2(k+1) \rceil}, \quad (k+1)^8 \leq t < 2(k+1)^8, \quad (6.2)$$
+
 the difference is  $o(tkN)$ , uniformly over every admissible modulus of that degree.
 
 Proof. Choose once and for all polynomial J(z) and scalar polynomial u(z) such that
@@ -1029,6 +1028,7 @@ $$\mathcal{E} = \{0, \dots, \min(T, e + d) - 1\}, \quad \mathcal{B} = \{T, \dots
 The correction has columns only in  $\mathcal{B}$  and rows only in  $\mathcal{U}$ , where  $|\mathcal{U}| \leq e + 2d = O(k)$ . Thus both blocks coupling  $\mathcal{U}$  to its complement are zero in the correction. A simultaneous permutation of rows and columns gives
 
 $$\hat{R} \simeq R_{\mathcal{U}} \oplus I_{(t-|\mathcal{U}|)N}, \quad R_{\mathcal{U}} \in \mathrm{GL}_{|\mathcal{U}|N}(\mathbb{C}). \quad (6.5)$$
+
 Invertibility of the active block follows from invertibility of  $\hat{R}$ . If the coarse early and suffix ranges would overlap, the minimum in  $\mathcal{E}$  truncates the former: the middle set is then empty and  $t \leq e + 2d$ . The bound and the direct-sum conclusion still hold. Figure 3 displays the support of the correction  $\hat{R} - I$  when the middle set is nonempty.
 
 The small number of active times alone would not bound the cost of their  $N \times N$  spatial blocks. We next give an indexed formula that controls those blocks uniformly. For each integer  $m \geq 0$  that occurs below, divide the scalar monomial  $z^m$  by  $\ell$  and write
@@ -1077,9 +1077,7 @@ There are  $O_G((k + 1)^2)$  active ordered pairs of time indices and  $(e + 1)(
 
 The output count is  $|\mathcal{U}|N = O_G((k+1)N)$ . Thus the universal one-way DAG bound, Theorem 5.6, and Equation (6.5) give
 
-$$p(\hat{R}) = p(R_{\mathcal{U}}) \leq C_G(k+1)^6 N.$$
-
-(6.8)
+$$p(\widehat{R}) = p(R_{\mathcal{U}}) \leq C_G(k+1)^6 N. \quad (6.8)$$
 
 The potentially complicated coefficients in Equation (6.6) are prechosen circuit scalars. Every use of such a scalar has been charged; the model does not charge for producing its description. This is precisely why the gate bound is independent of t and ℓ.
 
@@ -1109,10 +1107,12 @@ $$K = \begin{pmatrix} M & C \\ B & D \end{pmatrix} \in \mathrm{GL}_{n+r}(\mathbb
 If  $s_0 \in \mathbb{C}$  satisfies
 
 $$\det(I_r - s_0 D) \neq 0, \quad \det H(s_0) \neq 0,$$
+
 then
 
 $$p(H(s_0)) \leq p(K). \quad (6.10)$$
-No invertibility of D is required.
+
+*No invertibility of  $D$  is required.*
 
 *Proof.* If there is no state block,  $H = M = K$ . With a state block present,  $s_0 = 0$  is the invertible corner law, Theorem 5.1. We prove the claim for  $s_0 \neq 0$  by fixing  $K$ ,  $s_0$  throughout the following estimates. Let
 
@@ -1136,20 +1136,19 @@ $$A_G = (\mathcal{T}_t(q^k) \otimes I_N) A_H,$$
 and the scalar factor is invertible. The scalar-convolution bound and the product law in both directions show that
 
 $$|p(A_G) - p(A_H)| \leq CNt \log(2t). \quad (6.12)$$
-(6.12)
 
 Its constant is independent of the degree or coefficients of  $q^k$ .
 
 Apply the coefficient-boundary comparison with  $\ell(z) = (z - s_0)^t$ . To verify its remaining invertibility hypothesis, translate a polynomial to its coefficients at  $s_0$ . The scalar translation matrix  $V_{s_0}$  has entries
 
-$$(V_{s0})_{ij} = \begin{cases} \binom{j}{i} s_0^{j-i}, & j \geq i, \\ 0, & j < i, \end{cases} \quad 0 \leq i, j < t.$$
+$$(V_{s_0})_{ij} = \begin{cases} \binom{j}{i} s_0^{j-i}, & j \geq i, \\ 0, & j < i, \end{cases} \quad 0 \leq i, j < t.$$
 
 It is invertible with inverse  $V_{-s_0}$ . In the translated coordinates, multiplication modulo  $(z - s_0)^t$  becomes multiplication by  $G(s_0 + w)^{\otimes k}$  modulo  $w^t$ . Hence
 
 <span id="page-32-1"></span>
 $$(V_{s_0} \otimes I_N)W(V_{s_0}^{-1} \otimes I_N) = \mathcal{T}_t(G(s_0 + w)^{\otimes k}). \quad (6.13)$$
 
-The right-hand side is lower triangular in time, with repeated invertible diagonal block G(s0) ⊗k .
+The right-hand side is lower triangular in time, with repeated invertible diagonal block  $G(s_0)^{\otimes k}$ .
 
 Thus W is invertible, as required.
 
@@ -1159,9 +1158,8 @@ $$V_{s_0} = D_!^{-1} U_{s_0} D_!.$$
 
 Monomial invariance, transpose symmetry and Theorem 5.3 imply
 
-<span id="page-32-3"></span>(6.14)
-
-$$p(V_{s_0}) = O(t \log(2t)).$$
+<span id="page-32-3"></span>
+$$p(V_{s_0}) = O(t \log(2t)). \quad (6.14)$$
 
 Applying triangular monotonicity, Theorem 5.4, to Equation (6.13), then undoing its two scalar changes of basis, gives
 
@@ -1179,9 +1177,11 @@ Divide by  $tkn^{k-1} = tkN/n$  and let  $k$  tend to infinity with the single f
 
 ## 6.3 Specialization at any regular invertible value
 
-<span id="page-32-4"></span>**Theorem 6.3** (Algebraic specialization). *Let  $X(z) \in \text{Mat}_n(\mathbb{C}(z))$  be regular at  $z_0 \in \mathbb{C}$ , and assume  $X(z_0)$  is invertible. Suppose there are a finite set  $E \subset \mathbb{C}$  and a real constant  $C_0$  such that, for every  $s \in E$ , the matrix  $X(s)$  is defined and invertible and*
+<span id="page-32-4"></span>**Theorem 6.3** (Algebraic specialization). *Let  $X(z) \in \text{Mat}_n(\mathbb{C}(z))$  be regular at  $z_0 \in \mathbb{C}$ , and assume  $X(z_0)$  is invertible. Suppose there are a finite set  $E \subset \mathbb{C}$  and a real constant  $C_0$  such that, for every  $s \notin E$ , the matrix  $X(s)$  is defined and invertible and*
 
 $$p(X(s)) \leq C_0.$$
+
+*Then  $p(X(z_0)) \leq C_0$ .*
 
 <!-- page 34 -->
 
@@ -1194,6 +1194,7 @@ At every  $s \notin E'$ , the matrix  $G(s)$  is invertible and  $p(G(s)) = p(X(
 Fix  $X, q, E'$  before letting  $k$  grow, put  $N = n^k$ , and again choose the single run length specified in Equation (6.2). For each such finite  $t$ , let  $\zeta_t$  be the specified primitive  $tth$  root of unity. Choose
 
 $$a = a_k \notin \{0\} \cup \bigcup_{h=0}^{t-1} \zeta_t^{-h} E'. \quad (6.16)$$
+
 Only finitely many complex numbers are forbidden, so this choice exists for every  $k$ . No fixed dilation is asserted to work for all  $k$ , and no bound on  $a_k$  is needed. The polynomial
 
 $$\ell(z) = z^t - a^t$$
@@ -1207,7 +1208,7 @@ The roots are distinct, so this matrix is invertible, and evaluation gives the e
 
 $$(V_a \otimes I_N)W(V_a^{-1} \otimes I_N) = \bigoplus_{h=0}^{t-1} G(s_h)^{\otimes k}. \quad (6.17)$$
 
-## This also proves that W is invertible.
+This also proves that $W$ is invertible.
 
 Since  $t$  is a power of two, the binary FFT computes  $F_t$  with  $O(t \log(2t))$  scalar gates. The universal DAG-price bound and monomial invariance therefore give
 
@@ -1219,6 +1220,7 @@ uniformly in a. The direct-sum and tensor laws applied to Equation (6.17) imply
 $$p(W) \leq \sum_{h=0}^{t-1} p(G(s_h)^{\otimes k}) + 2Np(V_a)$$
 
 $$\leq tkn^{k-1}C_0 + O(Nt \log(2t)). \quad (6.18)$$
+
 On the other hand,  $A_G = \mathcal{T}_t(G_k)$  is lower triangular with diagonal  $G(0)^{\otimes k}$  repeated  $t$  times. Thus
 
 $$p(A_G) \geq tkn^{k-1}p(G(0)) = tkn^{k-1}p(X(0)). \quad (6.19)$$
@@ -1247,6 +1249,7 @@ Throughout this Section, p is the price function of Theorem 4.1, under the assum
 <span id="page-34-3"></span>Lemma 7.1 (Pivot inequality). Let
 
 $$K = \begin{pmatrix} A & C \\ B & D \end{pmatrix} \in \mathrm{GL}_{n+r}(\mathbb{C}), \quad A \in \mathrm{GL}_n(\mathbb{C}), \quad D \in \mathrm{GL}_r(\mathbb{C}).$$
+
 *Write the action of  $K$  as  $(x, z_{\mathrm{in}}) \mapsto (x', z_{\mathrm{out}})$ . The map  $(x, z_{\mathrm{out}}) \mapsto (x', z_{\mathrm{in}})$  is the invertible matrix*
 
 $$\widetilde{K} = \begin{pmatrix} A - CD^{-1}B & CD^{-1} \\ -D^{-1}B & D^{-1} \end{pmatrix}, \quad p(\widetilde{K}) \leq p(K) + 4r. \quad (7.1)$$
@@ -1268,13 +1271,11 @@ $$p(\mathcal{K}_\beta) \leq p(K) + 4r. \quad (7.2)$$
 
 The blocks of this cell with respect to its data/state split are
 
-| Kβ =   | A (1 −βB − β)B | βIr β(Ir + (1 − − D) β)D Ir + Ir (1 − − βD β) C C | D  .  | (7.3) |
-|-----------|----------------|---------------------------------------------------|----------|-------|
-|-----------|----------------|---------------------------------------------------|----------|-------|
+$$\mathcal{K}_\beta = \left(\begin{array}{cc|c} A & C & C \\ (1-\beta)B & \beta I_r + (1-\beta)D & I_r + (1-\beta)D \\ \hline -\beta B & \beta(I_r - D) & I_r - \beta D \end{array}\right). \quad (7.3)$$
 
 Its direct data block
 
-Mβ = (1 − β)B βIr + (1 − β)D A C !
+$$M_\beta = \begin{pmatrix} A & C \\ (1-\beta)B & \beta I_r + (1-\beta)D \end{pmatrix}$$
 
 has polynomial determinant and satisfies  $M_0 = K$ . Thus the precise genericity requirement is
 
@@ -1540,15 +1541,13 @@ $$\Gamma = X \otimes I_{2^d} + Z \otimes D_d = \begin{pmatrix} D_d & I \\ I & -D
 Since  $D_d^2 = 0$ , this is a real involution. Its price is also exact:
 
 <span id="page-41-0"></span>
-$$p(\Gamma) = \frac{dN}{2}.$$
-
-(8.4)
+$$p(\Gamma) = \frac{dN}{2}. \quad (8.4)$$
 
 To verify this, multiplication on the left by the monomial  $X \otimes I$  gives  $I + (XZ) \otimes D_d$ . The recursion expands as
 
-Dd = i=1 X d Z ⊗(i−1) ⊗ C ⊗ I2 d−i .
+$$D_d = \sum_{i=1}^{d} Z^{\otimes(i-1)} \otimes C \otimes I_{2^{d-i}}.$$
 
-Each nonzero entry therefore changes exactly one bit from zero to one, increasing Hamming weight by one. Define the signed monomial P to act on the first bit by (XZ) −|b| when the last d bits have value b and Hamming weight |b|. On a transition of these last bits from weight j to weight j + 1, conjugation by P changes the first-bit factor to
+Each nonzero entry therefore changes exactly one bit from zero to one, increasing Hamming weight by one. Define the signed monomial  $P$  to act on the first bit by  $(XZ)^{-|b|}$  when the last  $d$  bits have value  $b$  and Hamming weight  $|b|$ . On a transition of these last bits from weight  $j$  to weight  $j + 1$ , conjugation by  $P$  changes the first-bit factor to
 
 $$(XZ)^{-(j+1)}(XZ)(XZ)^j = I_2.$$
 
@@ -1560,7 +1559,7 @@ and (8.4) follows from Theorem 8.1 and the tensor law.
 
 We next record a transpose symmetry. Define the signed orthogonal monomial
 
-J = d O +1 1 (Z i−1X). (8.5)
+$$J = \bigotimes_{i=1}^{d+1} (Z^{i-1}X). \quad (8.5)$$
 
 For its  $i$ th factor  $H_i = Z^{i-1}X$ , direct multiplication gives
 
@@ -1569,7 +1568,8 @@ $$H_i^{\top} = (-1)^{i-1} H_i, \quad H_i Z H_i^{-1} = -Z, \quad H_i C H_i^{-1} =
 The first-bit term of  $\Gamma$  is  $X \otimes I$  and is fixed by this conjugation. Every other term has the form
 
 $$Z^{\otimes(i-1)} \otimes C \otimes I_{2^{d+1-i}}, \quad 2 \leq i \leq d+1.$$
-The i − 1 prefix signs and the sign from the C factor cancel. It follows that
+
+The  $i - 1$  prefix signs and the sign from the  $C$  factor cancel. It follows that
 
 <span id="page-41-1"></span>
 $$J\Gamma J^{-1} = \Gamma^\top, \quad J^\top = (-1)^{d(d+1)/2} J. \quad (8.6)$$
@@ -1579,9 +1579,9 @@ On width  $w = N^2$ , set
 <span id="page-41-2"></span>
 $$M = \Gamma \otimes \Gamma, \quad L = \Gamma \otimes I_N - I_N \otimes \Gamma, \quad S = J \otimes J, \quad A = SL. \quad (8.7)$$
 
-The matrix  $S$  is a symmetric orthogonal monomial, so  $S^{-1} = S$ . Equation (8.6) gives  $SLS^{-1} = L^T$ , and consequently
+The matrix  $S$  is a symmetric orthogonal monomial, so  $S^{-1} = S$ . Equation (8.6) gives  $SLS^{-1} = L^\top$ , and consequently
 
-$$A^T = L^T S^T = SL = A.$$
+$$A^\top = L^\top S^\top = SL = A.$$
 
 <!-- page 43 -->
 
@@ -1654,7 +1654,7 @@ $$m = \frac{\varepsilon - t}{\varepsilon + t}, \quad s = \frac{t}{\varepsilon + 
 
 and consider the data–state cell
 
-<span id="page-43-0"></span>Ft,ε = vIw sK(ε) mIw K(ε) ! = vIw sIw mIw Iw ! diag(Iw, K(ε)). (8.13)
+<span id="page-43-0"></span>$$F_{t,\varepsilon} = \begin{pmatrix} mI_w & K(\varepsilon) \\ vI_w & sK(\varepsilon) \end{pmatrix} = \begin{pmatrix} mI_w & I_w \\ vI_w & sI_w \end{pmatrix} \mathrm{diag}(I_w, K(\varepsilon)). \quad (8.13)$$
 
 The first factor is a direct sum, after reordering, of w scalar pair matrices. Their determinants are
 
@@ -1694,6 +1694,7 @@ For all  $z$  outside  $\{0\} \cup \{\lambda, -\lambda : \lambda \in \text{spec}
 Apply Theorem 8.2 to  $A = SL$  from (8.7). With  $R$  the orthogonal reflection in  $E$  from (8.8), (8.9) gives
 
 $$p(R) \leq \frac{3}{2}(d/2 + 1)w + 2w = \left(\frac{3d}{4} + \frac{7}{2}\right)w. \quad (8.16)$$
+
 <span id="page-44-0"></span>
 
 ## 8.3 The graph of the positive eigenspace

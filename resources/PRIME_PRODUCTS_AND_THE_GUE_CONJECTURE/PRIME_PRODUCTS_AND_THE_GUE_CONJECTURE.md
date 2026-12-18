@@ -189,22 +189,23 @@ The singularity is removable. Its Fourier support lies in [−d, 0], but the tra
 
 Multiply  $g_v$  by  $\psi(\delta z)$ , where  $\psi$  is even with smooth compact Fourier support and  $\psi(0) = 1$ . For small  $\delta > 0$  the product is an admissible complex test. Its sums tend to the symmetrically ordered sums of  $g_v$  as  $\delta \downarrow 0$ . Here are the details. For fixed  $v$ , integration by parts in  $r$  gives  $g_v(z) = -1/x + O_v(\log(2 + |x|)/x^2)$  at large  $|x|$ , using (6). The factors  $\psi(\delta z)$  are uniformly bounded on that region for small  $\delta$ . Replacing them by  $\psi(\delta x)$  costs  $O(\log(2 + |x|)/|x|)$  per factor by the derivative estimate on page 4, since  $\delta \log(2 + |x|) \ll 1 + \log(2 + \delta|x|)$ . The leading signed  $1/x$  series passes to the limit by summation by parts, using the uniformly bounded total variation of  $\psi(\delta x)$  on the positive ray and evenness.
 
-For large  $v$ ,  $\sum_{z \in Y} |E_v(z) / (iv - z)| \ll_N (1 + v)^N e^{-2\pi i av}$  for some fixed large  $N$ . Indeed integration by parts  $N$  times gives a factor  $(1 + |x|)^{-N}$  against at most polynomial growth from  $e^{2\pi d|y|}$ . The denominator is bounded away from zero. Therefore the difference of the two logarithmic derivatives at  $iv$  is exponentially small with this same bound. Integrate along the ray and use (7) to obtain a nonzero constant  $c$  with
+For large  $v$ ,  $\sum_{z \in Y} |E_v(z) / (iv - z)| \ll_N (1 + v)^N e^{-2\pi av}$  for some fixed large  $N$ . Indeed integration by parts  $N$  times gives a factor  $(1 + |x|)^{-N}$  against at most polynomial growth from  $e^{2\pi d|y|}$ . The denominator is bounded away from zero. Therefore the difference of the two logarithmic derivatives at  $iv$  is exponentially small with this same bound. Integrate along the ray and use (7) to obtain a nonzero constant  $c$  with
 
 $$P_X(iv) - cP_Y(iv) = O(e^{-\eta v}) \quad \text{for any } 0 < \eta < 2\pi a - \pi. \quad (8)$$
 
-On the lower ray the corresponding constant is c¯.
+On the lower ray the corresponding constant is $\bar{c}$.
 
 ## The splitting
 
 An entire function of finite exponential type decaying exponentially on both imaginary rays is zero. Rotate by  $i$  and apply the  $L^2$  Paley–Wiener theorem. Its transform has compact support and is analytic in a strip by exponential decay. If  $c$  is real, (8) consequently gives  $X = Y$ . Otherwise
 
 $$P_X = A + B, \quad A = \frac{\bar{c}}{\bar{c} - c} (P_X - cP_Y), \quad B = \overline{A(\bar{z})}$$
-where A decays on the upper ray and B on the lower ray. Such a splitting is unique by the same argument and remains a splitting after multiplication by a polynomial.
+
+where $A$ decays on the upper ray and B on the lower ray. Such a splitting is unique by the same argument and remains a splitting after multiplication by a polynomial.
 
 **Moving one zero** Suppose  $X$  is real and simple,  $X \neq Y$ , and replace  $x_0 \in X$  by a different  $x_1 \neq 0$  to get  $X'$ . If  $X'$  also has a distinct partner  $Y'$  agreeing in the band, then  $x_0 \in Y$ . Indeed  $(z - x_0)P_{X'} = (x_0/x_1)(z - x_1)P_X$ . Uniqueness forces the same identity for the upper parts. Evaluation at  $x_0$  gives  $A(x_0) = 0$ , hence  $P_Y(x_0) = 0$ .
 
-The assertion is about a change to one configuration. The two partners Y,Y ′ need not be related by a corresponding change. This is important when the only available information is equality in law.
+The assertion is about a change to one configuration. The two partners $Y, Y'$ need not be related by a corresponding change. This is important when the only available information is equality in law.
 
 <!-- page 8 -->
 
@@ -214,7 +215,7 @@ Lemma Let X have the sine law and let Y have the properties of a subsequential l
 
 Choose a countable dense set of Fourier tests, taking a countable exhaustion by compact subintervals and the usual smooth topology on each. The sums are continuous in that topology by (6) and the bounds of page 4. Couple the configurations by conditioning each on its countable vector of statistics, which has the same law for both. Regular conditional distributions exist on the standard Borel spaces of locally finite point measures. Almost surely the sums now agree for every test, including all the tests used on pages 6–7.
 
-Fix any rational interval I and restrict the coupled law to the event that X ̸= Y and X has exactly one point in I. Condition this finite measure on the exterior of X. The conditional position in I is nonatomic. In fact the exterior conditional law of the sine process has a density in the one-point sector by Bufetov [6, Theorem 1.1]. Restriction to an event in the coupled space weights this conditional law by a number in [0, 1] before normalization, so it preserves absolute continuity.
+Fix any rational interval I and restrict the coupled law to the event that $X \neq Y$ and $X$ has exactly one point in I. Condition this finite measure on the exterior of X. The conditional position in I is nonatomic. In fact the exterior conditional law of the sine process has a density in the one-point sector by Bufetov [6, Theorem 1.1]. Restriction to an event in the coupled space weights this conditional law by a number in [0, 1] before normalization, so it preserves absolute continuity.
 
 Draw twice independently from this restricted conditional law. The two  $X$  configurations differ by moving the unique inside point almost surely, and both have distinct partners. Page 7 implies that the original inside point belongs to the original  $Y$ . Use all rational intervals to isolate every point of the simple process  $X$ . We conclude  $X \subseteq Y$  almost surely, also on the equality event. Since both real projections have intensity one, the expected extra count is zero on every bounded interval. Hence  $X = Y$  almost surely.  $\square$ 
 
@@ -236,16 +237,16 @@ The input is the joint law of linear statistics. Equality of factorial correlati
 
 Write  $V(f) = \int_0^b u|\widehat{f}(u)|^2 du$  and  $V_T = \sum_p |a_p|^2$ . Partial summation and the prime number theorem give  $V_T \rightarrow V(f)$ . Also  $\max |a_p| = O_f(1/\log T)$ . Put  $s_p(u) = 2 \operatorname{Re}(a_p p^{iu})$  and
 
-$$Q_T(u) = \prod_{p < T^b} (1 - \mathrm{i}s_p(u)).$$
+$$Q_T(u) = \prod_{p \leq T^b} (1 - \mathrm{i}s_p(u)).$$
 
 This product satisfies  $|Q_T(u)| \leq e^{2V_T}$  uniformly. Expanding the logarithm of each factor at one gives
 
 $$\sum_p \log(1 - \mathrm{i}s_p(U)) = \mathrm{i}X_T(f) + V_T + \mathrm{Re} \sum_p a_p^2 p^{2\mathrm{i}U} + O_f \left( \sum_p |a_p|^3 \right).$$
-The last sum is  $o(1)$ , and the oscillatory term has mean square  $O(\sum |a_p|^4) = o(1)$  by page 5 with doubled frequencies. Uniform boundedness then gives  $\mathbb{E}e^{iX_T(f)} = e^{-V_T} \mathbb{E}Q_T(U) + o(1)$ .
+The last sum is  $o(1)$ , and the oscillatory term has mean square  $O(\sum |a_p|^4) = o(1)$  by page 5 with doubled frequencies. Uniform boundedness then gives  $\mathbb{E}e^{\mathrm{i}X_T(f)} = e^{-V_T} \mathbb{E}Q_T(U) + o(1)$ .
 
 On squarefree products of primes at most  $T^b$  define
 
-$$c_m = \prod_{p|m} (-ia_p), \quad d_n = \prod_{p|n} (-\imath\overline{a_p}).$$
+$$c_m = \prod_{p|m} (-\mathrm{i}a_p), \quad d_n = \prod_{p|n} (-\mathrm{i}\overline{a_p}).$$
 
 Use one at the empty product and zero elsewhere. Expansion gives  $Q_T(u) = \sum_{(m,n)=1} c_m d_n (m/n)^{iu}$ . Each term uses a single line of page 2 with degree  $\log(m/n)$ . The equality contribution is exactly one.
 
@@ -255,11 +256,11 @@ Choose a nonnegative even Schwartz probability density  $\rho$  with angular tra
 
 $$R_T(f) = \sum_{\substack{(m,n)=1, \max(m,n) > H_T \\ 0 < |\log(m/n)| \leq M_T/T}} c_m d_n K_T(T \log(m/n)).$$
 
-Then  $\mathbb{E}e^{i\mathbb{X}_T(f)} = e^{-V(f)}(1 + R_T(f)) + o_f(1)$ . Thus GUE is equivalent to
+Then  $\mathbb{E}e^{\mathrm{i}X_T(f)} = e^{-V(f)}(1 + R_T(f)) + o_f(1)$ . Thus GUE is equivalent to
 
-RT(f) −→ e V(f)D(f) − 1 for every f . (R)
+$$R_T(f) \longrightarrow e^{V(f)}D(f) - 1 \quad \text{for every } f. \quad (\mathrm{R})$$
 
-The sine target is explicit. With  $v = e^{if} - 1$ , multiply  $e^{-i\hat{f}(0)}$  by the Fredholm series with terms  $(k!)^{-1} \int \prod_i v(x_i) \det[S(x_i - x_j)] \, dx$ . Hadamard's inequality bounds each term by  $\|v\|_1^k / k!$ .
+The sine target is explicit. With  $v = e^{\mathrm{i}f} - 1$ , multiply  $e^{-\mathrm{i}\widehat{f}(0)}$  by the Fredholm series with terms  $(k!)^{-1} \int \prod_i v(x_i) \det[S(x_i - x_j)] \, dx$ . Hadamard's inequality bounds each term by  $\|v\|_1^k / k!$ .
 
 <!-- page 10 -->
 
@@ -283,9 +284,7 @@ For  $m, n$  in  $[X/2, 2X]$  the matrix  $G_{mn} = K_T(T \log(m/n))$  has opera
 
 $$\ll_f \sum_X \frac{1 + X/T}{\log T} \ll_f \frac{\log \log T + H_T/T}{\log T} = o(1). \quad (10)$$
 
-| This proves Theorem 2. | □ |
-|------------------------|---|
-|------------------------|---|
+This proves Theorem 2. $\square$
 
 One may take  $H_T = T\sqrt{\log T}$ . Both products in the remaining sum are then larger than  $H_T/2$  for large  $T$ . All their individual prime factors remain below  $T^b$ .
 
@@ -330,16 +329,15 @@ To finish page 11, if  $q \rightarrow \infty$  the minor lower bound has logarit
 
 Give  $L_p$  the sign  $\varepsilon_p \in \{\pm 1\}$  at its own prime and keep all other signs positive. Apply this convention to every tensor power and dual. A tensor with degree label  $d$  acquires the character  $\prod \varepsilon_p^{d_p}$ . Equality of labels and every contraction between equal labels is unchanged. In particular all shared-index tensors of page 3 and all local lengths are unchanged. The signed trace inserts this character in addition to the time evolution. It replaces  $a_p$  by  $\varepsilon_p a_p$ .
 
-**Proposition** Put  $r_p = |a_p|$ . For independent fair signs let  $C_T^e(f) = \mathbb{E}_U \exp(-2i \operatorname{Re} \sum_p \varepsilon_p a_p p^{i\mathrm{U}})$ .
+**Proposition** Put  $r_p = |a_p|$ . For independent fair signs let  $C_T^\varepsilon(f) = \mathbb{E}_U \exp(-2\mathrm{i} \operatorname{Re} \sum_p \varepsilon_p a_p p^{\mathrm{i}U})$ .
 
 Then
 
-$$C_T^\varepsilon(f) \longrightarrow e^{-V(f)} \quad \text{in } L^2(\varepsilon).$$
-(11)
+$$C_T^\varepsilon(f) \longrightarrow e^{-V(f)} \quad \text{in } L^2(\varepsilon). \quad (11)$$
 
-Write  $h_p(u) = -2 \operatorname{Re}(a_p p^{iu})$ . Taking expectation over signs gives  $\prod_p \cos h_p(U)$ . Its logarithm is  $-\frac{1}{2} \sum h_p(U)^2 + o(1)$  uniformly since  $\sum r_p^4 = o(1)$ . Also
+Write  $h_p(u) = -2 \operatorname{Re}(a_p p^{\mathrm{i}u})$ . Taking expectation over signs gives  $\prod_p \cos h_p(U)$ . Its logarithm is  $-\frac{1}{2} \sum h_p(U)^2 + o(1)$  uniformly since  $\sum r_p^4 = o(1)$ . Also
 
-$$\sum h_p(U)^2 = 2 \sum r_p^2 + 2 \operatorname{Re} \sum a_p^2 p^{2iU} \longrightarrow 2V(f) \quad \text{in } L^2(U).$$
+$$\sum h_p(U)^2 = 2 \sum r_p^2 + 2 \operatorname{Re} \sum a_p^2 p^{2\mathrm{i}U} \longrightarrow 2V(f) \quad \text{in } L^2(U).$$
 
 The oscillatory sum has second moment  $O(\sum r_p^4)$  by the row estimate on page 5 with doubled frequencies. This proves convergence of the mean of  $C_T^\varepsilon$ .
 
@@ -387,7 +385,7 @@ For the remaining case put  $(u_1, u_2, u_3, u_4) = (a, c, -d, -e)$ , where  $a 
 
 | ℓ                                                                   | 2 |  | 3 | 4 |
 |---------------------------------------------------------------------|---|--|---|---|
-| contribution \$\mid 2 H + 2 M \quad - 6 H - 4 M \quad 4 H + 2 M .\$ |   |  |   |   |
+| contribution | $2H + 2M$ |  | $-6H - 4M$ | $4H + 2M$. |
 
 For two blocks, singleton cuts give  $2H$ , the same-sign cut gives  $H$ , and the mixed cuts give  $|a - d| + |a - e| = 2M - H$ . In three blocks the two same-sign merges each have range  $H$ . The other four have ranges equal to the larger of the two unmerged magnitudes, with total  $H + 2M$ . Each merge has six orders. In four blocks the 16 orders with cyclically adjacent positive labels have range  $H$ , and the 8 alternating orders have range  $M$ . This verifies the cancellation.
 
@@ -503,7 +501,7 @@ The finite activation is allowed to take substantial time to evaluate. The regul
 
 There is a way to retain exact arithmetic distances in the category on page 2. It uses extension groups after composing the different Frobenius lifts. In this calculation take  $|P| \geq 2$  and restrict to effective objects, meaning all  $A_p$  have entries in  $R$  before inverting  $p$ . This part is closed under tensor product but generally loses duals. Write  $L(m)$  for the positive line with constant comparisons  $\alpha_p = p^{v_p(m)}$ , where  $m$  is supported on  $P$ . Set  $\beta_p = p^{v_p(n)}$  for  $L(n)$ .
 
-Theorem 4 Use extensions split on the underlying modules. For m ̸= n the group of extensions of L(n) by L(m) in the effective category is
+Theorem 4 Use extensions split on the underlying modules. For  $m \neq n$  the group of extensions of L(n) by L(m) in the effective category is
 
 $$\mathbb{Z}/g\mathbb{Z}, \quad g = \gcd_{\substack{p|P}} |\alpha_p - \beta_p|.$$
 

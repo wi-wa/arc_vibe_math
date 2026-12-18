@@ -405,11 +405,13 @@ Let  $\sigma_d$  be uniform probability on  $S^{d-1}$  and let  $\gamma_{k,d}$  
 <span id="page-12-3"></span>
 $$D_{\mathbf{u}} = [u_2 - u_1, \dots, u_t - u_1], \quad F_{\mathbf{u}} = \text{col}(D_{\mathbf{u}}), \quad J(\mathbf{u}) = \det(D_{\mathbf{u}}^\top D_{\mathbf{u}})^{1/2}. \quad (20)$$
 
-At full column rank  $J$  is the product of the successive distances to predecessor affine spans. For two distinct points, the difference  $v = u_2 - u_1$  has  $Av \sim N(0, \|v\|^2 I_k)$ , whose density at zero is  $(2\pi)^{-k/2} \|v\|^{-k}$ . This is the inverse-volume factor for two points. With  $m$  differences, each row of  $AD_{\mathbf{u}}$  has covariance  $D_{\mathbf{U}}^{\mathbf{T}} D_{\mathbf{u}}$ , giving the factor  $(2\pi)^{-km/2} J(\mathbf{J} \mathbf{u})^{-k}$ . The next lemma provides the integrability needed to identify an exact measure on the constraint  $Au_1 = \cdots = Au_t$ .
+At full column rank  $J$  is the product of the successive distances to predecessor affine spans. For two distinct points, the difference  $v = u_2 - u_1$  has  $Av \sim N(0, \|v\|^2 I_k)$ , whose density at zero is  $(2\pi)^{-k/2} \|v\|^{-k}$ . This is the inverse-volume factor for two points. With  $m$  differences, each row of  $AD_{\mathbf{u}}$  has covariance  $D_{\mathbf{u}}^\top D_{\mathbf{u}}$ , giving the factor  $(2\pi)^{-km/2} J(\mathbf{u})^{-k}$ . The next lemma provides the integrability needed to identify an exact measure on the constraint  $Au_1 = \cdots = Au_t$ .
 
-<span id="page-12-2"></span>**Lemma 3.2** (Projection fibers and inverse affine volumes). *Let  $1 \leq k \leq d - 2$  and let  $P^0$  be either  $\sigma_d$  or standard Gaussian probability on  $\mathbb{R}^d$ . Every full-row-rank  $k \times d$  matrix  $A$  projects  $P^0$  to a Lebesgue density  $p_A^0$ . With  $A^\dagger = A^T(AA^T)^{-1}$ , the spherical density is*
+<span id="page-12-2"></span>**Lemma 3.2** (Projection fibers and inverse affine volumes). *Let  $1 \leq k \leq d - 2$  and let  $P^0$  be either  $\sigma_d$  or standard Gaussian probability on  $\mathbb{R}^d$ . Every full-row-rank  $k \times d$  matrix  $A$  projects  $P^0$  to a Lebesgue density  $p_A^0$ . With  $A^\dagger = A^\top(AA^\top)^{-1}$ , the spherical density is*
 
-<span id="page-12-1"></span>p 0 A(y) = Γ(d/2) π k/2Γ((d − k)/2) (1 − ∥A†y∥ q det(AAT) 2 ) (d−k−2)/2 1{∥A†y∥<1} . (21)
+<span id="page-12-1"></span>
+
+$$p_A^0(y) = \frac{\Gamma(d/2)}{\pi^{k/2}\Gamma((d-k)/2)} \frac{(1 - \|A^\dagger y\|^2)^{(d-k-2)/2}}{\sqrt{\det(AA^\top)}} \mathbf{1}_{\{\|A^\dagger y\| < 1\}}. \quad (21)$$
 
 For  $\|A^\dagger y\| < 1$ , its conditional law  $P_{A,y}^0$  is uniform on the sphere centered at  $A^\dagger y$ , of radius  $\sqrt{1 - \|A^\dagger y\|^2}$ , in the affine space parallel to  $\ker A$ . For the Gaussian base,  $p_A^0$  is the density of  $N(0, AA^\top)$ , and the conditional point is  $A^\dagger y$  plus a standard Gaussian in  $\ker A$ . These conditional laws have jointly measurable versions; unused fibers may be assigned any fixed probability law.
 
@@ -420,7 +422,7 @@ $$\int J(\mathbf{u})^{-k} (P^0)^{\otimes t} (d\mathbf{u}) < \infty. \quad (22)$$
 
 *If  $k + m \leq d - 3$ , the same assertion holds with exponent  $k + 1$ .*
 
-Proof. Split a standard Gaussian vector into the row space and kernel of A. Its squared lengths in those spaces are independent chi-squares with k and d − k degrees of freedom. After dividing by the total length, their ratio has the beta density. Polar integration in orthonormal row coordinates gives (21); changing those coordinates to y supplies the determinant factor. The remaining direction is independent and uniform in the kernel. This is the spherical beta projection law, discussed geometrically by Frankl and Maehara [9]. Without normalization, orthogonal Gaussian independence gives the Gaussian assertion. For measurability, generate the kernel component by projecting an
+Proof. Split a standard Gaussian vector into the row space and kernel of A. Its squared lengths in those spaces are independent chi-squares with $k$ and $d - k$ degrees of freedom. After dividing by the total length, their ratio has the beta density. Polar integration in orthonormal row coordinates gives (21); changing those coordinates to y supplies the determinant factor. The remaining direction is independent and uniform in the kernel. This is the spherical beta projection law, discussed geometrically by Frankl and Maehara [9]. Without normalization, orthogonal Gaussian independence gives the Gaussian assertion. For measurability, generate the kernel component by projecting an
 
 <!-- page 14 -->
 
@@ -618,11 +620,9 @@ Under the independent-signal reference law, integrate the factor  $\det(G^\top G
 
 $$\int cJ^{-k} p_{\tilde{A}}(\tilde{A}S_1)^{-m} p^{\otimes t}(d\mathbf{s}) \gamma_{k,d}^F(d\tilde{A}) = 1$$
 
-## by Corollary 3.4. This proves the normalization of (32).
+by Corollary 3.4. This proves the normalization of (32).
 
 Here are the needed Gaussian determinant bounds. Gram–Schmidt expresses  $\det(G^T G)$  as a product of independent chi-squares with degrees  $\nu = \ell, \ell - 1, \dots, \ell - m + 1$ ; this standard Gaussian reduction is also described by Edelman and Rao [7, Section 5]. The smallest degree is  $3k + 1 > k$ . Since  $k$  is even, direct integration of the chi-square density gives
-
-k/ 2
 
 $$\mathbb{E}(\chi_\nu^2)^{-k/2} = \prod_{j=1}^{k/2} (\nu - 2j)^{-1} \leq (2k)^{-k/2}.$$
 
@@ -719,7 +719,7 @@ The determinant test in the preceding section pays a double logarithm of the lar
 
 <!-- page 22 -->
 
-k = ⌊d/16⌋, q = ⌊d/8⌋, p = ⌊d/2⌋. (41)
+$$k = \lfloor d/16 \rfloor, \quad q = \lfloor d/8 \rfloor, \quad p = \lfloor d/2 \rfloor. \quad (41)$$
 
 Here  $k$  is the number of actual rows,  $q$  is the number of replicas, and  $p$  is the number of side rows. In particular  $k \geq d/32$ ,  $q \geq d/16$ ,  $q \geq 2$ , and  $p - i + 2 \geq 2k$  for  $2 \leq i \leq q$ .
 
@@ -1220,22 +1220,18 @@ For historical background on one-dimensional maximal averages, see Hardy and Lit
 <span id="page-33-1"></span>
 $$\int f(u) \log \frac{\mathcal{M}f(u)}{f(u)} du \leq Cd + \log(1 + Cd + \log K). \quad (85)$$
 
-Both logarithms are integrable under f(u)du. The integrand is taken as zero on {f = 0}.
+Both logarithms are integrable under $f(u)du$. The integrand is taken as zero on $\{f = 0\}$.
 
 *Proof.* For every  $\lambda > 0$ ,
 
 <span id="page-33-0"></span>
-$$|\{u : \mathcal{M}f(u) > \lambda\}| \leq \frac{3^k}{\lambda}.$$
-
-(86)
+$$|\{u : \mathcal{M}f(u) > \lambda\}| \leq \frac{3^k}{\lambda}. \quad (86)$$
 
 To prove this, take a compact subset of the displayed superlevel set. Open and closed balls have the same  $f$ -mass, since their boundaries have Lebesgue measure zero. At each point choose an open ball centered there whose  $f$ -mass exceeds  $\lambda$  times its volume. The strict inequality persists under a sufficiently small enlargement, so these balls give an open cover. Take a finite subcover and greedily keep disjoint balls in decreasing order of radius. Every discarded ball meets a retained ball of at least its radius, and is contained in that ball's threefold dilation. Hence the compact set has volume at most  $3^k$  times the sum of the retained volumes. The retained balls are disjoint and have total  $f$ -mass at most one, so their volumes sum to less than  $1/\lambda$ . Inner regularity proves (86).
 
 Set  $b = 3^k$  and  $L_f = K\alpha_{d,k}$ . Since  $\mathcal{M}f \leq L_f$ , layer integration over the unit ball gives
 
-## $$\int_{\|u\| \leq 1} \mathcal{M}f(u) \, du \leq \int_0^{L_f} \min(v_k, b/\lambda) \, d\lambda$$
-
-$$\leq b(1 + \log^+(L_f v_k/b)).$$
+$$\begin{aligned}\int_{\|u\| \leq 1} \mathcal{M}f(u) \, du &\leq \int_0^{L_f} \min(v_k, b/\lambda) \, d\lambda \\ &\leq b(1 + \log^+(L_f v_k/b)).\end{aligned}$$
 
 On the support of  $f$ , a radius-two ball contains the whole unit ball, so  $\mathcal{M}f \geq (v_k 2^k)^{-1}$  there. Its logarithm is bounded on that support, while  $f \log f$  is integrable by the bounded-density argument in Lemma 7.2. Jensen's inequality under the probability density  $f$  now yields
 
@@ -1245,10 +1241,12 @@ Use (71) and  $d/k \leq 32$  to obtain (85).
 
 The next test uses only the projected points, including when their conditional distance distribution has atoms.
 
-Lemma 7.4 (Lower projected correlation). For the replica law above and every 0 < a < 1,
+Lemma 7.4 (Lower projected correlation). For the replica law above and every $0 < a < 1$,
 
 <span id="page-33-3"></span>
 $$J_Z \geq a \sum_{i=1}^r \left[ k \mathbb{E}_Q \log(1/\delta_i) - \log(C_1^k v_k) - \mathbb{E}_{A,S \sim P} \log \mathcal{M} p_A(AS) \right] + r \log(1-a), \quad (87)$$
+
+*where $C_1$ is an absolute constant, independent of $P, K, d, a$.*
 
 <!-- page 35 -->
 
@@ -1791,36 +1789,38 @@ The notation  $U^\perp$  means the orthogonal complement of the column space of 
 
 This is the Euclidean Stiefel metric discussed by Edelman, Arias, and Smith [6, Section 2.2.1]; we compute its volume factor below.
 
-We use an auxiliary  $C \in \mathcal{V}_{n,p}$  and set  $D = CB$ . For a full-rank  $p \times \ell$  matrix  $W$ , write  $v_W$  for uniform frames whose rows lie in  $(\col W)^\perp$ . Write  $\gamma_{r,d}$  for standard Gaussian measure on  $\mathbb{R}^{r \times d}$ , and  $\gamma_U$  for the law of  $n$  independent  $N(0, P_{U^\perp})$  rows. All these kernels are measurable on their rank domains. For example, projecting a Gaussian matrix onto  $(\col W)^\perp$  and taking its orthonormal row polar factor gives  $v_W$ ; orthogonal invariance identifies this with normalized induced volume. We may assign arbitrary values on rank exceptions.
+We use an auxiliary  $C \in \mathcal{V}_{n,p}$  and set  $D = CB$ . For a full-rank  $p \times \ell$  matrix  $W$ , write  $\upsilon_W$  for uniform frames whose rows lie in  $(\operatorname{col} W)^\perp$ . Write  $\gamma_{r,d}$  for standard Gaussian measure on  $\mathbb{R}^{r \times d}$ , and  $\gamma_U$  for the law of  $n$  independent  $N(0, P_{U^\perp})$  rows. All these kernels are measurable on their rank domains. For example, projecting a Gaussian matrix onto  $(\operatorname{col} W)^\perp$  and taking its orthonormal row polar factor gives  $\upsilon_W$ ; orthogonal invariance identifies this with normalized induced volume. We may assign arbitrary values on rank exceptions.
 
-Define Q by the following experiment.
+Define $Q$ by the following experiment.
 
-1. 1. Draw  $A \sim \gamma_{n,d}$  and  $s_1 \sim \mu$  independently. Put  $y = As_1$ . Draw  $J$  from  $\phi(A, y)$  and draw  $s_2, \dots, s_k$  independently from  $\mu_{A,y}$ , independently of  $J$  conditional on  $(A, y)$ .
-2. 2. Draw  $B \sim \gamma_{p,d}$  independently. Given  $(s, B)$ , draw  $C \sim v_{BU}$ .
+1. Draw  $A \sim \gamma_{n,d}$  and  $s_1 \sim \mu$  independently. Put  $y = As_1$ . Draw  $J$  from  $\phi(A, y)$  and draw  $s_2, \dots, s_k$  independently from  $\mu_{A,y}$ , independently of  $J$  conditional on  $(A, y)$ .
+2. Draw  $B \sim \gamma_{p,d}$  independently. Given  $(s, B)$ , draw  $C \sim \upsilon_{BU}$ .
 
-Then  $AU = 0$ . Conditional on  $(A, y)$ , all  $k$  signals are independent with law  $\mu_{A,y}$ , which is absolutely continuous on a positive-radius sphere of dimension  $d - n - 1$ . Each new point therefore avoids the affine span of its predecessors; hence  $U$  has rank  $\ell$  almost surely. The independent Gaussian  $B$  makes  $BU$  have rank  $\ell$  almost surely, so  $v_{BU}$  is available because  $p - \ell \geq n$ . Each marginal
+Then  $AU = 0$ . Conditional on  $(A, y)$ , all  $k$  signals are independent with law  $\mu_{A,y}$ , which is absolutely continuous on a positive-radius sphere of dimension  $d - n - 1$ . Each new point therefore avoids the affine span of its predecessors; hence  $U$  has rank  $\ell$  almost surely. The independent Gaussian  $B$  makes  $BU$  have rank  $\ell$  almost surely, so  $\upsilon_{BU}$  is available because  $p - \ell \geq n$ . Each marginal
 
 <span id="page-47-1"></span>
 $$\mathcal{L}_Q(s_i, J, B, Bs_i) = \mathcal{L}_\mu(S, J, B, BS) \quad (1 \leq i \leq k) \quad (139)$$
 
-## is the law in Proposition 9.1.
+is the law in Proposition 9.1.
 
-The matrix D = CB has a useful conditional law under Q:
+The matrix $D = CB$ has a useful conditional law under $Q$:
 
 <span id="page-47-2"></span>
 $$\mathcal{L}_Q(D \mid \mathbf{s}, A, y, J) = N(0, P_{U^\perp})^{\otimes n}. \quad (140)$$
 
 To verify this, split each row of  $B$  between  $\text{col } U$  and  $U^\perp$ . The second component is independent of  $BU$ . Given the tuple, the kernel for  $C$  depends on  $B$  only through  $BU$ ; its orthonormal rows send the independent Gaussian second component to  $n$  independent standard Gaussian rows in  $U^\perp$ . The first component is annihilated by  $C$ .
 
-Define  $R$  in the other order. First draw independent  $B \sim \gamma_{p,d}$  and  $C \sim v_{n,p}$ ; then  $D = CB$  is standard Gaussian. Draw  $s_1 \sim \mu$  independently and, conditional on  $(D, Ds_1)$ , draw  $s_2, \dots, s_k$  independently from  $\mu_{D,Ds_1}$ . Draw  $J$  uniformly from its  $w$  possible values, independently, and finally draw  $A \sim \gamma_U$ . Again  $U$  has rank  $\ell$ . Conditional on  $(C, D)$ , the other  $p - n$  rows in an orthogonal row rotation of  $B$  are independent standard Gaussian rows and were not used to draw the tuple. Since  $p - n \geq \ell$ , they make  $BU$  have rank  $\ell$  almost surely. In these experiments  $A$  and  $D$  also have row rank  $n$  almost surely: each is either standard Gaussian or has conditional Gaussian support  $U^\perp$ , of dimension  $d - \ell \geq n$ .
+Define  $R$  in the other order. First draw independent  $B \sim \gamma_{p,d}$  and  $C \sim \upsilon_{n,p}$ ; then  $D = CB$  is standard Gaussian. Draw  $s_1 \sim \mu$  independently and, conditional on  $(D, Ds_1)$ , draw  $s_2, \dots, s_k$  independently from  $\mu_{D,Ds_1}$ . Draw  $J$  uniformly from its  $w$  possible values, independently, and finally draw  $A \sim \gamma_U$ . Again  $U$  has rank  $\ell$ . Conditional on  $(C, D)$ , the other  $p - n$  rows in an orthogonal row rotation of  $B$  are independent standard Gaussian rows and were not used to draw the tuple. Since  $p - n \geq \ell$ , they make  $BU$  have rank  $\ell$  almost surely. In these experiments  $A$  and  $D$  also have row rank  $n$  almost surely: each is either standard Gaussian or has conditional Gaussian support  $U^\perp$ , of dimension  $d - \ell \geq n$ .
 
 **Lemma 9.2** (Product conditioning). *Put  $Z_i = Bs_i$ . After  $A, C$  are discarded under  $R$ ,*
 
 <span id="page-47-0"></span>
 
-|               | LR(s   B, Z1, . . . , Zk, J) | = µB,Zi . i=1 O              | (141) |
-|---------------|------------------------------|------------------------------|-------|
-| Consequently, |                              | KL(Q∥R) ≥ kIµ(S; J   B, BS). | (142) |
+$$\mathcal{L}_R(\mathbf{s} \mid B, Z_1, \dots, Z_k, J) = \bigotimes_{i=1}^k \mu_{B,Z_i}. \quad (141)$$
+
+Consequently,
+
+$$\mathrm{KL}(Q \,\|\, R) \geq k I_\mu(S; J \mid B, BS). \quad (142)$$
 
 <span id="page-47-3"></span>*Proof.* Retain  $B, C$  temporarily and put  $t = Ds_1$ . Conditional on  $(B, C, t)$ , the signals are independent with law  $\mu_{D,t}$ . Disintegrating this law further according to  $z = Bs$  gives  $\mu_{B,z}$ : the earlier equation  $Ds = t$  is just  $Cz = t$ , already determined by  $z$ . Formally, disintegrate the law of  $z = Bs$ 
 
@@ -1900,72 +1900,72 @@ $$\frac{dx''}{dz''} = -G_{x''}^{-1} G_{z''}, \quad \left| \det \frac{dx''}{dz''}
 
 The two local integrals agree. Split Ω into measurable pieces subordinate to a countable coordinate cover and sum using Tonelli’s theorem. This also proves the assertion for infinite integrals.
 
-Let  $\mathbf{H}$  be the probability law that draws  $\mathbf{s} \sim \mu^{\otimes k}$ , then independent  $B \sim \gamma_{p,d}$ , and, conditional on these, independently draws  $A \sim \gamma_U$  and  $C \sim v_{BU}$ . Include an independent uniform  $J$ . Independent points from  $\mu$  give rank  $U = \ell$  almost surely. The same Gaussian decomposition as in (140) then gives full ranks for  $BU, A, D$  under  $\mathbf{H}$ .
+Let  $\mathsf{H}$  be the probability law that draws  $\mathbf{s} \sim \mu^{\otimes k}$ , then independent  $B \sim \gamma_{p,d}$ , and, conditional on these, independently draws  $A \sim \gamma_U$  and  $C \sim \upsilon_{BU}$ . Include an independent uniform  $J$ . Independent points from  $\mu$  give rank  $U = \ell$  almost surely. The same Gaussian decomposition as in (140) then gives full ranks for  $BU, A, D$  under  $\mathsf{H}$ .
 
-<span id="page-50-4"></span>Lemma 9.5 (Exact undivided identities and probability densities). Define the following marginal probability measures of H:
+<span id="page-50-4"></span>Lemma 9.5 (Exact undivided identities and probability densities). Define the following marginal probability measures of  $\mathsf{H}$ :
 
-$$H_A(d\mathbf{s}, dA) = \mu^{\otimes k}(d\mathbf{s}) \gamma_U(dA),$$
-
-HC(ds, dB, dC) = µ ⊗k (ds) γp,d(dB) υBU (dC).
+$$\begin{aligned}\mathsf{H}_A(d\mathbf{s}, dA) &= \mu^{\otimes k}(d\mathbf{s}) \gamma_U(dA), \\ \mathsf{H}_C(d\mathbf{s}, dB, dC) &= \mu^{\otimes k}(d\mathbf{s}) \gamma_{p,d}(dB) \upsilon_{BU}(dC).\end{aligned}$$
 
 Using the unnormalized measures of (143), define nonnegative measures on the corresponding exact incidence sets by
 
-$$M_A(d\mathbf{s}, dA) = \mu(ds_1)\gamma_{n,d}(dA) \prod_{i=2}^k \lambda_{A,As_1}(ds_i), \quad (146)$$
-$$M_C(d\mathbf{s}, dB, dC) = \mu(ds_1)\gamma_{p,d}(dB)v_{n,p}(dC) \prod_{i=2}^k \lambda_{D,Ds_1}(ds_i), \quad D = CB. \quad (147)$$
+$$\mathsf{M}_A(d\mathbf{s}, dA) = \mu(ds_1)\gamma_{n,d}(dA) \prod_{i=2}^k \lambda_{A,As_1}(ds_i), \quad (146)$$
+
+$$\mathsf{M}_C(d\mathbf{s}, dB, dC) = \mu(ds_1)\gamma_{p,d}(dB)\upsilon_{n,p}(dC) \prod_{i=2}^k \lambda_{D,Ds_1}(ds_i), \quad D = CB. \quad (147)$$
 
 Values at row-rank failures may be set to zero. The weights on the right below are assigned arbitrary finite values on their Gram-rank null sets. These measures satisfy the exact identities
 
 <span id="page-50-1"></span><span id="page-50-0"></span>
 
-| \$W _ A = ( 2 \pi ) ^ { - n \ell / 2 } \text { d e t } ( U ^ { \mathsf { T } } U ) ^ { - n / 2 } \text { H } _ A ,\$ | (148) |
-|----------------------------------------------------------------------------------------------------------------------|-------|
-| MC = κ det(U TB TBU) −n/2 HC, κ =  Vn,p−ℓ  V                                                                         | (149) |
+$$\begin{aligned}\mathsf{M}_A &= (2\pi)^{-n\ell/2} \det(U^{\mathsf{T}}U)^{-n/2} \mathsf{H}_A, \quad (148) \\ \mathsf{M}_C &= \kappa \det(U^{\mathsf{T}}B^{\mathsf{T}}BU)^{-n/2} \mathsf{H}_C, \quad \kappa = \frac{|\mathcal{V}_{n,p-\ell}|}{|\mathcal{V}_{n,p}|}. \quad (149)\end{aligned}$$
 
 These are equalities of nonnegative measures.
 
-For  $L = A, D$ , the values  $p_L(Ls_1)$  are positive and finite  $\mathsf{H}$ -almost surely and equal the shrinking-ball limits
+For $L = A, D$, the values $p_L(Ls_1)$ are positive and finite $\mathsf{H}$-almost surely and equal the shrinking-ball limits
 
-On this full-measure set, the densities of Q and R with respect to H are
+$$p_L(Ls_1) = \lim_{j \to \infty} \frac{\mu\{z : \|Lz - Ls_1\| < 2^{-j}\}}{v_n 2^{-jn}}.$$
+
+On this full-measure set, the densities of $Q$ and $R$ with respect to $\mathsf{H}$ are
 
 <span id="page-50-3"></span><span id="page-50-2"></span>
 
-| pL(Ls1) = j→∞ lim µ{z : ∥Lz − Ls1∥ vn2−jn                                       | < 2 −j}      |       |
-|---------------------------------------------------------------------------------|--------------|-------|
-| q∗ = wϕJ (A, As1)(2π) −nℓ/2 det(U TU) −n/2 r∗ = κ det(U TB TBU) −n/2 pD(Ds1) −ℓ | pA(As1) −ℓ , | (150) |
+$$\begin{aligned}q_* &= w\phi_J(A, As_1)(2\pi)^{-n\ell/2} \det(U^{\mathsf{T}}U)^{-n/2} p_A(As_1)^{-\ell}, \quad (150) \\ r_* &= \kappa \det(U^{\mathsf{T}}B^{\mathsf{T}}BU)^{-n/2} p_D(Ds_1)^{-\ell}. \quad (151)\end{aligned}$$
+
+In particular $Q \ll R$.
 
 <!-- page 52 -->
 
-Proof. We first establish the identities without dividing by any projection density. In MA, integrating the tuple variables gives the exact (s1, A)-marginal
+Proof. We first establish the identities without dividing by any projection density. In $\mathsf{M}_A$, integrating the tuple variables gives the exact $(s_1, A)$-marginal
 
 <span id="page-51-1"></span><span id="page-51-0"></span>
-$$\mu(ds_1)\gamma_{n,d}(dA) p_A(As_1)^\ell.$$
+$$\mu(ds_1)\gamma_{n,d}(dA) p_A(As_1)^\ell. \quad (152)$$
 
-(152)
+For fixed full-rank  $A$ , this weight is finite by (144). Where it is positive,  $\lambda_{A,As_1}^{\otimes \ell} = p_A(As_1)^\ell \mu_{A,As_1}^{\otimes \ell}$ . The rank argument for the  $Q$  experiment therefore shows that  $\text{rank } U = \ell$  outside an  $\mathsf{M}_A$ -null set. At zero weight the fiber product has zero mass. The same reasoning in  $M_C$  gives the exact  $(s_1, B, C)$ -marginal
 
-For fixed full-rank  $A$ , this weight is finite by (144). Where it is positive,  $\lambda_{A,As_1}^{\otimes \ell} = p_A(As_1)^\ell \mu_{A,As_1}^{\otimes \ell}$ . The rank argument for the  $Q$  experiment therefore shows that  $\text{rank } U = \ell$  outside an  $M_A$ -null set. At zero weight the fiber product has zero mass. The same reasoning in  $M_C$  gives the exact  $(s_1, B, C)$ -marginal
+$$\mu(ds_1)\gamma_{p,d}(dB)\upsilon_{n,p}(dC)p_D(Ds_1)^\ell, \quad (153)$$
 
-$$\mu(ds_1)\gamma_{p,d}(dB)v_{n,p}(dC)p_D(Ds_1)^\ell, \quad (153)$$
 and the rank argument for  $R$  removes the loci where  $U$  or  $BU$  has rank less than  $\ell$ . Multiplication by the finite weight in (153) preserves these native null sets.
 
-On either incidence set, the spherical partial differentials are regular on the remaining locus. Indeed, if some  $s_i$  belonged to the row space of  $A$ , then its row-space projection would have norm one. The equations  $As_j = As_i$  would give every  $s_j$  that same row-space projection, and their unit norms would force  $s_j = s_i$  for all  $j$ , contradicting rank  $U = \ell$ . The same argument applies to  $D$ . The Gaussian rank assertions above also remove row-rank failures. Thus removing the complements of the full-rank regular loci changes neither  $\mathbf{M}_A$ ,  $\mathbf{M}_C$  nor the corresponding  $\mathbf{H}_A$ ,  $\mathbf{H}_C$ .
+On either incidence set, the spherical partial differentials are regular on the remaining locus. Indeed, if some  $s_i$  belonged to the row space of  $A$ , then its row-space projection would have norm one. The equations  $As_j = As_i$  would give every  $s_j$  that same row-space projection, and their unit norms would force  $s_j = s_i$  for all  $j$ , contradicting rank  $U = \ell$ . The same argument applies to  $D$ . The Gaussian rank assertions above also remove row-rank failures. Thus removing the complements of the full-rank regular loci changes neither  $\mathsf{M}_A$ ,  $\mathsf{M}_C$  nor the corresponding  $\mathsf{H}_A$ ,  $\mathsf{H}_C$ .
 
 Fix  $s_1$  and apply Lemma 9.4 to
 
 $$x = (s_2, \dots, s_k), \quad z = A, \quad G(x, z) = AU.$$
 
-For fixed  $A$ , the target has  $\ell$  independent  $n$ -coordinate blocks, so the partial normal Jacobian is  $\prod_{i=2}^k j_A(s_i)$ . These are precisely the denominators in  $\prod_{i=2}^k \lambda_{A,As_1}(ds_i)$ . For fixed tuple, the differential  $s_i \mapsto \Delta A \mapsto \Delta A U$ . It consists of  $n$  row maps with Gram matrix  $U^\top U$ ; its normal Jacobian is  $\det(U^\top U)^{n/2}$ . The  $A$ -fiber has rows in  $U^\perp$ . Restricting the ambient standard Gaussian density to this subspace and then expressing it relative to the normalized Gaussian  $\gamma_U$  contributes  $(2\pi)^{-nl/2}$ . This proves (148) on the regular locus, and hence exactly after the null loci just proved are removed. In particular, integrating over a restricted regular tuple fiber gives at most  $p_A(As_1)^\ell$ , and gives equality for native almost every  $(s_1, A)$ .
+For fixed  $A$ , the target has  $\ell$  independent  $n$ -coordinate blocks, so the partial normal Jacobian is  $\prod_{i=2}^k j_A(s_i)$ . These are precisely the denominators in  $\prod_{i=2}^k \lambda_{A,As_1}(ds_i)$ . For fixed tuple, the differential is  $\Delta A \mapsto \Delta A\, U$ . It consists of  $n$  row maps with Gram matrix  $U^\top U$ ; its normal Jacobian is  $\det(U^\top U)^{n/2}$ . The  $A$ -fiber has rows in  $U^\perp$ . Restricting the ambient standard Gaussian density to this subspace and then expressing it relative to the normalized Gaussian  $\gamma_U$  contributes  $(2\pi)^{-n\ell/2}$ . This proves (148) on the regular locus, and hence exactly after the null loci just proved are removed. In particular, integrating over a restricted regular tuple fiber gives at most  $p_A(As_1)^\ell$ , and gives equality for native almost every  $(s_1, A)$ .
 
 For the second identity, fix  $(s_1, B)$  and use  $G(x, C) = CBU$ . Put  $W = BU$ . The tuple partial normal Jacobian is  $\prod_{i=2}^k j_D(s_i)$ . At  $CW = 0$ ,
 
 $$T_C \mathcal{V}_{n,p} = \{\Delta : \Delta C^\top + C \Delta^\top = 0\}.$$
 
-Variations whose rows belong to  $\text{col } W$  lie in this tangent space, since  $CW = 0$ . They form the orthogonal complement of the tangent space to the constrained frame fiber. On this normal space the differential is  $\Delta \mapsto \Delta W$ , with normal Jacobian  $\det(W^\top W)^{n/2}$ . There is no additional metric factor in these normal directions. The constrained fiber, with its induced metric, is isometric to  $\mathcal{V}_{n,p-\ell}$ . Replacing its unnormalized volume by  $v_W$  leaves the volume ratio  $\kappa$ . Lemma 9.4 now proves (149), again exactly after removal of native rank-null sets. The corresponding restricted tuple mass is at most  $p_D(Ds_1)^\ell$  and equals it for native almost every  $(s_1, B, C)$ .
+Variations whose rows belong to  $\text{col } W$  lie in this tangent space, since  $CW = 0$ . They form the orthogonal complement of the tangent space to the constrained frame fiber. On this normal space the differential is  $\Delta \mapsto \Delta W$ , with normal Jacobian  $\det(W^\top W)^{n/2}$ . There is no additional metric factor in these normal directions. The constrained fiber, with its induced metric, is isometric to  $\mathcal{V}_{n,p-\ell}$ . Replacing its unnormalized volume by  $\upsilon_W$  leaves the volume ratio  $\kappa$ . Lemma 9.4 now proves (149), again exactly after removal of native rank-null sets. The corresponding restricted tuple mass is at most  $p_D(Ds_1)^\ell$  and equals it for native almost every  $(s_1, B, C)$ .
 
-We next transfer the density exceptions using these undivided measures. For a full-rank n × d matrix L, define bj (L, t) = µ{z : ∥Lz − t∥ < 2 2−jn , −j}
+We next transfer the density exceptions using these undivided measures. For a full-rank $n \times d$ matrix $L$, define
 
-$$\mathcal{E}_A = \{(\mathbf{s}, A) : \mathcal{E}(A, s_1)\}, \quad \mathcal{E}_D = \{(\mathbf{s}, B, C) : \mathcal{E}(CB, s_1)\}.$$
+$$b_j(L, t) = \frac{\mu\{z : \|Lz - t\| < 2^{-j}\}}{v_n 2^{-jn}},$$
 
 and let  $\mathcal{E}(L, s)$  be the condition that either  $p_L(Ls) \notin (0, \infty)$ , or the limit of  $b_j(L, Ls)$  does not exist, or that limit differs from  $p_L(Ls)$ . This is a measurable condition. Set
+
+$$\mathcal{E}_A = \{(\mathbf{s}, A) : \mathcal{E}(A, s_1)\}, \quad \mathcal{E}_D = \{(\mathbf{s}, B, C) : \mathcal{E}(CB, s_1)\}.$$
 
 <!-- page 53 -->
 
@@ -1973,7 +1973,7 @@ For every fixed full-rank  $L$ , Lebesgue differentiation and the density formul
 
 $$\mathsf{M}_A(\mathcal{E}_A) = 0, \quad \mathsf{M}_C(\mathcal{E}_D) = 0.$$
 
-On the right sides of (148) and (149), the multiplying Gram weights are strictly positive and finite almost surely. If  $h$  denotes either weight, then on  $\{1/m \leq h \leq m\}$  the equality  $\int_{\mathcal{E}} h d\mathbf{H}_\bullet = 0$  gives  $\mathbf{H}_\bullet(\mathcal{E} \cap \{1/m \leq h \leq m\}) = 0$ . Letting  $m \rightarrow \infty$  proves that  $\mathcal{E}_A$  is  $\mathbf{H}_A$ -null and  $\mathcal{E}_D$  is  $\mathbf{H}_C$ -null. This argument is valid even if an undivided measure has infinite total mass. Adding the unused probability kernels gives both assertions under  $\mathbf{H}$ .
+On the right sides of (148) and (149), the multiplying Gram weights are strictly positive and finite almost surely. If  $h$  denotes either weight, then on  $\{1/m \leq h \leq m\}$  the equality  $\int_{\mathcal{E}} h d\mathsf{H}_\bullet = 0$  gives  $\mathsf{H}_\bullet(\mathcal{E} \cap \{1/m \leq h \leq m\}) = 0$ . Letting  $m \rightarrow \infty$  proves that  $\mathcal{E}_A$  is  $\mathsf{H}_A$ -null and  $\mathcal{E}_D$  is  $\mathsf{H}_C$ -null. This argument is valid even if an undivided measure has infinite total mass. Adding the unused probability kernels gives both assertions under  $\mathsf{H}$ .
 
 Only now replace each unnormalized fiber measure by its normalized conditional law. The  $Q$  experiment divides (148) by  $p_A(As_1)^\ell$ , then attaches the same kernels for  $B, C$  and the message density  $w\phi_J(A, As_1)$  relative to uniform  $J$ . This gives (150). The  $R$  experiment divides (149) by  $p_D(Ds_1)^\ell$  and attaches the unchanged  $\gamma_U$  kernel for  $A$  and uniform  $J$ , giving (151). The divisions are legitimate on the full-measure set just proved. Since  $r_* > 0$  and is finite there,  $Q \ll R$ .  $\square$ 
 
@@ -2023,7 +2023,7 @@ $$\mathbb{E}_Q[p_D(Ds_1) \mid \mathbf{s}, A, y, J] \leq (2\pi)^{-n/2} K. \quad (
 
 $$\frac{\Pr_Q\{\|D(z - s_1)\| < \rho \mid \mathbf{s}, A, y, J\}}{v_n \rho^n} \leq (2\pi)^{-n/2} \operatorname{dist}(z - s_1, \operatorname{col} U)^{-n}.$$
 
-The right side is interpreted as  $+\infty$  when the distance is zero. Integrate in  $z$  using Tonelli's theorem and then apply conditional Fatou along  $\rho = 2^{-j}$ . Lemma 9.5 and  $Q \ll \mathbf{H}$  identify the almost-sure limit of the ball averages with  $p_D(Ds_1)$ . This proves (157) without evaluating an arbitrary density version at a dependent point.
+The right side is interpreted as  $+\infty$  when the distance is zero. Integrate in  $z$  using Tonelli's theorem and then apply conditional Fatou along  $\rho = 2^{-j}$ . Lemma 9.5 and  $Q \ll \mathsf{H}$  identify the almost-sure limit of the ball averages with  $p_D(Ds_1)$ . This proves (157) without evaluating an arbitrary density version at a dependent point.
 
 Let  $H(t)$  be the  $\mu$ -probability that the distance in  $K$  is at most  $t$ . Since  $AU = 0$ ,
 

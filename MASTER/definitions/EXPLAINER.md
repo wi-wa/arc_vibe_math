@@ -6,4 +6,4 @@ Printing nothing gives empty advice. Without an explainer the advice is empty an
 
 # RELATION TO MOTIVATION
 
-[[motivation|M4 and M6]] concern selection during training. An explainer can see structure that may be infeasible to recover from the weights alone. It witnesses training at proportional cost and sends what the estimator can read at budget one. This is [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC’s train-and-explain setting]].
+[[motivation|M4 and M6]] concern selection during training. An explainer can see structure that may be infeasible to recover from the weights alone. It witnesses training at proportional cost and sends what the estimator can read at budget one. This is [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.md|ARC’s train-and-explain setting]].

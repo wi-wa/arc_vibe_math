@@ -2,9 +2,7 @@
 
 <!-- page 1 -->
 
-## Tensor Programs VI:
-
-## Feature Learning in Infinite-Depth Neural Networks
+## Tensor Programs VI: Feature Learning in Infinite-Depth Neural Networks
 
 | Greg Yang∗ | Dingli Yu∗                          | Chen Zhu Nvidia | Soufiane Hayou†              |
 |------------|-------------------------------------|-----------------|------------------------------|
@@ -35,27 +33,27 @@ Table 1: Difference between standard depth scaling and Depth- $\mu$ P. The const
 |                 | Branch Multiplier | Learning Rate |
 |-----------------|-------------------|---------------|
 | Standard        | 1                 | ? (tuned)     |
-| Depth-µP (SGD)  | a/√ depth         | η             |
-| Depth-µP (Adam) | a/√ depth         | η/√ depth     |
+| Depth-µP (SGD)  | $a/\sqrt{\text{depth}}$ | $\eta$ |
+| Depth-µP (Adam) | $a/\sqrt{\text{depth}}$ | $\eta/\sqrt{\text{depth}}$ |
 
 training dynamics. In this paper, we aim to solve this problem by extending µP to include depth scaling. We call the depth scaling Depth-µP.
 
 The issue of depth scaling has persisted over time. A decade ago, deep neural networks experienced significant degradation problems — having more than a few dozen layers would increase the training error instead of improving the model’s performance. This was partly due to the vanishing or exploding gradient problem that affects the efficient propagation of information through the network. The introduction of residual networks (ResNet) [8, 9, 18] has partially resolved this issue, allowing for the training of deeper networks with improved performance. ResNet is constructed by layering residual blocks, which are composed of a series of convolutional layers and then an element-wise addition with the input. This element-wise addition (commonly referred to as skip connection) is a significant innovation of ResNet and remains an important ingredient in modern architectures including Transformers [19].
 
-Specifically, in a residual architecture, the l-th residual block is formulated as
+Specifically, in a residual architecture, the $l$-th residual block is formulated as
 
 <span id="page-1-1"></span>
 $$x^l = x^{l-1} + g^l(x^{l-1}; W^l),$$
 
 where  $x^{l-1}$  is the input,  $x^l$  is the output,  $W^l$  are the parameters of the block, and  $g^l$  (often called the *residual branch*) is a mapping that defines the layer (e.g. a stack of convolutions in ResNet, or SelfAttention and MLP in a Transformer). In this work, we focus on the case where  $g^l$  is a biasless perceptron with (or without) activation.
 
-The stacking of many residual blocks causes an obvious issue even at the initialization — the norm of x l grows with l, so the last layer features do not have a stable norm when increasing the depth. Intuitively, one can stabilize these features by scaling the residual branches with a depth-dependent constant. However, scaling the residual branches with arbitrarily small constants might result in no feature learning in the large depth limit since the gradients will also be multiplied with the scaling factor.
+The stacking of many residual blocks causes an obvious issue even at the initialization — the norm of $x^l$ grows with $l$, so the last layer features do not have a stable norm when increasing the depth. Intuitively, one can stabilize these features by scaling the residual branches with a depth-dependent constant. However, scaling the residual branches with arbitrarily small constants might result in no feature learning in the large depth limit since the gradients will also be multiplied with the scaling factor.
 
 When each block  $g^l$  has only one layer (one matrix multiply), we identify the parametrization we call Depth- $\mu$ P as the optimal parametrization for deep networks. It maximizes both *feature learning* and *feature diversity*<sup>4</sup> among all possible parametrizations of block multiplier and learning rate with depth. Our framework extends the previous results on  $\mu$ P which deals with optimal width scaling [25]. It completes the width scaling and hence provides a full width and depth scaling recipe that guarantees maximal feature learning and hyperparameter transfer across width and depth. Depth- $\mu$ P contains the following modifications to the standard practice:
 
-1. 1. There is a multiplier for each residual branch before adding to its input, which is inversely proportional to the square root of  $L$  (where  $L$  is the depth). Formally, with a constant  $a$  independent from  $L$ ,
+1. There is a multiplier for each residual branch before adding to its input, which is inversely proportional to the square root of  $L$  (where  $L$  is the depth). Formally, with a constant  $a$  independent from  $L$ ,
    $$x^l = x^{l-1} + \frac{a}{\sqrt{L}} \cdot g^l(x^{l-1}; W^l). \quad (1)$$
-2. 2. We set the learning rate of  $W^l$  so that the update of  $W^l$  during training is proportional to  $1/\sqrt{L}$ . We derive different learning rate schemes for different optimization algorithms based on this principle. For Adam, because it is scale-invariant to the gradient, the learning rate of  $W^l$  is set to be  $\eta/\sqrt{L}$ . On the other hand, the learning rate of  $W^l$  for SGD is set as a constant  $\eta$  because the gradient of  $W^l$  is already of size  $1/\sqrt{L}$  due to the multiplier.
+2. We set the learning rate of  $W^l$  so that the update of  $W^l$  during training is proportional to  $1/\sqrt{L}$ . We derive different learning rate schemes for different optimization algorithms based on this principle. For Adam, because it is scale-invariant to the gradient, the learning rate of  $W^l$  is set to be  $\eta/\sqrt{L}$ . On the other hand, the learning rate of  $W^l$  for SGD is set as a constant  $\eta$  because the gradient of  $W^l$  is already of size  $1/\sqrt{L}$  due to the multiplier.
 
 <span id="page-1-0"></span>
 
@@ -231,14 +229,14 @@ In summary, while a naive depth scaling strategy based on scaling blocks might s
 
 In this section, we continue to study the linear neural network with residual connections under Depth-µP. Using the Tensor Program framework [24], we rigorously derive the training dynamics of SGD for the linear residual network when the width and the depth sequentially go to infinity. The road map of our analysis consists the following three steps.
 
-1. 1. We first take the width of the network to infinity by the Tensor Program framework [24]. As a result, instead of tracking vectors and matrices along the training trajectory, we track random variables that correspond to the vectors, that is, for a vector  $x \in \mathbb{R}^n$  that appears in
+1. We first take the width of the network to infinity by the Tensor Program framework [24]. As a result, instead of tracking vectors and matrices along the training trajectory, we track random variables that correspond to the vectors, that is, for a vector  $x \in \mathbb{R}^n$  that appears in
 
 <!-- page 8 -->
 
-the computation of the training, the coordinates of  $x$  can be viewed as iid copies of random variable  $\|x\|$  (called a *ket*) when  $n \rightarrow \infty$ .<sup>11</sup>
+the computation of the training, the coordinates of  $x$  can be viewed as iid copies of random variable  $\llbracket x\rangle$  (called a *ket*) when  $n \rightarrow \infty$ .<sup>11</sup>
 
-1. 2. Since the network is linear, every random variable can be written as a linear combination of a set of zero-mean “base” random variables by the Master Theorem of Tensor Programs [24]. Therefore, we can track the random variables by analyzing the coefficients of their corresponding linear combinations, along with the covariance between the “base” random variables.
-2. 3. Since the number of random variables and the number of “base” random variables scale linearly with  $L$ , the coefficients of all random variables can be represented by a six-dimensional tensor, where two of the dimensions have shape  $L$ . We then map the tensor to a set of functions whose input domain is  $[0, 1] \times [0, 1]$ . Finally, we claim that the functions converge when  $L \rightarrow \infty$ , and identify their limits as the solution of a set of functional integrals.
+2. Since the network is linear, every random variable can be written as a linear combination of a set of zero-mean “base” random variables by the Master Theorem of Tensor Programs [24]. Therefore, we can track the random variables by analyzing the coefficients of their corresponding linear combinations, along with the covariance between the “base” random variables.
+3. Since the number of random variables and the number of “base” random variables scale linearly with  $L$ , the coefficients of all random variables can be represented by a six-dimensional tensor, where two of the dimensions have shape  $L$ . We then map the tensor to a set of functions whose input domain is  $[0, 1] \times [0, 1]$ . Finally, we claim that the functions converge when  $L \rightarrow \infty$ , and identify their limits as the solution of a set of functional integrals.
 
 In Section 10.1, we conduct a thorough empirical verification of our theory in the linear case. The experiments clearly show the convergence of deep linear residual networks under Depth-µP.
 
@@ -252,107 +250,107 @@ The Tensor Program analysis heavily depends on the scaling of initialization and
 
 ## 4.1 Width Limit under µP
 
-As the first step, we take the width of the network  $n$  to infinity using Tensor Programs (TP). As briefly mentioned in the road map of the section, the TP framework characterizes each vector involved in the training procedure by a random variable when  $n \rightarrow \infty$ . For a vector  $x \in \mathbb{R}^n$  that has roughly iid coordinates, we write  $\|x\} \in \mathbb{R}$  (called a *ket*) to denote a random variable such that  $x$ ’s entries look like iid copies of  $\|x\}$ . Then for any two vector  $x, y \in \mathbb{R}^n$  that have roughly iid coordinates, their limiting inner product by  $n$  can be written as  $\lim_{n \rightarrow \infty} \frac{x^\top y}{n} = \mathbb{E}\|x\} \cdot \|y\}$ , which we write succinctly as  $\langle x\|y\}$ . Deep linear network with SGD is a simple example for this conversion from vectors to random variables. As shown in Program 1, we define a series of scalars  $(\hat{f}_t$  and  $\hat{\chi}_t)$  and random variables  $(\|U\}, \|nV\}, \|x_t^l\}, \|\delta x_t^l\}, \|W_t^l x_t^{l-1}\}, \|W_t^T \delta x_t^l\}$ ) using the ket notations. For better understanding, we provide a brief introduction to TP below.
+As the first step, we take the width of the network  $n$  to infinity using Tensor Programs (TP). As briefly mentioned in the road map of the section, the TP framework characterizes each vector involved in the training procedure by a random variable when  $n \rightarrow \infty$ . For a vector  $x \in \mathbb{R}^n$  that has roughly iid coordinates, we write  $\llbracket x\rangle \in \mathbb{R}$  (called a *ket*) to denote a random variable such that  $x$ ’s entries look like iid copies of  $\llbracket x\rangle$ . Then for any two vector  $x, y \in \mathbb{R}^n$  that have roughly iid coordinates, their limiting inner product by  $n$  can be written as  $\lim_{n \rightarrow \infty} \frac{x^\top y}{n} = \mathbb{E}\llbracket x\rangle \cdot \llbracket y\rangle$ , which we write succinctly as  $\langle x\rrbracket y\rangle$ . Deep linear network with SGD is a simple example for this conversion from vectors to random variables. As shown in Program 1, we define a series of scalars  $(\mathring{f}_t$  and  $\mathring{\chi}_t)$  and random variables  $(\llbracket U\rangle, \llbracket nV\rangle, \llbracket x_t^l\rangle, \llbracket \delta x_t^l\rangle, \llbracket W_t^l x_t^{l-1}\rangle, \llbracket W_t^{l\top} \delta x_t^l\rangle)$  using the ket notations. For better understanding, we provide a brief introduction to TP below.
 
 Tensor Programs (TP) in a nutshell. When training a neural network, one can think of this procedure as a process of successively creating new vectors and scalars from an initial set of random vectors and matrices (initialization weights), and some deterministic quantities (dataset in this case).
 
 <span id="page-7-0"></span>
 
-<sup>11</sup>The definition of  $\langle x \rangle$  requires the coordinates of  $x$  is  $\mathcal{O}(1)$  w.r.t.  $n$ , and  $\langle x \rangle$  is trivial if the coordinates of  $x$  is  $o(1)$  w.r.t.  $n$ . Therefore, for  $x$  whose coordinates are not  $\Theta(1)$ , we normalize  $x$  by multiplying polynomial of  $n$  so the resulting vector has coordinates  $\Theta(1)$ .
+<sup>11</sup>The definition of  $\llbracket x\rangle$  requires the coordinates of  $x$  is  $\mathcal{O}(1)$  w.r.t.  $n$ , and  $\llbracket x\rangle$  is trivial if the coordinates of  $x$  is  $o(1)$  w.r.t.  $n$ . Therefore, for  $x$  whose coordinates are not  $\Theta(1)$ , we normalize  $x$  by multiplying polynomial of  $n$  so the resulting vector has coordinates  $\Theta(1)$ .
 
 <!-- page 9 -->
 
 **Program 1:** Random Variables induced from Tensor Program for the Linear Network with LR  $\eta = 1$  and frozen  $U, V$ .
 
-<span id="page-8-0"></span>Initial random variables: |U⟩, 8nV ⟩ are independent standard Gaussian.
-
-$$\dot{f}_t \stackrel{\text{def}}{=} \langle x_t^L \| nV \rangle;$$
+<span id="page-8-0"></span>Initial random variables:  $\llbracket U\rangle$ ,  $\llbracket nV\rangle$  are independent standard Gaussian.
 
 ```
 for  $t = 0, \dots, T-1$  do
-     $\|x_t^0\rangle \stackrel{\text{def}}{=} \xi_t\|U\rangle$ ;
+     $\llbracket x_t^0\rangle \stackrel{\text{def}}{=} \xi_t\llbracket U\rangle$ ;
 for  $l = 1, \dots, L$  do
-     $\|W_t^l x_t^{l-1}\rangle \stackrel{\text{def}}{=} \|W_0^l x_t^{l-1}\rangle - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \|\tilde{\delta} x_s^l\rangle \langle x_s^{l-1} \| x_t^{l-1} \rangle$ ;
-     $\|x_t^l\rangle \stackrel{\text{def}}{=} \|x_t^{l-1}\rangle + \frac{1}{\sqrt{L}} \|W_t^l x_t^{l-1}\rangle$ ;
+     $\llbracket W_t^l x_t^{l-1}\rangle \stackrel{\text{def}}{=} \llbracket W_0^l x_t^{l-1}\rangle - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \llbracket \tilde{\delta} x_s^l\rangle \langle x_s^{l-1} \rrbracket  x_t^{l-1} \rangle$ ;
+     $\llbracket x_t^l\rangle \stackrel{\text{def}}{=} \llbracket x_t^{l-1}\rangle + \frac{1}{\sqrt{L}} \llbracket W_t^l x_t^{l-1}\rangle$ ;
 end
- $\mathring{f}_t \stackrel{\text{def}}{=} \langle x_t^L \| nV \rangle$ ;
+ $\mathring{f}_t \stackrel{\text{def}}{=} \langle x_t^L \rrbracket  nV \rangle$ ;
  $\mathring{\chi}_t \stackrel{\text{def}}{=} \ell'_t(\mathring{f}_t)$ ;
- $\|\delta x_t^L\} \stackrel{\text{def}}{=} \mathring{\chi}_t \| nV \rangle$ ;
+ $\llbracket \delta x_t^L\rangle \stackrel{\text{def}}{=} \mathring{\chi}_t \llbracket  nV \rangle$ ;
 for  $l = L, \dots, 1$  do
-     $\|W_t^{l\top} \tilde{\delta} x_t^l\} \stackrel{\text{def}}{=} \|W_0^{l\top} \tilde{\delta} x_t^l\} - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \|x_s^{l-1}\rangle \langle \tilde{\delta} x_s^l \| \tilde{\delta} x_t^l\rangle$ ;
-     $\|\tilde{\delta} x_t^{l-1}\} \stackrel{\text{def}}{=} \|\tilde{\delta} x_t^l\} + \frac{1}{\sqrt{L}} \|W_t^{l\top} \tilde{\delta} x_t^l\}$ ;
+     $\llbracket W_t^{l\top} \tilde{\delta} x_t^l\rangle \stackrel{\text{def}}{=} \llbracket W_0^{l\top} \tilde{\delta} x_t^l\rangle - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \llbracket x_s^{l-1}\rangle \langle \tilde{\delta} x_s^l \rrbracket  \tilde{\delta} x_t^l\rangle$ ;
+     $\llbracket \tilde{\delta} x_t^{l-1}\rangle \stackrel{\text{def}}{=} \llbracket \tilde{\delta} x_t^l\rangle + \frac{1}{\sqrt{L}} \llbracket W_t^{l\top} \tilde{\delta} x_t^l\rangle$ ;
 end
 end
 ```
 
 where  $\llbracket W_0^l x_t^{l-1} \rangle$  and  $\llbracket W_0^{l\top} \widetilde{\delta} x_t^l \rangle$  are defined in Definition 4.1.
 
-In the first step, the forward propagation creates the features  $x_0^l$  where the subscript 0 refers to initialization, and the scalar  $f_0$ , which is the network output. In the first backward pass, the output derivative  $\chi_0$  is computed, then the gradients  $\delta x_0^l$  are backpropagated. (Since the coordinates of  $\delta x_0^l$  vanish to 0 when  $n \rightarrow \infty$ , TP instead tracks its normalized version  $\widetilde{\delta}x_0^l \stackrel{\text{def}}{=} n \cdot \delta x_0^l$ .) New vectors are created and appended to the TP as training progresses. When the width  $n$  goes to infinity, vectors of size  $n$  in the TP (e.g., the features  $x_t^l$ , and normalized gradients  $\widetilde{\delta}x_t^l$ ) see their coordinates converge to roughly iid random variables (e.g.,  $\|x_t^l\|$  and  $\|\widetilde{\delta}x_t^l\|$ ) in Program 1), and other scalar quantities (e.g.,  $f_t$  and  $\chi_t$ ) converge to deterministic values (e.g.,  $\hat{f}_t$  and  $\hat{\chi}_t$  in Program 1) under proper parametrization ( $\mu$ P). The Master Theorem [25] captures the behaviour of these quantities by characterizing the *infinite-width* limit of the training process. For more in-depth definitions and details about TP, we refer the reader to [25].
+In the first step, the forward propagation creates the features  $x_0^l$  where the subscript 0 refers to initialization, and the scalar  $f_0$ , which is the network output. In the first backward pass, the output derivative  $\chi_0$  is computed, then the gradients  $\delta x_0^l$  are backpropagated. (Since the coordinates of  $\delta x_0^l$  vanish to 0 when  $n \rightarrow \infty$ , TP instead tracks its normalized version  $\widetilde{\delta}x_0^l \stackrel{\text{def}}{=} n \cdot \delta x_0^l$ .) New vectors are created and appended to the TP as training progresses. When the width  $n$  goes to infinity, vectors of size  $n$  in the TP (e.g., the features  $x_t^l$ , and normalized gradients  $\widetilde{\delta}x_t^l$ ) see their coordinates converge to roughly iid random variables (e.g.,  $\llbracket x_t^l\rangle$  and  $\llbracket \widetilde{\delta}x_t^l\rangle$ ) in Program 1), and other scalar quantities (e.g.,  $f_t$  and  $\chi_t$ ) converge to deterministic values (e.g.,  $\mathring{f}_t$  and  $\mathring{\chi}_t$  in Program 1) under proper parametrization ( $\mu$ P). The Master Theorem [25] captures the behaviour of these quantities by characterizing the *infinite-width* limit of the training process. For more in-depth definitions and details about TP, we refer the reader to [25].
 
-Now when we look back to Program 1, the definitions of scalars and random variables should be clear (except for  $\|W_0^l x_t^{l-1} - 1\|$  and  $\|W_0^{l+T} \hat{\delta} x_t^l\|$ ). One can find straightforward correspondence between those and their finite counterpart, for example:
+Now when we look back to Program 1, the definitions of scalars and random variables should be clear (except for  $\llbracket W_0^l x_t^{l-1}\rangle$  and  $\llbracket W_0^{l\top} \widetilde{\delta} x_t^l\rangle$ ). One can find straightforward correspondence between those and their finite counterpart, for example:
 
-- •  $\hat{f}_t$  corresponds to  $f_t$ , and  $\hat{\chi}_t$  corresponds to  $\chi_t$ ;
-- •  $\|x_t^l\rangle$  corresponds to  $x_t^l$  and  $\|\tilde{\delta}x_t^l\rangle$  corresponds to  $\tilde{\delta}x_t^l$ . (Recall  $\tilde{\delta}x_t^l = n \cdot \delta x_t^l$  is the normalized version of  $\delta x_t^l$ .)
-- • By SGD,  $W_t^l = W_0^l - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \delta x_s^l \otimes x_s^{l-1}$ , which corresponds to  $\|W_t^l x_t^{l-1}\rangle = \|W_0^l x_t^{l-1}\rangle - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \|\tilde{\delta}x_s^l\rangle \langle x_s^{l-1} \| x_t^{l-1} \rangle$ .
+- •  $\mathring{f}_t$  corresponds to  $f_t$ , and  $\mathring{\chi}_t$  corresponds to  $\chi_t$ ;
+- •  $\llbracket x_t^l\rangle$  corresponds to  $x_t^l$  and  $\llbracket \tilde{\delta}x_t^l\rangle$  corresponds to  $\tilde{\delta}x_t^l$ . (Recall  $\tilde{\delta}x_t^l = n \cdot \delta x_t^l$  is the normalized version of  $\delta x_t^l$ .)
+- • By SGD,  $W_t^l = W_0^l - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \delta x_s^l \otimes x_s^{l-1}$ , which corresponds to  $\llbracket W_t^l x_t^{l-1}\rangle = \llbracket W_0^l x_t^{l-1}\rangle - \frac{1}{\sqrt{L}} \sum_{s=0}^{t-1} \llbracket \tilde{\delta}x_s^l\rangle \langle x_s^{l-1} \rrbracket  x_t^{l-1} \rangle$ .
 
-Now we can dive into the definition of  $\|W_0^l x_t^{l-1}\rangle$  and  $\|W_0^{l\top} \tilde{\delta} x_t^l\rangle$ . Let  $\mathcal{W}$  be the set of initial random matrices of size  $n \times n$ , i.e.,  $\{W_0^1, \dots, W_0^L\}$ , and  $\mathcal{W}^\top \stackrel{\text{def}}{=} \{W^\top : W \in \mathcal{W}\}$ . Let  $\mathcal{V}_W$  denote the set of all vectors in training of the form  $W y$  for some  $y$ . Then for every  $W \in \mathcal{W} \cup \mathcal{W}^\top$ , and  $W y \in \mathcal{V}_W$ , we can decompose  $\|W y\}$  into the sum of  $\|W \hat{y} \hat{\rangle}$  and  $\|W y\}$ , where  $\|W \hat{y} \hat{\rangle}$  is a random variable that act as if  $W$  were independent of  $y$ , and  $\|W y\}$  is the random variable capturing the correlation part between  $W$  and  $y$ . Specifically, let us briefly track what happens to  $W_0^l x_t^{l-1}$  during training. In the first step, we have  $W_0^l x_t^{l-1}$  which has roughly Gaussian coordinates (in the large width limit). In this case, we have  $\|W_0^l x_t^{l-1}\rangle = 0$ . After the first backprop, we have  $\delta x_0^{l-1} = \delta x_0^l + \frac{1}{\sqrt{L}} W_0^{l\top} \delta x_0^l$ , which
+Now we can dive into the definition of  $\llbracket W_0^l x_t^{l-1}\rangle$  and  $\llbracket W_0^{l\top} \tilde{\delta} x_t^l\rangle$ . Let  $\mathcal{W}$  be the set of initial random matrices of size  $n \times n$ , i.e.,  $\{W_0^1, \dots, W_0^L\}$ , and  $\mathcal{W}^\top \stackrel{\text{def}}{=} \{W^\top : W \in \mathcal{W}\}$ . Let  $\mathcal{V}_W$  denote the set of all vectors in training of the form  $W y$  for some  $y$ . Then for every  $W \in \mathcal{W} \cup \mathcal{W}^\top$ , and  $W y \in \mathcal{V}_W$ , we can decompose  $\llbracket W y\rangle$  into the sum of  $\llbracket W y \widehat{\rangle}$  and  $\llbracket W y \dot{\rangle}$ , where  $\llbracket W y \widehat{\rangle}$  is a random variable that act as if  $W$  were independent of  $y$ , and  $\llbracket W y \dot{\rangle}$  is the random variable capturing the correlation part between  $W$  and  $y$ . Specifically, let us briefly track what happens to  $W_0^l x_t^{l-1}$  during training. In the first step, we have  $W_0^l x_0^{l-1}$  which has roughly Gaussian coordinates (in the large width limit). In this case, we have  $\llbracket W_0^l x_0^{l-1} \dot{\rangle} = 0$ . After the first backprop, we have  $\delta x_0^{l-1} = \delta x_0^l + \frac{1}{\sqrt{L}} W_0^{l\top} \delta x_0^l$ , which
 
 <!-- page 10 -->
 
-means that the update in  $W^{l-1}$  will contain a term of the form  $W_0^{l\top} z$  for some vector  $z$ . This implies that  $W_0^l x_1^{l-1}$  will contain a term of the form  $W_0^l W_0^{l\top} z'$  for some vector  $z'$ . This term induces an additional correlation term that appears when we take the width to infinity. The  $\|W_0^l x_1^{l-1}\|$  is defined by isolating this additional correlation term from  $W_0^l W_0^{l\top} z'$ . The remaining term is Gaussian in the infinite-width limit, which defines the term  $\|W_0^l x_1^{l-1}\|$ . Formally, we present the following definition.
+means that the update in  $W^{l-1}$  will contain a term of the form  $W_0^{l\top} z$  for some vector  $z$ . This implies that  $W_0^l x_1^{l-1}$  will contain a term of the form  $W_0^l W_0^{l\top} z'$  for some vector  $z'$ . This term induces an additional correlation term that appears when we take the width to infinity. The  $\llbracket W_0^l x_1^{l-1} \dot{\rangle}$  is defined by isolating this additional correlation term from  $W_0^l W_0^{l\top} z'$ . The remaining term is Gaussian in the infinite-width limit, which defines the term  $\llbracket W_0^l x_1^{l-1} \widehat{\rangle}$ . Formally, we present the following definition.
 
-<span id="page-9-0"></span>**Definition 4.1.** We define  $\langle Wy \rangle \stackrel{\text{def}}{=} \|W y\hat{\rangle} + \|W y\dot{\rangle}$  for every  $W \in \mathcal{W} \cup \mathcal{W}^\top$  and  $W y \in \mathcal{V}_W$ , where
+<span id="page-9-0"></span>**Definition 4.1.** We define  $\llbracket Wy \rangle \stackrel{\text{def}}{=} \llbracket Wy \widehat{\rangle} + \llbracket Wy \dot{\rangle}$  for every  $W \in \mathcal{W} \cup \mathcal{W}^\top$  and  $W y \in \mathcal{V}_W$ , where
 
-- •  $\|W y\hat{\rangle}$  is a Gaussian variable with zero mean.  $\forall W \in \mathcal{W} \cup \mathcal{W}^\top, W y, W z \in \mathcal{V}_W$ ,
+- •  $\llbracket Wy \widehat{\rangle}$  is a Gaussian variable with zero mean.  $\forall W \in \mathcal{W} \cup \mathcal{W}^\top, Wy, Wz \in \mathcal{V}_W$ ,
 
-Cov  8W yb⟩, 8W zb⟩  def = ⟨y8z⟩.
+$$\mathrm{Cov}\left(\llbracket Wy \widehat{\rangle}, \llbracket Wz \widehat{\rangle}\right) \stackrel{\text{def}}{=} \langle y \rrbracket  z \rangle.$$
 
-- •  $\|Wy\hat{\cdot}\rangle$  is defined to be a linear combination of  $\{\|z\rangle : W^\top z \in \mathcal{V}_{W^\top}\}$ . Then we can unwind any  $\|y\rangle$  inductively as a linear combination of  $\|\bullet\hat{\cdot}\rangle$ ,  $\|U\rangle$  and  $\|nV\rangle$ , which allows us to fully define
+  $\forall W, W' \in \mathcal{W} \cup \mathcal{W}^\top, Wy \in \mathcal{V}_W, W'z \in \mathcal{V}_{W'}$ ,  $\llbracket Wy \widehat{\rangle}$  and  $\llbracket W'z \widehat{\rangle}$  are independent if  $W \neq W'$ .  $\llbracket Wy \widehat{\rangle}$  is also independent from  $\llbracket U \rangle$  and  $\llbracket nV \rangle$ .
 
-$$\|Wy\hat{\cdot}\rangle \stackrel{\text{def}}{=} \sum_{W^\top z \in \mathcal{V}_{W^\top}} \|z\rangle \cdot \frac{\partial \|y\rangle}{\partial \|W^\top z\hat{\cdot}\rangle}.$$
+- •  $\llbracket Wy \dot{\rangle}$  is defined to be a linear combination of  $\{\llbracket z \rangle : W^\top z \in \mathcal{V}_{W^\top}\}$ . Then we can unwind any  $\llbracket y \rangle$  inductively as a linear combination of  $\llbracket \bullet \widehat{\rangle}$ ,  $\llbracket U \rangle$  and  $\llbracket nV \rangle$ , which allows us to fully define
 
-## 4.2
+$$\llbracket Wy \dot{\rangle} \stackrel{\text{def}}{=} \sum_{W^\top z \in \mathcal{V}_{W^\top}} \llbracket z \rangle \cdot \frac{\partial \llbracket y \rangle}{\partial \llbracket W^\top z \widehat{\rangle}}.$$
 
-## Depthwise Scaling of Random Variables
+## 4.2 Depthwise Scaling of Random Variables
 
-As mentioned in Definition 4.1, both  $\llbracket x_t^l \rrbracket$  and  $\llbracket \tilde{\delta} x_t^{l-1} \rrbracket$  can be written as linear combination of “base” random variables:  $\{\{W_0^m x_s^{m-1}\}_{s \in \{0, \dots, t\}, m \in [L]}, \{\{W_0^{m^\top} \tilde{\delta} x_s^m\}_{s \in \{0, \dots, t\}, m \in [L]}, \|U\} \text{ and } \|nV\}.$  Moreover, the coefficients of the linear combinations can be calculated in a recursive way: by expanding  $\llbracket W_0^l x_t^{l-1} \rrbracket$  using Definition 4.1, we have
+As mentioned in Definition 4.1, both  $\llbracket x_t^l \rangle$  and  $\llbracket \widetilde{\delta} x_t^{l-1} \rangle$  can be written as linear combination of “base” random variables:  $\{\llbracket W_0^m x_s^{m-1} \widehat{\rangle}\}_{s \in \{0, \dots, t\}, m \in [L]}$ ,  $\{\llbracket W_0^{m\top} \widetilde{\delta} x_s^m \widehat{\rangle}\}_{s \in \{0, \dots, t\}, m \in [L]}$ ,  $\llbracket U \rangle$  and  $\llbracket nV \rangle$ . Moreover, the coefficients of the linear combinations can be calculated in a recursive way: by expanding  $\llbracket W_0^l x_t^{l-1} \rangle$  using Definition 4.1, we have
 
-$$\langle x_t^l \rangle = \langle x_t^{l-1} \rangle + \frac{1}{\sqrt{L}} \|W_0^l x_t^{l-1} \hat{\gamma} + \frac{1}{\sqrt{L}} \sum_{s=1}^{t-1} \|\tilde{\delta} x_s^l\| \left( \frac{\partial \|x_t^{l-1}\|}{\partial \|W_0^{l\top} \tilde{\delta} x_s^l \hat{\gamma}} - \frac{1}{\sqrt{L}} \langle x_s^{l-1} \| x_t^{l-1} \rangle \right).$$
+$$\llbracket x_t^l \rangle = \llbracket x_t^{l-1} \rangle + \frac{1}{\sqrt{L}} \llbracket W_0^l x_t^{l-1} \widehat{\rangle} + \frac{1}{\sqrt{L}} \sum_{s=1}^{t-1} \llbracket \widetilde{\delta} x_s^l \rangle \left( \frac{\partial \llbracket x_t^{l-1} \rangle}{\partial \llbracket W_0^{l\top} \widetilde{\delta} x_s^l \widehat{\rangle}} - \frac{1}{\sqrt{L}} \langle x_s^{l-1} \rrbracket  x_t^{l-1} \rangle \right).$$
 
-The recursive formula for  $\llbracket \widetilde{\delta} x_t^l \rrbracket$  is similar.
+The recursive formula for  $\llbracket \widetilde{\delta} x_t^l \rangle$  is similar.
 
-Using this induction, we claim in the linear combinations, the coefficient of every  $\|\bullet\hat{\cdot}\|$  is  $\mathcal{O}(1/\sqrt{L})$ , and the coefficient of  $\|U\rangle$  and  $\|nV\rangle$  is  $\mathcal{O}(1)$ . We also claim the covariance between any pairs of random variables in the form of  $\|x_t^l\rangle$  and  $\|\tilde{\delta}x_t^{l-1}\rangle$  is  $\mathcal{O}(1)$ .
+Using this induction, we claim in the linear combinations, the coefficient of every  $\llbracket \bullet \widehat{\rangle}$  is  $\mathcal{O}(1/\sqrt{L})$ , and the coefficient of  $\llbracket U \rangle$  and  $\llbracket nV \rangle$  is  $\mathcal{O}(1)$ . We also claim the covariance between any pairs of random variables in the form of  $\llbracket x_t^l \rangle$  and  $\llbracket \widetilde{\delta} x_t^{l-1} \rangle$  is  $\mathcal{O}(1)$ .
 
-<span id="page-9-1"></span>**Proposition 4.2.**  $\forall t, \forall s \leq t, \forall l, m, \forall \|\mathbf{y} \rangle \in \{\|\mathbf{x}_t^l\rangle, \|\widetilde{\delta} \mathbf{x}_t^l\rangle\}$ ,
+<span id="page-9-1"></span>**Proposition 4.2.**  $\forall t, \forall s \leq t, \forall l, m, \forall \llbracket y \rangle \in \{\llbracket x_t^l \rangle, \llbracket \widetilde{\delta} x_t^l \rangle\}$ ,
 
-$$\frac{\partial \|y\rangle}{\partial \|W_0^m x_s^{m-1}\rangle} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right), \frac{\partial \|y\rangle}{\partial \|W_0^m + \tilde{\delta} x_s^m \hat{\rangle}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right), \frac{\partial \|y\rangle}{\partial \|U\rangle} = \mathcal{O}(1), \frac{\partial \|y\rangle}{\partial \|nV\rangle} = \mathcal{O}(1).$$
-$$\forall t, s, l, m, \forall \|y\rangle \in \{\|x_t^l\}, \|\tilde{\delta} x_t^l\}, \forall \|z\rangle \in \{\|x_s^m\}, \|\tilde{\delta} x_s^m\},$$
-$$\langle y\|z\rangle = \mathcal{O}(1).$$
+$$\frac{\partial \llbracket y \rangle}{\partial \llbracket W_0^m x_s^{m-1} \widehat{\rangle}} = \mathcal{O}\left(\frac{1}{\sqrt{L}}\right), \; \frac{\partial \llbracket y \rangle}{\partial \llbracket W_0^{m\top} \widetilde{\delta} x_s^m \widehat{\rangle}} = \mathcal{O}\left(\frac{1}{\sqrt{L}}\right), \; \frac{\partial \llbracket y \rangle}{\partial \llbracket U \rangle} = \mathcal{O}(1), \; \frac{\partial \llbracket y \rangle}{\partial \llbracket nV \rangle} = \mathcal{O}(1).$$
+
+$\forall t, s, l, m, \forall \llbracket y \rangle \in \{\llbracket x_t^l \rangle, \llbracket \widetilde{\delta} x_t^l \rangle\}, \forall \llbracket z \rangle \in \{\llbracket x_s^m \rangle, \llbracket \widetilde{\delta} x_s^m \rangle\}$ ,
+
+$$\langle y \rrbracket  z \rangle = \mathcal{O}(1).$$
 
 The reasoning of Proposition 4.2 is provided in Appendix C. Note the computation of covariance can also be written as a recursive formula. The reasoning relies essentially on an inductive argument.
 
 ## 4.3 Infinite Depth Limit
 
-Now we formalize our argument above and obtain the formula describing the dynamics of the network when  $L \rightarrow \infty$ . We first write the coefficients of the linear combinations as a six dimensional tensor  $\mathbf{\Gamma}_{t,s,a,b,l,m}$ , where  $t, s \in \{0, \dots, T-1\}, a, b \in \{0, 1\}, l, m \in [L]$ . Specifically,  $\mathbf{\Gamma}_{t,s,a,b,l,m}$  represents the derivative of  $\|\xi_t^l\|$  and  $\|\tilde{\xi}_t^l_x\|$  w.r.t.  $\|W_0^m x_s^{m-1}\rangle$  and  $\|W_0^m \bar{\tau} \tilde{\xi}_s^m \hat{\rangle}$ . Here, we use 0 to denote kets appears in the forward pass ( $\|\xi_t^l\|$  and  $\|W_0^m x_s^{m-1}\rangle$ ), and 1 to denote kets in the backward
+Now we formalize our argument above and obtain the formula describing the dynamics of the network when  $L \rightarrow \infty$ . We first write the coefficients of the linear combinations as a six dimensional tensor  $\mathbf{\Gamma}_{t,s,a,b,l,m}$ , where  $t, s \in \{0, \dots, T-1\}, a, b \in \{0, 1\}, l, m \in [L]$ . Specifically,  $\boldsymbol{\Gamma}_{t,s,a,b,l,m}$  represents the derivative of  $\llbracket x_t^l \rangle$  and  $\llbracket \widetilde{\delta} x_t^l \rangle$  w.r.t.  $\llbracket W_0^m x_s^{m-1} \widehat{\rangle}$  and  $\llbracket W_0^{m\top} \widetilde{\delta} x_s^m \widehat{\rangle}$ . Here, we use 0 to denote kets appears in the forward pass ( $\llbracket x_t^l \rangle$  and  $\llbracket W_0^m x_s^{m-1} \widehat{\rangle}$ ), and 1 to denote kets in the backward
 
 <!-- page 11 -->
 
-pass  $(\|\tilde{\delta}x_t^l\rangle$  and  $\|W_0^{m\top} \tilde{\delta}x_s^m\hat{\rangle})$ . Formally,  $\Gamma_{t,s,0,0,l,m} = \frac{\partial\|x_t^l\rangle}{\partial\|W_0^{m\top} x_s^{m-1}\hat{\rangle}}$ ,  $\Gamma_{t,s,0,1,l,m} = \frac{\partial\|x_t^l\rangle}{\partial\|W_0^{m\top} \tilde{\delta}x_s^m\hat{\rangle}}$ ,  $\Gamma_{t,s,1,0,l,m} = \frac{\partial\|\tilde{\delta}x_t^l\rangle}{\partial\|W_0^{m\top} x_s^{m-1}\hat{\rangle}}$ ,  $\Gamma_{t,s,1,1,l,m} = \frac{\partial\|\tilde{\delta}x_t^l\rangle}{\partial\|W_0^{m\top} \tilde{\delta}x_s^m\hat{\rangle}}$ .
+pass  $(\llbracket \tilde{\delta}x_t^l\rangle$  and  $\llbracket W_0^{m\top} \tilde{\delta}x_s^m\hat{\rangle})$ . Formally,  $\Gamma_{t,s,0,0,l,m} = \frac{\partial\llbracket x_t^l\rangle}{\partial\llbracket W_0^{m\top} x_s^{m-1}\hat{\rangle}}$ ,  $\Gamma_{t,s,0,1,l,m} = \frac{\partial\llbracket x_t^l\rangle}{\partial\llbracket W_0^{m\top} \tilde{\delta}x_s^m\hat{\rangle}}$ ,  $\Gamma_{t,s,1,0,l,m} = \frac{\partial\llbracket \tilde{\delta}x_t^l\rangle}{\partial\llbracket W_0^{m\top} x_s^{m-1}\hat{\rangle}}$ ,  $\Gamma_{t,s,1,1,l,m} = \frac{\partial\llbracket \tilde{\delta}x_t^l\rangle}{\partial\llbracket W_0^{m\top} \tilde{\delta}x_s^m\hat{\rangle}}$ .
 
 However, it is hard to describe the limit of  $\Gamma$  because its size increases along with  $L$ . Therefore, we define the following set of functions  $\{\Gamma_{t,s,a,b} : [0, 1] \times (0, 1] \rightarrow \mathbb{R}\}_{t \in \{0, \dots, T-1\}, s \in \{-1, \dots, t\}, a, b \in \{0, 1\}}$ : For  $s \geq 0$ ,
 
 $$\Gamma_{t,s,a,b} (p, q) = \sqrt{L} \cdot \Gamma_{t,s,a,b, \lceil Lp\rceil, \lceil Lq\rceil}$$
 
-For  $s = -1$ ,  $\Gamma_{t,-1,0,0} (p, q) = \frac{\partial\|x_t^{\lceil Lp\rceil}\rangle}{\partial\|U\rangle}$ ,  $\Gamma_{t,-1,0,1} (p, q) = \frac{\partial\|x_t^{\lceil Lp\rceil}\rangle}{\partial\|nV\rangle}$ ,  $\Gamma_{t,-1,1,0} (p, q) = \frac{\partial\|\tilde{\delta}x_t^{\lceil Lp\rceil}\rangle}{\partial\|U\rangle}$ ,  $\Gamma_{t,-1,1,1} (p, q) = \frac{\partial\|\tilde{\delta}x_t^{\lceil Lp\rceil}\rangle}{\partial\|nV\rangle}$ .
+For  $s = -1$ ,  $\Gamma_{t,-1,0,0} (p, q) = \frac{\partial\llbracket x_t^{\lceil Lp\rceil}\rangle}{\partial\llbracket U\rangle}$ ,  $\Gamma_{t,-1,0,1} (p, q) = \frac{\partial\llbracket x_t^{\lceil Lp\rceil}\rangle}{\partial\llbracket nV\rangle}$ ,  $\Gamma_{t,-1,1,0} (p, q) = \frac{\partial\llbracket \tilde{\delta}x_t^{\lceil Lp\rceil}\rangle}{\partial\llbracket U\rangle}$ ,  $\Gamma_{t,-1,1,1} (p, q) = \frac{\partial\llbracket \tilde{\delta}x_t^{\lceil Lp\rceil}\rangle}{\partial\llbracket nV\rangle}$ .
 
-Here  $l, m$  are normalized to  $[0, 1]$  so the input domain of  $\Gamma$ s are identical for different  $L$ ;  $\Gamma_{t,s,a,b,l,m}$  is multiplied by  $\sqrt{L}$  because  $\Gamma_{t,s,a,b,l,m} = \mathcal{O}(1/\sqrt{L})$  by Proposition 4.2; and the extra  $s = -1$  case helps us also capture the derivative w.r.t.  $\|U\rangle$  and  $\|nV\rangle$ .
+Here  $l, m$  are normalized to  $[0, 1]$  so the input domain of  $\Gamma$ s are identical for different  $L$ ;  $\Gamma_{t,s,a,b,l,m}$  is multiplied by  $\sqrt{L}$  because  $\Gamma_{t,s,a,b,l,m} = \mathcal{O}(1/\sqrt{L})$  by Proposition 4.2; and the extra  $s = -1$  case helps us also capture the derivative w.r.t.  $\llbracket U\rangle$  and  $\llbracket nV\rangle$ .
 
 Similarly, we can also define another set of function  $\{C_{t,s,a} : (0, 1] \rightarrow \mathbb{R}\}_{t,s \in \{-1, \dots, T-1\}, a \in \{0, 1\}}$  to describe the covariance between the “base” random variables:  $\forall p \in (0, 1]$ , let  $l = \lceil Lp\rceil$ ,
 
-- •  $C_{t,s,0} (p) \stackrel{\text{def}}{=} \text{Cov}(\|W_0^l x_t^{l-1}\hat{\rangle}, \|W_0^l x_s^{l-1}\hat{\rangle}) = \langle x_t^{l-1} \|x_s^{l-1} \rangle$ ,
-- •  $C_{t,s,1} (p) \stackrel{\text{def}}{=} \text{Cov}(\|W_0^{l\top} \tilde{\delta}x_t^l\hat{\rangle}, \|W_0^{l\top} \tilde{\delta}x_s^l\hat{\rangle}) = \langle \tilde{\delta}x_t^l \| \tilde{\delta}x_s^l \rangle$ ,
+- •  $C_{t,s,0} (p) \stackrel{\text{def}}{=} \text{Cov}(\llbracket W_0^l x_t^{l-1}\hat{\rangle}, \llbracket W_0^l x_s^{l-1}\hat{\rangle}) = \langle x_t^{l-1} \rrbracket x_s^{l-1} \rangle$ ,
+- •  $C_{t,s,1} (p) \stackrel{\text{def}}{=} \text{Cov}(\llbracket W_0^{l\top} \tilde{\delta}x_t^l\hat{\rangle}, \llbracket W_0^{l\top} \tilde{\delta}x_s^l\hat{\rangle}) = \langle \tilde{\delta}x_t^l \rrbracket  \tilde{\delta}x_s^l \rangle$ ,
 
-For  $t = -1$ ,  $C_{-1,-1,0} (p) \stackrel{\text{def}}{=} \text{Cov}(\|U\rangle, \|U\rangle) = 1$ , and  $C_{-1,-1,1} (p) \stackrel{\text{def}}{=} \text{Cov}(\|nV\rangle, \|nV\rangle) = 1$ . By Definition 4.1, the “base” random variables of different “groups” are independent, so we only tracks the covariance listed above.
+For  $t = -1$ ,  $C_{-1,-1,0} (p) \stackrel{\text{def}}{=} \text{Cov}(\llbracket U\rangle, \llbracket U\rangle) = 1$ , and  $C_{-1,-1,1} (p) \stackrel{\text{def}}{=} \text{Cov}(\llbracket nV\rangle, \llbracket nV\rangle) = 1$ . By Definition 4.1, the “base” random variables of different “groups” are independent, so we only tracks the covariance listed above.
 
 Using this definition of  $\Gamma$  and  $C$ , it is convenient to write their recursive formula in the following lemma.
 
@@ -388,7 +386,7 @@ $$\langle x_s^L | x_t^L \rangle = C_{t,s,1}(1).$$
 
 Thus, for each fixed neuron index  $\alpha$ , the collection  $\{x_{\alpha s}^L\}_{s \geq 0}$  converges in distribution to a zero-mean Gaussian process with kernel  $C_{t,s,1}(1)$  in the  $n \rightarrow \infty$  then  $L \rightarrow \infty$  limit.
 
-For audience familiar with stochastic processes, we in fact have a weak convergence of the entire continuous-depth-indexed process  $\{ \|x_s^p\|, \|\delta x_s^p\| \}_{p \in [0,1], s \geq 0}$  in the Skorohod topology.
+For audience familiar with stochastic processes, we in fact have a weak convergence of the entire continuous-depth-indexed process  $\{ \llbracket x_s^p\rangle, \llbracket \delta x_s^p\rangle \}_{p \in [0,1], s \geq 0}$  in the Skorohod topology.
 
 <span id="page-11-1"></span>
 
@@ -416,7 +414,7 @@ In section 10, we provide experiments with  $1/L$  block scaling  $(\alpha, \gam
 
 For the general case, we recall and extend the notation from the previous sections and also define new ones.
 
-**Notation** Let  $L$  be the depth of the network, i.e., the number of residual blocks, and  $n$  be the width of the network, i.e. the dimension of all hidden representations  $x^0, \dots, x^L$ . Let  $\xi \in \mathbb{R}^{d_{\text{in}}}$  be the input of the network,  $U \in \mathbb{R}^{n \times d_{\text{in}}}$  be the input layer, and  $V \in \mathbb{R}^{n \times e}$  be the output layer, so that  $x^0 = U\xi$  and the model output w.r.t.  $\xi$  is  $f(\xi) \triangleq V^\top x^L$ . Let  $\ell$  be the loss function absorbing the label, and  $\delta x^l$  be the gradient of  $x^l$  w.r.t. the loss. We denote variables at  $t$ -th training step by adding  $t$  as a subscript, e.g., the input at step  $t$  is  $\xi_t^{13}$ , the hidden representation of  $l$ -th layer at step  $t$  is  $x_t^l$ , and the model output at step  $t$  is  $f_t$ . Let  $T$  be the number of training steps.
+**Notation** Let  $L$  be the depth of the network, i.e., the number of residual blocks, and  $n$  be the width of the network, i.e. the dimension of all hidden representations  $x^0, \dots, x^L$ . Let  $\xi \in \mathbb{R}^{d_{\text{in}}}$  be the input of the network,  $U \in \mathbb{R}^{n \times d_{\text{in}}}$  be the input layer, and  $V \in \mathbb{R}^{n \times e}$  be the output layer, so that  $x^0 = U\xi$  and the model output w.r.t.  $\xi$  is  $f(\xi) \triangleq V^\top x^L$ . Let  $\ell$  be the loss function absorbing the label, and  $\delta x^l$  be the gradient of  $x^l$  w.r.t. the loss. We denote variables at  $t$ -th training step by adding  $t$  as a subscript, e.g., the input at step  $t$  is  $\xi_t$<sup>13</sup>, the hidden representation of  $l$ -th layer at step  $t$  is  $x_t^l$ , and the model output at step  $t$  is  $f_t$ . Let  $T$  be the number of training steps.
 
 <span id="page-12-5"></span>
 
@@ -434,11 +432,11 @@ For SGD,  $Q_t(n^d L^\delta g_0, \dots, n^d L^\delta g_t) = n^d L^\delta g_t$ , 
 
 Adam,
 
-Qt(n dL δ g0, . . . , ndL δ gt) = q 1−β2 1−β t+1 1 t+1 Pt P s=0 β 0 β 2 t−s 1 n (ndLδgs) gs 2 + ϵ ,
+$$Q_t(n^d L^\delta g_0, \dots, n^d L^\delta g_t) = \frac{\frac{1-\beta_1}{1-\beta_1^{t+1}} \sum_{s=0}^t \beta_1^{t-s} n^d L^\delta g_s}{\sqrt{\frac{1-\beta_2}{1-\beta_2^{t+1}} \sum_{s=0}^t \beta_2^{t-s} (n^d L^\delta g_s)^2 + \epsilon}},$$
 
 and the “true” learning rate is  $\eta n^{-c} L^{-\gamma}$ .
 
-The purpose of multiplying the gradients  $n^d L^5$  before  $Q_t$  is to make sure the inputs to  $Q_t$  are  $\Theta(1)$  w.r.t.  $n$  and  $L^4$ ; otherwise, the update might be trivial when  $n$  and  $L$  become large. For example, if gradients are  $o(1)$  entrywise, then, in Adam, directly feeding gradients to  $Q_t$  will always give an output of 0 because of the constant  $\epsilon > 0$ .
+The purpose of multiplying the gradients  $n^d L^\delta$  before  $Q_t$  is to make sure the inputs to  $Q_t$  are  $\Theta(1)$  w.r.t.  $n$  and  $L$ <sup>14</sup>; otherwise, the update might be trivial when  $n$  and  $L$  become large. For example, if gradients are  $o(1)$  entrywise, then, in Adam, directly feeding gradients to  $Q_t$  will always give an output of 0 because of the constant  $\epsilon > 0$ .
 
 In this paper, we will only consider  $d, \delta$  such that  $n^d L^\delta g$  is  $\Theta(1)$ .<sup>15</sup> As a result, the output of  $Q_t$  is also  $\Theta(1)$  in general. Therefore,  $n^{-c} L^{-\gamma}$  decides the scale of the update and should be our focus. We call  $\eta n^{-c} L^{-\gamma}$  the *effective learning rate*.
 
@@ -454,7 +452,7 @@ Maximal update parametrization (µP) [21] considers the change of initialization
 
 <span id="page-12-3"></span>
 
-6Reparametrization is also included in the original µP, but it is not necessary for the purpose of this paper.
+<sup>16</sup>Reparametrization is also included in the original µP, but it is not necessary for the purpose of this paper.
 
 <!-- page 14 -->
 
@@ -508,11 +506,11 @@ Before delving into the details, let us first define the notions of training rou
 
 *Remark:* in this section, we state the results as “claims” instead of theorems. In Appendix F.4, we provide “heuristic” proofs that can be made rigorous under non-trivial technical conditions. We also showcase the correctness of the claims by proving them rigorously in our linear setting in Appendix D. We believe this additional layer of complexity is unneeded and does not serve the purpose of this paper.
 
-Definition 7.1 (Training routine). A training routine is the package of η, Q, and the input batches. Definition 7.2 (Stability). We say a parametrization is
+Definition 7.1 (Training routine). A training routine is the package of $\eta$, $\boldsymbol{Q}$, and the input batches. Definition 7.2 (Stability). We say a parametrization is
 
 1. stable at initialization if
 
-(5)
+$$\mathbf{h}_0^l, \mathbf{x}_0^l = \mathcal{O}(1), \forall l \in [L], \quad \text{and} \quad \mathbf{f}_0 = \mathcal{O}(1). \quad (5)$$
 
 2. *stable during training* if for any training routine, any time  $t \geq 0$ ,  $l \in [L]$ , we have
 
@@ -527,7 +525,7 @@ Note faithfulness here refers to “faithfulness to  $\phi$ ”, meaning the inp
 
 **Definition 7.4** (Nontriviality). We say a parametrization is *trivial* if for every training routine and any time  $t \geq 1$ ,  $\mathbf{f}_t - \mathbf{f}_0 \xrightarrow{\text{a.s.}} 0$  in the limit “ $n \rightarrow \infty$ , then  $L \rightarrow \infty$ ” (i.e., the function does not evolve in the infinite-width-then-depth limit). We say the parametrization is *nontrivial* otherwise.
 
-**Definition 7.5** (Feature Learning). We say a parametrization induces *feature learning* in the limit “ $n \rightarrow \infty$ , then  $L \rightarrow \infty$ ”, if there exist a training routine, and  $t \geq 1$ , and any  $\lambda > 0$ , we have  $\Delta h_t^{[\lambda L]} = \Theta(1)$ .
+**Definition 7.5** (Feature Learning). We say a parametrization induces *feature learning* in the limit “ $n \rightarrow \infty$ , then  $L \rightarrow \infty$ ”, if there exist a training routine, and  $t \geq 1$ , and any  $\lambda > 0$ , we have  $\Delta \mathbf{h}_t^{\lfloor\lambda L\rfloor} = \Theta(1)$ .
 
 ## 7.1 Main Claims
 
@@ -559,7 +557,7 @@ The first claim follows from well-known calculations of randomly initialized res
 
 **Definition 7.6** (Feature Diversity Exponent). We say a parametrization has feature diversity exponent  $\kappa \geq 0$  if  $\kappa$  is the maixmal value such that for all  $\lambda \in [0, 1]$  and sufficiently small  $\epsilon > 0$ , and all time  $t$ ,
 
-$$\frac{1}{\sqrt{n}} \left\| \mathbf{x}_t^{[\lambda+\epsilon]L} - \mathbf{x}_t^{[\lambda L]} \right\| = \Omega(\epsilon^{1-\kappa}),$$
+$$\frac{1}{\sqrt{n}} \left\| \boldsymbol{x}_t^{\lfloor(\lambda+\epsilon)L\rfloor} - \boldsymbol{x}_t^{\lfloor\lambda L\rfloor} \right\| = \Omega(\epsilon^{1-\kappa}),$$
 where  $\Omega(1)$  should be interpreted in the limit “ $n \rightarrow \infty$ , then  $L \rightarrow \infty$ , then  $\epsilon \rightarrow 0$ ”. We say a parametrization is *redundant* if  $\kappa = 0$ .
 
 In other words, the feature diversity exponent  $\kappa$  is a measure of how different the outputs are in layers that are close to each other. With  $\kappa = 0$ , the output of each layer is essentially the same as the output of the previous layer in the sense that the rate of change from one layer to the next is bounded (at least locally), and hence the network is intuitively “wasting” parameters.
@@ -570,9 +568,9 @@ To understand the intuition behind Claim 7.4, let us see what happens when  $\al
 
 In contrast, we have the following result, which defines Depth-µP.
 
-<span id="page-15-1"></span>Claim 7.5 (Depth-µP). α = γ = 1/2 is the unique parametrization that is stable, nontrivial, faithful, induces feature learning, and achieves maximal feature diversity with κ = 1/2.
+<span id="page-15-1"></span>Claim 7.5 (Depth-µP). $\alpha = \gamma = 1/2$ is the unique parametrization that is stable, nontrivial, faithful, induces feature learning, and achieves maximal feature diversity with $\kappa = 1/2$.
 
-In terms of feature diversity, a phase transition phenomenon occurs when  $\alpha = 1/2$ . More precisely, for Depth- $\mu$ P, we can show that  $n^{-1/2} \left\| \mathbf{x}_t^{[\lambda+\epsilon]L} - \mathbf{x}_t^{[\lambda L]} \right\| = \mathcal{O}(\epsilon^{1/2})$  while the same quantity is
+In terms of feature diversity, a phase transition phenomenon occurs when  $\alpha = 1/2$ . More precisely, for Depth- $\mu$ P, we can show that  $n^{-1/2} \left\| \boldsymbol{x}_t^{\lfloor(\lambda+\epsilon)L\rfloor} - \boldsymbol{x}_t^{\lfloor\lambda L\rfloor} \right\| = \mathcal{O}(\epsilon^{1/2})$  while the same quantity is
 
 <!-- page 17 -->
 
@@ -629,7 +627,7 @@ In general, in lieu of absolute value, any even nonlinearity would suffice.
 
 ## 8.4 Feature Diversity is in Tension with Layerwise Linearization
 
-The reason that  $\phi'(h^l)$  can decorrelate  $\delta h^l$  is very much related to layerwise linearization. Recall that in Depth- $\mu$ P,  $h^l$  can be decomposed to a zero-mean Gaussian part  $\hat{h}^l$  of size  $\Theta(1)$  and a correction term  $\dot{h}^l$  of size  $\Theta(L^{-1/2})$  (corresponding to the decomposition  $\|h^l\| = \|h^{\hat{l}}\| + \|h^l\|$ ).  $\hat{h}^l$  is independent from  $\hat{h}^m$  for  $m \neq l$  but  $\dot{h}^l$  can be very strongly correlated to all other  $\dot{h}^m$ . Thus,  $\phi'(h^l)$  can decorrelate  $\delta h^l$  precisely because  $\hat{h}^l$  dominates  $\dot{h}^l$ , and this is also precisely the reason we have layerwise linearization.
+The reason that  $\phi'(h^l)$  can decorrelate  $\delta h^l$  is very much related to layerwise linearization. Recall that in Depth- $\mu$ P,  $h^l$  can be decomposed to a zero-mean Gaussian part  $\hat{h}^l$  of size  $\Theta(1)$  and a correction term  $\dot{h}^l$  of size  $\Theta(L^{-1/2})$  (corresponding to the decomposition  $\llbracket h^l\rangle = \llbracket h^l \widehat{\rangle} + \llbracket h^l \dot{\rangle}$ ).  $\hat{h}^l$  is independent from  $\hat{h}^m$  for  $m \neq l$  but  $\dot{h}^l$  can be very strongly correlated to all other  $\dot{h}^m$ . Thus,  $\phi'(h^l)$  can decorrelate  $\delta h^l$  precisely because  $\hat{h}^l$  dominates  $\dot{h}^l$ , and this is also precisely the reason we have layerwise linearization.
 
 <!-- page 19 -->
 
@@ -639,15 +637,11 @@ Once again, we remind the reader that layerwise linearization in this case is no
 
 <!-- page 20 -->
 
-<span id="page-19-2"></span>Min LogLoss Min LogLoss
-
-TotalL Log2(TotalLayers) 10
+<span id="page-19-2"></span>*[Diagram: two line plots titled "step=10000:11000, relu, no LN" (left) and "step=37000:38000, relu, no LN" (right). Both have x-axis Log$_2$(TotalLayers) from 2 to 10, y-axis Min LogLoss, and two curves, block depth 1 (red) and block depth 2 (blue). Block depth 2 lies above block depth 1 throughout on the left, and the curves nearly coincide for large TotalLayers on the right.]*
 
 <span id="page-19-3"></span>Figure 4: Block Depth 2 < Block Depth 1, Relu. In relu resnet with no LN, block depth 2 does worse than block depth 1 when matching total number of layers (and thus parameter count). However, training longer (38000 steps, Right) helps it catch up (compared to 11000 steps, Left). The y-axis is minimal log loss over all block multiplier and learning rate
 
-Min LogLoss 3. Min LogLoss
-
-Log2(TotalLayers) 10
+*[Diagram: two line plots titled "step=10000:11000, abs, with LN" (left) and "step=37000:38000, abs, with LN" (right). Both have x-axis Log$_2$(TotalLayers) from 2 to 10, y-axis Min LogLoss, and two curves, block depth 1 (red) and block depth 2 (blue). Block depth 2 stays clearly above block depth 1 in both plots.]*
 
 Figure 5: Block Depth 2 < Block Depth 1, Abs. In abs resnet with LN, block depth 2 does significantly worse than block depth 1 when matching total number of layers (and thus parameter count). Training longer (38000 steps, Right) does not close the performance gap (compared to 11000 steps, Left). The y-axis is minimal log loss over all block multiplier and learning rate
 
@@ -659,9 +653,7 @@ Remark on notation: Here and in the next section, all big-O notation is in L onl
 
 In most of this work, we have considered depth-1 MLP for  $g^l$  in eq. (1), it's straightforward to derive and classify the infinite-width-then-infinite-depth limits for larger depths in each block. In particular, the following  $1/\sqrt{L}$  scaling still makes sense in this more general setting with block depth  $k$  and leads to a well defined limit:
 
-$$x^l = x^{l-1} + \frac{a}{\sqrt{L}} \cdot g^l(x^{l-1}; W^{l1}, \dots, W^{lk}), \quad \Theta(1) \text{ initialization scale,} \quad \Theta(1/\sqrt{L}) \text{ learning rate}$$
-
-(6)
+$$x^l = x^{l-1} + \frac{a}{\sqrt{L}} \cdot g^l(x^{l-1}; W^{l1}, \dots, W^{lk}), \quad \Theta(1) \text{ initialization scale,} \quad \Theta(1/\sqrt{L}) \text{ learning rate} \quad (6)$$
 
 This is what we call Depth-µP in the block depth 1 case, but we shall not use this name in the general block depth case because this parametrization is no longer optimal. 19
 
@@ -727,9 +719,9 @@ Indeed, for this to happen, the weight update  $\Delta W^{li}$  must be at least
 
 For example, in a linear model,
 
-$$L^\alpha \|g^l\rangle = \|W^{l2}W^{l1}x^{l-1}\rangle = \|W_0^{l2}W^{l1}x^{l-1}\hat{\rangle} + \|W_0^{l2}W^{l1}x^{l-1}\hat{\rangle} + \|\Delta W^{l2}W^{l1}x^{l-1}\rangle.$$
+$$L^\alpha \llbracket g^l\rangle = \llbracket W^{l2}W^{l1}x^{l-1}\rangle = \llbracket W_0^{l2}W^{l1}x^{l-1}\hat{\rangle} + \llbracket W_0^{l2}W^{l1}x^{l-1}\dot{\rangle} + \llbracket \Delta W^{l2}W^{l1}x^{l-1}\rangle.$$
 
- $\|W_0^{l2}W^{l1}x^{l-1}\hat{\rangle}$  is independent and zero-mean across  $l$  (the noise term), while  $\|W_0^{l2}W^{l1}x^{l-1}\hat{\rangle} + \|\Delta W^{l2}W^{l1}x^{l-1}\rangle$  is correlated across  $l$  (the drift term).  $\|W_0^{l2}W^{l1}x^{l-1}\hat{\rangle}$  is always  $\Theta(1)$  because the  $W_0^{l2}, W_0^{l1}$  are. If  $\Delta W^{l2}$  is  $\Omega(1)$ , then  $\|\Delta W^{l2}W^{l1}x^{l-1}\rangle = \Omega(1)$  as well, making the drift term as large as the noise term. If  $\Delta W^{l1}$  is  $\Omega(1)$ , then  $\|W_0^{l2}\Delta W^{l1}x^{l-1}\rangle = \Omega(1)$ , causing  $\|W_0^{l2}W^{l1}x^{l-1}\rangle = \|W_0^{l2}W_0^{l1}x^{l-1}\rangle + \|W_0^{l2}\Delta W^{l1}x^{l-1}\rangle$  to be  $\Omega(1)$ .<sup>23</sup>
+ $\llbracket W_0^{l2}W^{l1}x^{l-1}\hat{\rangle}$  is independent and zero-mean across  $l$  (the noise term), while  $\llbracket W_0^{l2}W^{l1}x^{l-1}\dot{\rangle} + \llbracket \Delta W^{l2}W^{l1}x^{l-1}\rangle$  is correlated across  $l$  (the drift term).  $\llbracket W_0^{l2}W^{l1}x^{l-1}\hat{\rangle}$  is always  $\Theta(1)$  because the  $W_0^{l2}, W_0^{l1}$  are. If  $\Delta W^{l2}$  is  $\Omega(1)$ , then  $\llbracket \Delta W^{l2}W^{l1}x^{l-1}\rangle = \Omega(1)$  as well, making the drift term as large as the noise term. If  $\Delta W^{l1}$  is  $\Omega(1)$ , then  $\llbracket W_0^{l2}\Delta W^{l1}x^{l-1}\dot{\rangle} = \Omega(1)$ , causing  $\llbracket W_0^{l2}W^{l1}x^{l-1}\dot{\rangle} = \llbracket W_0^{l2}W_0^{l1}x^{l-1}\dot{\rangle} + \llbracket W_0^{l2}\Delta W^{l1}x^{l-1}\dot{\rangle}$  to be  $\Omega(1)$ .<sup>23</sup>
 
 The same argument can be straightforwardly adapted to nonlinear MLPs (with mean subtraction) and arbitrary block depth  $\geq 2$ , and as well to general nonlinearities that are not necessarily positive-homogeneous, with hyperparameter space enlarged to include initialization.
 
@@ -864,19 +856,13 @@ Figure 14: Modern transformers are insensitive to block multiplier  $a$ .
 
 <span id="page-27-2"></span>
 
-| Min LogLoss |        | Min LogLoss |         |                 |             |
-|-------------|--------|-------------|---------|-----------------|-------------|
-|             | og2(L) | 6.0         | 4.0 4.5 | 5.0 5.5 Log2(L) | 6.0 6.5 7.0 |
+*[Diagram: two line plots of minimum LogLoss (vertical axis) against $\log_2(L)$ (horizontal axis, 3.0 to 7.0). Left (batch 32768:65536): the loss is non-monotone, about 2.2875 at $\log_2 L = 3$, rising to 2.2925 at 4, falling to 2.2875 at 5, then rising to about 2.3075 at 7. Right (batch 950272:983040): the loss decreases steadily from about 2.12 at 3 to about 1.99 at 7.]*
 
 <span id="page-27-1"></span>
 
 Figure 15: In (Megatron) Transformer trained on Common Crawl, deeper does worse initially (Left) but eventually does better (Right).
 
-040
-
-| LogLoss | LogLoss |
-|---------|---------|
-|---------|---------|
+*[Diagram: two line plots of LogLoss (vertical axis) against $\log_2(\eta / 10^{-4})$ (left, batch 327680:360448, range about 3 to 10) and $\log_2(\eta \sqrt{L} / 10^{-4})$ (right, batch 950272:983040, range about 4 to 13), with one curve per depth $L = 2^k$, $k = 3.0, 4.0, 5.0, 6.0, 7.0$. Each curve is U-shaped and rises sharply at large learning rate; in the left plot the minima shift to smaller learning rates for deeper networks, and in the right plot the minima roughly align.]*
 
 **Figure 16:** In the middle of (Megatron) transformer training, optimal learning rate is approximately invariant (Left), while at the end of training, it approximately scales like  $1/\sqrt{L}$ . However, the  $1/\sqrt{L}$  scaling transfers the maximum viable learning rate better in either case.
 
@@ -902,7 +888,7 @@ In this section, we empirically verify our claims about feature diversity expone
 
 Figure 17: Difference between feature at layer  $\lfloor \lambda L \rfloor$  and feature at layer  $\lfloor (\lambda + \epsilon)L \rfloor$  as a curve of  $\epsilon$  for width  $n = 256$  and varying depths. For a clean presentation, each curve is scaled by a constant so it always passes  $(1/256, 1)$ . The feature diversity exponent  $\kappa$  depends on the growth of the curve when  $L \rightarrow \infty$ . For Depth- $\mu$ P (left), the curve is always close to  $\epsilon^{1/2}$ , meaning  $\kappa = 1/2$ . For ODE parametrization (right), the curve shifts from  $\epsilon^{1/2}$  to  $\epsilon$  when  $L$  grows, indicating its  $\kappa$  goes to 0 in the infinite depth limit.
 
-We measure  $\| \mathbf{x}_t^{[(\lambda + \epsilon)L]} - \mathbf{x}_t^{[\lambda L]} \| \stackrel{\text{def}}{=} d(\epsilon)$  at  $t = 1000$  for the two parametrizations and varying depth. For each parametrization and depth  $L$ , we rescale function  $d$  by multiplying a constant  $c$  such that  $c \cdot d(1/256) = 1$ , and then plot the rescaled function  $c \cdot d$  for a clean presentation. One can observe clearly that Depth- $\mu$ P has feature diversity exponent (almost)  $1/2$  for any  $L$ , while the curves for ODE parametrization move from  $\epsilon^{1/2}$  to  $\epsilon$  when  $L$  grows. This exactly fits our theory that Depth- $\mu$ P maximizes the feature diversity, while other parametrizations (even with feature learning) have smaller feature diversity exponents that should go to 0 in the infinite depth limit.
+We measure  $\left\| \boldsymbol{x}_t^{\lfloor(\lambda + \epsilon)L\rfloor} - \boldsymbol{x}_t^{\lfloor\lambda L\rfloor} \right\| \stackrel{\text{def}}{=} d(\epsilon)$  at  $t = 1000$  for the two parametrizations and varying depth. For each parametrization and depth  $L$ , we rescale function  $d$  by multiplying a constant  $c$  such that  $c \cdot d(1/256) = 1$ , and then plot the rescaled function  $c \cdot d$  for a clean presentation. One can observe clearly that Depth- $\mu$ P has feature diversity exponent (almost)  $1/2$  for any  $L$ , while the curves for ODE parametrization move from  $\epsilon^{1/2}$  to  $\epsilon$  when  $L$  grows. This exactly fits our theory that Depth- $\mu$ P maximizes the feature diversity, while other parametrizations (even with feature learning) have smaller feature diversity exponents that should go to 0 in the infinite depth limit.
 
 **Growth along with  $L$  and  $t$ .** In Figure 18, we measure  $d(\epsilon)$  at  $t = 100, 500, 1000$ , and rescale it by *dividing additional*  $\epsilon^{0.5}$  and a constant  $c$  such that  $\frac{d(1/256)}{c \cdot \epsilon^{0.5}} = 1$ , and then plot the rescaled function  $d/(c \cdot \epsilon^{0.5})$  for a clean comparison between  $d$  and  $\epsilon^{0.5}$ . We observe that for both Depth- $\mu$ P and ODE parametrization, the slopes of the curves grow along with  $L$  and  $t$ . The growth along  $t$  can be explained by the cumulative correlation between layers. The growth along  $L$  for ODE parametrization is because the independent components between nearby layers decrease when  $L$  grows. We do not have a clear understanding for the growth along  $L$  for Depth- $\mu$ P and we leave it as a future work.
 
@@ -918,19 +904,11 @@ GY developed the core theory and ran experiments in early part of the explorator
 
 <!-- page 30 -->
 
-<span id="page-29-0"></span>0.5 / orm N d ale c S
-
-.02 .03 0.04 0.05 0.06
-
-00 0.01 0.02 0.03 0.04 0.05 0.06
+<span id="page-29-0"></span>*[Diagram: three line plots of scaled norm divided by $\epsilon^{0.5}$ (vertical axis) against $\epsilon$ (horizontal axis, 0.00 to 0.06), for steps $t = 100$, $t = 500$ and $t = 1000$. Curves are colored by $\log(L)$ from 8 to 13; solid lines are $\alpha = 0.5$ and dashed lines are $\alpha = 1.0$. The $\alpha = 0.5$ curves are almost horizontal near 1.0, while the $\alpha = 1.0$ curves rise steeply (up to about 3.0), more so for larger $L$.]*
 
 Figure 18: Same setup as Figure 17 but at step  $t = 100, 500, 1000$ , and each curve is scaled by dividing a constant and *additional*  $\epsilon^{1/2}$  so it always passes  $(1/256, 1)$ . The curve indicating feature diversity exponent  $\kappa$  exactly  $1/2$  should be a horizontal line at 1. For Depth- $\mu P$  ( $\alpha = 0.5$ ), the curves are almost horizontal. For ODE parametrization ( $\alpha = 1$ ), slopes of the curves are larger with larger  $L$  and larger  $t$ .
 
-1000
-
-<span id="page-29-1"></span>0.5 / orm N d ale c S 050
-
-0.05 0.06 0.01 0.02 0.03
+<span id="page-29-1"></span>*[Diagram: three line plots of scaled norm divided by $\epsilon^{0.5}$ (vertical axis, between about 1.0 and 1.25) against $\epsilon$ (horizontal axis, 0.00 to 0.06), for steps $t = 100$, $t = 500$ and $t = 1000$. Curves are colored by $\log(L)$ from 8 to 13; solid lines are $\phi = \mathrm{Abs}$ and dashed lines are $\phi = \mathrm{ReLU}$. All curves rise slowly and roughly linearly from 1.0, with the ReLU curves rising faster than the Abs curves.]*
 
 Figure 19: Same setup as Figure 18, but comparing Depth- $\mu$ P with ReLU activation and absolute value activation. Each curve is scaled by dividing a constant and  $\epsilon^{1/2}$  so it always passes (1/256, 1). The curve indicating feature diversity exponent  $\kappa$  exactly 1/2 should be a horizontal line at 1. For both activations, slopes of curves are small, but growing along with  $L$  and  $t$ . The slopes with absolute value activation ( $\phi = \text{Abs}$ ) are slower than the slopes with ReLU activation ( $\phi = \text{ReLU}$ ), indicating feature diversity is higher with absolute value activation.
 
@@ -969,38 +947,38 @@ From the Tensor Programs framework [25], we know that as width becomes large, th
 
 #### A.1.1 Ket Notation
 
-Concretely, if  $x \in \mathbb{R}^n$  is one such vector, then we write  $\|x\} \in \mathbb{R}$  (called a *ket*) for such a random variable, such that  $x$ ’s entries look like iid samples from  $\|x\}$ . For any two such vectors  $x, y \in \mathbb{R}^n$ ,  $(x_\alpha, y_\alpha) \in \mathbb{R}^2$  for each  $\alpha$  will look like iid samples from the random vector  $(\|x\}, \|y\})$ , such that, for example,  $\lim_{n \rightarrow \infty} \frac{x^\top y}{n} = \mathbb{E} \|x\} \cdot \|y\}$ , which we write succinctly as just  $\langle x\|y\}$ . Here  $\langle x\|$  is called a *bra*, interpreted as a sort of “transpose” to  $\|x\}$ . In our convention,  $\|x\}$  is always a random variable independent of  $n$  and  $x$  always has  $\Theta(1)$  typical entry size.<sup>28</sup>
+Concretely, if  $x \in \mathbb{R}^n$  is one such vector, then we write  $\llbracket x\rangle \in \mathbb{R}$  (called a *ket*) for such a random variable, such that  $x$ ’s entries look like iid samples from  $\llbracket x\rangle$ . For any two such vectors  $x, y \in \mathbb{R}^n$ ,  $(x_\alpha, y_\alpha) \in \mathbb{R}^2$  for each  $\alpha$  will look like iid samples from the random vector  $(\llbracket x\rangle, \llbracket y\rangle)$ , such that, for example,  $\lim_{n \rightarrow \infty} \frac{x^\top y}{n} = \mathbb{E} \llbracket x\rangle \cdot \llbracket y\rangle$ , which we write succinctly as just  $\langle x\rrbracket y\rangle$ . Here  $\langle x\rrbracket $  is called a *bra*, interpreted as a sort of “transpose” to  $\llbracket x\rangle$ . In our convention,  $\llbracket x\rangle$  is always a random variable independent of  $n$  and  $x$  always has  $\Theta(1)$  typical entry size.<sup>28</sup>
 
-This notation can be generalized to the case where  $x \in \mathbb{R}^{n \times k}$ ,  $y \in \mathbb{R}^{n \times j}$ . In this case, we can think of  $\langle x\|y\}$  as the  $k \times j$  matrix given by  $(\langle x_\alpha \| y_b \rangle)_{1 \leq \alpha \leq k, 1 \leq b \leq j}$ .
+This notation can be generalized to the case where  $\boldsymbol{x} \in \mathbb{R}^{n \times k}$ ,  $\boldsymbol{y} \in \mathbb{R}^{n \times j}$ . In this case, we can think of  $\langle \boldsymbol{x}\rrbracket \boldsymbol{y}\rangle$  as the  $k \times j$  matrix given by  $(\langle x_a \rrbracket y_b \rangle)_{\substack{1 \leq a \leq k \\ 1 \leq b \leq j}}$ .
 
 Because we will often need to multiply a ket with a diagonal matrix, we introduce a shorthand:
 
 <span id="page-32-1"></span>
-$$\|x\}_\chi = \|x\} \text{Diag}(\chi), \quad (7)$$
+$$\llbracket \boldsymbol{x}\rangle_{\boldsymbol{\chi}} = \llbracket \boldsymbol{x}\rangle \text{Diag}(\boldsymbol{\chi}), \quad (7)$$
 
-if  $x$  is  $n \times k$  and  $\chi$  is a  $k$ -dimensional vector.
+if  $\boldsymbol{x}$  is  $n \times k$  and  $\boldsymbol{\chi}$  is a  $k$ -dimensional vector.
 
 #### A.1.2 Outer Product
 
-Likewise, if both  $x$  and  $y$  have shape  $n \times k$ , the expression
+Likewise, if both  $\boldsymbol{x}$  and  $\boldsymbol{y}$  have shape  $n \times k$ , the expression
 
-$$\|x\} \langle y\| \text{ represents the limit of } x y^\top \in \mathbb{R}^{n \times n}.$$
+$$\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket  \text{ represents the limit of } \boldsymbol{x} \boldsymbol{y}^\top \in \mathbb{R}^{n \times n}.$$
 
-More formally,  $\|x\} \langle y\|$  is defined as an operator that takes a ket  $\|z\} \in \mathbb{R}^j$  and return the ket
+More formally,  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket $  is defined as an operator that takes a ket  $\llbracket \boldsymbol{z}\rangle \in \mathbb{R}^j$  and return the ket
 
-$$(\|x\} \langle y\|) \|z\} = \|x\} (\langle y\| z\}) \in \mathbb{R}^j$$
+$$(\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket ) \llbracket \boldsymbol{z}\rangle = \llbracket \boldsymbol{x}\rangle (\langle \boldsymbol{y}\rrbracket  \boldsymbol{z}\rangle) \in \mathbb{R}^j$$
 
-i.e., it returns the random vector  $\|x\} \in \mathbb{R}^k$  multiplied by the deterministic matrix  $\langle y\| z\} \in \mathbb{R}^{k \times j}$  on the right. This corresponds to the limit of  $x y^\top z/n$ . Likewise,  $\|x\} \langle y\|$  acts on a bra  $\langle w\| \in \mathbb{R}^j$  by
+i.e., it returns the random vector  $\llbracket \boldsymbol{x}\rangle \in \mathbb{R}^k$  multiplied by the deterministic matrix  $\langle \boldsymbol{y}\rrbracket  \boldsymbol{z}\rangle \in \mathbb{R}^{k \times j}$  on the right. This corresponds to the limit of  $\boldsymbol{x} \boldsymbol{y}^\top \boldsymbol{z}/n$ . Likewise,  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket $  acts on a bra  $\langle \boldsymbol{w}\rrbracket  \in \mathbb{R}^j$  by
 
-$$\langle w\| (\|x\} \langle y\|) = (\langle w\| x\}) \langle y\| \in \mathbb{R}^j.$$
+$$\langle \boldsymbol{w}\rrbracket  (\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket ) = (\langle \boldsymbol{w}\rrbracket  \boldsymbol{x}\rangle) \langle \boldsymbol{y}\rrbracket  \in \mathbb{R}^j.$$
 
-which corresponds to the limit of  $\frac{1}{n} w^\top x y^\top$ . This definition of  $\|x\} \langle y\|$  makes the expressions
+which corresponds to the limit of  $\frac{1}{n} \boldsymbol{w}^\top \boldsymbol{x} \boldsymbol{y}^\top$ . This definition of  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket $  makes the expressions
 
-$$\|x\} \langle y\| z\}, \quad \langle w\| x\} \langle y\|, \quad \langle w\| x\} \langle y\| z\}$$
+$$\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket  \boldsymbol{z}\rangle, \quad \langle \boldsymbol{w}\rrbracket  \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket , \quad \langle \boldsymbol{w}\rrbracket  \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket  \boldsymbol{z}\rangle$$
 
 unambiguous (since any way of ordering the operations give the same answer).
 
-**Remark A.1 (Potential Confusion).** One should *not* interpret  $\|x\} \langle y\|$  as the scalar random variable  $\|x\} \cdot \|y\} = \sum_{i=1}^k \|x^i\} \|y^i\}$ , which would act on a ket  $\|z\}$  to produce  $(\langle x\| \cdot \langle y\|) \|z\} = \mathbb{E} (\|x\} \cdot \|y\}) \|z\}$ , which is deterministic. On the other hand,  $\|x\} \langle y\| z\}$  is always a linear combination of  $\|x\}$ , a nondeterministic random variable in general. In particular, any correlation between  $\|x\}$  and  $\|y\}$  does not directly play a role in their outer product  $\|x\} \langle y\|$ : we always have  $\|x\} \langle y\| z\} = \|x\} \langle y\|^\square \|z\}^\square$ , where  $(\|y\|^\square, \|z\}^\square)$  is an iid copy of  $(\|y\}, \|z\})$  independent from  $\|x\}$ .
+**Remark A.1 (Potential Confusion).** One should *not* interpret  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket $  as the scalar random variable  $\llbracket \boldsymbol{x}\rangle \cdot \llbracket \boldsymbol{y}\rangle = \sum_{i=1}^k \llbracket x^i\rangle \llbracket y^i\rangle$ , which would act on a ket  $\llbracket \boldsymbol{z}\rangle$  to produce  $(\langle \boldsymbol{x}\rrbracket  \cdot \langle \boldsymbol{y}\rrbracket ) \llbracket \boldsymbol{z}\rangle = \mathbb{E} (\llbracket \boldsymbol{x}\rangle \cdot \llbracket \boldsymbol{y}\rangle) \llbracket \boldsymbol{z}\rangle$ , which is deterministic. On the other hand,  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket  \boldsymbol{z}\rangle$  is always a linear combination of  $\llbracket \boldsymbol{x}\rangle$ , a nondeterministic random variable in general. In particular, any correlation between  $\llbracket \boldsymbol{x}\rangle$  and  $\llbracket \boldsymbol{y}\rangle$  does not directly play a role in their outer product  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket $ : we always have  $\llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket  \boldsymbol{z}\rangle = \llbracket \boldsymbol{x}\rangle \langle \boldsymbol{y}\rrbracket ^\square \llbracket \boldsymbol{z}\rangle^\square$ , where  $(\llbracket \boldsymbol{y}\rangle^\square, \llbracket \boldsymbol{z}\rangle^\square)$  is an iid copy of  $(\llbracket \boldsymbol{y}\rangle, \llbracket \boldsymbol{z}\rangle)$  independent from  $\llbracket \boldsymbol{x}\rangle$ .
 
 <span id="page-32-0"></span>
 
@@ -1008,41 +986,41 @@ unambiguous (since any way of ordering the operations give the same answer).
 
 <!-- page 34 -->
 
-**Outer Product with Diagonal Inserted** Finally, if  $\chi \in \mathbb{R}^k$  is deterministic, then (consistent with eq. (7)) we define  $\|x\rangle_{\chi}\langle y\|$  as the operator that acts on kets  $\|z\rangle \in \mathbb{R}^j$  by
+**Outer Product with Diagonal Inserted** Finally, if  $\chi \in \mathbb{R}^k$  is deterministic, then (consistent with eq. (7)) we define  $\llbracket x\rangle_{\chi}\langle y\rrbracket $  as the operator that acts on kets  $\llbracket z\rangle \in \mathbb{R}^j$  by
 
-$$(\|x\rangle_{\chi}\langle y\|)\|z\rangle = \|x\rangle_{\chi}\langle y\|z\rangle = \|x\rangle \text{Diag}(\chi)(\langle y\|z\rangle) \in \mathbb{R}^j.$$
+$$(\llbracket x\rangle_{\chi}\langle y\rrbracket )\llbracket z\rangle = \llbracket x\rangle_{\chi}\langle y\rrbracket z\rangle = \llbracket x\rangle \text{Diag}(\chi)(\langle y\rrbracket z\rangle) \in \mathbb{R}^j.$$
 
-Morally,  $\|x\rangle_{\chi}\langle y\|$  is just a shorter way of writing  $\|x\rangle \text{Diag}(\chi)\langle y\|$  and represents the limit of  $x\text{Diag}(\chi)y^{\top}$ . In particular,  $\|x\rangle_1\langle y\| = \|x\rangle\langle y\|$ .
+Morally,  $\llbracket x\rangle_{\chi}\langle y\rrbracket $  is just a shorter way of writing  $\llbracket x\rangle \text{Diag}(\chi)\langle y\rrbracket $  and represents the limit of  $x\text{Diag}(\chi)y^{\top}$ . In particular,  $\llbracket x\rangle_1\langle y\rrbracket  = \llbracket x\rangle\langle y\rrbracket $ .
 
 ### A.1.3 Nonlinear Outer Product
 
-If  $xy^{\top} \in \mathbb{R}^{n \times n}$  is the (linear) outer product of two vectors  $x \in \mathbb{R}^n$  and  $y \in \mathbb{R}^n$ , then  $\phi(xy^{\top})$ , the entrywise application of nonlinear  $\phi : \mathbb{R} \rightarrow \mathbb{R}$  to  $xy^{\top}$ , is a kind of *nonlinear outer product*. Passing to the ket notation, in general we define  $\phi(\|x\rangle\langle y\|)$  as the operator that acts on kets as
+If  $xy^{\top} \in \mathbb{R}^{n \times n}$  is the (linear) outer product of two vectors  $x \in \mathbb{R}^n$  and  $y \in \mathbb{R}^n$ , then  $\phi(xy^{\top})$ , the entrywise application of nonlinear  $\phi : \mathbb{R} \rightarrow \mathbb{R}$  to  $xy^{\top}$ , is a kind of *nonlinear outer product*. Passing to the ket notation, in general we define  $\phi(\llbracket x\rangle\langle y\rrbracket )$  as the operator that acts on kets as
 
-$$\phi(\|x\rangle\langle y\|)\|z\rangle \stackrel{\text{def}}{=} \mathbb{E}_{\square} \phi\left(\sum_{i=1}^k \|x^i\rangle\|y^i\rangle^{\square}\right) \|z\rangle^{\square}$$
+$$\phi(\llbracket x\rangle\langle y\rrbracket )\llbracket z\rangle \stackrel{\text{def}}{=} \mathbb{E}_{\square} \phi\left(\sum_{i=1}^k \llbracket x^i\rangle\llbracket y^i\rangle^{\square}\right) \llbracket z\rangle^{\square}$$
 
-where  $(\|y^1\rangle^{\square}, \dots, \|y^k\rangle^{\square}, \|z\rangle^{\square})$  is an iid copy of  $(\|y^1\rangle, \dots, \|y^k\rangle, \|z\rangle)$  independent from  $\|x\rangle$  and the expectation is taken only over the former. This is just like, in the finite  $n$  case,
+where  $(\llbracket y^1\rangle^{\square}, \dots, \llbracket y^k\rangle^{\square}, \llbracket z\rangle^{\square})$  is an iid copy of  $(\llbracket y^1\rangle, \dots, \llbracket y^k\rangle, \llbracket z\rangle)$  independent from  $\llbracket x\rangle$  and the expectation is taken only over the former. This is just like, in the finite  $n$  case,
 
 $$\phi(xy^{\top}) z/n = \phi\left(\sum_{i=1}^k x^i y^{i\top}\right) z/n.$$
 
-Moreover, if  $\|w\rangle \in \mathbb{R}^j, \|z\rangle \in \mathbb{R}^k$ , then
+Moreover, if  $\llbracket w\rangle \in \mathbb{R}^j, \llbracket z\rangle \in \mathbb{R}^k$ , then
 
-$$\begin{aligned} \langle w\|\phi(\|x\rangle\langle y\|)\|z\rangle &= \langle w\|\phi(\|x\rangle\langle y\|^{\square})\|z\rangle^{\square} \in \mathbb{R}^{j \times k} \\ &= \mathbb{E} \phi\left(\sum_{i=1}^k \|x^i\rangle\|y^i\rangle^{\square}\right) (\|w\rangle \otimes \|z\rangle^{\square}) \end{aligned}$$
+$$\begin{aligned} \langle w\rrbracket \phi(\llbracket x\rangle\langle y\rrbracket )\llbracket z\rangle &= \langle w\rrbracket \phi(\llbracket x\rangle\langle y\rrbracket ^{\square})\llbracket z\rangle^{\square} \in \mathbb{R}^{j \times k} \\ &= \mathbb{E} \phi\left(\sum_{i=1}^k \llbracket x^i\rangle\llbracket y^i\rangle^{\square}\right) (\llbracket w\rangle \otimes \llbracket z\rangle^{\square}) \end{aligned}$$
 
 where  $\otimes$  denotes outer product of vectors and expectation is taken over everything.
 
-More generally, if  $\phi : \mathbb{R}^t \rightarrow \mathbb{R}$ , then  $\phi(\|x_1\rangle\langle y_1\|, \dots, \|x_t\rangle\langle y_t\|)$  is an operator taking kets to kets, defined by
+More generally, if  $\phi : \mathbb{R}^t \rightarrow \mathbb{R}$ , then  $\phi(\llbracket x_1\rangle\langle y_1\rrbracket , \dots, \llbracket x_t\rangle\langle y_t\rrbracket )$  is an operator taking kets to kets, defined by
 
-$$\phi(\|x_1\rangle\langle y_1\|, \dots, \|x_t\rangle\langle y_t\|)\|z\rangle \stackrel{\text{def}}{=} \mathbb{E}_{\square} \phi\left(\sum_{i=1}^k \|x_1^i\rangle\|y_1^i\rangle^{\square}, \dots, \sum_{i=1}^k \|x_t^i\rangle\|y_t^i\rangle^{\square}\right) \|z\rangle^{\square}$$
+$$\phi(\llbracket x_1\rangle\langle y_1\rrbracket , \dots, \llbracket x_t\rangle\langle y_t\rrbracket )\llbracket z\rangle \stackrel{\text{def}}{=} \mathbb{E}_{\square} \phi\left(\sum_{i=1}^k \llbracket x_1^i\rangle\llbracket y_1^i\rangle^{\square}, \dots, \sum_{i=1}^k \llbracket x_t^i\rangle\llbracket y_t^i\rangle^{\square}\right) \llbracket z\rangle^{\square}$$
 
-**Remark A.2 (Potential Confusion).** Note  $\phi(\|x\rangle\langle y\|)$  is not the image of the operator  $\|x\rangle\langle y\|$  under  $\phi$  in the continuous function calculus of operators, but rather a “coordinatewise application” of  $\phi$ . For example, if  $\phi(t) = t^2$ , then  $\phi(\|x\rangle\langle y\|)$  is not  $\|x\rangle\langle y\|x\rangle\langle y\|$ , the latter being what typically “squaring an operator” means, but rather  $\|x\rangle^2\langle y\|^2 = \|x \odot x\rangle\langle y \odot y\|$ .
+**Remark A.2 (Potential Confusion).** Note  $\phi(\llbracket x\rangle\langle y\rrbracket )$  is not the image of the operator  $\llbracket x\rangle\langle y\rrbracket $  under  $\phi$  in the continuous function calculus of operators, but rather a “coordinatewise application” of  $\phi$ . For example, if  $\phi(t) = t^2$ , then  $\phi(\llbracket x\rangle\langle y\rrbracket )$  is not  $\llbracket x\rangle\langle y\rrbracket x\rangle\langle y\rrbracket $ , the latter being what typically “squaring an operator” means, but rather  $\llbracket x\rangle^2\langle y\rrbracket ^2 = \llbracket x \odot x\rangle\langle y \odot y\rrbracket $ .
 
 ### A.1.4 Comparison with Previous $Z^{\bullet}$ Notation
 
 For readers familiar with the *Tensor Programs* papers, this new “bra-ket” notation (aka Dirac notation) relates to the old  $Z^{\bullet}$  notation by
 
-$$\|x\rangle = Z^x, \quad \langle x\|y\rangle = \mathbb{E} Z^x Z^y.$$
+$$\llbracket x\rangle = Z^x, \quad \langle x\rrbracket y\rangle = \mathbb{E} Z^x Z^y.$$
 
-The new notation’s succinctness of expectation inner product should already be apparent. Furthermore, the old notation is not very compatible with multi-vectors whereas  $\|x\rangle$  makes it clear that  $\rangle$  represents the constant dimension side. Consequently, (nonlinear) outer product is awkward to express in it, especially when its contraction with random variables requires an explicit expectation symbol  $\mathbb{E}$ .
+The new notation’s succinctness of expectation inner product should already be apparent. Furthermore, the old notation is not very compatible with multi-vectors whereas  $\llbracket x\rangle$  makes it clear that  $\rangle$  represents the constant dimension side. Consequently, (nonlinear) outer product is awkward to express in it, especially when its contraction with random variables requires an explicit expectation symbol  $\mathbb{E}$ .
 
 <span id="page-33-0"></span>
 
@@ -1052,47 +1030,45 @@ As before, when the width  $n$  of the program goes to infinity, one can infer h
 
 <!-- page 35 -->
 
-**Ket Construction.** We recursively define the random variable  $\|x\rangle$  (called a *ket*) for each vector  $x$  and deterministic number  $\hat{\theta}$  for each scalar  $\theta$  in the program. For a vector  $Wx$  in the program, we also define random variables  $\|Wx\hat{x}\rangle$  and  $\|Wx\hat{\cdot}\rangle$  (called *hat-ket* and *dot-ket* respectively) such that  $\|Wx\rangle = \|Wx\hat{x}\rangle + \|xW\hat{\cdot}\rangle$ . These are the same as  $\hat{Z}$  and  $\hat{Z}'$  in the old TP notation [25] and they satisfy
+**Ket Construction.** We recursively define the random variable  $\llbracket x\rangle$  (called a *ket*) for each vector  $x$  and deterministic number  $\mathring{\theta}$  for each scalar  $\theta$  in the program. For a vector  $Wx$  in the program, we also define random variables  $\llbracket Wx \widehat{\rangle}$  and  $\llbracket Wx \dot{\rangle}$  (called *hat-ket* and *dot-ket* respectively) such that  $\llbracket Wx \rangle = \llbracket Wx \widehat{\rangle} + \llbracket Wx \dot{\rangle}$ . These are the same as  $\widehat{Z}$  and  $\dot{Z}$  in the old TP notation [25] and they satisfy
 
 Hat All hat-kets are jointly Gaussian with zero-mean and covariance29
 
 <span id="page-34-3"></span><span id="page-34-1"></span>
-$$\text{Cov}(\|W \hat{x} \rangle, \|U \hat{y} \rangle) = \mathbb{I}(W = U) \langle x | y \rangle \quad (8)$$
+$$\mathrm{Cov}(\llbracket Wx \widehat{\rangle}, \llbracket Uy \widehat{\rangle}) = \mathbb{I}(W = U) \langle x \rrbracket  y \rangle \quad (8)$$
 
 **Dot** Every dot-ket is a linear combination of previous kets, expressed by the following equation
 
-$$\|Wx\dot{y}\} \stackrel{\text{def}}{=} \sum_{y\in x} \|y\rangle \mathbb{E} \frac{\partial \|x\rangle}{\partial \|W^\top y\hat{y}\} \quad (9)$$
+$$\llbracket Wx \dot{\rangle} \stackrel{\text{def}}{=} \sum_{y \in \boldsymbol{x}} \llbracket y \rangle \, \mathbb{E} \frac{\partial \llbracket x \rangle}{\partial \llbracket W^\top y \widehat{\rangle}} \quad (9)$$
 eq. (9) is the same equation as in[25, Zdot] but formulated much more succinctly in the bra-ket notation:
 
-$$[25, \text{Zdot}], \quad \dot{Z}^{Wx} = \sum_{y \in \mathbf{x}} Z^y \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}}.$$
+$$[25, \text{Zdot}], \quad \dot{Z}^{Wx} = \sum_{y \in \boldsymbol{x}} Z^y \, \mathbb{E} \frac{\partial Z^x}{\partial \widehat{Z}^{W^\top y}}.$$
 
-There is an alternative notion for  $\llbracket Wx \rrbracket$  in Yang and Littwin [24] that write
+There is an alternative notion for  $\llbracket Wx \dot{\rangle}$  in Yang and Littwin [24] that write
 
-8W x˙ ⟩ = 8x⟩ ˇ⟨W⊤x8x⟩.
+$$\llbracket Wx \dot{\rangle} = \llbracket \boldsymbol{x} \rangle \check{\langle} W^\top \boldsymbol{x} \rrbracket  x \rangle.$$
 
 This is more convenient to write as we introduce the operator view.
 
 We can see the ket  $\llbracket Wx \rangle$  as the result of the action of an operator on the ket  $\llbracket x \rangle$ .
 
-**Definition B.1.** Let  $W$  be an initial matrix in a Tensor Program. We define  $\llbracket W \rrbracket, \widehat{\llbracket W \rrbracket} , \| W \|$  to be the linear operators on kets <sup>30</sup> that act by
+**Definition B.1.** Let  $W$  be an initial matrix in a Tensor Program. We define  $\llbracket W \rrbracket, \widehat{\llbracket W \rrbracket}, \dot{\llbracket W \rrbracket}$  to be the linear operators on kets <sup>30</sup> that act by
 
-b8Wb8x⟩ def = 8W xb⟩ ˙8W ˙8x⟩ def = 8W x˙ ⟩ 8W8x⟩ def = b8Wb8x⟩ + ˙8W ˙8x⟩.
+$$\begin{aligned} \widehat{\llbracket W \rrbracket} \llbracket x \rangle &\stackrel{\text{def}}{=} \llbracket Wx \widehat{\rangle} \\ \dot{\llbracket W \rrbracket} \llbracket x \rangle &\stackrel{\text{def}}{=} \llbracket Wx \dot{\rangle} \\ \llbracket W \rrbracket \llbracket x \rangle &\stackrel{\text{def}}{=} \widehat{\llbracket W \rrbracket} \llbracket x \rangle + \dot{\llbracket W \rrbracket} \llbracket x \rangle. \end{aligned}$$
 
-Any linear operator that is equal to 8W8 for some initial matrix W is called an initial operator.
+Any linear operator that is equal to $\llbracket W \rrbracket$ for some initial matrix $W$ is called an initial operator.
 
 We also define the adjoint relations between the operators:
 
-b8Wb8 † = ˙8W⊤˙8,
-
-8W 8 † ⊤ = 8W⊤8,
+$$\begin{aligned} \widehat{\llbracket W \rrbracket}^{\dagger} &= \dot{\llbracket W^\top \rrbracket}, \\ \dot{\llbracket W \rrbracket}^{\dagger} &= \widehat{\llbracket W^\top \rrbracket}, \\ \llbracket W \rrbracket^{\dagger} &= \llbracket W^\top \rrbracket. \end{aligned}$$
 
 Parameter Update In the SGD case, the parameter update of Wl is simple. With the operator notation and outer product notation, we can write
 
-$$\|W_{t+1}^l\| = \|W_t^l\| - \eta \|\tilde{\delta} h_t^l\|_{\chi_t} \langle x_t^{l-1} \|.$$
+$$\llbracket W_{t+1}^l \rrbracket = \llbracket W_t^l \rrbracket - \eta \llbracket \widetilde{\delta} h_t^l \rangle_{\chi_t} \langle x_t^{l-1} \rrbracket.$$
 
 In this work,  $\Delta$  denotes change for one step, i.e.,
 
-$$\|\Delta W_{t+1}^l\| = -\eta \|\tilde{\delta} h_t^l\|_{\chi_t} \langle x_t^{l-1} \|;$$
+$$\llbracket \Delta W_{t+1}^l \rrbracket = -\eta \llbracket \widetilde{\delta} h_t^l \rangle_{\chi_t} \langle x_t^{l-1} \rrbracket;$$
 
 <span id="page-34-0"></span>
 
@@ -1100,30 +1076,30 @@ $$\|\Delta W_{t+1}^l\| = -\eta \|\tilde{\delta} h_t^l\|_{\chi_t} \langle x_t^{l-
 
 <span id="page-34-2"></span>
 
-<sup>30</sup> To be rigorous, we need to specify the “Hilbert space” of kets. This is somewhat pedantic and not crucial to the key points of this paper, but the Hilbert space can be constructed as follows: Let  $\sigma(\pi)$  be the  $\sigma$ -algebra generated by the kets of the program  $\pi$ . Let  $\Sigma(\pi) \stackrel{\text{def}}{=} \bigcup_{\pi' \supset \Sigma} \sigma(\pi)$  be the union (more precisely, the direct limit) of  $\sigma(\pi')$  over all programs  $\pi'$  extending  $\pi$ . Then the Hilbert space in question is the  $L^2$  space of random variables over the  $\Sigma$  of our program.
+<sup>30</sup> To be rigorous, we need to specify the “Hilbert space” of kets. This is somewhat pedantic and not crucial to the key points of this paper, but the Hilbert space can be constructed as follows: Let  $\sigma(\pi)$  be the  $\sigma$ -algebra generated by the kets of the program  $\pi$ . Let  $\Sigma(\pi) \stackrel{\text{def}}{=} \bigcup_{\pi' \supseteq \pi} \sigma(\pi)$  be the union (more precisely, the direct limit) of  $\sigma(\pi')$  over all programs  $\pi'$  extending  $\pi$ . Then the Hilbert space in question is the  $L^2$  space of random variables over the  $\Sigma$  of our program.
 
 <!-- page 36 -->
 
  $\bar{\Delta}$  denotes total change, i.e.,
 
-$$\|\bar{\Delta}W_t^l\| = - \sum_{\tau=0}^{t-1} \eta \|\tilde{\delta}h_\tau^l\|_{\chi_\tau} \langle x_\tau^{l-1} \|,$$
+$$\llbracket \bar{\Delta}W_t^l \rrbracket = - \sum_{\tau=0}^{t-1} \eta \llbracket \widetilde{\delta}h_\tau^l\rangle_{\chi_\tau} \langle x_\tau^{l-1} \rrbracket,$$
 
-which we write succinctly  $\|\bar{\Delta}W_t^l\| = -\eta \|\tilde{\delta}h_{<t}^l\|_{\chi} \langle x_{<t}^{l-1} \|$ . (Compared to Yang and Littwin [24],  $\Delta$  and  $\bar{\Delta}$  are changed from  $\delta$  and  $\Delta$  because we want to use  $\delta$  for gradients instead of  $d$ , which is now used for depth differentiation).
+which we write succinctly  $\llbracket \bar{\Delta}W_t^l \rrbracket = -\eta \llbracket \widetilde{\delta}\boldsymbol{h}_{<t}^l\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}_{<t}^{l-1} \rrbracket$ . (Compared to Yang and Littwin [24],  $\Delta$  and  $\bar{\Delta}$  are changed from  $\delta$  and  $\Delta$  because we want to use  $\delta$  for gradients instead of  $d$ , which is now used for depth differentiation).
 
 Note in the general case,
 
-$$\|\Delta W_{t+1}^l\| = - \eta \overline{\|\tilde{\delta}h_{\leq t}^l\|_{\chi_{\leq t}} \langle x_{\leq t}^{l-1} \|}$$
+$$\llbracket \Delta W_{t+1}^l \rrbracket = - \eta \overline{\llbracket \widetilde{\delta}\boldsymbol{h}_{\leq t}^l\rangle_{\boldsymbol{\chi}_{\leq t}} \langle \boldsymbol{x}_{\leq t}^{l-1} \rrbracket}$$
 
 where
 
-$$\overline{\|\tilde{\delta}h_{\leq t}^l\|_{\chi_{\leq t}} \langle x_{\leq t}^{l-1} \|} \stackrel{\text{def}}{=} Q_t^l (\|\tilde{\delta}h_0^l\|_{\chi_0} \langle x_0^{l-1} \|, \dots, \|\tilde{\delta}h_t^l\|_{\chi_t} \langle x_t^{l-1} \|).$$
+$$\overline{\llbracket \widetilde{\delta}\boldsymbol{h}_{\leq t}^l\rangle_{\boldsymbol{\chi}_{\leq t}} \langle \boldsymbol{x}_{\leq t}^{l-1} \rrbracket} \stackrel{\text{def}}{=} Q_t^l (\llbracket \widetilde{\delta}h_0^l\rangle_{\chi_0} \langle x_0^{l-1} \rrbracket, \dots, \llbracket \widetilde{\delta}h_t^l\rangle_{\chi_t} \langle x_t^{l-1} \rrbracket).$$
 
 So
 
 <span id="page-35-1"></span>
-$$\|\bar{\Delta}W_t^l\| = - \eta \sum_{\tau=0}^{t-1} \overline{\|\tilde{\delta}h_{\leq \tau}^l\|_{\chi_{\leq \tau}} \langle x_{\leq \tau}^{l-1} \|}. \quad (10)$$
+$$\llbracket \bar{\Delta}W_t^l \rrbracket = - \eta \sum_{\tau=0}^{t-1} \overline{\llbracket \widetilde{\delta}\boldsymbol{h}_{\leq \tau}^l\rangle_{\boldsymbol{\chi}_{\leq \tau}} \langle \boldsymbol{x}_{\leq \tau}^{l-1} \rrbracket}. \quad (10)$$
 
-For the rest of the paper, we write  $\|\bar{\Delta}W_t^l\| = -\eta \|\tilde{\delta}h_{<t}^l\|_{\chi} \langle x_{<t}^{l-1} \|$  for convenience. The generalization to eq. (10) follows Yang and Littwin [24].
+For the rest of the paper, we write  $\llbracket \bar{\Delta}W_t^l \rrbracket = -\eta \llbracket \widetilde{\delta}\boldsymbol{h}_{<t}^l\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}_{<t}^{l-1} \rrbracket$  for convenience. The generalization to eq. (10) follows Yang and Littwin [24].
 
 <span id="page-35-0"></span>
 
@@ -1133,27 +1109,27 @@ For the rest of the paper, we write  $\|\bar{\Delta}W_t^l\| = -\eta \|\tilde{\de
 
 Here we provide a proof sketch of Proposition 4.2, the formal prove is implied by the existence of  $\Gamma$  and  $C$  in the infinite depth limit.
 
-*Proof sketch.* The claims can be reasoned by induction on  $t$  and  $l$ . Let us take  $\|x_t^l\|_{\chi}$  as an example, since  $\|\tilde{\delta}x_t^{l-1}\|_{\chi}$  is symmetric with  $\|x_t^l\|_{\chi}$ . By expanding the definition of  $\|x_t^l\|_{\chi}$ , we have
+*Proof sketch.* The claims can be reasoned by induction on  $t$  and  $l$ . Let us take  $\llbracket x_t^l\rangle$  as an example, since  $\llbracket \widetilde{\delta}x_t^{l-1}\rangle$  is symmetric with  $\llbracket x_t^l\rangle$ . By expanding the definition of  $\llbracket x_t^l\rangle$ , we have
 
-$$\|x_t^l\|_{\chi} = \|x_t^{l-1}\|_{\chi} + \frac{1}{\sqrt{L}} \|W_0^l x_t^{l-1} \widehat{\chi} + \frac{1}{\sqrt{L}} \sum_{s=1}^{t-1} \|\tilde{\delta}x_s^l\|_{\chi} \left( \frac{\partial \|x_t^{l-1}\|_{\chi}}{\partial \|W_0^{l\top} \tilde{\delta}x_s^l\|_{\chi}} - \frac{1}{\sqrt{L}} \langle x_s^{l-1} \| x_t^{l-1} \rangle \right).$$
+$$\llbracket x_t^l\rangle = \llbracket x_t^{l-1}\rangle + \frac{1}{\sqrt{L}} \llbracket W_0^l x_t^{l-1} \widehat{\rangle} + \frac{1}{\sqrt{L}} \sum_{s=1}^{t-1} \llbracket \widetilde{\delta}x_s^l\rangle \left( \frac{\partial \llbracket x_t^{l-1}\rangle}{\partial \llbracket W_0^{l\top} \widetilde{\delta}x_s^l \widehat{\rangle}} - \frac{1}{\sqrt{L}} \langle x_s^{l-1} \rrbracket x_t^{l-1} \rangle \right).$$
 
-Note by induction,  $\langle x_s^{l-1} \| x_t^{l-1} \rangle = \mathcal{O}(1)$  and  $\frac{\partial x_t^{l-1}}{\partial \|W_0^{l\top} \tilde{\delta}x_s^l\|_{\chi}} = \mathcal{O}(1/\sqrt{L})$ , so
+Note by induction,  $\langle x_s^{l-1} \rrbracket x_t^{l-1} \rangle = \mathcal{O}(1)$  and  $\frac{\partial x_t^{l-1}}{\partial \llbracket W_0^{l\top} \widetilde{\delta}x_s^l \widehat{\rangle}} = \mathcal{O}(1/\sqrt{L})$ , so
 
-$$\begin{aligned} \|x_t^l\|_{\chi} &= \|x_t^{l-1}\|_{\chi} + \frac{1}{\sqrt{L}} \|W_0^l x_t^{l-1} \widehat{\chi} + \mathcal{O} \left( \frac{1}{L} \right) \sum_{s=1}^{t-1} \|\tilde{\delta}x_s^l\|_{\chi} \\ &= \xi_t \|U\|_{\chi} + \sum_{m=1}^l \frac{1}{\sqrt{L}} \|W_0^m x_t^{m-1} \widehat{\chi} + \mathcal{O} \left( \frac{1}{L} \right) \sum_{m'=1}^l \sum_{s'=1}^{t-1} \|\tilde{\delta}x_{s'}^{m'}\|_{\chi}. \end{aligned}$$
+$$\begin{aligned} \llbracket x_t^l\rangle &= \llbracket x_t^{l-1}\rangle + \frac{1}{\sqrt{L}} \llbracket W_0^l x_t^{l-1} \widehat{\rangle} + \mathcal{O} \left( \frac{1}{L} \right) \sum_{s=1}^{t-1} \llbracket \widetilde{\delta}x_s^l\rangle \\ &= \xi_t \llbracket U\rangle + \sum_{m=1}^l \frac{1}{\sqrt{L}} \llbracket W_0^m x_t^{m-1} \widehat{\rangle} + \mathcal{O} \left( \frac{1}{L} \right) \sum_{m'=1}^l \sum_{s'=1}^{t-1} \llbracket \widetilde{\delta}x_{s'}^{m'}\rangle. \end{aligned}$$
 
-Then by unwinding  $\|\tilde{\delta}x_{s'}^{m'}\|_{\chi}$  and noting that by induction,  $\forall s < t$ ,  $\frac{\partial \|\tilde{\delta}x_{s'}^{m'}\|_{\chi}}{\partial \|W_0^m x_s^{m-1}\|_{\chi}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right)$ ,  $\frac{\partial \|\tilde{\delta}x_{s'}^{m'}\|_{\chi}}{\partial \|W_0^{m\top} \tilde{\delta}x_s^m\|_{\chi}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right)$ ,  $\frac{\partial \|\tilde{\delta}x_{s'}^{m'}\|_{\chi}}{\partial \|U\|_{\chi}} = \mathcal{O}(1)$ ,  $\frac{\partial \|\tilde{\delta}x_{s'}^{m'}\|_{\chi}}{\partial \|nV\|_{\chi}} = \mathcal{O}(1)$ , we have
+Then by unwinding  $\llbracket \widetilde{\delta}x_{s'}^{m'}\rangle$  and noting that by induction,  $\forall s < t$ ,  $\frac{\partial \llbracket \widetilde{\delta}x_{s'}^{m'}\rangle}{\partial \llbracket W_0^m x_s^{m-1} \widehat{\rangle}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right)$ ,  $\frac{\partial \llbracket \widetilde{\delta}x_{s'}^{m'}\rangle}{\partial \llbracket W_0^{m\top} \widetilde{\delta}x_s^m \widehat{\rangle}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right)$ ,  $\frac{\partial \llbracket \widetilde{\delta}x_{s'}^{m'}\rangle}{\partial \llbracket U\rangle} = \mathcal{O}(1)$ ,  $\frac{\partial \llbracket \widetilde{\delta}x_{s'}^{m'}\rangle}{\partial \llbracket nV\rangle} = \mathcal{O}(1)$ , we have
 
-$$\frac{\partial \|x_t^l\|_{\chi}}{\partial \|W_0^m x_s^{m-1}\|_{\chi}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right) , \frac{\partial \|x_t^l\|_{\chi}}{\partial \|W_0^{m\top} \tilde{\delta}x_s^m\|_{\chi}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right) , \frac{\partial \|x_t^l\|_{\chi}}{\partial \|U\|_{\chi}} = \mathcal{O}(1) , \frac{\partial \|x_t^l\|_{\chi}}{\partial \|nV\|_{\chi}} = \mathcal{O}(1) .$$
+$$\frac{\partial \llbracket x_t^l\rangle}{\partial \llbracket W_0^m x_s^{m-1} \widehat{\rangle}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right) , \frac{\partial \llbracket x_t^l\rangle}{\partial \llbracket W_0^{m\top} \widetilde{\delta}x_s^m \widehat{\rangle}} = \mathcal{O} \left( \frac{1}{\sqrt{L}} \right) , \frac{\partial \llbracket x_t^l\rangle}{\partial \llbracket U\rangle} = \mathcal{O}(1) , \frac{\partial \llbracket x_t^l\rangle}{\partial \llbracket nV\rangle} = \mathcal{O}(1) .$$
 
 <!-- page 37 -->
 
-Also by unwinding,  $\forall \|y\} \in \{\|x_s^m\}, \|\tilde{\delta}x_s^m\}\},$ 
+Also by unwinding,  $\forall \llbracket y\rangle \in \{\llbracket x_s^m\rangle, \llbracket \tilde{\delta}x_s^m\rangle\},$ 
 
-$$\begin{aligned} \langle y\|x_t^l\rangle &= \sum_{m'} \sum_{s'} \sum_{t'} \frac{\partial\|x_t^l\}}{\partial\|W_0^{m'} x_t^{m'-1}\widehat{\rangle}} \cdot \frac{\partial\|y\}}{\partial\|W_0^{m'} x_s^{m'-1}\widehat{\rangle}} \cdot \langle x_{t'}^{m'-1} \|x_s^{m'-1}\rangle \\ &+ \sum_{m'} \sum_{s'} \sum_{t'} \frac{\partial\|x_t^l\}}{\partial\|W_0^{m' \top} \tilde{\delta}x_t^{m'}\widehat{\rangle}} \cdot \frac{\partial\|y\}}{\partial\|W_0^{m' \top} \tilde{\delta}x_s^{m'}\widehat{\rangle}} \cdot \langle \tilde{\delta}x_{t'}^{m'} \|\tilde{\delta}x_s^{m'}\rangle \\ &+ \frac{\partial\|x_t^l\}}{\partial\|U\} \cdot \frac{\partial\|y\}}{\partial\|U\} + \frac{\partial\|x_t^l\}}{\partial\|nV\} \cdot \frac{\partial\|y\}}{\partial\|nV\} \\ &= \mathcal{O}(1). \end{aligned} \quad \square$$
+$$\begin{aligned} \langle y\rrbracket x_t^l\rangle &= \sum_{m'} \sum_{s'} \sum_{t'} \frac{\partial\llbracket x_t^l\rangle}{\partial\llbracket W_0^{m'} x_{t'}^{m'-1}\widehat{\rangle}} \cdot \frac{\partial\llbracket y\rangle}{\partial\llbracket W_0^{m'} x_{s'}^{m'-1}\widehat{\rangle}} \cdot \langle x_{t'}^{m'-1} \rrbracket x_{s'}^{m'-1}\rangle \\ &+ \sum_{m'} \sum_{s'} \sum_{t'} \frac{\partial\llbracket x_t^l\rangle}{\partial\llbracket W_0^{m' \top} \widetilde{\delta}x_{t'}^{m'}\widehat{\rangle}} \cdot \frac{\partial\llbracket y\rangle}{\partial\llbracket W_0^{m' \top} \widetilde{\delta}x_{s'}^{m'}\widehat{\rangle}} \cdot \langle \widetilde{\delta}x_{t'}^{m'} \rrbracket \widetilde{\delta}x_{s'}^{m'}\rangle \\ &+ \frac{\partial\llbracket x_t^l\rangle}{\partial\llbracket U\rangle} \cdot \frac{\partial\llbracket y\rangle}{\partial\llbracket U\rangle} + \frac{\partial\llbracket x_t^l\rangle}{\partial\llbracket nV\rangle} \frac{\partial\llbracket y\rangle}{\partial\llbracket nV\rangle} \\ &= \mathcal{O}(1). \end{aligned} \quad \square$$
 
 ## C.2 Formal recursive formula of $\Gamma$ and $C$
 
-By the same way of expanding  $\|x_t^l\}$  and  $\langle y\|x_t^l\}$ , we formally derive the recursive formula for  $\Gamma$  and  $C$  below.
+By the same way of expanding  $\llbracket x_t^l\rangle$  and  $\langle y\rrbracket x_t^l\rangle$ , we formally derive the recursive formula for  $\Gamma$  and  $C$  below.
 
 <span id="page-36-0"></span>**Lemma C.1** (Finite depth recursive formula for  $\Gamma$  and  $C$ ).  *$\Gamma$  can be computed recursively as follows:*
 
@@ -1162,14 +1138,14 @@ By the same way of expanding  $\|x_t^l\}$  and  $\langle y\|x_t^l\}$ , we formal
 - •  $\forall q \in (0, 1], \Gamma_{t, -1, 0, q}(0, q) = \xi_t$ ,
 - • For  $l = 1, \dots, L$ ,  $\forall r \leq t$ ,  $\forall p \in \left(\frac{l-1}{L}, \frac{l}{L}\right], \forall q \in (0, 1], \forall b \in \{0, 1\}$ ,
 
-$$\begin{aligned} C_{t,s,0}(p) &= \sum_{t'=-1}^t \sum_{s'=-1}^s \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',0,b} \left( \frac{l-1}{L}, q \right) C_{t',s',b}(q) \Gamma_{s,s',0,b} \left( \frac{l-1}{L}, q \right) dq; \\ \Gamma_{t,r,0,b}(p, q) &= \Gamma_{t,r,0,b} \left( \frac{l-1}{L}, q \right) + \mathbb{I}_{[(t=r) \wedge (b=0) \wedge (l=\lfloor Lq \rfloor)]} \\ &+ \frac{1}{L} \sum_{s=0}^{t-1} \Gamma_{s,r,1,b} \left( \frac{l}{L}, q \right) \left( \Gamma_{t,s,0,1} \left( \frac{l-1}{L}, \frac{l}{L} \right) - C_{t,s,0} \left( \frac{l}{L} \right) \right). \end{aligned}$$
+$$\begin{aligned} C_{t,s,0}(p) &= \sum_{t'=-1}^t \sum_{s'=-1}^s \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',0,b} \left( \frac{l-1}{L}, q \right) C_{t',s',b}(q) \Gamma_{s,s',0,b} \left( \frac{l-1}{L}, q \right) dq; \\ \Gamma_{t,r,0,b}(p, q) &= \Gamma_{t,r,0,b} \left( \frac{l-1}{L}, q \right) + \mathbb{I}_{[(t=r) \wedge (b=0) \wedge (l=\lceil Lq\rceil)]} \\ &+ \frac{1}{L} \sum_{s=0}^{t-1} \Gamma_{s,r,1,b} \left( \frac{l}{L}, q \right) \left( \Gamma_{t,s,0,1} \left( \frac{l-1}{L}, \frac{l}{L} \right) - C_{t,s,0} \left( \frac{l}{L} \right) \right). \end{aligned}$$
 
 - •  $\mathring{f}_t = \Gamma_{t, -1, 0, 1}(1, 1)$ ,
 - •  $\mathring{\chi}_t = \ell'_t(\mathring{f}_t)$ ,
 - •  $\forall q \in (0, 1], \Gamma_{t, -1, 1, 1}(1, q) = \mathring{\chi}_t$ ,
 - • For  $l = L, \dots, 1$ ,  $\forall r \leq t$ ,  $\forall p \in \left(\frac{l-2}{L}, \frac{l-1}{L}\right], \forall q \in (0, 1], \forall b \in \{0, 1\}$ ,
 
-$$\begin{aligned} C_{t,s,1} \left( p + \frac{1}{L} \right) &= \sum_{t'=-1}^t \sum_{s'=-1}^s \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',1,b}(l/L, q) C_{t',s',b}(q) \Gamma_{s,s',1,b}(l/L, q) dq; \\ \Gamma_{t,r,1,b}(p, q) &= \Gamma_{t,r,1,b} \left( \frac{l}{L}, q \right) + \mathbb{I}_{[(t=r) \wedge (b=1) \wedge (l=\lfloor Lq \rfloor)]} \\ &+ \frac{1}{L} \sum_{s=0}^{t-1} \Gamma_{s,r,0,b} \left( \frac{l-1}{L}, q \right) \left( \Gamma_{t,s,1,0} \left( \frac{l}{L}, \frac{l}{L} \right) - C_{t,s,1} \left( \frac{l}{L} \right) \right). \end{aligned}$$
+$$\begin{aligned} C_{t,s,1} \left( p + \frac{1}{L} \right) &= \sum_{t'=-1}^t \sum_{s'=-1}^s \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',1,b}(l/L, q) C_{t',s',b}(q) \Gamma_{s,s',1,b}(l/L, q) dq; \\ \Gamma_{t,r,1,b}(p, q) &= \Gamma_{t,r,1,b} \left( \frac{l}{L}, q \right) + \mathbb{I}_{[(t=r) \wedge (b=1) \wedge (l=\lceil Lq\rceil)]} \\ &+ \frac{1}{L} \sum_{s=0}^{t-1} \Gamma_{s,r,0,b} \left( \frac{l-1}{L}, q \right) \left( \Gamma_{t,s,1,0} \left( \frac{l}{L}, \frac{l}{L} \right) - C_{t,s,1} \left( \frac{l}{L} \right) \right). \end{aligned}$$
 
 <span id="page-36-1"></span>The proof is straightforward from Program 1. The recursive nature of  $\Gamma$  and  $C$  yields the following infinite-depth behavior.
 
@@ -1181,11 +1157,11 @@ $$\Gamma_{t,-1,0,0}(0, q) = \xi_t;$$
 
 $$\Gamma_{t,r,0,b}(p,q) = \mathbb{I}_{[(t=r) \wedge (b=0) \wedge (p\geq q)]} + \int_0^p \sum_{s=0}^{t-1} \Gamma_{s,r,1,b}(p',q) \cdot (\Gamma_{t,s,0,1}(p',p') - C_{t,s,0}(p')) \mathrm{d}p';$$
 
-$$\begin{aligned}\hat{f}_t &= \Gamma_{t,-1,0,1}(1, 1); \\ \hat{\chi}_t &= \ell'_t(\hat{f}_t); \\ \Gamma_{t,-1,1,1}(1, q) &= \hat{\chi}_t;\end{aligned}$$
+$$\begin{aligned}\mathring{f}_t &= \Gamma_{t,-1,0,1}(1, 1); \\ \mathring{\chi}_t &= \ell'_t(\mathring{f}_t); \\ \Gamma_{t,-1,1,1}(1, q) &= \mathring{\chi}_t;\end{aligned}$$
 
 $$\Gamma_{t,r,1,b}(p, q) = \mathbb{I}_{[(t=r) \wedge (b=1) \wedge (p \leq q)]} + \int_p^1 \sum_{s=0}^{t-1} \Gamma_{s,r,0,b}(p', q) \cdot (\Gamma_{t,s,1,0}(p', p') - C_{t,s,1}(p')) dp';$$
 
-Ct,s,a(p) = Xt t ′=−1 s ′=−1 Xs b01 X Z 1 0 Γt,t′ ,a,b(p, q)Ct ′ ,s′ ,b(q)Γs,s′ ,a,b(p, q)dq.
+$$C_{t,s,a}(p) = \sum_{t'=-1}^{t} \sum_{s'=-1}^{s} \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',a,b}(p, q) C_{t',s',b}(q) \Gamma_{s,s',a,b}(p, q) \mathrm{d}q.$$
 
 ### **C.3 Convergence of $\Gamma$ and $C$ when $L = 2^k$**
 
@@ -1210,13 +1186,15 @@ $$(B) \quad |\Gamma_{s,r,a,b}^L(p, q)| \leq c, |C_{s,r,a}^L(p)| \leq c.$$
 
 $$(D) \quad |\Gamma_{s,r,0,1}^L(p-\frac{1}{L}, p+\frac{1}{L}) - \Gamma_{s,r,0,1}^L(p-\frac{1}{L}, p)| \leq c/L, \quad |\Gamma_{s,r,1,0}^L(p, p) - \Gamma_{s,r,1,0}^L(p, p-\frac{1}{L})| \leq c/L.$$
 
+**Remark** (A) indicates that  $\{\Gamma_{s,r,a,b}^{2^k}\}_k$  and  $\{C_{s,r,a}^{2^k}\}_k$  converge. We only care about  $r < s$  because  $C_{s,s,a}^L$  will never be used, and  $\Gamma_{s,s,a,b}^L$  is known: for  $p \in \{0, \frac{1}{L}, \dots, 1\}$ ,
+
+$$\Gamma_{s,s,a,b}^L(p, q) = \mathbb{I}[(a = 0) \wedge (b = 0) \wedge (p \geq q)] + \mathbb{I}[(a = 1) \wedge (b = 1) \wedge (p + 1/L \leq q)].$$
+
 **Proof for  $t$ -th step (the forward pass)** In the following subsections, we will prove inductively on increasing order of all  $L > L'$  and  $L = 2^k$ , and increasing order of  $p \in \{0, 1/L, \dots, 1\}$  that  $\forall s < t$ ,
 
 (D0)  $|\Gamma_{t,s,0,1}^L(p, p + \frac{2}{L}) - \Gamma_{t,s,0,1}^L(p, p + \frac{1}{L})| \leq c_2 \exp(c_1 p)/L$ ;
 
 (C0) For  $s < t$ ,  $|\Gamma_{t,s,0,b}^L(p, q) - \Gamma_{t,s,0,b}^L(p - \frac{1}{L}, q)| \leq t c c_2 \exp(c_1(p - \frac{1}{L}))/L$ ;
-
-**Remark** (A) indicates that  $\{\Gamma_{s,r,a,b}^{2^k}\}_k$  and  $\{C_{s,r,a}^{2^k}\}_k$  converge. We only care about  $r < s$  because  $C_{s,s,a}^L$  will never be used, and  $\Gamma_{s,s,a,b}^L$  is known: for  $p \in \{0, \frac{1}{L}, \dots, 1\}$ ,
 
 $$(B0) \quad |\Gamma_{t,s,0,b}^L(p, q)| \leq c_2 \exp(c_1(p - \frac{1}{2L}));$$
 
@@ -1329,7 +1307,7 @@ $$|C_{t,s,0}^L(p + \frac{1}{L})| \leq c_2 \exp(c_1(p - \frac{1}{L})) \cdot (1 + 
 
 as long as  $c_1 \geq c_4$ .
 
-## (A1) Difference between L and L/2 bounded It is easy to see that for p = 0,
+**(A1) Difference between $L$ and $L/2$ bounded** It is easy to see that for $p = 0$,
 
 $$C_{t,s,0}^L(p + \frac{1}{L}) - C_{t,s,0}^{L/2}(p + \frac{1}{L}) = 0,$$
 
@@ -1344,7 +1322,7 @@ Suppose  $p \in \{2/L, 4/L, \dots, 1\}$ , we compare  $C_{t,s,0}^L(p + \frac{1}{
 
 <!-- page 43 -->
 
-## both of them can be written into four parts:
+both of them can be written into four parts:
 
 $$C_{t,s,0}^L(p + \frac{1}{L}) - C_{t,s,0}^L(p - \frac{1}{L})$$
 
@@ -1431,17 +1409,17 @@ where  $h^l = W^l x^l$ , and the effective learning rate of  $W^l$  is  $\eta n^
 
 At initialization, we have
 
-$$\|x_0^l\rangle = \|x_0^{l-1}\rangle + L^{-\alpha}\|h_0^l\rangle,$$
+$$\llbracket x_0^l\rangle = \llbracket x_0^{l-1}\rangle + L^{-\alpha}\llbracket h_0^l\rangle,$$
 where
 
-$$\|h_0^l\rangle = \|W_0^l x_0^{l-1}\rangle = \|W_0^l x_0^{l-1}\hat{\rangle}.$$
-Since  $\|x_0^{l-1}\rangle$  is independent from  $\|W_0^l x_0^{l-1}\hat{\rangle}$ , we have
+$$\llbracket h_0^l\rangle = \llbracket W_0^l x_0^{l-1}\rangle = \llbracket W_0^l x_0^{l-1}\hat{\rangle}.$$
+Since  $\llbracket x_0^{l-1}\rangle$  is independent from  $\llbracket W_0^l x_0^{l-1}\hat{\rangle}$ , we have
 
-$$\langle x_0^l \| x_0^l \rangle = \langle x_0^{l-1} \| x_0^{l-1} \rangle + L^{-2\alpha} \langle h_0^l \| h_0^l \rangle = \langle x_0^{l-1} \| x_0^{l-1} \rangle + L^{-2\alpha} \langle x_0^{l-1} \| x_0^{l-1} \rangle = (1 + L^{-2\alpha}) \langle x_0^{l-1} \| x_0^{l-1} \rangle.$$
+$$\langle x_0^l \rrbracket  x_0^l \rangle = \langle x_0^{l-1} \rrbracket  x_0^{l-1} \rangle + L^{-2\alpha} \langle h_0^l \rrbracket  h_0^l \rangle = \langle x_0^{l-1} \rrbracket  x_0^{l-1} \rangle + L^{-2\alpha} \langle x_0^{l-1} \rrbracket  x_0^{l-1} \rangle = (1 + L^{-2\alpha}) \langle x_0^{l-1} \rrbracket  x_0^{l-1} \rangle.$$
 Using this recursion, we can write
 
-$$\langle x_0^l \| x_0^l \rangle = (1 + L^{-2\alpha})^l \langle x_0^0 \| x_0^0 \rangle.$$
-Therefore,  $\langle x_0^L \| x_0^L \rangle = \Theta(1)$  iff  $\alpha \geq 1/2$ , otherwise  $(1 + L^{-2\alpha})^L \approx e^{L^{-2\alpha+1}}$  explodes with large  $L$ .
+$$\langle x_0^l \rrbracket  x_0^l \rangle = (1 + L^{-2\alpha})^l \langle x_0^0 \rrbracket  x_0^0 \rangle.$$
+Therefore,  $\langle x_0^L \rrbracket  x_0^L \rangle = \Theta(1)$  iff  $\alpha \geq 1/2$ , otherwise  $(1 + L^{-2\alpha})^L \approx e^{L^{-2\alpha+1}}$  explodes with large  $L$ .
 
 A similar argument stands for  $h_0^l$  and  $f_0$ . Therefore, we have proved Claim 7.1.
 
@@ -1454,20 +1432,20 @@ $$\Delta W_1^l = L^{-\gamma+\alpha} \cdot \tilde{\delta}h_0^l \otimes x_0^{l-1}.
 
 ## D.2 After the first step of gradient update
 
-Now we look at the second forward pass, and assume the input is the same, i.e.  $\|x_1^0\} = \|x_0^0\}$ , we have
+Now we look at the second forward pass, and assume the input is the same, i.e.  $\llbracket x_1^0\rangle = \llbracket x_0^0\rangle$ , we have
 
-$$\|x_1^l\} = \|x_1^{l-1\}\} + L^{-\alpha} (\|W_0^l x_1^{l-1} \hat{}\rangle + \|W_0^l x_1^{l-1} \} + \|\Delta W_1^l \| \|x_1^{l-1\}\})$$
-where  $\|\Delta W_1^l\| = -L^{-\gamma} \|\widetilde{\delta h_0^l}\} \langle x_0^{l-1} \| = -L^{-\gamma} \|\widetilde{\delta} x_0^l\} \langle x_0^{l-1} \|$ , and  $\|\widetilde{\delta} h_0^l\} \stackrel{\text{def}}{=} L^{\alpha} \|\widetilde{\delta} h_0^l\}$  is the normalized version of  $\|\widetilde{\delta} h_0^l\}$ , which happens to equal to  $\|\widetilde{\delta} x_0^l\}$ . By the definition of  $\|W_0^l x_1^{l-1} \hat{}\rangle$  and  $\|W_0^l x_1^{l-1} \}$ , we get a similar formula to the Depth- $\mu$ P case:
+$$\llbracket x_1^l\rangle = \llbracket x_1^{l-1}\rangle + L^{-\alpha} (\llbracket W_0^l x_1^{l-1} \widehat{\rangle} + \llbracket W_0^l x_1^{l-1} \dot{\rangle} + \llbracket \Delta W_1^l \rrbracket \llbracket x_1^{l-1}\rangle)$$
+where  $\llbracket \Delta W_1^l \rrbracket = -L^{-\gamma} \widetilde{\llbracket \delta h_0^l \rangle} \langle x_0^{l-1} \rrbracket = -L^{-\gamma} \llbracket \widetilde{\delta} x_0^l \rangle \langle x_0^{l-1} \rrbracket$ , and  $\widetilde{\llbracket \delta h_0^l \rangle} \stackrel{\text{def}}{=} L^{\alpha} \llbracket \widetilde{\delta} h_0^l \rangle$  is the normalized version of  $\llbracket \widetilde{\delta} h_0^l \rangle$ , which happens to equal to  $\llbracket \widetilde{\delta} x_0^l \rangle$ . By the definition of  $\llbracket W_0^l x_1^{l-1} \widehat{\rangle}$  and  $\llbracket W_0^l x_1^{l-1} \dot{\rangle}$ , we get a similar formula to the Depth- $\mu$ P case:
 
 <span id="page-44-1"></span>
-$$\|x_1^l\rangle = \|x_1^{l-1}\rangle + L^{-\alpha} \|W_0^l x_1^{l-1} \hat{-} + L^{-\alpha} \|\tilde{\delta} x_0^l\} \left( \frac{\partial \|x_1^{l-1}\rangle}{\partial \|W_0^{l+1} \tilde{\delta} x_0^l \hat{-}} - L^{-\gamma} \langle x_0^{l-1} \| x_1^{l-1} \rangle \right).$$
+$$\llbracket x_1^l\rangle = \llbracket x_1^{l-1}\rangle + L^{-\alpha} \llbracket W_0^l x_1^{l-1} \widehat{\rangle} + L^{-\alpha} \llbracket \widetilde{\delta} x_0^l\rangle \left( \frac{\partial \llbracket x_1^{l-1}\rangle}{\partial \llbracket W_0^{l\top} \widetilde{\delta} x_0^l \widehat{\rangle}} - L^{-\gamma} \langle x_0^{l-1} \rrbracket x_1^{l-1} \rangle \right).$$
 
-Now we write  $b^l = L^\gamma \frac{\partial \|x_1^{l-1} \rangle}{\partial \|W_0^{l\top} \delta x_0^l\}$  and  $c^l = -\langle x_0^{l-1} \| x_1^{l-1} \rangle$ , then
+Now we write  $b^l = L^\gamma \frac{\partial \llbracket x_1^{l-1} \rangle}{\partial \llbracket W_0^{l\top} \widetilde{\delta} x_0^l \widehat{\rangle}}$  and  $c^l = -\langle x_0^{l-1} \rrbracket x_1^{l-1} \rangle$ , then
 
-$$\|x_1^l\rangle = \|x_1^{l-1} \rangle + L^{-\alpha} \|W_0^l x_1^{l-1} \rangle + L^{-\alpha-\gamma} (b^l + c^l) \|\delta x_0^l\rangle.$$
-By expanding  $\|\delta x_0^{l-1} \rangle = \|\delta x_0^l\rangle + L^{-\alpha} \|W_0^{l\top} \delta x_0^l\rangle = \|\delta x_0^L\rangle + \sum_{m=l}^L L^{-\alpha} \|W_0^{m\top} \delta x_0^m\rangle$ , we have
+$$\llbracket x_1^l\rangle = \llbracket x_1^{l-1} \rangle + L^{-\alpha} \llbracket W_0^l x_1^{l-1} \widehat{\rangle} + L^{-\alpha-\gamma} (b^l + c^l) \llbracket \widetilde{\delta} x_0^l\rangle.$$
+By expanding  $\llbracket \widetilde{\delta} x_0^{l-1} \rangle = \llbracket \widetilde{\delta} x_0^l\rangle + L^{-\alpha} \llbracket W_0^{l\top} \widetilde{\delta} x_t^l \widehat{\rangle} = \llbracket \widetilde{\delta} x_0^L\rangle + \sum_{m=l}^L L^{-\alpha} \llbracket W_0^{m\top} \widetilde{\delta} x_t^m \widehat{\rangle}$ , we have
 
-$$\begin{aligned} \|x_1^l\rangle &= \|x_1^{l-1} \rangle + L^{-\alpha} \|W_0^l x_1^{l-1} \rangle + L^{-\alpha-\gamma} (b^l + c^l) \left( \|\delta x_0^L\rangle + \sum_{m=l+1}^L L^{-\alpha} \|W_0^{m\top} \delta x_0^m\rangle \right) \\ &= \|x_1^0\rangle + \sum_{m=1}^l L^{-\alpha} \|W_0^m x_1^{m-1} \rangle + \sum_{m=1}^l L^{-\alpha-\gamma} (b^m + c^m) \|\delta x_0^L\rangle \end{aligned}$$
+$$\begin{aligned} \llbracket x_1^l\rangle &= \llbracket x_1^{l-1} \rangle + L^{-\alpha} \llbracket W_0^l x_1^{l-1} \widehat{\rangle} + L^{-\alpha-\gamma} (b^l + c^l) \left( \llbracket \widetilde{\delta} x_0^L\rangle + \sum_{m=l+1}^L L^{-\alpha} \llbracket W_0^{m\top} \widetilde{\delta} x_0^m \widehat{\rangle} \right) \\ &= \llbracket x_1^0\rangle + \sum_{m=1}^l L^{-\alpha} \llbracket W_0^m x_1^{m-1} \widehat{\rangle} + \sum_{m=1}^l L^{-\alpha-\gamma} (b^m + c^m) \llbracket \widetilde{\delta} x_0^L\rangle \\ &\quad + \sum_{m=2}^L L^{-\alpha-\gamma} \sum_{l'=1}^{\min\{m-1,l\}} (b^{l'} + c^{l'}) L^{-\alpha} \llbracket W_0^{m\top} \widetilde{\delta} x_0^m \widehat{\rangle}. \end{aligned} \quad (11)$$
 
 <!-- page 46 -->
 
@@ -1475,16 +1453,15 @@ Note the four terms in eq. (11) are independent of each other.
 
 Now it is easy to compute  $c^l$  because only the first two terms in eq. (11) have correlation with  $x_0^l$ .
 
+$$c^l = c^{l-1}(1 + L^{-2\alpha}) = \Theta(1)$$
+
 with  $\alpha \geq 1/2$ . For  $b^l$ , we have the following recursive formula:
 
-$$c^l = c^{l-1}(1 + L^{-2\alpha}) = \Theta(1)$$
-have the following recursive formula:
+$$b^{l+1} = L^{-2\alpha} \sum_{m=1}^l (b^m + c^m) = \Theta(l \cdot L^{-2\alpha}).$$
 
-$$b^{l+1} = L^{-2\alpha} \sum_{m=1}^l (b^l + c^l) = \Theta(l \cdot L^{-2\alpha}).$$
+**Stable during training and nontrivial.** Finally, we can reason about the  $\mathring{f}_1$  (note  $\mathring{f}_0 = 0$ , so  $\Delta \mathring{f}_1 = \mathring{f}_1$ ), which indicates whether the parametrization is stable during the first step<sup>31</sup>, and whether the parametrization is nontrivial for the first step:
 
-**Stable during training and nontrivial.** Finally, we can reason about the  $\hat{f}_1$  (note  $\hat{f}_0 = 0$ , so  $\Delta \hat{f}_1 = \hat{f}_1$ ), which indicates whether the parametrization is stable during the first step<sup>31</sup>, and whether the parametrization is nontrivial for the first step:
-
-$$\mathring{f}_1 = \langle nV\|x_1^L\rangle = \sum_{m=1}^L L^{-\alpha-\gamma} (b^m + c^m) \chi_0 = \Theta(L^{1-\alpha-\gamma}).$$
+$$\mathring{f}_1 = \langle nV\rrbracket x_1^L\rangle = \sum_{m=1}^L L^{-\alpha-\gamma} (b^m + c^m) \chi_0 = \Theta(L^{1-\alpha-\gamma}).$$
 
 Therefore, we have proved Claim 7.2 that the parametrization is stable during training iff  $\alpha + \gamma \geq 1$ , and is nontrivial iff  $\alpha + \gamma \leq 1$ .
 
@@ -1492,25 +1469,21 @@ Faithfulness. Although there is no activation in the linear case, we still prove
 
 At the initialization,  $h_0^l$  and  $x_0^{l-1}$  have the same size, therefore, faithfulness is equivalent to stability, which means it happens iff  $\alpha \geq 1/2$ .
 
-During training, we can expand  $|h_1^l\rangle$  in a similar way to eq. (11) as
+During training, we can expand  $\llbracket h_1^l\rangle$  in a similar way to eq. (11) as
 
-8h l 1 ⟩ = 8Wl 0x l−1 1 b⟩ + L −γ (b l + c l ) 8δxe L 0 ⟩ + m=l+1 X L L −α 8W m⊤ 0 δxe m 0 b⟩ ! = Θ(1 + L −γ ).
+$$\llbracket h_1^l\rangle = \llbracket W_0^l x_1^{l-1}\widehat{\rangle} + L^{-\gamma}(b^l + c^l)\left(\llbracket \widetilde{\delta} x_0^L\rangle + \sum_{m=l+1}^{L} L^{-\alpha} \llbracket W_0^{m\top} \widetilde{\delta} x_0^m \widehat{\rangle}\right) = \Theta(1 + L^{-\gamma}).$$
 
 Therefore, it is faithful iff  $\gamma \geq 0$ . It is equivalent to  $\alpha \leq 1$  because we have  $\alpha + \gamma = 1$ .
 
 **Feature diversity exponent.** To simplify the analysis, we assume that  $\epsilon L$  is always an integer. We first expand  $x_1^{l+\epsilon L} - x_1^l$ 
 
-| 8x l+ϵL 1 ⟩ − 8x l 1 ⟩ = | l +ϵ X m=l+1 L L −α 8W 0 m x 1 m−1 b⟩ | + m=l+1 l +ϵL X L −α−γ (b m + c m)8δxe 0 L ⟩                      |
-|--------------------------|---------------------------------------|-------------------------------------------------------------------|
-|                          | + X L −α−γ                            | min{ −1 ,l+ϵL} X (b l ′ + c l ′ )L −α 8W 0 m⊤ δxe 0 m b⟩. ,l} 1 + |
+$$\begin{aligned}\llbracket x_1^{l+\epsilon L}\rangle - \llbracket x_1^l\rangle = {} & \sum_{m=l+1}^{l+\epsilon L} L^{-\alpha} \llbracket W_0^m x_1^{m-1}\widehat{\rangle} + \sum_{m=l+1}^{l+\epsilon L} L^{-\alpha-\gamma} (b^m + c^m) \llbracket \widetilde{\delta} x_0^L\rangle \\ & + \sum_{m=2}^{L} L^{-\alpha-\gamma} \sum_{l'=\min\{m-1,l\}+1}^{\min\{m-1,l+\epsilon L\}} (b^{l'} + c^{l'}) L^{-\alpha} \llbracket W_0^{m\top} \widetilde{\delta} x_0^m \widehat{\rangle}.\end{aligned}$$
 
 With  $\alpha + \gamma = 1$ , it is clear that the first term is  $\Theta(L^{-\alpha} \sqrt{\epsilon L}) = \Theta(\epsilon^{1/2} L^{-\alpha+1/2})$ , the second term has size  $\Theta(\epsilon)$ , and the third term has size  $\Theta(\sqrt{L} \cdot \epsilon L^{-\alpha}) = \Theta(\epsilon L^{-\alpha+1/2})$ . Therefore, there are only two cases here: if  $\alpha = 1/2$ , the overall size is  $\Theta(\epsilon^{1/2} + \epsilon) = \Theta(\epsilon^{1/2})$ ; if  $\alpha > 1/2$ , the first and the third term vanish as  $L \rightarrow \infty$ , so the overall size is  $\Theta(\epsilon)$ . In sum, we have proved Claims 7.4 and 7.5.
 
-**Layerwise linearization.** Claim 7.6 is trivial in this simplified setting because layerwise linearization is always true for linear nets. To enlighten the proof of the general case, we recap that  $\|\Delta W_1^l\| x_1^{l-1} \} = L^{-\gamma} c' \|\tilde{s} x_0^l \} = \Theta(L^{-\gamma})$ , which is much smaller than  $\|W_0^l x_1^{l-1} \} = \Theta(1)$  when  $\gamma > 0$ . If there were an activation function, the linearization would bring an error of  $o(L^{-\gamma})$  in  $h_1^l$ , which means an error of  $o(L^{-\gamma-\alpha}) = o(L^{-1})$  to  $x_1^l$ .
+**Layerwise linearization.** Claim 7.6 is trivial in this simplified setting because layerwise linearization is always true for linear nets. To enlighten the proof of the general case, we recap that  $\llbracket \Delta W_1^l \rrbracket \llbracket x_1^{l-1}\rangle = L^{-\gamma} c^l \llbracket \widetilde{\delta} x_0^l\rangle = \Theta(L^{-\gamma})$ , which is much smaller than  $\llbracket W_0^l x_1^{l-1}\rangle = \Theta(1)$  when  $\gamma > 0$ . If there were an activation function, the linearization would bring an error of  $o(L^{-\gamma})$  in  $h_1^l$ , which means an error of  $o(L^{-\gamma-\alpha}) = o(L^{-1})$  to  $x_1^l$ .
 
-<span id="page-45-0"></span><sup>31</sup>We need 
-$$\Delta x$$
- and  $\Delta h$  for stability, but they are similar to  $\Delta \mathring{f}_1$ .
+<span id="page-45-0"></span><sup>31</sup>We need $\Delta x$ and  $\Delta h$  for stability, but they are similar to  $\Delta \mathring{f}_1$ .
 
 <!-- page 47 -->
 
@@ -1547,39 +1520,42 @@ When the nonlinearity  $\phi$  is nontrivial, the distribution of the final repr
 
 <!-- page 48 -->
 
-## **Definition E.1.** Define $\Gamma$ and $C$ recursively by
+**Definition E.1.** Define $\Gamma$ and $C$ recursively by
 
-$$\begin{aligned}\Gamma_{t,r,0,b}(p, q) &= \mathbb{I}_{[(t=r) \wedge (b=0) \wedge (p \geq q)]} \\&+ \int_0^p \sum_{s=0}^{t-1} V_{\phi'}[C]_{t,s,0}(p') \Gamma_{s,r,1,b}(p', q) \cdot (\Gamma_{t,s,0,1}(p', p') - C_{t,s,0}(p')) \mathrm{d}p'; \\\Gamma_{t,r,1,b}(p, q) &= \mathbb{I}_{[(t=r) \wedge (b=1) \wedge (p \leq q)]} \\&+ \int_2^1 \sum_{s=0}^{t-1} \Gamma_{s,r,0,b}(p', q) \cdot (V_{\phi_c| \phi'}[C]_{t,s,0} \Gamma_{t,s,1,0}(p', p') - V_{\phi'}[C]_{t,s,0}(p') C_{t,s,1}(p')) \mathrm{d}p';\end{aligned}$$
+$$\begin{aligned}\Gamma_{t,r,0,b}(p, q) &= \mathbb{I}_{[(t=r) \wedge (b=0) \wedge (p \geq q)]} \\&+ \int_0^p \sum_{s=0}^{t-1} V_{\phi'}[C]_{t,s,0}(p') \Gamma_{s,r,1,b}(p', q) \cdot (\Gamma_{t,s,0,1}(p', p') - C_{t,s,0}(p')) \mathrm{d}p'; \\\Gamma_{t,r,1,b}(p, q) &= \mathbb{I}_{[(t=r) \wedge (b=1) \wedge (p \leq q)]} \\&+ \int_p^1 \sum_{s=0}^{t-1} \Gamma_{s,r,0,b}(p', q) \cdot (V_{\phi_c| \phi'}[C]_{t,s,0} \Gamma_{t,s,1,0}(p', p') - V_{\phi'}[C]_{t,s,0}(p') C_{t,s,1}(p')) \mathrm{d}p';\end{aligned}$$
 
-$$C_{t,s,a}(p) = \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',a,b}(p,q) V_{\phi_c}[C]_{t',s',b}(q) \Gamma_{s,s',a,b}(p,q) dq.$$
+$$C_{t,s,a}(p) = \sum_{b \in \{0,1\}} \int_0^1 \Gamma_{t,t',a,b}(p,q) V_{\phi_c}[C]_{t',s',b}(q) \Gamma_{s,s',a,b}(p,q) \mathrm{d}q.$$
+
+Here
 
 $$\begin{aligned} V_{\phi_c}[C]_{t,s,b}(p) &\stackrel{\text{def}}{=} \mathbb{E} \text{MS}(\phi(z)) \text{MS}(\phi(y)) \\ V_{\phi'}[C]_{t,s,b}(p) &\stackrel{\text{def}}{=} \mathbb{E} \phi'(z) \phi'(y) \\ V_{\phi_c|\phi'}[C]_{t,s,b}(p) &\stackrel{\text{def}}{=} \mathbb{E} \text{MS}(\phi'(z)) \phi'(y) \end{aligned}$$
 
-where  $(z, y) \sim \mathcal{N}(0, C^b(p) | \{t, s\})$ .
+where  $(z, y) \sim \mathcal{N}(0, C^b(p)|_{\{t, s\}})$ .
 
 <span id="page-47-0"></span>Then
 
-**Claim E.1.** *For sufficiently smooth nonlinearity  $\phi$ , in the  $L \rightarrow \infty$  limit, the kets  $\|x_s^L\rangle$ ,  $s = 0, 1, \dots$  converge in distribution as a zero-mean Gaussian process with kernel*
+**Claim E.1.** *For sufficiently smooth nonlinearity  $\phi$ , in the  $L \rightarrow \infty$  limit, the kets  $\llbracket x_s^L\rangle$ ,  $s = 0, 1, \dots$  converge in distribution as a zero-mean Gaussian process with kernel*
 
-$$\langle x_s^L \| x_t^L \rangle = C_{t,s,1}(1).$$
+$$\langle x_s^L \rrbracket  x_t^L \rangle = C_{t,s,1}(1).$$
 as defined in Definition E.1. Thus, for each fixed neuron index  $\alpha$ , the collection  $\{x_{\alpha s}^L\}_{s \geq 0}$  converges in distribution to a zero-mean Gaussian process with kernel  $C_{t,s,1}(1)$  in the  $n \rightarrow \infty$  then  $L \rightarrow \infty$  limit.
 
 We frame this as a claim because we do not want to get into the details of what “sufficiently smooth nonlinearity” means here, nor do we give a proof. Instead, we give an intuitive justification.
 
 *Heuristic justification of Claim E.1.* First, in Depth- $\mu$ P, we can Taylor expand each block
 
-$$\llbracket \phi(W_0^l x_t^{l-1}) \rangle = \phi(\llbracket W_0^l x_t^{l-1} \rrbracket) + \phi'(\llbracket W_0^l x_t^{l-1} \rrbracket) \llbracket \bar{\Delta} W_0^l x_t^{l-1} \rangle + \llbracket W_0^l x_t^{l-1} \rrbracket + \mathcal{O}(L^{-1}).$$
+$$\llbracket \phi(W_t^l x_t^{l-1}) \rangle = \phi(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) + \phi'(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) [\llbracket \bar{\Delta} W_t^l x_t^{l-1} \rangle + \llbracket W_0^l x_t^{l-1} \dot{\rangle}] + \mathcal{O}(L^{-1}).$$
+
 The remainder term thus contributes  $\mathcal{O}(L^{-3/2})$  after accounting for the  $L^{-1/2}$  block multiplier. Summing over depth  $l \in [0, L]$ , by Gronwall's lemma, the remainders of all layers sum up to  $\mathcal{O}(L^{-1/2})$ , so we can ignore them. From here on, we study the linearized blocks  $x \mapsto \text{MS}(\phi(W_0^l x) + \phi'(W_0^l x) \odot \bar{\Delta} W_0^l x)$ .
 
-Now the key observation is that each of  $\|x_t^l\|$  or  $\|\delta x_t^l\|$  is always equal, up to  $\mathcal{O}(L^{-1/2})$  factor, to a linear combination of  $\{\text{MS}\phi(\|W_0^l x_s^{l-1} \widehat{\})}, \|W_0^{l\top} \delta h_s^l\}_{l,s}$ , where each coefficient in this linear combination is  $\mathcal{O}(L^{-1/2})$  and deterministic. We call such a linear combination a *good linear combination*. One can see this by an induction argument on  $t$ . Indeed, at initialization  $t = 0$ , this claim is trivially true. Supposing this claim is true for  $t$ , then it is trivial to see that it remains true at  $t + 1$  for the backward pass kets  $\|\delta x_t^l\|$ . The only nontrivial part is to show the forward pass for  $t + 1$ . By the Taylor expansion above, we just need to show that  $\phi'(\|W_0^l x_t^{l-1} \widehat{\}) [\|\bar{\Delta} W_t^l x_t^{l-1} \rangle + \|W_0^l x_t^{l-1} \rangle]$  is “well-approximated” by a good linear combination. By induction, both  $\|\bar{\Delta} W_t^l x_t^{l-1} \rangle$  and  $\|W_0^l x_t^{l-1} \rangle$  are of products between a good linear combination and a term of form  $\phi'(\|W_0^m x_s^{m-1} \rangle)$  for some  $s \leq t$ . Thus  $\phi'(\|W_0^l x_t^{l-1} \widehat{\}) [\|\bar{\Delta} W_t^l x_t^{l-1} \rangle + \|W_0^l x_t^{l-1} \rangle]$  is of the form  $\phi'(\|W_0^l x_t^{l-1} \widehat{\})) \phi'(\|W_0^m x_s^{m-1} \widehat{\})$  times a good linear combination. But  $\phi'(\|W_0^l x_t^{l-1} \widehat{\})) \phi'(\|W_0^m x_s^{m-1} \widehat{\})$  only correlates with a single component in this linear combination and is independent with all other components. Therefore, when
+Now the key observation is that each of  $\llbracket x_t^l\rangle$  or  $\llbracket \delta x_t^l\rangle$  is always equal, up to  $\mathcal{O}(L^{-1/2})$  factor, to a linear combination of  $\{\text{MS}\phi(\llbracket W_0^l x_s^{l-1} \widehat{\rangle}), \llbracket W_0^{l\top} \delta h_s^l \widehat{\rangle}\}_{l,s}$ , where each coefficient in this linear combination is  $\mathcal{O}(L^{-1/2})$  and deterministic. We call such a linear combination a *good linear combination*. One can see this by an induction argument on  $t$ . Indeed, at initialization  $t = 0$ , this claim is trivially true. Supposing this claim is true for  $t$ , then it is trivial to see that it remains true at  $t + 1$  for the backward pass kets  $\llbracket \delta x_t^l\rangle$ . The only nontrivial part is to show the forward pass for  $t + 1$ . By the Taylor expansion above, we just need to show that  $\phi'(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) [\llbracket \bar{\Delta} W_t^l x_t^{l-1} \rangle + \llbracket W_0^l x_t^{l-1} \dot{\rangle}]$  is “well-approximated” by a good linear combination. By induction, both  $\llbracket \bar{\Delta} W_t^l x_t^{l-1} \rangle$  and  $\llbracket W_0^l x_t^{l-1} \dot{\rangle}$  are of products between a good linear combination and a term of form  $\phi'(\llbracket W_0^m x_s^{m-1} \widehat{\rangle})$  for some  $s \leq t$ . Thus  $\phi'(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) [\llbracket \bar{\Delta} W_t^l x_t^{l-1} \rangle + \llbracket W_0^l x_t^{l-1} \dot{\rangle}]$  is of the form  $\phi'(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) \phi'(\llbracket W_0^m x_s^{m-1} \widehat{\rangle})$  times a good linear combination. But  $\phi'(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) \phi'(\llbracket W_0^m x_s^{m-1} \widehat{\rangle})$  only correlates with a single component in this linear combination and is independent with all other components. Therefore, when
 
 <!-- page 49 -->
 
-summing over depth, the noncorrelated components will experience law of large numbers and one can replace  $\phi'(\|W_0^l x_t^{l-1} \widehat{-} \rangle) \phi'(\|W_0^m x_s^{m-1} \widehat{-} \rangle)$  with its expectation; the correlated components is only a sum of  $\mathcal{O}(L)$  elements each of size  $\mathcal{O}(L^{-3/2})$ , so in total they are  $o(1)$ . This completes the induction.
+summing over depth, the noncorrelated components will experience law of large numbers and one can replace  $\phi'(\llbracket W_0^l x_t^{l-1} \widehat{\rangle}) \phi'(\llbracket W_0^m x_s^{m-1} \widehat{\rangle})$  with its expectation; the correlated components is only a sum of  $\mathcal{O}(L)$  elements each of size  $\mathcal{O}(L^{-3/2})$ , so in total they are  $o(1)$ . This completes the induction.
 
 In this reasoning, the coefficients of a good linear combination correspond to  $\Gamma$  in Definition E.1, and filling in the details of the induction yields the recursive formula in Definition E.1.
 
-Finally, because a good linear combination is a large sum of independent terms, the central limit theorem tells us that  $\{\|x_t^l\}, \|\delta x_t^l\}_{l,t}$  converge in distribution to a Gaussian process.  $\square$ 
+Finally, because a good linear combination is a large sum of independent terms, the central limit theorem tells us that  $\{\llbracket x_t^l\rangle, \llbracket \delta x_t^l\rangle\}_{l,t}$  converge in distribution to a Gaussian process.  $\square$ 
 
 Claim E.1 is good news for theorists, that we have such a simple form for a fundamental architecture. At the same time, one may worry that this Gaussian form lacks expressivity. But in fact, some common architecture or algorithm choices would make the limit non-Gaussian. For example, the use of adaptive optimizers like Adam or SignSGD. Or the addition of a nonlinearity before the matrix multiply, i.e., “prenonlin”, (in addition to the one afterward, “postnonlin”).
 
@@ -1599,57 +1575,57 @@ $$\begin{aligned} x^1 &= U\xi \\ h^l &= W^l x^{l-1} \\ x^l &= x^{l-1} + \frac{1}
 
 where  $V = \Theta(1/n)$  coordinatewise,  $\tilde{\delta}x^l = \Theta(1)$  coordinatewise and  $W^l = \Theta(\frac{1}{\sqrt{n}})$  coordinate-wise.
 
-We also abuse the notation of  $G$  and use it as an operator on kets:  $G\|x\rangle \stackrel{\text{def}}{=} \|x\rangle - \mathbb{E}\|x\rangle$ .
+We also abuse the notation of  $G$  and use it as an operator on kets:  $G\llbracket x\rangle \stackrel{\text{def}}{=} \llbracket x\rangle - \mathbb{E}\llbracket x\rangle$ .
 
 <!-- page 50 -->
 
 **Forward.** Similar to the linear case, one can show that under technical conditions (mostly on the activation function) that the infinite-depth limit of the TP follows the dynamics
 
 $$\begin{aligned}
-d\|x_t^\lambda\rangle &= \sqrt{d\lambda}G\phi\left(\|W_0^\lambda\|x_t^\lambda\rangle + \sqrt{d\lambda}\|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle\right) \\
-&= \sqrt{d\lambda}G\phi(\|W_0^\lambda\|x_t^\lambda\rangle) + d\lambda G\phi'(\|W_0^\lambda\|x_t^\lambda\rangle) \|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle \\
-&= \sqrt{d\lambda}G\phi\left(\widehat{\|W_0^\lambda\|x_t^\lambda\rangle} + \mathbb{j}W_0^\lambda\mathbb{j}x_t^\lambda\rangle\right) + d\lambda G\phi'(\|W_0^\lambda\|x_t^\lambda\rangle) \|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle \\
-&= \sqrt{d\lambda}G\phi\left(\widehat{\|W_0^\lambda\|x_t^\lambda\rangle}\right) + d\lambda G\phi'(\|W_0^\lambda\|x_t^\lambda\rangle) \left(\mathbb{j}W_0^\lambda\mathbb{j}x_t^\lambda\rangle + \|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle\right)
+d\llbracket x_t^\lambda\rangle &= \sqrt{d\lambda}G\phi\left(\llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda\rangle + \sqrt{d\lambda}\widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda\rangle\right) \\
+&= \sqrt{d\lambda}G\phi\left(\llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda\rangle\right) + d\lambda G\phi'\left(\llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda\rangle\right) \widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda\rangle \\
+&= \sqrt{d\lambda}G\phi\left(\widehat{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda\rangle + \dot{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda\rangle\right) + d\lambda G\phi'\left(\llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda\rangle\right) \widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda\rangle \\
+&= \sqrt{d\lambda}G\phi\left(\widehat{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda\rangle\right) + d\lambda G\phi'\left(\llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda\rangle\right) \left(\widetilde{\dot{\llbracket W_0^\lambda \rrbracket}} \llbracket x_t^\lambda\rangle + \widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda\rangle\right)
 \end{aligned}$$
 
-where  $\lambda \in [0, 1]$  refers to the fractional layer index ( $\lambda$  represents layer index  $\lfloor \lambda L \rfloor$  as  $L \rightarrow \infty$ ),  $t$  refers to the training step,  $\|W_0^\lambda\|$  the matrix operator (defined in Appendix B), and the tilde symbol refers to the “normalized” version of the object, i.e., multiply the ket with  $(d\lambda)^c$  for some  $c$  such that the multiplication (normalized ket) is  $\Theta(1)$  w.r.t.  $L$ , and same for the normalized operators. We also simplify  $\widetilde{\delta}$  to  $\delta$  if it is already under wider tilde symbol. The first term represents a Gaussian noise.
+where  $\lambda \in [0, 1]$  refers to the fractional layer index ( $\lambda$  represents layer index  $\lfloor \lambda L \rfloor$  as  $L \rightarrow \infty$ ),  $t$  refers to the training step,  $\llbracket W_0^\lambda \rrbracket$  the matrix operator (defined in Appendix B), and the tilde symbol refers to the “normalized” version of the object, i.e., multiply the ket with  $(d\lambda)^c$  for some  $c$  such that the multiplication (normalized ket) is  $\Theta(1)$  w.r.t.  $L$ , and same for the normalized operators. We also simplify  $\widetilde{\delta}$  to  $\delta$  if it is already under wider tilde symbol. The first term represents a Gaussian noise.
 
 In the linear case, we have
 
-$$d\|x_t^\lambda\rangle = \sqrt{d\lambda} \left( \widehat{\|W_0^\lambda\|x_t^\lambda\rangle} \right) + d\lambda \left( \mathbb{j}W_0^\lambda\mathbb{j}x_t^\lambda\rangle + \|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle \right)$$
+$$d\llbracket x_t^\lambda\rangle = \sqrt{d\lambda} \left( \widehat{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda\rangle \right) + d\lambda \left( \widetilde{\dot{\llbracket W_0^\lambda \rrbracket}} \llbracket x_t^\lambda\rangle + \widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda\rangle \right)$$
 
 Note
 
-$$\mathbb{j}W_0^\lambda\mathbb{j}x_t^\lambda\rangle = \sqrt{d\lambda} \sum_{s=0}^{t-1} \|\widetilde{\delta}h_s^\lambda\rangle \langle \nabla_{W_0^\lambda \tau \widetilde{\delta}h_s^\lambda} \|x_t^\lambda\rangle = \sqrt{d\lambda} \|\widetilde{\delta}h_{<t}^\lambda\rangle \langle W_0^\lambda \tau \widetilde{\delta}h_{<t}^\lambda \|x_t^\lambda\rangle$$
+$$\dot{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda\rangle = \sqrt{d\lambda} \sum_{s=0}^{t-1} \widetilde{\llbracket \delta h_s^\lambda\rangle} \langle \nabla_{W_0^{\lambda \top} \widetilde{\delta} h_s^\lambda} \rrbracket x_t^\lambda\rangle = \sqrt{d\lambda} \widetilde{\llbracket \boldsymbol{\delta h}_{<t}^\lambda\rangle} \check{\langle} W_0^{\lambda \top} \widetilde{\boldsymbol{\delta h}}_{<t}^\lambda \rrbracket x_t^\lambda\rangle$$
 
 Using multi-vector notation, we write
 
 $$\begin{aligned}
-\|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle &= -\eta \|\widetilde{\delta}h_{<t}^\lambda\rangle _{\mathcal{X}} \langle \mathbf{x}_{<t}^\lambda \|x_t^\lambda\rangle = -\eta \sum_{s < t} \|\widetilde{\delta}h_s^\lambda\rangle _{\chi_s} \langle x_s^\lambda \|x_t^\lambda\rangle \\
-\|\widetilde{\Delta}W_t^\lambda\|x_t^\lambda\rangle &= -\eta \|\widetilde{\delta}h_{<t}^\lambda\rangle _{\mathcal{X}} \langle \mathbf{x}_{<t}^\lambda \|x_t^\lambda\rangle = -\eta \sum_{s < t} \|\widetilde{\delta}h_s^\lambda\rangle _{\chi_s} \langle x_s^\lambda \|x_t^\lambda\rangle
+\widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda\rangle &= -\eta \widetilde{\llbracket \boldsymbol{\delta h}_{<t}^\lambda\rangle}_{\boldsymbol{\chi}} \langle \boldsymbol{x}_{<t}^\lambda \rrbracket x_t^\lambda\rangle = -\eta \sum_{s < t} \widetilde{\llbracket \delta h_s^\lambda\rangle}_{\chi_s} \langle x_s^\lambda \rrbracket x_t^\lambda\rangle \\
+\llbracket \bar{\Delta} W_t^\lambda \rrbracket \llbracket x_t^\lambda\rangle &= -\eta \llbracket \widetilde{\delta} \boldsymbol{h}_{<t}^\lambda\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}_{<t}^\lambda \rrbracket x_t^\lambda\rangle = -\eta \sum_{s < t} \llbracket \widetilde{\delta} h_s^\lambda\rangle_{\chi_s} \langle x_s^\lambda \rrbracket x_t^\lambda\rangle
 \end{aligned}$$
 
 **Backward.** Similar to the forward prop, we obtain the following dynamics for the infinite-depth TP
 
 $$\begin{aligned}
--d\|\widetilde{\delta}x_\tau^\lambda\rangle &= \sqrt{d\lambda} \|W_\tau^{\lambda \top} \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta}x_\tau^\lambda) \rangle \\
-&= \sqrt{d\lambda} \left( \widehat{\|W_0^{\lambda \top}\|} + \mathbb{j}W_0^{\lambda \top} \mathbb{j} + \sqrt{d\lambda} \|\widetilde{\Delta}W_\tau^\lambda\|^\dagger \right) \left[ \phi' \left( \|W_0^\lambda x_\tau^\lambda\rangle + \sqrt{d\lambda} \|\widetilde{W_0^\lambda\|x_\tau^\lambda\rangle + \sqrt{d\lambda} \|\widetilde{\Delta}W_\tau^\lambda\|x_\tau^\lambda\rangle \right) \right] \|G\widetilde{\delta}x_\tau^\lambda\rangle \\
-&= \sqrt{d\lambda} \widehat{\|W_0^{\lambda \top}\|} \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] + \sqrt{d\lambda} \mathbb{j}W_0^{\lambda \top} \mathbb{j} \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] + d\lambda \|\widetilde{\Delta}W_\tau^\lambda\|^\dagger \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] \\
-&\quad + d\lambda \mathbb{j}W_0^{\lambda \top} \mathbb{j} \left[ \phi'' \left( \|W_0^\lambda x_\tau^\lambda\rangle \right) \left\{ \|\widetilde{W_0^\lambda\|x_\tau^\lambda\rangle + \|\widetilde{\Delta}W_\tau^\lambda\|x_\tau^\lambda\rangle \right\} \right] \|G\widetilde{\delta}x_\tau^\lambda\rangle
+-d\llbracket \widetilde{\delta} x_\tau^\lambda\rangle &= \sqrt{d\lambda} \llbracket W_\tau^{\lambda \top} \rrbracket \llbracket \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta} x_\tau^\lambda) \rangle \\
+&= \sqrt{d\lambda} \left( \widehat{\llbracket W_0^{\lambda \top} \rrbracket} + \dot{\llbracket W_0^{\lambda \top} \rrbracket} + \sqrt{d\lambda} \widetilde{\llbracket \bar{\Delta} W_\tau^\lambda \rrbracket}^\dagger \right) \left[ \phi' \left( \llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle} + \sqrt{d\lambda} \widetilde{\llbracket W_0^\lambda x_\tau^\lambda \dot{\rangle}} + \sqrt{d\lambda} \widetilde{\llbracket \bar{\Delta} W_\tau^\lambda \rrbracket} \llbracket x_\tau^\lambda\rangle \right) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] \\
+&= \sqrt{d\lambda} \widehat{\llbracket W_0^{\lambda \top} \rrbracket} \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] + \sqrt{d\lambda} \dot{\llbracket W_0^{\lambda \top} \rrbracket} \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] + d\lambda \widetilde{\llbracket \bar{\Delta} W_\tau^\lambda \rrbracket}^\dagger \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] \\
+&\quad + d\lambda \dot{\llbracket W_0^{\lambda \top} \rrbracket} \left[ \phi'' \left( \llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle} \right) \left\{ \widetilde{\llbracket W_0^\lambda x_\tau^\lambda \dot{\rangle}} + \widetilde{\llbracket \bar{\Delta} W_\tau^\lambda \rrbracket} \llbracket x_\tau^\lambda\rangle \right\} \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right]
 \end{aligned}$$
 
 Here the  $(d\lambda)^{3/2}$  term got dropped. The individual terms can be simplified as follows
 
 $$\begin{aligned}
-\|\widetilde{\Delta}W_\tau^\lambda\|^\dagger \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] &= -\eta \|x_{<\tau}^\lambda\rangle _{\mathcal{X}} \langle \widetilde{\delta}h_{<\tau}^\lambda \| \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] \approx -\eta \|x_{<\tau}^\lambda\rangle _{\mathcal{X}} \langle \widetilde{\delta}h_{<\tau}^\lambda \| \widetilde{\delta}h_\tau^\lambda \rangle \\
-\mathbb{j}W_0^{\lambda \top} \mathbb{j} \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] &= \left[ \|x_{<\tau}^\lambda\rangle \langle W_0^\lambda x_{<\tau}^\lambda \| + \|x_\tau^\lambda\rangle \langle W_0^\lambda x_\tau^\lambda \| \right] \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] \\
-&= \|x_{<\tau}^\lambda\rangle \mathbb{E} \left[ \phi'(\|W_0^\lambda x_\tau^\lambda\rangle) \frac{\partial \|G\widetilde{\delta}x_\tau^\lambda\rangle}{\partial \|W_0^\lambda x_{<\tau}^\lambda\rangle} \right] + \|x_\tau^\lambda\rangle \mathbb{E} \left[ \phi'' (\|W_0^\lambda x_\tau^\lambda\rangle) \|G\widetilde{\delta}x_\tau^\lambda\rangle \right] \\
+\widetilde{\llbracket \bar{\Delta} W_\tau^\lambda \rrbracket}^\dagger \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] &= -\eta \llbracket \boldsymbol{x}_{<\tau}^\lambda\rangle_{\boldsymbol{\chi}} \widetilde{\langle \boldsymbol{\delta h}_{<\tau}^\lambda \rrbracket} \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] \approx -\eta \llbracket \boldsymbol{x}_{<\tau}^\lambda\rangle_{\boldsymbol{\chi}} \widetilde{\langle \boldsymbol{\delta h}_{<\tau}^\lambda} \rrbracket \widetilde{\delta h_\tau^\lambda}\rangle \\
+\dot{\llbracket W_0^{\lambda \top} \rrbracket} \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] &= \left[ \llbracket \boldsymbol{x}_{<\tau}^\lambda\rangle \check{\langle} W_0^\lambda \boldsymbol{x}_{<\tau}^\lambda \rrbracket + \llbracket \boldsymbol{x}_\tau^\lambda\rangle \check{\langle} W_0^\lambda \boldsymbol{x}_\tau^\lambda \rrbracket \right] \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] \\
+&= \llbracket \boldsymbol{x}_{<\tau}^\lambda\rangle \mathbb{E} \left[ \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \frac{\partial \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle}{\partial \llbracket W_0^\lambda \boldsymbol{x}_{<\tau}^\lambda \widehat{\rangle}} \right] + \llbracket \boldsymbol{x}_\tau^\lambda\rangle \mathbb{E} \left[ \phi'' (\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle \right] \\
 &= \Theta(\sqrt{d\lambda})
 \end{aligned}$$
 
 where the other terms from the product rule drops out because
 
-$$\frac{\partial \phi'(\|W_0^\lambda x_\tau^\lambda\rangle)}{\partial \|W_0^\lambda x_{<\tau}^\lambda\rangle} = \frac{\partial \|G\widetilde{\delta}x_\tau^\lambda\rangle}{\partial \|W_0^\lambda x_\tau^\lambda\rangle} = 0$$
+$$\frac{\partial \phi'(\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle})}{\partial \llbracket W_0^\lambda \boldsymbol{x}_{<\tau}^\lambda \widehat{\rangle}} = \frac{\partial \llbracket G\widetilde{\delta} x_\tau^\lambda\rangle}{\partial \llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}} = 0$$
 
 <!-- page 51 -->
 
@@ -1659,15 +1635,15 @@ $$\frac{\partial \phi'(\|W_0^\lambda x_\tau^\lambda\rangle)}{\partial \|W_0^\lam
 
 ### F.2.1 Forward:
 
-$$\begin{aligned} d\|x_t^\lambda\rangle &= d\lambda G \mathbb{E} \left[ \phi \left( \|W_0^\lambda\| x_t^\lambda \rangle + \|\bar{\Delta} W_t^\lambda\| x_t^\lambda \rangle \right) \mid \|U_0, V_0\rangle \right] \\ &= d\lambda G \mathbb{E} \left[ \phi \left( \|\widehat{W}_0^\lambda\| x_t^\lambda \rangle + \|\bar{\Delta} W_t^\lambda\| x_t^\lambda \rangle \right) \mid \|U_0, V_0\rangle \right] \end{aligned}$$
+$$\begin{aligned} d\llbracket x_t^\lambda\rangle &= d\lambda G \mathbb{E} \left[ \phi \left( \llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda \rangle + \llbracket \bar{\Delta} W_t^\lambda \rrbracket \llbracket x_t^\lambda \rangle \right) \mid \llbracket U_0, V_0\rangle \right] \\ &= d\lambda G \mathbb{E} \left[ \phi \left( \widehat{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda \rangle + \llbracket \bar{\Delta} W_t^\lambda \rrbracket \llbracket x_t^\lambda \rangle \right) \mid \llbracket U_0, V_0\rangle \right] \end{aligned}$$
 
-where the equality follows because  $\|x_t^\lambda\rangle$  is contained the  $\sigma$ -algebra of  $\|U_0, V_0\rangle$ , so  $\|\widehat{W}_0^\lambda\| x_t^\lambda \rangle = 0$ . Since  $\|\bar{\Delta} W_t^\lambda\| \in \sigma(\|U_0, V_0\rangle) \otimes \sigma(\|U_0, V_0\rangle)$ ,  $\|\bar{\Delta} W_t^\lambda\| x_t^\lambda \rangle \in \sigma(\|U_0, V_0\rangle)$ , and the expectation is really just over  $\|\widehat{W}_0^\lambda\| x_t^\lambda \rangle$ .
+where the equality follows because  $\llbracket x_t^\lambda\rangle$  is contained the  $\sigma$ -algebra of  $\llbracket U_0, V_0\rangle$ , so  $\dot{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda \rangle = 0$ . Since  $\llbracket \bar{\Delta} W_t^\lambda \rrbracket \in \sigma(\llbracket U_0, V_0\rangle) \otimes \sigma(\llbracket U_0, V_0\rangle)$ ,  $\llbracket \bar{\Delta} W_t^\lambda \rrbracket \llbracket x_t^\lambda \rangle \in \sigma(\llbracket U_0, V_0\rangle)$ , and the expectation is really just over  $\widehat{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda \rangle$ .
 
 ### F.2.2 Backward
 
-$$\begin{aligned} -d\|\tilde{\delta} x_\tau^\lambda\rangle &= d\lambda \mathbb{E} \left[ \|W_\tau^{\lambda\top}\| \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\tilde{\delta} x_\tau^\lambda) \rangle \mid \|U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \|\bar{\Delta} W_\tau^{\lambda\top}\| \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\tilde{\delta} x_\tau^\lambda) \rangle \mid \|U_0, V_0\rangle \right] \end{aligned}$$
+$$\begin{aligned} -d\llbracket \widetilde{\delta} x_\tau^\lambda\rangle &= d\lambda \mathbb{E} \left[ \llbracket W_\tau^{\lambda\top} \rrbracket \llbracket \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta} x_\tau^\lambda) \rangle \mid \llbracket U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \llbracket \bar{\Delta} W_\tau^{\lambda\top} \rrbracket \llbracket \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta} x_\tau^\lambda) \rangle \mid \llbracket U_0, V_0\rangle \right] \end{aligned}$$
 
-Here the  $\|\widehat{W}_0^\lambda\|$  and  $\|\widehat{W}_0^\lambda\|$  drop out because the former is zero-mean and indepenent from  $\|U_0, V_0\rangle$  and the latter drops out because  $\|x_t^\lambda\rangle$  is contained the  $\sigma$ -algebra of  $\|U_0, V_0\rangle$ .
+Here the  $\widehat{\llbracket W_0^{\lambda\top} \rrbracket}$  and  $\dot{\llbracket W_0^{\lambda\top} \rrbracket}$  drop out because the former is zero-mean and indepenent from  $\llbracket U_0, V_0\rangle$  and the latter drops out because  $\llbracket x_t^\lambda\rangle$  is contained the  $\sigma$ -algebra of  $\llbracket U_0, V_0\rangle$ .
 
 <span id="page-50-2"></span>
 
@@ -1675,17 +1651,17 @@ Here the  $\|\widehat{W}_0^\lambda\|$  and  $\|\widehat{W}_0^\lambda\|$  drop ou
 
 ### F.3.1 Forward
 
-$$\begin{aligned} d\|x_t^\lambda\rangle &= (d\lambda)^\alpha G \mathbb{E} \left[ \phi \left( \|W_0^\lambda\| x_t^\lambda \rangle + (d\lambda)^{1-\alpha} \|\widetilde{\bar{\Delta} W_t^\lambda}\| x_t^\lambda \rangle \right) \mid \|U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \phi' \left( \|\widehat{W}_0^\lambda\| x_t^\lambda \rangle \right) \right] G \|\bar{\Delta} W_t^\lambda\| x_t^\lambda \rangle \end{aligned}$$
+$$\begin{aligned} d\llbracket x_t^\lambda\rangle &= (d\lambda)^\alpha G \mathbb{E} \left[ \phi \left( \llbracket W_0^\lambda \rrbracket \llbracket x_t^\lambda \rangle + (d\lambda)^{1-\alpha} \widetilde{\llbracket \bar{\Delta} W_t^\lambda \rrbracket} \llbracket x_t^\lambda \rangle \right) \mid \llbracket U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \phi' \left( \widehat{\llbracket W_0^\lambda \rrbracket} \llbracket x_t^\lambda \rangle \right) \right] G \llbracket \bar{\Delta} W_t^\lambda \rrbracket \llbracket x_t^\lambda \rangle \end{aligned}$$
 
 because the same reason as above.
 
 ### F.3.2 Backward
 
-$$\begin{aligned} -d\|\tilde{\delta} x_\tau^\lambda\rangle &= d\lambda \mathbb{E} \left[ \|W_\tau^{\lambda\top}\| \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\tilde{\delta} x_\tau^\lambda) \rangle \mid \|U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \|\bar{\Delta} W_\tau^{\lambda\top}\| \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\tilde{\delta} x_\tau^\lambda) \rangle \mid \|U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \phi' (\|W_0^\lambda x_\tau^\lambda\|) \right] \|\bar{\Delta} W_\tau^{\lambda\top}\| G\tilde{\delta} x_\tau^\lambda \rangle \end{aligned}$$
+$$\begin{aligned} -d\llbracket \widetilde{\delta} x_\tau^\lambda\rangle &= d\lambda \mathbb{E} \left[ \llbracket W_\tau^{\lambda\top} \rrbracket \llbracket \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta} x_\tau^\lambda) \rangle \mid \llbracket U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \llbracket \bar{\Delta} W_\tau^{\lambda\top} \rrbracket \llbracket \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta} x_\tau^\lambda) \rangle \mid \llbracket U_0, V_0\rangle \right] \\ &= d\lambda \mathbb{E} \left[ \phi' (\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \right] \llbracket \bar{\Delta} W_\tau^{\lambda\top} \rrbracket \llbracket G\widetilde{\delta} x_\tau^\lambda \rangle \end{aligned}$$
 
 Here,
 
-$$\|\phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\tilde{\delta} x_\tau^\lambda) \rangle \equiv \mathbb{E} \left[ \phi' (\|W_0^\lambda x_\tau^\lambda\|) \right] G \|\tilde{\delta} x_\tau^\lambda \rangle + (d\lambda)^{1-\alpha} \mathbb{E} \left[ \phi'' (\|W_0^\lambda x_\tau^\lambda\|) \right] G \|\bar{\Delta} W_\tau^{\lambda\top}\| \tilde{\delta} x_\tau^\lambda \rangle$$
+$$\llbracket \phi'(W_\tau^\lambda x_\tau^\lambda) \odot (G\widetilde{\delta} x_\tau^\lambda) \rangle \equiv \mathbb{E} \left[ \phi' (\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \right] G \llbracket \widetilde{\delta} x_\tau^\lambda \rangle + (d\lambda)^{1-\alpha} \mathbb{E} \left[ \phi'' (\llbracket W_0^\lambda x_\tau^\lambda \widehat{\rangle}) \right] G \llbracket \bar{\Delta} W_\tau^{\lambda\top} \rrbracket \llbracket \widetilde{\delta} x_\tau^\lambda \rangle$$
 
 <span id="page-50-0"></span>
 

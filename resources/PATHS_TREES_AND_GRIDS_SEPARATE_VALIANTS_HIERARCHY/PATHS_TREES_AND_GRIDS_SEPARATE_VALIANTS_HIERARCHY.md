@@ -12,9 +12,7 @@ November 24, 2026
 
 We prove that  $\text{VP} \neq \text{VNP}$  over every field. Our witness is the state sum on an  $n \times n$  square grid. It belongs to  $\text{VNP}$  and requires arithmetic circuits of size  $n^{\Omega((\log n)^{1/12})}$ . On binary trees and paths, the same construction separates arithmetic circuits from algebraic branching programs and branching programs from formulas, respectively. All three lower bounds hold in degree-component border complexity. We also characterize the graph families whose state sums have polynomial size in each model.
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 An exponentially long sum can have a short arithmetic computation. Choose one variable from each of the  $n$  pairs  $(x_i, y_i)$  and multiply the chosen variables. There are  $2^n$  choices. Their products sum to  $\prod_{i=1}^n (x_i + y_i)$ . Now suppose a polynomial-size arithmetic circuit takes a string of polynomially many bits as an additional input and computes the term indexed by that string. Can the sum over all strings always be computed by a polynomial-size circuit? Valiant’s class VNP allows this summation [33]. Membership in VP requires a polynomial-size circuit for the resulting polynomial itself. We prove that VP  $\neq$  VNP over every field.
 
@@ -26,27 +24,25 @@ The same construction on two simpler graphs separates the models within VP. On a
 
 <span id="page-1-1"></span>
 
-## Theorem 1.1 (Three separations). Over every field F,
+**Theorem 1.1** (Three separations). *Over every field $F$,*
 
-$$VF_F \subsetneq VBP_F \subsetneq VP_F \subsetneq VNP_F.$$
+$$\mathsf{VF}_F \subsetneq \mathsf{VBP}_F \subsetneq \mathsf{VP}_F \subsetneq \mathsf{VNP}_F.$$
 
 With n states per edge, the following graph families witness the three strict inclusions. The lower bounds hold in degree-component border complexity, with absolute constants for all sufficiently large n.
 
 | Graph                                    | Upper class | Lower bound                    |
 |------------------------------------------|-------------|--------------------------------|
-| n × n square grid                        | VNPF        | Circuit size n Ω((log n) 1/12) |
-| Complete binary tree, ⌊log2 (2n)⌋ levels | VPF         | ABP size n Ω(√ log log n)      |
-| Path on n vertices                       | VBPF        | Formula size n Ω(log log n)    |
+| $n \times n$ square grid | $\mathsf{VNP}_F$ | Circuit size $n^{\Omega((\log n)^{1/12})}$ |
+| Complete binary tree, $\lfloor \log_2(2n) \rfloor$ levels | $\mathsf{VP}_F$ | ABP size $n^{\Omega(\sqrt{\log\log n})}$ |
+| Path on $n$ vertices | $\mathsf{VBP}_F$ | Formula size $n^{\Omega(\log\log n)}$ |
 
-The determinant of an n × n matrix of independent variables also has degree-component border formula size at least n Ω(log log n) .
+The determinant of an $n \times n$ matrix of independent variables also has degree-component border formula size at least $n^{\Omega(\log\log n)}$.
 
 To write the state sum explicitly, let  $G = (V, E)$  be a finite loopless multigraph and let  $E(v)$  be the list of edges at  $v$ . For each assignment  $\alpha \in [q]^{E(v)}$ , where  $[q] = \{1, \dots, q\}$ , let  $X_{v, \alpha}$  be the corresponding table entry. With  $q$  states per edge, the polynomial is
 
 <span id="page-1-0"></span>
 
-| ZG,q(X) = E ∈V Y Xv,a E ∈[ X | (v) | (1.1) |
-|------------------------------|-----|-------|
-|------------------------------|-----|-------|
+$$Z_{G,q}(X) = \sum_{a \in [q]^E} \prod_{v \in V} X_{v,a|_{E(v)}}. \quad (1.1)$$
 
 For the grid, the  $\text{VNP}_F$  description works in every characteristic. A binary string encodes the labels. Boolean indicators pick out the corresponding table entry at each vertex, and unused encodings contribute zero. Since at most four edges meet at a vertex, there are at most  $n^4$  entries to choose from in each table. The circuit lower bound allows arbitrary constants, affine inputs, and limits over the algebraic closure of  $F$  after taking the component of the required degree (Section 2).
 
@@ -132,11 +128,11 @@ We use the following consequences of the Euclidean price theorem [23, Theorem 1.
 
 <span id="page-5-2"></span>**Theorem 3.1** (Euclidean pricing). *Fix a Euclidean space of any finite dimension. Assign every index of a finite tensor over  $K$  to a site in this space, grouping all indices at one site into a single factor. There is one compatible system of prices  $H(T)$  for all such placements. Adjoining an unused site leaves the price unchanged. The price is real for  $T \neq 0$ , and  $H(0) = -\infty$ .*
 
-1. 1. Tensor products add prices. Applying one linear map to the entire factor at each site cannot increase the price.
-2. 2. Sharing a common  $q$ -valued label among a finite nonempty set  $S$  of sites costs  $\delta(S) \log q$ , where
+1. Tensor products add prices. Applying one linear map to the entire factor at each site cannot increase the price.
+2. Sharing a common  $q$ -valued label among a finite nonempty set  $S$  of sites costs  $\delta(S) \log q$ , where
    $$\delta(S) = \sqrt{2\pi} \mathbb{E} \max_{x \in S} \langle g, x \rangle$$
    for a standard Gaussian vector  $g$ . This is the Gaussian mean width of the convex hull, normalized to give a segment its length. In particular,  $\delta(\{x, y\})$  is the distance between  $x$  and  $y$ .
-3. 3. For tensors in the same format placed at the same sites  $S$ , their ordinary sum satisfies
+3. For tensors in the same format placed at the same sites  $S$ , their ordinary sum satisfies
    $$H(T_1 + \cdots + T_L) \leq \max_{1 \leq i \leq L} H(T_i) + \delta(S) \log L. \quad (3.1)$$
 
 <span id="page-5-0"></span>
@@ -337,13 +333,11 @@ Here δ is the normalized Gaussian mean width of Theorem 3.1, and c0, C0 > 0 are
 
 Write  $C_k(v)$  for the cluster of  $v$ . Displace every member of a cluster in the same unit direction  $a_C/\|a_C\|$  with weight  $k/d$ . The combined displacement is
 
-zv = X k k d ∥aCk(v)∥ aCk(v) .
+$$z_v = \sum_k \frac{k}{d} \frac{a_{C_k(v)}}{\|a_{C_k(v)}\|}.$$
 
 The weights sum to at most one. At a given scale, the inner products within a cluster sum to  $(k/d)\|a_C\|$ . Thus
 
-$$\sum_v \langle a_v, z_v \rangle = \sum_k \frac{k}{d} \sum_C \|a_C\| \geq \frac{1}{2} \lfloor \log d \rfloor.$$
-
-C∥
+$$\sum_v \langle a_v, z_v \rangle = \sum_k \frac{k}{d} \sum_{C \text{ at scale } k} \|a_C\| \geq \frac{1}{2} \lfloor \log d \rfloor.$$
 
 For the width bound, fix a node  $s$  with  $b = |B_s|$ . At each scale  $k \geq b$  its entire subtree belongs to a single maximal block. Its displacement at that scale is a common translation, which leaves its width unchanged. At a scale  $k < b$ , the interval  $B_s$  meets at most  $2 + b/k$  clusters. All except possibly the two end clusters lie wholly in the interval and have at least  $k$  leaves. There are therefore at most  $2 + b/k$  unit displacement directions on  $B_s$  at this scale.
 
@@ -357,7 +351,7 @@ At the  $j$ th dyadic scale below  $b$ , the summand is at most a constant times
 
 <span id="page-13-0"></span>Proof of Theorem 6.1. Let e = d − 1 be the number of edges of G. Its split coefficient tensor has terminal price 2ew. Take a formula of depth h, and one summand in Lemma 6.2. For
 
-k = 4
+*[Diagram: an ordered binary tree with eight leaves numbered 1 to 8 in leaf order; the subtree below the node s, with leaves 5, 6, 7, 8, is highlighted. Below the leaves are two rows of bars. Row k = 2 shows bars over the leaf groups {1}, {2, 3}, {4}, {5, 6}, {7, 8} grouped into three boxes {1, 2, 3}, {4, 5, 6} and {7, 8}, the last two shaded. Row k = 4 shows bars over {1, 2, 3}, {4} and {5, 6, 7, 8} grouped into the box {1, 2, 3, 4} and the shaded box {5, 6, 7, 8}.]*
 
 **Figure 3.** An ordered tree of formula splits, with slots numbered in leaf order. The bars show the maximal subtrees of at most  $k$  leaves, and the boxes group consecutive bars into clusters. The highlighted subtree has  $B_s = \{5, 6, 7, 8\}$ . It meets two clusters when  $k = 2$  and lies in one when  $k = 4$ , as the shaded boxes show. All four leaves therefore receive the same displacement at the larger scale.
 

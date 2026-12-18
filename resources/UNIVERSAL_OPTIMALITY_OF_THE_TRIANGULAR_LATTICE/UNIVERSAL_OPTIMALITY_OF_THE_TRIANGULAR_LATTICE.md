@@ -12,9 +12,7 @@ September 23, 2026
 
 We prove universal energy minimality for the triangular lattice in the plane. Among locally finite configurations of centered density one, it minimizes the lower limit of centered-ball energy averages for every nonnegative completely monotone function of squared distance, including when the energy is infinite. We also prove triangular minimality for planar logarithmic and Riesz renormalized energies, with 0 < s < 2 in the Riesz case, and the corresponding jellium minima. The proof uses sharp Gaussian Fourier bounds, positive mixtures, and heat-kernel comparison.
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 Universal optimality asks whether one configuration minimizes an entire class of pair interactions. In the plane, the triangular lattice is the natural candidate. The problem goes beyond comparison with other lattices: a competing configuration may be nonperiodic, may contain arbitrarily close pairs, and may have very uneven local point counts. We prove the energy comparison for this full class under a single centered-density hypothesis.
 
@@ -68,8 +66,6 @@ The two inequalities give a lower bound for arbitrary competitors. The contacts 
 
 $$E_{e^{-\pi\alpha t}}(\mathcal{C}) \geq \hat{f}_\alpha(0) - f_\alpha(0) = \sum_{a \in A \setminus \{0\}} e^{-\pi\alpha|a|^2}.$$
 
-## $$\subset_{A \setminus \{0\}}$$
-
 The lower bound compares the point measure in a disk with area measure in a slightly larger disk. Its error is uniform even when points cluster. The equality follows from Poisson summation on A; the competitor itself need not be periodic.
 
 Exact contacts and signs between contacts are different requirements. The first is an infinite interpolation problem. The second must hold at every radius and every Gaussian scale. Our construction separates them, then uses a quantitative correction estimate to bring them together. The normalized auxiliary theorem, Theorem 2.1, is stated after the shell and node definitions in Section 2. Its periodic set of rescaled squared radii contains all triangular-lattice shells, so the prescribed values and first derivatives (jets) supply the required contacts.
@@ -86,7 +82,7 @@ radial tail, the signed contribution from the low-node rational terms is positiv
 
 Section 6 converts the normalized construction into the functions  $f_\alpha$  above. It directly covers  $\alpha \geq 1$ ; a Fourier-complement construction supplies  $0 < \alpha < 1$ . Finally, Section 7 represents each positive shift of a completely monotone potential as
 
-## g(ε + t) = Z [0,1] v t dρε(v) (t > 0),
+$$g(\varepsilon + t) = \int_{[0,1]} v^t \, d\rho_\varepsilon(v) \qquad (t > 0),$$
 
 where  $\varepsilon > 0$  and  $\rho_\varepsilon$  is positive with total mass  $g(\varepsilon)$ . The shift makes this mass finite even when  $g$  is singular at zero. For  $0 < v < 1$ , the kernel  $v^t$  is a Gaussian with  $\alpha = -\log(v)/\pi$ ; the endpoint  $v = 1$  gives the constant interaction. Fatou's lemma and Tonelli's theorem transfer the Gaussian comparisons to the mixture, and the shift is removed only in the lattice sum. This proves Theorem 1.1, including singular potentials and infinite energies.
 
@@ -124,7 +120,6 @@ The spectral construction adapts the cardinal-measure and Gaussian-transform met
 
 Set the construction parameters and radial coordinate as follows:
 
-The same radial coordinate is used on the Fourier side. For the unit-covolume triangular lattice A, take the basis
 
 $$b = \frac{\sqrt{3}}{2}, \quad h = \frac{2}{5}, \quad B = \frac{4}{3} = \frac{1}{b^2}, \quad s = b|x|^2. \quad (2.1)$$
 The same radial coordinate is used on the Fourier side. For the unit-covolume triangular lattice  $A$ , take the basis
@@ -136,7 +131,7 @@ $$b|ju + \ell v|^2 = j^2 + j\ell + \ell^2 \quad (j, \ell \in \mathbb{Z}).$$
 
 Modulo 3 the right side equals  $(j - \ell)^2$ , and is therefore 0 or 1. Modulo 2 it is even only when both  $j$  and  $\ell$  are even, in which case it is divisible by 4. These two restrictions give the residue classes listed below. Thus every nonzero shell belongs to the positive part of the following periodic set:
 
-L = {0, 1, 3, 4, 7, 9}, Z = 12Z + L, N Z 0N0N (2.2)
+$$\begin{aligned} L &= \{0, 1, 3, 4, 7, 9\}, & \mathcal{Z} &= 12\mathbb{Z} + L, \\ \mathcal{N} &= \mathcal{Z} \cap (0, \infty), & \mathcal{N}_0 &= \{0\} \cup \mathcal{N}. \end{aligned} \quad (2.2)$$
 
 The inclusion is strict. For example,  $24 \in \mathcal{N}$ , but if  $j^2 + j\ell + \ell^2 = 24$ , the parity implication makes  $j, \ell$  even. Dividing by four gives the same quadratic form with value 6, so its two arguments are again even. The original value would then be divisible by 16, contrary to  $16 \nmid 24$ . Such additional nodes will also carry prescribed interpolation data.
 
@@ -144,15 +139,19 @@ Let  $J$  denote rotation through a positive right angle. Since  $\det(u, v) = 1
 
 ## 2.2 The normalized Gaussian theorem
 
-The Fourier transform uses the convention fixed in the introduction. The common direct and dual shell set allows us to impose contacts at every positive node of N . The following theorem is the auxiliary result proved in Sections 2–5.
+The Fourier transform uses the convention fixed in the introduction. The common direct and dual shell set allows us to impose contacts at every positive node of $\mathcal{N}$. The following theorem is the auxiliary result proved in Sections 2–5.
 
 <span id="page-5-0"></span>**Theorem 2.1** (Normalized Gaussian Fourier pair). *For every finite real  $k \geq 2.36$ , put  $T_k(s) = k^{-1}e^{-k(s-1)}$ . There are entire functions  $H_1, H_2$ , real on the real axis, and a real radial Schwartz function  $f$  on  $\mathbb{R}^2$  such that*
 
-| f(x) = e −πhb x  2 H1(b  x  2 ), bf(ξ) = e −πhb ξ  2 H2(b  ξ  2 ). |                                                      |                                                                               |       |
-|--------------------------------------------------------------------|------------------------------------------------------|-------------------------------------------------------------------------------|-------|
-| For every real s ≥ 0,                                              |                                                      | \$H _ 1 ( s ) \leq T _ k ( s ) , \quad H _ 2 ( s ) \geq 0 . \quad ( 2 . 3 )\$ |       |
-| At every n ∈ N , the values and first derivatives satisfy          |                                                      |                                                                               |       |
-|                                                                    | H1(n) = Tk(n), H′ 1 (n) ′ = T k ′ (n) = −e −k(n−1) , |                                                                               | (2.4) |
+$$f(x) = e^{-\pi h b |x|^2} H_1(b\,|x|^2), \qquad \widehat{f}(\xi) = e^{-\pi h b |\xi|^2} H_2(b\,|\xi|^2).$$
+
+*For every real $s \geq 0$,*
+
+$$H_1(s) \leq T_k(s), \quad H_2(s) \geq 0. \quad (2.3)$$
+
+*At every $n \in \mathcal{N}$, the values and first derivatives satisfy*
+
+$$\begin{aligned} & H_1(n) = T_k(n), \quad H_1'(n) = T_k'(n) = -e^{-k(n-1)}, \\ & H_2(n) = H_2'(n) = 0. \end{aligned} \quad (2.4)$$
 
 <span id="page-5-1"></span>The full parameter range  $k \geq 2.36$  and every artificial node are part of the assertion, beyond the contacts needed for the energy inequalities. The theorem asserts existence; uniqueness will be proved only in the fixed coefficient system of Proposition 4.1.
 
@@ -329,16 +328,14 @@ $$(\mathcal{J}u)_{c,n} = \frac{u(n)}{Q_n}, \quad (\mathcal{J}u)_{d,n} = \frac{u'
 By Lemma 2.2,  $\mathcal{J}p_a$  is precisely the positive-node part of  $a$ . The three remaining coordinates, in the order  $(c_0, d_0, C)$ , are called the extra coordinates. They make no direct contribution to the jets at positive nodes; we will choose them in Section 3. Put
 
 <span id="page-10-2"></span>
-$$Sa = -\mathcal{J}K_{p_a}.$$
-
-(2.22)
+$$Sa = -\mathcal{J}K_{p_a}. \quad (2.22)$$
 
 For two full lists  $a_1, a_2$ , let  $a_i^+$  denote their positive-node parts. The coupled pair (2.19) then satisfies
 
 $$\mathcal{J}H_1 = a_1^+ - Sa_2, \quad \mathcal{J}H_2 = a_2^+ - Sa_1.$$
 Thus the interpolation problem asks for these two expressions to equal  $\mathcal{J}T_k$  and zero, respectively. This explains the minus sign in the definition of  $S$ . The next estimates bound the transformed contribution, especially at distant output nodes, uniformly in the locations of the input coefficients.
 
-The same letter S denotes its restriction to positive-node inputs with zero extras. Subscripts specify input and output restrictions. All list norms are unweighted sums of absolute values, including the sum of the norms on a pair of lists; operator norms are induced by them. A finite matrix therefore has the maximum absolute column-sum norm.
+The same letter $S$ denotes its restriction to positive-node inputs with zero extras. Subscripts specify input and output restrictions. All list norms are unweighted sums of absolute values, including the sum of the norms on a pair of lists; operator norms are induced by them. A finite matrix therefore has the maximum absolute column-sum norm.
 
 <span id="page-10-3"></span>**Lemma 2.5** (Kernel and tail bounds). *For  $0 \leq t \leq 1$ ,*
 
@@ -349,16 +346,16 @@ $$|\lambda(t)| < 3, \quad |z(t)| \leq \frac{44}{15} < 3, \quad \pi \operatorname
 <span id="page-10-0"></span>
 $$|\lambda(t)| < 1.25, \quad |z(t)| < 1.32, \quad \pi \operatorname{Im} z(t) > .187 + 2.48(1-t). \quad (2.24)$$
 
-The operator S, with extra input coordinates included if desired, maps coefficient lists boundedly to positive-node ℓ 1 lists and has norm less than 4000. More precisely, if
+The operator $S$, with extra input coordinates included if desired, maps coefficient lists boundedly to positive-node $\ell^1$ lists and has norm less than 4000. More precisely, if
 
 $$w \geq \sum_{n \in \mathcal{N}_0} (|c_n| + |d_n|), \quad c \geq |C|,$$
 
-then for every positive integer r,
+then for every positive integer $r$,
 
 <span id="page-10-1"></span>
 $$\sum_{\substack{n \in \mathcal{N} \\ n \geq r}} (|(Sa)_{c,n}| + |(Sa)_{d,n}|) \leq U_r(w, c) := 800(w + c) \frac{e^{-.70r}}{1 - e^{-.70}} + 5.3 \left( \frac{2.54w}{r} + 2c \right) \frac{e^{-.187r}}{1 - e^{-.187}}. \quad (2.25)$$
 
-For several lists, the same formula bounds the sum of their tail outputs when w, c bound the corresponding sums of input coefficients.
+For several lists, the same formula bounds the sum of their tail outputs when $w, c$ bound the corresponding sums of input coefficients.
 
 *Proof.* Write  $q(t) = \pi \operatorname{Im} z(t)$  within this proof. Direct calculation gives
 
@@ -380,13 +377,15 @@ $$|\lambda(5/6)| = \frac{60}{\sqrt{2307}} < \frac{5}{4}, \quad |z(5/6)|^2 = \fra
 
 Finally,
 
-$$-q'(t) = \frac{2\pi h B t}{(t^2 + h^2)^2} \cdot$$
+$$-q'(t) = \frac{2\pi h B t}{(t^2 + h^2)^2}.$$
 
 The function  $t/(t^2 + h^2)^2$  decreases for  $t > h/\sqrt{3}$ . Its value at the last endpoint therefore gives  $-q'(t) \geq 2000\pi/2523 > 2.48$  throughout  $[5/6, 1]$ . Integrating from  $t$  to 1 proves the last inequality in (2.24). All strict numerical comparisons here follow from  $157/50 < \pi < 22/7$  and squaring the positive rational bounds.
 
 One unit of spectral variation at frequency t contributes at most
 
-<span id="page-11-0"></span>|λ(t)| Q  1 + |Dn| + π|z(t)|  e −q(t)n (2.26)
+<span id="page-11-0"></span>
+
+$$\frac{|\lambda(t)|}{Q_n} \left(1 + |D_n| + \pi |z(t)|\right) e^{-q(t)n}. \quad (2.26)$$
 
 to the sum of the two absolute jet coordinates at n. By (2.9), its prefactor is less than 22 globally and less than 5.3 on the last interval, since
 
@@ -394,9 +393,9 @@ $$\frac{3(1 + 2.12 + 3\pi)}{1.75} < 22, \quad \frac{1.25(1 + 2.12 + 1.32\pi)}{1.
 
 The variation bound is at most  $36\|a\|_1$ . Summing (2.26) over all positive integers, a superset of the positive nodes, therefore gives
 
-$$\|S\| \leq \frac{22 \cdot 36}{e^{187} - 1} < 4000.$$
+$$\|S\| \leq \frac{22 \cdot 36}{e^{.187} - 1} < 4000.$$
 
-For the final comparison,  $e^{187} - 1 > .187 + (.187)^2/2 > .198$ .
+For the final comparison,  $e^{.187} - 1 > .187 + (.187)^2/2 > .198$ .
 
 For the sharper tail, split the folded measure into [0, 5/6] and (5/6, 1], assigning the atom at 5/6 to the first part. The first part has variation at most 36w + 25c. Its contribution to the row pair at n is therefore at most
 
@@ -410,9 +409,9 @@ because  $2\pi/2.48 < 2.54$ . Summing over the integers  $n \geq r$  and using  
 
 The same estimates control every derivative. If  $V = 25|C| + 36 \sum_n (|c_n| + |d_n|)$ , then for every integer  $j \geq 0$  and real  $s \geq 0$ , differentiation of the spectral integrals gives
 
-$$|p_a^{(j)}(s)| \leq \pi^j V, \quad |K_{p_a}^{(j)}(s)| \leq 3(3\pi)^j e^{-.187^s V}. \quad (2.27)$$
+$$|p_a^{(j)}(s)| \leq \pi^j V, \quad |K_{p_a}^{(j)}(s)| \leq 3(3\pi)^j e^{-.187s} V. \quad (2.27)$$
 
-Keeping the two frequency ranges separate as above gives, for s > 0,
+Keeping the two frequency ranges separate as above gives, for $s > 0$,
 
 <span id="page-11-1"></span>
 $$|K_{p_a}^{(j)}(s)| \leq 3(3\pi)^j(36w + 25c)e^{-.70s} + 1.25(1.32\pi)^j \left( \frac{2.54w}{s} + 2c \right) e^{-.187s}. \quad (2.28)$$
@@ -459,20 +458,21 @@ $$\sum_{v=0}^{N-1} o_v \cos(l\theta_v) = \begin{cases} 1, & l = 0, \\ 0, & l \te
 
 Let  $C_l$  be the Chebyshev polynomial defined by  $C_l(\cos \theta) = \cos(l\theta)$ . These values equal  $\frac{1}{2} \int_{-1}^1 C_l(x) \, dx$ , as follows by substituting  $x = \cos \theta$ . The polynomials  $C_0, \dots, C_{N-1}$  span all polynomials of degree at most  $N - 1$ , so the rule is exact through degree 383. Moreover,
 
-N/ a=1 X − 4a 2 − 1 2 = 1 − N − 1 1
+$$\sum_{a=1}^{N/2-1} \frac{2}{4a^2 - 1} = 1 - \frac{1}{N-1}$$
 
-by telescoping. Since every cosine is at most one, this identity and the case l = 0 above prove
+by telescoping. Since every cosine is at most one, this identity and the case $l = 0$ above prove
 
 <span id="page-13-0"></span>
 $$o_v \geq \frac{1}{N(N-1)} > 0, \quad \sum_{v=0}^{N-1} o_v = 1. \quad (3.2)$$
 
-The substitution  $t = (2j - 1 + x)/12$  changes the average rule on  $[-1, 1]$  into the weights  $o_v/6$  on the  $j$ th frequency interval. Each interval therefore has total weight  $1/6$ , and all six together have total weight one.  $\sim$ 
+The substitution  $t = (2j - 1 + x)/12$  changes the average rule on  $[-1, 1]$  into the weights  $o_v/6$  on the  $j$ th frequency interval. Each interval therefore has total weight  $1/6$ , and all six together have total weight one.
 
-A tilde will denote this replacement of the density integrals. In particular,  $\tilde{p}$  and  $K_p$  are finite sums. The functions ultimately used in the Fourier pair remain  $p$  and  $K_p$  with their exact spectral integrals; the following lemma quantifies the difference.
+A tilde will denote this replacement of the density integrals. In particular,  $\tilde{p}$  and  $\widetilde{K_p}$  are finite sums. The functions ultimately used in the Fourier pair remain  $p$  and  $K_p$  with their exact spectral integrals; the following lemma quantifies the difference.
 
 <span id="page-13-1"></span>**Lemma 3.1** (Quadrature error for scaled moments). *Let  $p$  and  $K_p$  be the exact direct and transformed functions for one basis input among the 171 coordinates  $(\mathcal{F}, e)$ . For every integer  $a \geq 0$ , real  $0 \leq m \leq 168$ , and real  $|y| \leq 3/2$ , the replacement (3.1), with all atoms kept exactly, changes each of*
 
 $$\frac{y^a}{a!} p^{(a)}(m), \quad \frac{y^a}{a!} K_p^{(a)}(m)$$
+
 by less than  $10^{-31}$  in absolute value.
 
 Proof. We first bound each analytic integrand on a disk twice as wide as its real integration interval. We then use polynomial exactness and positivity to turn one Taylor remainder bound into a quadrature error bound. The estimates are uniform in the derivative order.
@@ -489,13 +489,13 @@ The middle expression decreases as  $u$  increases, so its minimum among the six
 
 For positive indices, the moduli of the coefficients in (2.6) are (2, 2, 2, 1, 2, 1). Hence
 
-l=1 X 6 |Pl | = 10, l=1 X 6 tl |Pl | = 16 3 .
+$$\sum_{l=1}^6 |P_l| = 10, \qquad \sum_{l=1}^6 t_l |P_l| = \frac{16}{3}.$$
 
 <!-- page 15 -->
 
 For a  $c_n$  basis column, the density on the disk has modulus at most
 
-$$2\pi^2 e^{\pi n/6} \sum_{l=i}^6 |P_l|(t_l - u + 1/6) \leq \frac{37\pi^2}{3} e^{\pi M/6} < 220 e^{\pi M/6}.$$
+$$2\pi^2 e^{\pi n/6} \sum_{l=j}^6 |P_l|(t_l - u + 1/6) \leq \frac{37\pi^2}{3} e^{\pi M/6} < 220 e^{\pi M/6}.$$
 
 The last sum is bounded by  $16/3 + (1/12)10 = 37/6$ ; the first disk gives the largest possible added term. For a  $d_n$  column the smaller bound  $20\pi e^{\pi M/6}$  suffices. These arguments include  $n = 0$ . The constant column has only atoms, so it has no quadrature error.
 
@@ -505,7 +505,7 @@ $$|e^{i\pi tm}| \frac{|i\pi ty|^a}{a!} \leq e^{\pi M/6} e^{1.65\pi},$$
 
 and the transformed factor satisfies
 
-$$|\lambda(t)e^{i\pi z(t)m}|\frac{|i\pi z(t)y|^a}{a!} \leq 5e^{081\pi M} e^{9.3\pi}.$$
+$$|\lambda(t)e^{i\pi z(t)m}|\frac{|i\pi z(t)y|^a}{a!} \leq 5e^{.081\pi M} e^{9.3\pi}.$$
 
 Here  $x^a/a! \leq e^x$  for  $x \geq 0$  removes all dependence on  $a$ . The resulting direct and transformed integrand bounds are respectively
 
@@ -521,9 +521,9 @@ $$e < \sum_{j=0}^6 \frac{1}{j!} + \frac{1}{7!(1-1/8)} = \frac{95901}{35280} < \f
 
 With  $M = 168$ , the two exponents above are less than 182 and 160, respectively, after using  $\pi < 22/7$ . The exact rational comparisons
 
-220(2719/1000)182 < 1083 , 1100(2719/1000)160 < 1083
+$$220(2719/1000)^{182} < 10^{83}, \qquad 1100(2719/1000)^{160} < 10^{83}$$
 
-therefore bound both analytic integrands by 1083. This is the degree-six elementary route for the present allowance; it is separate from the scalar method developed in Appendix A.
+therefore bound both analytic integrands by $10^{83}$. This is the degree-six elementary route for the present allowance; it is separate from the scalar method developed in Appendix A.
 
 The actual interval is  $|t - u| \leq 1/12$ , half the disk radius. Cauchy's coefficient estimate bounds the Taylor tail after degree 383 there by
 
@@ -688,7 +688,7 @@ $$s_0 = 89.5, \quad \mathcal{N}_{\leq 88} = \mathcal{N}_0 \cap [0, 88].$$
 
 Write  $u_{i,n}$  and  $d_{i,n}^*$  for the  $c_n$  and  $d_n$  rows of  $\sigma_i X_i$ , and  $C_i^*$  for its constant row. For the reference list  $X_i q(k)$ , the signed rational part from these rows is
 
-$$\sigma_i R_{i,0}^{\text{ref}}(s) = C_i^* q(k) + \sum_{n \in \mathcal{N} < 88} \left( \frac{u_{i,n} q(k)}{(s-n)^2} + \frac{d_{i,n}^* q(k)}{s-n} \right).$$
+$$\sigma_i R_{i,0}^{\text{ref}}(s) = C_i^* q(k) + \sum_{n \in \mathcal{N}_{\leq 88}} \left( \frac{u_{i,n} q(k)}{(s-n)^2} + \frac{d_{i,n}^* q(k)}{s-n} \right).$$
 
 The identity
 
@@ -698,25 +698,22 @@ groups the simple-pole rows into a coefficient of  $1/s$  and a remaining sum. F
 
 <span id="page-19-2"></span>Proposition 3.3 (Finite certificate). The exact arrays defined in this section satisfy
 
-$$\left\| D^{64} \right\| < .004, \quad \|V_+\| + \|V_-\| < 36,$$
+<span id="page-19-0"></span>
+$$\begin{aligned} & \left\| D^{64} \right\| < .004, \qquad \|V_+\| + \|V_-\| < 36, \\ & \sum_{i=1}^2 \|(X_i)_j\|_1 < \begin{cases} 2.3, & 1 \leq j \leq 5, \\ 5.6, & 6 \leq j \leq 10. \end{cases} \end{aligned} \quad (3.10)$$
 
 For every specified half-gap,  $i = 1, 2$ , consecutive parameter endpoints  $K, J$ , and  $0 \leq d \leq 40$ ,
 
-<span id="page-19-0"></span>
-$$\sum_{i=1}^2 \|(X_i)_j\|_1 < \begin{cases} 2.3, & 1 \leq j \leq 5, \\ 5.6, & 6 \leq j \leq 10. \end{cases} \quad (3.10)$$
-= 1, 2, consecutive parameter endpoints  $K, J$ , and  $0 \leq d \leq 40$ ,
-
 $$[L_{i,d}]_{K,J} + \mathbf{1}_{i=1} \sum_{r=0}^d \omega_{dr} a_r^* > .001. \quad (3.11)$$
 
-<span id="page-19-1"></span>For every box and i = 1, 2,
+<span id="page-19-1"></span>For every box and $i = 1, 2$,
 
-$$\begin{aligned} [C_i^*]_{K,J} + \frac{\eta_{K,J}(\sum_{n \in \mathcal{N} \leq 88} d_{i,n}^*)}{s_0} \\ + \sum_{n \leq N} \left( \frac{\eta_{K,J}(u_{i,n})}{(s_0 - n)^2} + \frac{n \eta_{K,J}(d_{i,n}^*)}{s_0(s_0 - n)} \right) > .0021. \end{aligned} \quad (3.12)$$
+$$\begin{aligned} [C_i^*]_{K,J} + \frac{\eta_{K,J}\Big(\sum_{n \in \mathcal{N}_{\leq 88}} d_{i,n}^*\Big)}{s_0} \\ + \sum_{n \in \mathcal{N}_{\leq 88}} \left( \frac{\eta_{K,J}(u_{i,n})}{(s_0 - n)^2} + \frac{n \eta_{K,J}(d_{i,n}^*)}{s_0(s_0 - n)} \right) > .0021. \end{aligned} \quad (3.12)$$
 
 Finite verification. We specify the complete stronger exact-array comparisons in Tables 1–3 and the route by which each is checked. Their looser consequences are the proposition’s outputs, whose analytic use is separate. No precomputed coefficient list or approximate auxiliary function is an input: all arrays are reconstructed from (3.1)– (3.6).
 
 The power sums use nine doubling steps. Start with  $U = D$  and  $V_+ = V_- = I$ . At step  $r = 0, \dots, 8$ , replace  $V_+$  by  $V_+(I + U)$  and  $V_-$  by  $V_-(I + \epsilon_r U)$ , where  $\epsilon_0 = -1$  and  $\epsilon_r = 1$  for  $r > 0$ ; square  $U$  before the next step. Before step  $r$ ,  $U = D^{2^r}$ , and
 
-r=0 8 Y (I + D2 r ) = X j=0 511 Dj , (I − D) r=1 8 Y (I + D2 r ) = X j=0 511 (−D) j .
+$$\prod_{r=0}^{8} (I + D^{2^r}) = \sum_{j=0}^{511} D^j, \qquad (I - D) \prod_{r=1}^{8} (I + D^{2^r}) = \sum_{j=0}^{511} (-D)^j.$$
 
 Thus the final sums are exactly those in (3.6). Table 1 gives strict upper bounds for  $U$  before each update and for both sums after it. Row 6 therefore bounds  $D^{64}$ .
 
@@ -726,29 +723,29 @@ Table 1: Strict upper bounds in the nine-step power computation.
 
 <span id="page-20-0"></span>
 
-| Step r |               | ∥U∥   | ∥V+∥  | ∥V−∥ |
-|--------|---------------|-------|-------|------|
-| 0      |               | 1.74  | 2.74  | 2.1  |
-| 1      |               | 2.09  | 6.94  | 2.2  |
-| 2      |               | 2.27  | 15.32 | 2.13 |
-| 3      |               | 1.75  | 25.3  | 1.97 |
-| 4      |               | .75   | 31.1  | 1.88 |
-| 5      |               | .12   | 32.09 | 1.85 |
-| 6      |               | .0031 | 32.12 | 1.85 |
-| 7      | .000002       |       | 32.12 | 1.85 |
-| 8      | .000000000001 |       | 32.12 | 1.85 |
+| Step $r$ | $\Vert U\Vert $ | $\Vert V_+\Vert $ | $\Vert V_-\Vert $ |
+|--------|-------|-------|------|
+| 0 | 1.74 | 2.74 | 2.1 |
+| 1 | 2.09 | 6.94 | 2.2 |
+| 2 | 2.27 | 15.32 | 2.13 |
+| 3 | 1.75 | 25.3 | 1.97 |
+| 4 | .75 | 31.1 | 1.88 |
+| 5 | .12 | 32.09 | 1.85 |
+| 6 | .0031 | 32.12 | 1.85 |
+| 7 | .000002 | 32.12 | 1.85 |
+| 8 | .000000000001 | 32.12 | 1.85 |
 
 <span id="page-20-2"></span>
 
 Table 2: Strict upper bounds for column norms. In the last row the two norms are added for the same column before taking the maximum.
 
-| Quantity          | Columns 1–5 | Columns 6–10 |
-|-------------------|-------------|--------------|
-| maxj ∥(X1)j∥1     | 1.29        | 2.65         |
-| maxj ∥(X2)j∥1     | 1.01        | 3.03         |
-| maxj P i ∥(Xi)j∥1 | 2.20        | 5.40         |
+| Quantity | Columns 1–5 | Columns 6–10 |
+|----------|-------------|--------------|
+| $\max_j \Vert (X_1)_j\Vert _1$ | 1.29 | 2.65 |
+| $\max_j \Vert (X_2)_j\Vert _1$ | 1.01 | 3.03 |
+| $\max_j \sum_i \Vert (X_i)_j\Vert _1$ | 2.20 | 5.40 |
 
-There are 46 centers: the seven complete residue blocks in [0, 83] contribute 42, and 84, 85, 87, 88 contribute four more. Every center has a right half-gap and every center except zero has a left one, giving 91. Consequently the sign table consists of  $91 \cdot 2 \cdot 5 \cdot 41 = 37310$  separate real lower comparisons, and the tail column consists of ten. The power and column tests likewise compare every indicated norm, including each same-column paired norm.
+There are 46 centers: the seven complete residue blocks in $[0, 83]$ contribute 42, and 84, 85, 87, 88 contribute four more. Every center has a right half-gap and every center except zero has a left one, giving 91. Consequently the sign table consists of  $91 \cdot 2 \cdot 5 \cdot 41 = 37310$  separate real lower comparisons, and the tail column consists of ten. The power and column tests likewise compare every indicated norm, including each same-column paired norm.
 
 The selected finite route encloses the exact mathematical quadrature arrays directly by Arb ball arithmetic, whose inclusion principle is described by Johansson [17]. The local source verification/ numeric\_balls.py implements these formulas at 256-bit precision. For an upper comparison the required test is that the whole ball lies below its table cutoff; for a lower comparison it is that the whole ball lies above it. It performs these tests for all indices just counted. All comparisons in Tables 1–3 pass these strict inclusion tests. The containing-box lemma, Bernstein range property, and analytic remainders provide continuum coverage in s and k.
 
@@ -756,13 +753,13 @@ The selected finite route encloses the exact mathematical quadrature arrays dire
 
 Half-gap certificate
 
-| K    | m = 0 | m = 1 | m = 3, 4 | 7 ≤ | m ≤ 88 | Tail  |
-|------|-------|-------|----------|-----|--------|-------|
-| 2.36 | .33   | .019  | .0033    |     | .00116 | .0022 |
-| 2.65 | .34   | .017  | .0037    |     | .0018  | .0029 |
-| 3.2  | .35   | .033  | .0061    |     | .0026  | .0036 |
-| 4    | .36   | .036  | .0085    |     | .0031  | .0043 |
-| 6    | .38   | .011  | .0105    |     | .0037  | .0052 |
+| $K$ | $m = 0$ | $m = 1$ | $m = 3, 4$ | $7 \leq m \leq 88$ | Tail |
+|------|-------|-------|----------|--------|-------|
+| 2.36 | .33 | .019 | .0033 | .00116 | .0022 |
+| 2.65 | .34 | .017 | .0037 | .0018 | .0029 |
+| 3.2 | .35 | .033 | .0061 | .0026 | .0036 |
+| 4 | .36 | .036 | .0085 | .0031 | .0043 |
+| 6 | .38 | .011 | .0105 | .0037 | .0052 |
 
 <!-- page 22 -->
 
@@ -815,7 +812,7 @@ The right side is summable, uniformly after replacing  $k$  by 2.36. We will use
 $$c_* := \frac{1 + (1 + 2.12)/2.36}{1.75} = \frac{548}{413} < \frac{4}{3}.$$
 **The finite block.** Let  $D = \tilde{S}_{\mathcal{F}\mathcal{F}}$  and form the paired quadrature block
 
-## LD = −D I ! I −D .
+$$\mathcal{L}_D = \begin{pmatrix} I & -D \\ -D & I \end{pmatrix}.$$
 
 With  $\eta = .004^8$ , submultiplicativity and Proposition 3.3 give  $\|D^{512}\| = \|(D^{64})^8\| < \eta$ . The finite geometric identities for the matrices  $V_+, V_-$  in (3.6) yield
 
@@ -827,17 +824,17 @@ $$\mathcal{L}_D^{-1} = \frac{1}{2} \begin{pmatrix} R_+ + R_- & R_+ - R_- \\ R_+ 
 
 Bounding the two output blocks in each column, and using the finite sum-norm bound, gives
 
-$$\left\| \mathcal{L}_D^{-1} \right\| \leq \|R_+\| + \|R_-\| \leq \frac{\|V_+\| + \|V_-\|}{1-n} < \frac{36}{1-n} < 37. \quad (4.5)$$
-We now replace this quadrature block by the exact one. Apply Lemma 3.1 to orders zero and one with  $y = 1$ . For each basis input, the errors in the two transformed moments are less than  $10^{-31}$ . In the jet projection their multipliers are bounded by  $1/Q_n$  and  $(1 + |D_n|)/Q_n$ , both less than 2. In particular, every entry of  $S_{\mathcal{F}\mathcal{F}} - D$ , and every entry of  $S_{\mathcal{F}e} - \hat{S}_{\mathcal{F}e}$ , has absolute value less than  $10^{-29}$ . There are 168 output coordinates. The paired block is off-diagonal, so its column norm has no extra factor of two. Hence
+$$\left\| \mathcal{L}_D^{-1} \right\| \leq \|R_+\| + \|R_-\| \leq \frac{\|V_+\| + \|V_-\|}{1-\eta} < \frac{36}{1-\eta} < 37. \quad (4.5)$$
+We now replace this quadrature block by the exact one. Apply Lemma 3.1 to orders zero and one with  $y = 1$ . For each basis input, the errors in the two transformed moments are less than  $10^{-31}$ . In the jet projection their multipliers are bounded by  $1/Q_n$  and  $(1 + |D_n|)/Q_n$ , both less than 2. In particular, every entry of  $S_{\mathcal{F}\mathcal{F}} - D$ , and every entry of  $S_{\mathcal{F}e} - \tilde{S}_{\mathcal{F}e}$ , has absolute value less than  $10^{-29}$ . There are 168 output coordinates. The paired block is off-diagonal, so its column norm has no extra factor of two. Hence
 
 $$\|\mathcal{L}_{\mathcal{F}\mathcal{F}} - \mathcal{L}_D\| < 2 \cdot 10^{-27}. \quad (4.6)$$
-ng another Neumann series gives
 
-$$\frac{-1}{\mathcal{F}\mathcal{F}}\| < \frac{37}{1 - 37 \cdot 2 \cdot 10^{-27}} < 40. \quad (4.7)$$
+Factoring  $\mathcal{L}_{\mathcal{F}\mathcal{F}}$  through  $\mathcal{L}_D$  and using another Neumann series gives
 
-Factoring  $\mathcal{L}_{FF}$  through  $\mathcal{L}_D$  and using another Neumann series gives
+<span id="page-22-2"></span>
+$$\left\| \mathcal{L}_{\mathcal{F}\mathcal{F}}^{-1} \right\| < \frac{37}{1 - 37 \cdot 2 \cdot 10^{-27}} < 40. \quad (4.7)$$
 
-<span id="page-22-2"></span>L −1 FF < 1 − 37 · 2 · 10−27 < 40.
+This bound is for the exact finite block, not for the full inverse.
 
 <!-- page 24 -->
 
@@ -884,7 +881,7 @@ $$\Delta S_{\mathcal{F}} = (S_{\mathcal{F}\mathcal{F}} - D, S_{\mathcal{F}e} - \
 
 This map acts on the finite positive-node coordinates followed by the three extras; the reference lists are supported on these coordinates. The finite geometric identities  $(I-D)V_+ = (I+D)V_- = I-D^{512}$  give the exact decomposition
 
-rF = JF Tk − Y q(k) 0 ! + ∆SF ℓ ∆SF ℓ ref ref 2 1 ! + D512γ1 D512γ2 ! . (4.11)
+$$r_{\mathcal{F}} = \begin{pmatrix} \mathcal{J}_{\mathcal{F}} T_k - Yq(k) \\ 0 \end{pmatrix} + \begin{pmatrix} \Delta S_{\mathcal{F}} \ell_2^{\mathrm{ref}} \\ \Delta S_{\mathcal{F}} \ell_1^{\mathrm{ref}} \end{pmatrix} + \begin{pmatrix} D^{512}\gamma_1 \\ D^{512}\gamma_2 \end{pmatrix}. \quad (4.11)$$
 
 The three terms are the omitted target data, the quadrature error on the full reference lists, and the finite geometric-sum residual.
 
@@ -892,20 +889,20 @@ The vector  $Yq(k)$  reproduces the target jets at 1, 3, 4, 7, 9 and vanishes at
 
 $$\frac{1 + (1 + 2.12)/2.36}{1.75} \sum_{n=12}^{\infty} e^{-2.36(n-1)} < 8 \cdot 10^{-12}. \quad (4.12)$$
 
-For the quadrature replacement, each basis column has finite output error less than 168 · 10−29 . Multiplication by the combined reference norm in (4.9) therefore costs less than 10−24, including the extra inputs.
+For the quadrature replacement, each basis column has finite output error less than $168 \cdot 10^{-29}$. Multiplication by the combined reference norm in (4.9) therefore costs less than $10^{-24}$, including the extra inputs.
 
 For the third term, we can bound  $\gamma_i$  without a further matrix estimate. The elementary bound  $e^{-2.36} < 2/21$ , proved in the local calculation preceding (A.5), and (4.4) give the first five target jets total norm at most
 
 $$c_* \left( 1 + (2/21)^2 + (2/21)^3 + (2/21)^6 + (2/21)^8 \right) < 1.35.$$
 
-The exact operator on the extra inputs has norm less than 4000, and its finite quadrature replacement differs by less than 2 · 10−27. Since the extras have combined norm less than 4.8,
+The exact operator on the extra inputs has norm less than 4000, and its finite quadrature replacement differs by less than $2 \cdot 10^{-27}$. Since the extras have combined norm less than $4.8$,
 
 <span id="page-24-0"></span>
 $$\|\gamma_1\|_1 + \|\gamma_2\|_1 < 1.35 + (4000 + 2 \cdot 10^{-27})4.8 < 20000.$$
 
 The geometric-sum residual is consequently less than  $20000\eta = 1.31072 \cdot 10^{-15} < 1.4 \cdot 10^{-15}$ . Adding the three finite errors yields
 
-$$\|r_F\|_1 < 10^{-11}. \quad (4.13)$$
+$$\|r_{\mathcal{F}}\|_1 < 10^{-11}. \quad (4.13)$$
 **The tail residual.** The positive-node reference lists vanish on  $\mathcal{T}$ . Their transformed outputs there, including the extras, are bounded by  $U_{168}(5, .02)$ , using (4.9) and (4.10). For the target part,  $\mathcal{T}$  is contained in the integers above 168, so (4.4) gives
 
 $$\sum_{n \in \mathcal{T}} \left( \left| \frac{T_k(n)}{Q_n} \right| + \left| \frac{T_k'(n) - D_n T_k(n)}{Q_n} \right| \right) \leq c_* \frac{e^{-2.36 \cdot 168}}{1 - e^{-2.36}} < 10^{-170}.$$
@@ -1023,7 +1020,7 @@ At the first positive node, write u = s − 1. The deleted quotient is
 
 $$\mathcal{D}_{1,2}T_k(1+u) = \frac{e^{-ku} - 1 + ku}{ku^2},$$
 
-with value k/2 at u = 0. For u ̸= 0, its derivative with respect to k is
+with value k/2 at u = 0. For  $u \neq 0$ , its derivative with respect to k is
 
 $$\frac{1 - (1 + ku)e^{-ku}}{k^2u^2} \geq 0,$$
 
@@ -1117,7 +1114,7 @@ The high function contains precisely the node columns beginning at 91 and no con
 <span id="page-30-0"></span>
 $$\sigma_i R_{i,0}(s) > .002 \quad (s \geq s_0). \quad (5.8)$$
 
-For the reference lists, use the decomposition preceding (3.12), which groups the simple-pole rows into their common  $1/s$  numerator before taking negative parts. In the parameter box containing  $k$ , each numerator row  $l$  has the nonpositive lower bound  $\eta_{K,J}(l) = \min(0, [l]_{K,J})$ . The reciprocal factors are nonnegative and nonincreasing for  $s \geq s_0$ , so their products with these lower bounds give a value at least as large as at  $s_0$ ; the constant row retains its full lower bound  $[C_i^*]_{K,J}$ . Thus (3.12) gives  $\sigma_i R_{i,0}^{\text{ref}}(s) > .0021$ .
+For the reference lists, use the decomposition preceding (3.12), which groups the simple-pole rows into their common  $1/s$  numerator before taking negative parts. In the parameter box containing  $k$ , each numerator row  $l$  has the nonpositive lower bound  $\eta_{K,J}(l) = \min(0, [l]_{K,J})$ . The reciprocal factors are nonnegative and nonincreasing for  $s \geq s_0$ , so their products with these lower bounds give a value at least as large as at  $s_0$ ; the constant row retains its full lower bound $[C_i^*]_{K,J}$. Thus (3.12) gives $\sigma_i R_{i,0}^{\mathrm{ref}}(s) > .0021$.
 
 The passage to the exact list changes this rational function by less than  $2 \cdot 10^{-8}$ . Indeed  $s - n \geq 1.5$  for every low node, so both reciprocal coefficient factors have modulus at most one, as does the constant factor; apply the full-list correction in (4.2). Since  $.0021 - 2 \cdot 10^{-8} > .002$ , this proves (5.8).
 
@@ -1129,17 +1126,19 @@ The full-list norm and the fixed extras give  $w + c < 5$  and  $c < .02$ , by (
 
 $$(c_{1n}, d_{1n}) = (S\ell_2)_n + (\mathcal{J}T_k)_n, \quad (c_{2n}, d_{2n}) = (S\ell_1)_n.$$
 
-Here  $Sl_i = -\mathcal{J}K_{p_i}$  includes all input coordinates, including the extras. Applying Lemma 2.5 to both lists with their summed input bounds  $w, c$ , the combined high-node norm is at most  $U_{91}(w, c)$  plus the target geometric majorant
+Here  $S\ell_i = -\mathcal{J}K_{p_i}$  includes all input coordinates, including the extras. Applying Lemma 2.5 to both lists with their summed input bounds  $w, c$ , the combined high-node norm is at most  $U_{91}(w, c)$  plus the target geometric majorant
 
-| 1 + (1 + 2.12)/2 175 | .36 1 e − −2.36·90 e−2.36 < 10−89 |
-|----------------------|-----------------------------------|
-|----------------------|-----------------------------------|
+$$\frac{1 + (1 + 2.12)/2.36}{1.75} \frac{e^{-2.36 \cdot 90}}{1 - e^{-2.36}} < 10^{-89}.$$
 
 This follows from (4.4) by overcounting with all integers from 91; the last comparison is the local calculation (A.6). The finer scalar bound in (A.4) is  $U_{91}(5, .02) < 2.2711 \cdot 10^{-7}$ . Since  $U_{91}$  is increasing in both input bounds, we obtain
 
-$$\sum_{i=1}^Z \sum_{2 \leq n \leq N} (|c_{in}| + |d_{in}|) < 2.2711 \cdot 10^{-7} + 10^{-89} < 2.4 \cdot 10^{-7}.$$
+$$\sum_{i=1}^2 \sum_{\substack{n \in \mathcal{N} \\ n \geq 91}} (|c_{in}| + |d_{in}|) < 2.2711 \cdot 10^{-7} + 10^{-89} < 2.4 \cdot 10^{-7}.$$
 
 The difference between  $2.2711 \cdot 10^{-7}$  and  $2.4 \cdot 10^{-7}$  leaves room for this target contribution.
+
+Define
+
+$$Z_i(s) = \sigma_i\left(p_{i,\text{high}}(s) + K_{p_{3-i}}(s)\right) + \delta_i T_k(s).$$
 
 <!-- page 32 -->
 
@@ -1338,13 +1337,13 @@ $$\sum_{p=0}^M \frac{\binom{p}{j}}{\binom{M}{j}} \binom{M}{p} x^p (1-x)^{M-p} = 
 
 Applying  $\Lambda$  shows that  $\sum_p w_{M,p} \binom{p}{j} / \binom{M}{j} = m_j$ . For fixed  $j$  and  $M \geq \max\{1, j\}$ , put
 
-PM,j (x) = j r=0 Y−1 Mx − r M − r .
+$$P_{M,j}(x) = \prod_{r=0}^{j-1} \frac{Mx - r}{M - r}.$$
 
 These polynomials converge uniformly to  $x^j$  on  $[0, 1]$  as  $M \rightarrow \infty$ : each of their finitely many factors converges uniformly to  $x$ . At  $x = p/M$  their values are exactly  $\binom{p}{j} / \binom{M}{j}$ , so the identity above says  $\int P_{M,j} \, d\mu_{M,d} = m_j$ . Since  $\mu_{M,d}$  is positive with mass  $m_0$ ,
 
 $$\left| \int x^j \, d\mu_{M,d} - m_j \right| \leq m_0 \|x^j - P_{M,j}\|_\infty \longrightarrow 0.$$
 
-The compactness argument supplies one weakly convergent subsequence of  $(\mu_{M,d})_{M \geq 1}$ . Since the moment convergence holds for every fixed  $j$  along the full sequence, its limit  $\eta_d$  satisfies all the moment identities  $\square$ .
+The compactness argument supplies one weakly convergent subsequence of  $(\mu_{M,d})_{M \geq 1}$ . Since the moment convergence holds for every fixed  $j$  along the full sequence, its limit  $\eta_d$  satisfies all the moment identities
 
 $$F(jd) = \int_{[0,1]} x^j \, d\eta_d(x) \quad (j = 0, 1, 2, \dots).$$
 
@@ -1354,7 +1353,7 @@ In particular,  $\eta_d$  has mass  $F(0)$ .
 
 $$\int_{[0,1]} v^{j/l} \, d\rho_l(v) = F(j/l) \quad (j = 1, 2, \dots).$$
 
-Choose one weakly convergent subsequence  $\rho_{l_n} \rightarrow \rho$ ; necessarily  $l_n \rightarrow \infty$ , and the limit still has mass  $F(0)$ . Now fix any  $t > 0$  and set  $t_n = \lfloor l_n t \rfloor / l_n$ . Since  $0 \leq t_n - t < 1/l_n$  and  $\sup_{0 < v \leq 1} v^t | \log v | = 1/(et)$ , the mean value theorem in the exponent gives the following bound; at  $v = 0$  both powers are zero because their exponents are positive:
+Choose one weakly convergent subsequence  $\rho_{l_n} \rightarrow \rho$ ; necessarily  $l_n \rightarrow \infty$ , and the limit still has mass  $F(0)$ . Now fix any  $t > 0$  and set  $t_n = \lceil l_n t \rceil / l_n$ . Since  $0 \leq t_n - t < 1/l_n$  and  $\sup_{0 < v \leq 1} v^t | \log v | = 1/(et)$ , the mean value theorem in the exponent gives the following bound; at  $v = 0$  both powers are zero because their exponents are positive:
 
 $$\sup_{0 \leq v \leq 1} |v^{t_n} - v^t| \leq \frac{t_n - t}{et} \rightarrow 0.$$
 
@@ -1641,17 +1640,17 @@ $$\pi(2/\sqrt{3} - 2/5) > \frac{157}{50} \left( \frac{2000}{1733} - \frac{2}{5} 
 
 We will also use a rational enclosure of a real exponential. For rational  $a \geq 0$  and an integer  $q \geq 0$ , put  $P_q(a) = \sum_{j=0}^q a^j/j!$ . If  $a > 0$  and  $q + 2 > a$ , comparison of successive terms in the positive tail gives
 
-<span id="page-44-1"></span>Pq(a) < ea < Pq(a) + a (q + 1)! 1 − a/(q + 2), A3
+<span id="page-44-1"></span>
 
-$$\frac{1}{P_q(a) + \frac{a^{q+1}}{(q+1)!} \frac{1}{1-a/(q+2)}} < e^{-a} < \frac{1}{P_q(a)}.$$
+$$\begin{aligned} P_q(a) < e^a < P_q(a) + \frac{a^{q+1}}{(q+1)!} \frac{1}{1 - a/(q+2)}, \\ \frac{1}{P_q(a) + \frac{a^{q+1}}{(q+1)!} \frac{1}{1-a/(q+2)}} < e^{-a} < \frac{1}{P_q(a)}. \end{aligned} \quad (\text{A.3})$$
 
 Indeed, the first omitted term is  $a^{q+1}/(q+1)!$ , and every subsequent ratio is at most  $a/(q+2) < 1$ . The lower bound is the positive partial sum, and reciprocation reverses the two positive bounds. At  $a = 0$  both exponentials equal one. Lemma 3.1 uses only the  $a = 1, q = 6$  instance to prove  $e < 2719/1000$ ; its three final numerical allowances have already been established there.
 
 ## A.2 Scalar bounds for interpolation and signs
 
-We now evaluate the scalar majorants derived in Sections 4 and 5. The first is the tail bound from Lemma 2.5, for a positive integer r:
+We now evaluate the scalar majorants derived in Sections 4 and 5. The first is the tail bound from Lemma 2.5, for a positive integer $r$:
 
-Ur(w, c) = 800(w + c)e 1 − e−.70 + −.70r 5.3(2.54w/r + 2c)e 1 − e−.187 . −.187r
+$$U_r(w, c) = \frac{800(w + c)e^{-.70r}}{1 - e^{-.70}} + \frac{5.3(2.54w/r + 2c)e^{-.187r}}{1 - e^{-.187}}.$$
 
 In each application,  $w$  bounds the sum of the absolute node coefficients and  $c$  bounds the absolute constant coordinate, summed over the input lists when there are two. Lemma 2.5 then bounds the sum of the absolute transformed jet coordinates over all output nodes  $n \geq r$  by  $U_r(w, c)$ .
 
@@ -1659,23 +1658,20 @@ The following strict outward bounds collect the numerical inputs for interpolati
 
 <span id="page-44-0"></span>
 
-|                                | quantity        | outward upper bound           | allowance used                                                  |       |
-|--------------------------------|-----------------|-------------------------------|-----------------------------------------------------------------|-------|
-| U168(1, 0) U168(5, .02)        |                 | 1.0670 · 10−14 8.1575 · 10−14 | 1.1 · 10−14 \$8 . 3 \cdot 1 0 ^ { - 1 4 } - 1 0 ^ { - 1 7 0 }\$ |       |
-|                                | U91(5, .02)     | 2.2711 · 10−7                 | 2.4 · 10−7                                                      |       |
-| 1 + (1 + 2.12)/2.36 e −2.36·11 |                 | 7.7915 · 10−12                | 8 · 10−12                                                       | (A.4) |
-|                                | 1.75 1 − e−2.36 |                               |                                                                 |       |
-| (2.3 + 5.6/2.36)               | e −2.36(n−1) X  | 4.7185                        | 4.8                                                             |       |
-| n∈{1,3,4,7,9}                  |                 |                               |                                                                 |       |
-| 36 (2 · 10−8 )3(3π) 2          |                 | 9.5933 · 10−5                 | .00011                                                          |       |
+| quantity | outward upper bound | allowance used | |
+|----------|---------------------|----------------|---|
+| $U_{168}(1, 0)$ | $1.0670 \cdot 10^{-14}$ | $1.1 \cdot 10^{-14}$ |  |
+| $U_{168}(5, .02)$ | $8.1575 \cdot 10^{-14}$ | $8.3 \cdot 10^{-14} - 10^{-170}$ |  |
+| $U_{91}(5, .02)$ | $2.2711 \cdot 10^{-7}$ | $2.4 \cdot 10^{-7}$ |  |
+| $\dfrac{1 + (1 + 2.12)/2.36}{1.75} \dfrac{e^{-2.36 \cdot 11}}{1 - e^{-2.36}}$ | $7.7915 \cdot 10^{-12}$ | $8 \cdot 10^{-12}$ | (A.4) |
+| $(2.3 + 5.6/2.36) \displaystyle\sum_{n \in \{1,3,4,7,9\}} e^{-2.36(n-1)}$ | $4.7185$ | $4.8$ |  |
+| $\dfrac{36}{2}(2 \cdot 10^{-8})\, 3(3\pi)^2$ | $9.5933 \cdot 10^{-5}$ | $.00011$ |  |
 
 The first tail residual has a deliberately finer margin:  $8.3 \cdot 10^{-14} - 8.1575 \cdot 10^{-14} = 1.425 \cdot 10^{-15} > 10^{-170}$ . For the high-node list, the finer  $2.2711 \cdot 10^{-7}$  bound is retained before the target jets are added.
 
 Local target tails and interpolation arithmetic. Write
 
-| cjet = 1 + (1 + 2.12)/2 1.75 | .36 = 548 413 , ρ = e −2.36 |
-|------------------------------|-----------------------------|
-|------------------------------|-----------------------------|
+$$c_{\mathrm{jet}} = \frac{1 + (1 + 2.12)/2.36}{1.75} = \frac{548}{413}, \qquad \rho = e^{-2.36}.$$
 
 The target-jet estimate (4.4), monotonicity in  $k \geq 2.36$ , and overcounting by all integers show that the target cost from nodes  $n \geq r + 1$  is at most  $c_{\text{jet}}\rho^r /(1 - \rho)$ . A small rational check suffices even for the very distant tail:
 
@@ -1689,13 +1685,13 @@ $$\frac{548}{413} \frac{21}{19} < \frac{3}{2}, \quad (21/20)^{168} > (21/20)^{16
 
 The middle inequality follows from  $(1+1/20)^{10} > 1+10/20 = 3/2$ , and the last follows by comparing  $3^{16}$  with  $150 \cdot 2^{16}$ . Therefore the target tail above 168 satisfies the explicit local bound
 
-<span id="page-45-0"></span>cjet 1 − ρ ρ 168 < 413 548 21 19 (2/21)168 < 3 2 10−168 150 = 10−170 . (A.5)
+<span id="page-45-0"></span>$$c_{\mathrm{jet}} \frac{\rho^{168}}{1 - \rho} < \frac{548}{413} \frac{21}{19} (2/21)^{168} < \frac{3}{2} \frac{10^{-168}}{150} = 10^{-170}. \quad (\text{A.5})$$
 
 Combining this with the finer  $U_{168}(5,.02)$  row of (A.4) proves the tail allowance  $U_{168}(5,.02) + 10^{-170} < 8.3 \cdot 10^{-14}$ . This direct rational bound handles the exponent  $2.36 \cdot 168 = 396.48$ , outside the range of exponents used in the degree-2000 comparisons below.
 
 The same local estimate for the first high node 91 gives
 
-<span id="page-45-1"></span>cjet 1 − e−2.36 < e −2.36·90 3 2 10−90 < 10−89 . (A.6)
+<span id="page-45-1"></span>$$c_{\mathrm{jet}} \frac{e^{-2.36 \cdot 90}}{1 - e^{-2.36}} < \frac{3}{2} 10^{-90} < 10^{-89}. \quad (\text{A.6})$$
 
 Thus the transformed and target contributions to the high-list norm obey  $U_{91}(5, .02) + 10^{-89} < 2.4 \cdot 10^{-7}$ . The finer  $U_{91}$  bound leaves the margin needed to include the target jets.
 
@@ -1721,7 +1717,7 @@ The finite residual is consequently bounded by  $8 \cdot 10^{-12} + 10^{-24} + 1
 
 $$u_{\mathcal{T}} \leq \frac{8.3 \cdot 10^{-14} + 40\beta \cdot 10^{-11}}{1 - \beta(1 + 40 \cdot 4000)}, \quad u_{\mathcal{F}} \leq 40(10^{-11} + 4000u_{\mathcal{T}}).$$
 
-The denominator is positive by the preceding Schur bound, and the two right sides give  $u\mathcal{F} + u\mathcal{T} < 1.3681 \cdot 10^{-8} < 2 \cdot 10^{-8}$ . Together with the operator-derived inequalities (4.15), this proves the correction bound. The reference norm then gives a combined exact-list norm below  $4.8 + 2 \cdot 10^{-8} < 5$ , with the fixed constant coordinates still bounded by .02.
+The denominator is positive by the preceding Schur bound, and the two right sides give  $u_{\mathcal{F}} + u_{\mathcal{T}} < 1.3681 \cdot 10^{-8} < 2 \cdot 10^{-8}$ . Together with the operator-derived inequalities (4.15), this proves the correction bound. The reference norm then gives a combined exact-list norm below  $4.8 + 2 \cdot 10^{-8} < 5$ , with the fixed constant coordinates still bounded by .02.
 
 <!-- page 47 -->
 
@@ -1731,18 +1727,18 @@ $$\mathcal{R}(m, Y, \nu) = \frac{Y^{-\nu} 36 \cdot 5}{(41 + \nu)! (1 - 3\pi Y / 
 
 The denominators are positive for the four tuples below; for example,  $3\pi Y/(42 + \nu) \leq (9\pi/2)/42 < 1$ . The sum of six nonnegative candidates dominates the maximum in the analytic remainder. The strict outward bounds are
 
-| (m, Y, ν)   | R(m, Y, ν) is below |
-|-------------|---------------------|
-| (0, 1/2, 0) | 1.8 · 10−19         |
-| (1, 1, 2)   | 1.0 · 10−11         |
-| (3, 1, 2)   | 3.0 · 10−16         |
-| (4, 3/2, 2) | 2.0 · 10−11         |
+| $(m, Y, \nu)$ | $\mathcal{R}(m, Y, \nu)$ is below |
+|---------------|-----------------------------------|
+| $(0, 1/2, 0)$ | $1.8 \cdot 10^{-19}$ |
+| $(1, 1, 2)$   | $1.0 \cdot 10^{-11}$ |
+| $(3, 1, 2)$   | $3.0 \cdot 10^{-16}$ |
+| $(4, 3/2, 2)$ | $2.0 \cdot 10^{-11}$ |
 
 The included-moment quadrature cost is separately at most  $41 \cdot 4 \cdot 5 \cdot 10^{-31} = 8.2 \cdot 10^{-29}$ . Adding it to each displayed remainder still gives less than  $10^{-8}$ . As proved after (5.5), the bound decreases when  $m$  increases or  $Y$  decreases, so these four tuples cover every half-gap.
 
 The two target-support Taylor tails satisfy
 
-e 6 6 3 41! 41 1 − 3/42 1 < 8 · 10−29 < 10−6 , 6 6 43! 41 1 − 6/44 1 < 10−20 < 10−6 .
+$$\frac{e^6}{6}\,\frac{3^{41}}{41!}\,\frac{1}{1 - 3/42} < 8 \cdot 10^{-29} < 10^{-6}, \qquad 6\,\frac{6^{41}}{43!}\,\frac{1}{1 - 6/44} < 10^{-20} < 10^{-6}.$$
 
 These estimates are applied after the parameter monotonicity and signed half-gap cases in Lemma 5.1; in particular,  $K \leq 6$  also in the final unbounded parameter box.
 
@@ -1754,12 +1750,10 @@ The last term is the supremum of  $k e^{-k(s_0-1)}$  for  $k \geq 2.36$ : its lo
 
 The final numerical implications are elementary once their separate error terms and barriers have been proved:
 
-.001 - .00011 - .000001 - .000001 = .000888 > 0,      .0021 - 2 · 10<sup>-8</sup> > .002,      .68 · .002 > .0001.  
+$$.001 - .00011 - .000001 - .000001 = .000888 > 0, \qquad .0021 - 2 \cdot 10^{-8} > .002, \qquad .68 \cdot .002 > .0001.$$
 These give, respectively, the bounded-range quotient margin, the exact low-node rational margin, and the comparison with the tail remainder.
 
 **A nonmatrix rational route for these scalars.** For the three  $U_r$  evaluations and the reference-list, omitted-jet, deleted-quotient, four half-gap-remainder, two target-support-tail, second-derivative, and product endpoint comparisons above, use (A.3) with  $q = 2000$ . Square roots, when present, are enclosed between positive rationals of width  $10^{-80}$  whose squares straddle the radicand. Explicitly, write a radicand as  $A_{\text{num}}/A_{\text{den}}$  with positive integers  $A_{\text{num}}, A_{\text{den}}$ . Integer search over  $0 \leq m < 3 \cdot 10^{80}$  finds  $m$  with  $m^2 A_{\text{den}} \leq 10^{160} A_{\text{num}} < (m + 1)^2 A_{\text{den}}$ . Then  $m/10^{80} \leq \sqrt{A_{\text{num}}/A_{\text{den}}} < (m + 1)/10^{80}$ ; equality at the lower endpoint is kept exact. The radicands used here exceed one, so both bracket endpoints are positive. The tail and interpolation comparisons need only rational arithmetic and
-
-write a radicand as  $A_{\text{num}}/A_{\text{den}}$  with positive integers  $A_{\text{num}}, A_{\text{den}}$ . Integer search over  $0 \leq m < 3 \cdot 10^{80}$  finds  $m$  with  $m^2 A_{\text{den}} \leq 10^{160} A_{\text{num}} < (m+1)^2 A_{\text{den}}$ . Then  $m/10^{80} \leq \sqrt{A_{\text{num}}/A_{\text{den}}} < (m+1)/10^{80}$ ,
 
 <!-- page 48 -->
 
@@ -1777,7 +1771,7 @@ All exponential magnitudes in this list are below 250: the largest explicit targ
 
 Fix  $s$  and the exponent  $p$  as in Section 8. Throughout this appendix we suppress the subscript  $s$  in  $g_s, w_s, \kappa_s, f_{s,\eta}, \mathcal{W}_{s,\eta}, \mathcal{W}_s$ , and  $V_s$ , retaining the same order of limits. Thus  $L = -\operatorname{div}(w\nabla \cdot)$ ,  $Lg = \kappa\delta_0$ , and  $\kappa = 2\pi$  for the planar logarithm, whereas  $\kappa = 4\pi$  for  $g(X) = |X|^{-s}$ ,  $0 < s < 2$ , with  $k = 1$ ,  $\gamma = s - 1$ , and  $w = |y|^\gamma$  on the full extension space; for the logarithm set  $k = 0$ ,  $\gamma = 0$ , and  $w = 1$ . A compatible field also satisfies  $wE \in L_{\operatorname{loc}}^1$ ; its equation is understood through the finite weak integrals  $\int wE \cdot \nabla \varphi$ . This requirement is automatic whenever a truncation has finite local weighted energy. Write  $K_R = [-R/2, R/2]^2$  and
 
-Qη(E, R) = Z KR×Rk w|Eη| 2 , Fη = Z R2 fη(x, 0) dx = ( πη2/2, s = 0, πsη2−s/(2 − s), s > 0.
+$$Q_\eta(E, R) = \int_{K_R \times \mathbb{R}^k} w|E_\eta|^2, \qquad F_\eta = \int_{\mathbb{R}^2} f_\eta(x, 0)\, dx = \begin{cases} \pi\eta^2/2, & s = 0, \\ \pi s\eta^{2-s}/(2-s), & s > 0. \end{cases}$$
 
 <span id="page-47-1"></span>**Proposition B.1** (Normalized cubic approximation). *Let  $0 \leq s < 2$ , and fix  $1 < p < 2$  for  $s = 0$ , or  $1 < p < \min(2, 2/s, 3/(s + 1))$  for  $s > 0$ . Let  $\mathcal{A}_1$  be the compatible gradient fields in this fixed  $L^p_{\text{loc}}$  class, with simple locally finite configurations and unit background. Then the limit*
 
@@ -1967,7 +1961,7 @@ $$\begin{aligned} R^{-2} \int_{K_R \times \mathbb{R}^k} w|\hat{E}_\eta|^2 &\leq 
 
 *Proof.* Keep the field and both cutoffs fixed. We first choose the inner cylinder where its truncated field is retained, then construct the shell and caps. Coarea supplies an inner rectangle  $K'_R$  whose corresponding faces are at distances between  $\varepsilon R$  and  $2\varepsilon R$  from the outer boundary, with
 
-## $$\int_{\partial K'_R \times \mathbb{R}^k} w|E_\eta|^2 \leq CM_{R,\eta}\varepsilon^{-1}R, \quad \int_{(\partial K'_R)_b \times \mathbb{R}^k} w|E_{\eta'}|^2 \leq CM_{R,\eta'}\varepsilon^{-1}R,$$
+$$\int_{\partial K'_R \times \mathbb{R}^k} w|E_\eta|^2 \leq CM_{R,\eta}\varepsilon^{-1}R, \quad \int_{(\partial K'_R)_b \times \mathbb{R}^k} w|E_{\eta'}|^2 \leq CM_{R,\eta'}\varepsilon^{-1}R,$$
 
 where  $b$  is a fixed sufficiently large shell width and  $M_{R,\rho} = R^{-2}Q_\rho(E, R)$ . For  $k = 1$ , choose  $\ell \in [\frac{1}{2}\varepsilon^2 R, \varepsilon^2 R]$ . Such a height with the required trace bound exists because
 
@@ -2119,18 +2113,18 @@ The weighted trace and Poincaré estimates give a uniform bound on  $\int_{\Omeg
 
 <!-- page 59 -->
 
-$$\int w|E_{\text{cross}}|^2 \leq C(1 + g(\eta))(1 + M_{R,\eta'})\varepsilon^{-1}R,$$
-$$\int w|E_{\text{vert}}|^2 \leq Ce_{\varepsilon,R}\varepsilon^3R^2,$$
+$$\begin{aligned} \int w|E_{\text{cross}}|^2 &\leq C(1 + g(\eta))(1 + M_{R,\eta'})\varepsilon^{-1}R, \\ \int w|E_{\text{vert}}|^2 &\leq Ce_{\varepsilon,R}\varepsilon^3R^2, \\ \int w|E_{\text{side}}|^2 &\leq C_{s,\eta'} \varepsilon (M_{R,\eta} + 1 + M_{R,\eta'}) R^2, \\ \int w|E_{\text{new}}|^2 &\leq C(1 + g(\eta)) N_{\text{new}}, \end{aligned}$$
 
-## $$\int w|E_{\text{side}}|^2 \leq C_{s,\eta'} \varepsilon (M_{R,\eta} + 1 + M_{R,\eta'}) R^2,$$ $$\int w|E_{\text{new}}|^2 \leq C(1 + g(\eta)) N_{\text{new}},$$
+where  $N_{\text{new}} = O(\varepsilon R^2) + o(R^2)$  at fixed parameters. The first bound uses the sum of squared tree counts; the third uses the weighted rectangle trace estimate with height  $\ell$ . Write  $\nu_{\text{new}, \eta} = \sum_{p \text{ new}} \delta_p^{(\eta)}$ . The five shell fields have combined source
 
-where  $N_{\text{new}} = O(\varepsilon R^2) + o(R^2)$  at fixed parameters. The first bound uses the sum of squared tree counts; the third uses the weighted rectangle trace estimate with height  $\ell$ . Write  $\nu_{\text{new}, \eta} = \sum_p_{\text{new}} \delta_p^{(\eta)}$ . The five shell fields have combined source
 
- $\kappa\rho_0 - \ell^\gamma(C^+ + C^-)\delta_{\mathbb{R}^2} + [\kappa(m_i - 1) + \ell^\gamma(C^+ + C^-)]\delta_{\mathbb{R}^2} + \kappa(\tilde{m}_i - m_i)\delta_{\mathbb{R}^2} + \kappa(\nu_{\text{new}, \eta} - \tilde{m}_i\delta_{\mathbb{R}^2})$ , which is  $\kappa(\rho_0 + \nu_{\text{new}, \eta} - \delta_{\mathbb{R}^2})$ . On the inner shell boundary the crossing and side data sum to  $-j + (-E_\eta \cdot \nu_0 + j) = -E_\eta \cdot \nu_0$ . The rounding field has zero inner data and paired internal data; the completion field remains global across the large-cell boundaries. Thus all interface fluxes cancel. We sum squared energies only in the shell, where a fixed factor of five is harmless. The old field inside  $D_0$  is retained exactly, with coefficient one in the energy bound; no global factor multiplying its energy is introduced.
+$$\kappa\rho_0 - \ell^\gamma(C^+ + C^-)\delta_{\mathbb{R}^2} + [\kappa(m_i - 1) + \ell^\gamma(C^+ + C^-)]\delta_{\mathbb{R}^2} + \kappa(\tilde{m}_i - m_i)\delta_{\mathbb{R}^2} + \kappa(\nu_{\text{new}, \eta} - \tilde{m}_i\delta_{\mathbb{R}^2}),$$
+
+which is  $\kappa(\rho_0 + \nu_{\text{new}, \eta} - \delta_{\mathbb{R}^2})$ . On the inner shell boundary the crossing and side data sum to  $-j + (-E_\eta \cdot \nu_0 + j) = -E_\eta \cdot \nu_0$ . The rounding field has zero inner data and paired internal data; the completion field remains global across the large-cell boundaries. Thus all interface fluxes cancel. We sum squared energies only in the shell, where a fixed factor of five is harmless. The old field inside  $D_0$  is retained exactly, with coefficient one in the energy bound; no global factor multiplying its energy is introduced.
 
 The shell now has the required source and lateral flux. It remains to close the two vertical ends without changing these sources.
 
-The upper and lower weighted harmonic caps are solved separately. On the inner horizontal face of the upper or lower cap, prescribe the outward normal derivative  $-E_\eta(x, \pm \ell) \cdot (\pm e_y)$  for  $x \in K'_R$ , and  $-C^\pm$  for  $x \in K_R \setminus K'_R$ ; here  $e_y$  is the positive vertical unit vector. Prescribe zero normal derivative on every other face. By (B.9), the weighted integral of these data is  $-T_\pm - A_{\text{sh}} \ell^7 C^\pm = 0$ , so each cap problem is compatible. If  $u$  is adjusted by its ordinary mean on one cap, ordinary trace and Poincaré, followed by weight comparison, give
+The upper and lower weighted harmonic caps are solved separately. On the inner horizontal face of the upper or lower cap, prescribe the outward normal derivative  $-E_\eta(x, \pm \ell) \cdot (\pm e_y)$  for  $x \in K'_R$ , and  $-C^\pm$  for  $x \in K_R \setminus K'_R$ ; here  $e_y$  is the positive vertical unit vector. Prescribe zero normal derivative on every other face. By (B.9), the weighted integral of these data is  $-T_\pm - A_{\text{sh}} \ell^\gamma C^\pm = 0$ , so each cap problem is compatible. If  $u$  is adjusted by its ordinary mean on one cap, ordinary trace and Poincaré, followed by weight comparison, give
 
 $$\int_{K_R \times \{\ell\}} w|u|^2 \leq CR \max\{1, (\ell/R)^\gamma\} \int_{\text{cap}} w|\nabla u|^2.$$
 
@@ -2140,11 +2134,11 @@ $$C e_{\varepsilon, R} \varepsilon^{1+\min(2\gamma, 0)} R^2.$$
 
 The extra factor for  $\gamma < 0$  is retained. It vanishes at fixed  $\varepsilon$  by (B.8). There are no cap terms for  $k = 0$ .
 
-Retain  $E_\eta$  in  $D_0$ , use the sum of the five finite-energy components in the shell, and use the two harmonic cap fields above and below. Extend this assembled field  $\hat{F}_\eta$  by zero past the outer square and the cap heights. It has zero exterior normal flux and source  $\kappa(\sum_{p \in \hat{\Lambda}} \delta_p^{(\eta)} - \mathbf{1}_{K_R} \delta_{\mathbb{R}^2})$ , where  $\hat{\Lambda}$  consists of the retained old and new barycenter charges, exactly  $R^2$  points. Now define
+Retain  $E_\eta$  in  $D_0$ , use the sum of the five finite-energy components in the shell, and use the two harmonic cap fields above and below. Extend this assembled field  $\widehat{F}_\eta$  by zero past the outer square and the cap heights. It has zero exterior normal flux and source  $\kappa(\sum_{p \in \widehat{\Lambda}} \delta_p^{(\eta)} - \mathbf{1}_{K_R} \delta_{\mathbb{R}^2})$ , where  $\widehat{\Lambda}$  consists of the retained old and new barycenter charges, exactly  $R^2$  points. Now define
 
-$$\hat{E} = \hat{F}_\eta + \sum_{\alpha \in \hat{\Lambda}} \nabla f_\eta(\cdot - (p, 0)).$$
+$$\widehat{E} = \widehat{F}_\eta + \sum_{p \in \widehat{\Lambda}} \nabla f_\eta(\cdot - (p, 0)).$$
 
-The singular corrections lie inside the outer square by its clearance. Thus  $\hat{E}_\eta = \hat{F}_\eta$  exactly, and the fundamental-solution identity proves the required unsmeared divergence equation, with zero
+The singular corrections lie inside the outer square by its clearance. Thus  $\widehat{E}_\eta = \widehat{F}_\eta$  exactly, and the fundamental-solution identity proves the required unsmeared divergence equation, with zero
 
 <!-- page 60 -->
 
@@ -2209,9 +2203,9 @@ A superscript  $\#$  denotes the output of this floor prescription. Its error is
 
 Lemma C.1 (Roundoff bounds for rational verification). The floor prescription below has the following properties.
 
-1. 1. If  $|w| < 1700$  and  $\operatorname{Re} w < 7$ , then  $|e_*(w) - e^w| < 10^{-68}$ . Every exponential argument in the prescription lies in this domain.
-2. 2. A computed single-column quadrature moment of order at most 42, scaled by  $y^a/a!$  with  $|y| \leq 3/2$ , differs from the exact quadrature moment by less than  $10^{-48}$ . The initial operator-norm errors in  $S_{\mathcal{F}\mathcal{F}}^\#$ ,  $S_{\mathcal{F}e}^\#$ , and  $Y^\#$  are less than  $10^{-44}$ .
-3. 3. Suppose that either the exact or the rounded computation satisfies the following envelopes: every pre-update power in the nine steps has norm below 3, each intermediate partial-sum matrix has norm below 34, and every combined pair of corresponding  $X_1, X_2$  columns has norm below 5.6. Then the combined error in a pair of corresponding columns of  $X_1^\#, X_2^\#$  is less than  $10^{-29}$ . Every entry of the Bernstein rows  $L_{i,d}^\#$  differs from the corresponding entry of  $L_{i,d}$  in (3.8) by less than  $10^{-16}$ . Every lower evaluation in (3.11) and every tail expression in (3.12) has error less than  $10^{-6}$ .
+1. If  $|w| < 1700$  and  $\operatorname{Re} w < 7$ , then  $|e_*(w) - e^w| < 10^{-68}$ . Every exponential argument in the prescription lies in this domain.
+2. A computed single-column quadrature moment of order at most 42, scaled by  $y^a/a!$  with  $|y| \leq 3/2$ , differs from the exact quadrature moment by less than  $10^{-48}$ . The initial operator-norm errors in  $S_{\mathcal{F}\mathcal{F}}^\#$ ,  $S_{\mathcal{F}e}^\#$ , and  $Y^\#$  are less than  $10^{-44}$ .
+3. Suppose that either the exact or the rounded computation satisfies the following envelopes: every pre-update power in the nine steps has norm below 3, each intermediate partial-sum matrix has norm below 34, and every combined pair of corresponding  $X_1, X_2$  columns has norm below 5.6. Then the combined error in a pair of corresponding columns of  $X_1^\#, X_2^\#$  is less than  $10^{-29}$ . Every entry of the Bernstein rows  $L_{i,d}^\#$  differs from the corresponding entry of  $L_{i,d}$  in (3.8) by less than  $10^{-16}$ . Every lower evaluation in (3.11) and every tail expression in (3.12) has error less than  $10^{-6}$ .
 
 The stagewise envelopes in the last item follow from the stronger power and column tables, whether those tests are established on the exact arrays by intervals or on the rounded arrays by the prescription below.
 
@@ -2274,13 +2268,13 @@ $$2\epsilon \sum_{j=1}^a 15^{a-j} \frac{j!}{a!} \leq 2\epsilon e^{15}.$$
 
 Thus for  $0 \leq a \leq 42$  the total factor error is bounded by
 
-|H# a − Ha| < e15 10−60 + 3 · 10−63 + 2ϵ  < 10−52 .
+$$|H_a^\# - H_a| < e^{15}\left(10^{-60} + 3 \cdot 10^{-63} + 2\epsilon\right) < 10^{-52}.$$
 
-The last comparison follows already from e < 3. Expanding the moment difference against the rounded mass column, whose norm is below 230+ 10−59, also retains the product of the two primitive errors. The total is at most
+The last comparison follows already from $e < 3$. Expanding the moment difference against the rounded mass column, whose norm is below $230 + 10^{-59}$, also retains the product of the two primitive errors. The total is at most
 
 $$(230 + 10^{-59})10^{-52} + 3e^{15} \cdot 10^{-59} < 10^{-48}.$$
 
-Finally, (2.8) and (A.2) give errors below  $10^{-75}$  in  $Q_n, D_n$ . Jet projection uses  $Q_n > 1.75$ ,  $|D_n| < 2.12$ , and 168 output coordinates. Including its floors, the resulting initial operator errors are less than  $10^{-44}$ , the same estimate applies to  $Y^\#$ .
+Finally, (2.8) and (A.2) give errors below  $10^{-75}$  in  $Q_n, D_n$ . Jet projection uses  $Q_n > 1.75$ ,  $|D_n| < 2.12$ , and 168 output coordinates. Including its floors, the resulting initial operator errors are less than  $10^{-44}$ ; the same estimate applies to  $Y^\#$ .
 
 **Powers and coefficient columns.** A floor on a real matrix with 168 rows contributes at most  $168\epsilon < 10^{-77}$  in operator norm. Let  $e_r$  bound the error in  $U$  before step  $r$ , and let  $v_r$  bound the error in either partial-sum matrix after  $r$  steps, with  $v_0 = 0$ . The assumed stagewise envelopes give  $\|U\| < 3$  and partial-sum norms below 34. Comparing products and then adding the floor gives
 
@@ -2289,7 +2283,7 @@ $$e_0 < 10^{-44}, \quad e_{r+1} \leq 7e_r + 10^{-77}, \quad v_{r+1} \leq 5v_r + 
 
 More precisely, the square error is at most  $(6 + e_r)e_r + 10^{-77}$ , and the partial-sum coefficient of  $v_r$  is at most  $4 + e_r$ . Induction gives  $e_r < 1$  and validates the displayed recurrence. Its finite rational solution yields
 
-$$\max_{0 < r < 8} e_r < 5.765 \cdot 10^{-38} < 10^{-36}, \quad v_9 < 6.529 \cdot 10^{-36} < 10^{-34}.$$
+$$\max_{0 \leq r \leq 8} e_r < 5.765 \cdot 10^{-38} < 10^{-36}, \quad v_9 < 6.529 \cdot 10^{-36} < 10^{-34}.$$
 
 If the coarse norms are known for the rounded rather than exact factors, exchange their roles in the product difference. The same two inequalities follow. This is why the argument is not circular and does not require a rounded matrix inverse.
 
@@ -2297,7 +2291,7 @@ The largest combined column norm of  $E_1, E_2$  is 3.3505. The formulas for  $Y
 
 $$40000v_9 + 72 \cdot 10^{-43} + 336\epsilon < 2.612 \cdot 10^{-31} < 10^{-29}.$$
 
-The appended extras are exact. In particular, the term 336ϵ is part of the column error even though it is negligible numerically.
+The appended extras are exact. In particular, the term $336\epsilon$ is part of the column error even though it is negligible numerically.
 
 **Bernstein and lower-evaluation errors.** A scaled moment against a unit list column has absolute value at most  $230 \cdot 3e^{15}$ . Also  $|y|^{-\nu} \leq 4$  and  $0 \leq \omega_{dr} \leq 1$ . The contribution from the coefficient-list error to one Bernstein row entry is therefore at most
 

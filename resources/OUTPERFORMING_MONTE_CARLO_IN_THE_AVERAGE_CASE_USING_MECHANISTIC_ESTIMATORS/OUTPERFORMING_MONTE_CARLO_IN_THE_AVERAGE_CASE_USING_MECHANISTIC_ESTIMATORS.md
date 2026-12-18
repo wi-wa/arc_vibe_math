@@ -16,9 +16,7 @@ We investigate mechanistic algorithms for the task of estimating the expectation
 
 To support this, we show that the improvement can be achieved in very general communication and query complexity settings. We also demonstrate the improvement in various individual average-case instances including CNF formulas and tensor contractions.
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 Consider the following problem: given a function  $f: X \rightarrow [-1, 1]$  and a distribution  $P$  over the input space  $X$ , estimate the average output  $E_{x \sim P}[f(x)]$ . We evaluate a proposed estimator  $\text{Est}(f)$  by its squared error  $(E_x[f(x)] - \text{Est}(f))^2$ .
 
@@ -62,21 +60,19 @@ Communication and query complexity results. Before turning to the computational 
 
 In Section 3, which covers the communication complexity setting, we show constant cumulative squared error for all one-way communication protocols:
 
-<span id="page-2-0"></span>Theorem 1.1. Let M(f, g, x) be any function taking values in [−1, 1] that is computable by a k-bit one-way communication protocol where f is provided to Alice, g to Bob, and x to both parties. Then for any distributions G, P over finite sets, there exist estimators Estm computable by mk-bit one-way communication protocols such that for any f,
+<span id="page-2-0"></span>Theorem 1.1. Let $M(f, g, x)$ be any function taking values in $[-1, 1]$ that is computable by a $k$-bit one-way communication protocol where $f$ is provided to Alice, $g$ to Bob, and $x$ to both parties. Then for any distributions $G, P$ over finite sets, there exist estimators $\text{Est}_m$ computable by $mk$-bit one-way communication protocols such that for any $f$,
 
-## $$\sum_{m=1}^{\infty} \mathbb{E}_{g \sim G} \left[ (\mathbb{E}_{x \sim P} [M(f, g, x)] - \text{Est}_m(f, g))^2 \right] \leq O(1).$$
+$$\sum_{m=1}^{\infty} \mathbb{E}_{g \sim G} \left[ (\mathbb{E}_{x \sim P} [M(f, g, x)] - \text{Est}_m(f, g))^2 \right] \leq O(1).$$
 
 In Section 4, which covers the query complexity setting, we show constant cumulative squared error when the output is determined by following a path in a directed acyclic graph (DAG) where a random oracle determines where to go next:
 
 <span id="page-2-1"></span>**Theorem 1.2.** *Let  $G$  be any depth- $k$  DAG with source set  $X$  and sink set  $\{\pm 1\}$ . Let  $F$  be the set of functions mapping each non-sink node in  $G$  to one of its children, and for any  $x \in X$  and  $f \in F$ , let  $f^*(x) \in \{\pm 1\}$  be the sink reached from  $x$  by repeatedly applying  $f$ . Then there exist procedures  $\text{Est}_m(f)$  making  $mk$  queries to  $f$  such that*
 
-m
-
 $$\sum_{m=1}^{\infty} \mathrm{E}_{f \in F} \left[ (\mathrm{E}_{x \sim X} [f^*(x)] - \mathrm{Est}_m(f))^2 \right] \leq O(1).$$
 
 Computational instances. To provide further evidence for our main conjecture, we prove several special cases of it in which the function whose expectation being estimated is a simple mathematical formula. These give rise to familiar averagecase estimation problems, for which we provide new algorithms. Specifically, we give mechanistic estimators achieving a constant cumulative squared error for the following problems:
 
-• estimating the fraction of satisfying assignments to a random k-CNF formula (Section 5.1);
+• estimating the fraction of satisfying assignments to a random $k$-CNF formula (Section 5.1);
 
 <!-- page 4 -->
 
@@ -141,9 +137,7 @@ Suppose without loss of generality that the distribution  $P$  gives nonincreasi
 
 is  $\leq 1$ . And indeed, if we model  $f$  as a uniformly random function, then on average
 
-Ef - (Ei∼P [f(i)] − Estm(f))2  = Ef " X pif(i) ! 2 #
-
-$$\begin{aligned} &= \sum_{i>m} p_i^2 \\ &\leq p_{m+1} \sum_{i>m} p_i \\ &\leq p_{m+1} \\ &= \Phi(m) - \Phi(m+1). \end{aligned}$$
+$$\begin{aligned} \mathrm{E}_f\left[(\mathrm{E}_{i \sim P}[f(i)] - \mathrm{Est}_m(f))^2\right] &= \mathrm{E}_f\left[\left(\sum_{i>m} p_i f(i)\right)^2\right] \\ &= \sum_{i>m} p_i^2 \\ &\leq p_{m+1} \sum_{i>m} p_i \\ &\leq p_{m+1} \\ &= \Phi(m) - \Phi(m+1). \end{aligned}$$
 
 Our conjecture is that a similar phenomenon always occurs: if the squared error is currently large, then there are some computations to perform which deplete some finite resource at a fast rate.
 
@@ -151,15 +145,15 @@ Our conjecture is that a similar phenomenon always occurs: if the squared error 
 
 ## 2.2 Main conjecture
 
-We now give our main conjecture, which considers the case where we are estimating a function f sampled at random from a simple distribution. In Section 6.1 we will generalize this to consider functions sampled in an arbitrary way, including adversarially.
+We now give our main conjecture, which considers the case where we are estimating a function $f$ sampled at random from a simple distribution. In Section 6.1 we will generalize this to consider functions sampled in an arbitrary way, including adversarially.
 
 We make our notion of average case more precise by introducing a program  $M$  to describe the class of functions we are interested in evaluating: in addition to the input  $x$ ,  $M$  receives parameters  $\theta$  describing the specific function we are interested in evaluating. For example, if we are interested in the task of evaluating the fraction of assignments satisfying a  $k$ -CNF formula, then  $M(\theta, x)$  needs to decode the random parameters  $\theta$  into a  $k$ -CNF formula and evaluate that formula on the input  $x$ . Our conjecture can then be expressed in the following way:
 
-<span id="page-6-0"></span>Conjecture 2.1 (average-case computational error sum). Fix a Universal Turing Machine. For any program M (the “model”) with outputs in [−1, 1] and any n > 0, there exists a (possibly randomized) program Est (the “estimator”) with program length |Est| = O(|M|+log n) such that Est(θ, m) runs in time m·time(M(θ, ·)) and4
+<span id="page-6-0"></span>Conjecture 2.1 (average-case computational error sum). Fix a Universal Turing Machine. For any program $M$ (the “model”) with outputs in $[-1, 1]$ and any $n > 0$, there exists a (possibly randomized) program Est (the “estimator”) with program length $|\text{Est}| = O(|M|+\log n)$ such that $\text{Est}(\theta, m)$ runs in time $m \cdot \text{time}(M(\theta, \cdot))$ and<sup>4</sup>
 
-$$\sum_{j=1}^{\infty} \mathbb{E}_{\theta \in \{0,1\}^n, \Omega} [(\mathbb{E}_{x \in \{0,1\}^n} [M(\theta, x)] - \text{Est}(\theta, m))^2] \leq O(1).$$
+$$\sum_{m=1}^{\infty} \mathbb{E}_{\theta \in \{0,1\}^n, \Omega} [(\mathbb{E}_{x \in \{0,1\}^n} [M(\theta, x)] - \text{Est}(\theta, m))^2] \leq O(1).$$
 
-Here Ω plays the role of the randomness of Est.
+Here $\Omega$ plays the role of the randomness of Est.
 
 <span id="page-6-1"></span>*Remark 2.2.* In the above, we need to allow the estimator  $\text{Est}$  to depend on the input size  $n$ , because otherwise an adversary could pick the value of  $n$  on which
 
@@ -173,11 +167,9 @@ it performs the worst, breaking the average case assumption, and this can actual
 
 Dyadic and iterative versions. While the most natural way to write the conjecture is as a sum over integers m, it is not crucial to let Est employ a different strategy for every single value of m. In fact, it is equivalent to let Est round m down to the previous power of two, giving the following “dyadic version” of the conjecture:
 
-<span id="page-7-1"></span>Conjecture 2.3. Fix a Universal Turing Machine. For any program M with outputs in [−1, 1] and any n > 0, there exists a program Est with program length |Est| = O(|M| + log n) such that Est(θ, m) runs in time m · time(M(θ, ·)) and
+<span id="page-7-1"></span>Conjecture 2.3. Fix a Universal Turing Machine. For any program $M$ with outputs in $[-1, 1]$ and any $n > 0$, there exists a program Est with program length $|\text{Est}| = O(|M| + \log n)$ such that $\text{Est}(\theta, m)$ runs in time $m \cdot \text{time}(M(\theta, \cdot))$ and
 
-## k=0 X 2
-
-$$\sum_{k=0}^{\infty} 2^k \cdot \text{E}_{\theta \in \{0,1\}^n} \left[ \left( \text{E}_{x \in \{0,1\}^n} [M(\theta, x)] - \text{Est} \left( \theta, 2^k \right) \right) \right]^2 \leq O(1).$$
+$$\sum_{k=0}^{\infty} 2^k \cdot \text{E}_{\theta \in \{0,1\}^n} \left[ \left( \text{E}_{x \in \{0,1\}^n} [M(\theta, x)] - \text{Est} \left( \theta, 2^k \right) \right)^2 \right] \leq O(1).$$
 
 Relatedly, one might want to require Est to be *iterative*, in the sense of letting there be a single continuous computation  $\text{Est}(\theta, \cdot)$  outputting increasingly precise estimates, and letting  $\text{Est}(\theta, m)$  be its  $m^{\text{th}}$  output. Indeed, Monte Carlo estimators have this structure. On the surface, this is slightly stronger than what is required in [Conjecture 2.1](#), but the dyadic version shows that the two formulations are equivalent: one can simply let  $\text{Est}(\theta, \cdot)$  compute the estimates corresponding to  $m = 2^k$  for increasing  $k \in \mathbb{N}$  in sequence, and keep reporting the previous estimate while working on the next one. This incurs only a constant factor slowdown.
 
@@ -205,9 +197,7 @@ Several times in the remainder of this paper, we will be interested in mechanist
 
 <span id="page-8-0"></span>
 
-## 3
-
-## Communication complexity
+## 3 Communication complexity
 
 In this section we study mean estimation for functions that can be computed by communicating parties, none of whom knows the entire description of the function. As central examples, consider the cases where the randomly chosen parameters  $\theta = (f, g)$  describe a function  $f$  given to Alice and a function  $g$  given to Bob, and the computation whose mean we want to compute is  $M(f, g, x) := f(x)g(x)$ , or  $M(f, g, x) := g(f(x))$ , with outputs in  $\{\pm 1\}$ .
 
@@ -224,9 +214,9 @@ In light of **Conjecture 2.1**, it is natural to ask whether one can improve on 
 
 The answer to both of these questions is yes, and this extends to *all* functions  $M$  computed by a similar protocol. In fact we will see that these problems can be solved *in the worst case* over the choice of Alice’s parameters  $f$  (but still in the average case over Bob’s), as we state in [Theorem 1.1](#). Because of this, we will occasionally talk about these results in the language of sketching: informally, we will show that for any distribution  $G$  over Bob’s parameters, one can compress  $f$  cheaply in a way that still lets one estimate  $E_x[M(f, g, x)]$  with low error for a typical  $g \sim G$ .
 
-<span id="page-9-0"></span>Theorem 1.1. Let M(f, g, x) be any function taking values in [−1, 1] that is computable by a k-bit one-way communication protocol where f is provided to Alice, g to Bob, and x to both parties. Then for any distributions G, P over finite sets, there exist estimators Estm computable by mk-bit one-way communication protocols such that for any f,
+<span id="page-9-0"></span>Theorem 1.1. Let $M(f, g, x)$ be any function taking values in $[-1, 1]$ that is computable by a $k$-bit one-way communication protocol where $f$ is provided to Alice, $g$ to Bob, and $x$ to both parties. Then for any distributions $G, P$ over finite sets, there exist estimators $\text{Est}_m$ computable by $mk$-bit one-way communication protocols such that for any $f$,
 
-$$\sum_{g\sim G} \mathbb{E}_{g\sim G} \left[ (\mathbb{E}_{x\sim P} [M(f, g, x)] - \text{Est}_m(f, g))^2 \right] \leq O(1).$$
+$$\sum_{m=1}^{\infty} \mathbb{E}_{g\sim G} \left[ (\mathbb{E}_{x\sim P} [M(f, g, x)] - \text{Est}_m(f, g))^2 \right] \leq O(1).$$
 
 To see that this is a nontrivial result, note that even in the special case of  $M(f, g, x) := f(x)g(x)$ , if Alice merely sends the outputs of  $f$  on a random sample of points  $x_1, \dots, x_m$ , then the cumulative error will be  $\omega(1)$  even if Bob acts optimally. To see why, suppose that  $g$  is always the all-ones function, that the distribution  $X$  is uniform over a set of  $N$  points, and  $f$  is distributed as a uniformly biased random oracle (i.e.  $f$  is drawn by first drawing a bias  $\mu$  uniformly in  $[-1, 1]$ , then drawing each value  $f(x)$  as an independent biased Rademacher with mean  $\mu$ ). The optimal strategy for Bob is to report the posterior mean of  $E_x[f(x)g(x)]$  conditioned on
 
@@ -243,9 +233,7 @@ The rest of this section is structured as follows:
 
 <span id="page-10-0"></span>
 
-## 3.1
-
-## Sketching for a product of two functions
+## 3.1 Sketching for a product of two functions
 
 Following our general approach for mechanistic estimators, we will see that the right way for Alice to sketch  $f$  is to identify independent (or more precisely, uncorrelated) contributions to the mean  $E_x[f(x)g(x)]$  and then project  $f$  in a way that allows Bob to evaluate the most important ones.
 
@@ -288,7 +276,7 @@ $$\langle u_i, \Delta f \rangle = \begin{cases} \langle u_i, f \rangle & \text{i
 
 <!-- page 13 -->
 
-## and therefore the squared error would be
+and therefore the squared error would be
 
 $$\begin{aligned}\sum_{i=1}^N \lambda_i \langle u_i, \Delta f \rangle^2 &= \sum_{i>m} \lambda_i \langle u_i, f \rangle^2 \\&\leq \lambda_{m+1} \sum_{i>m} \langle u_i, f \rangle^2 \\&\leq \lambda_{m+1} \sum_{i=1}^N \langle u_i, f \rangle^2 \\&= \lambda_{m+1} \|f\|^2 \\&= \lambda_{m+1}\end{aligned}$$
 
@@ -306,7 +294,7 @@ To prove Theorem 1.1, it is useful to consider different possible values of f in
 
 **Definition 3.1.** Let  $v_f := \left( \sqrt{G(g)} \mathbb{E}_{x \sim P} [M(f, g, x)] \right)_g$ , where  $G(g)$  is the probability weight of  $g$  under  $G$ .
 
-This definition was crafted so that the squared Euclidean distance between ¯vf
+This definition was crafted so that the squared Euclidean distance between $\bar{v}_f$
 
 <!-- page 14 -->
 
@@ -413,8 +401,8 @@ To show that Conjecture 2.1 implies Conjecture 4.1, it suffices to make two conv
 
 <!-- page 18 -->
 
-1. 1. Convert an arbitrary oracle Turing machine  $M^A$  (where  $A$  is a uniformly random oracle) into a plain model Turing machine  $M'$  that has access to the parameters  $\theta$ .
-2. 2. Conversely, convert the resulting plain model Turing machine  $\text{Est}'$  for  $M'$  that has access to  $\theta$  (as guaranteed by [Conjecture 2.1](#)) into an oracle Turing machine  $\text{Est}^A$  for  $M^A$ .
+1. Convert an arbitrary oracle Turing machine  $M^A$  (where  $A$  is a uniformly random oracle) into a plain model Turing machine  $M'$  that has access to the parameters  $\theta$ .
+2. Conversely, convert the resulting plain model Turing machine  $\text{Est}'$  for  $M'$  that has access to  $\theta$  (as guaranteed by [Conjecture 2.1](#)) into an oracle Turing machine  $\text{Est}^A$  for  $M^A$ .
 
 <span id="page-17-1"></span><span id="page-17-0"></span>As long as these conversions preserve the relevant efficiency and error notions, the implication follows.
 
@@ -453,24 +441,24 @@ For Item 2, we invoke the following hybrid argument to produce an oracle Turing 
 
 <!-- page 20 -->
 
-## **Hybrid $\mathcal{H}_0$ (as in [Conjecture 2.1](#)):**
+**Hybrid $\mathcal{H}_0$ (as in [Conjecture 2.1](#)):**
 
 - • Sample  $\theta$  uniformly at random.
 - • Run  $\text{Est}'$  on input  $(\theta, m)$ .
 
-## **Hybrid $\mathcal{H}_1$ :**
+**Hybrid $\mathcal{H}_1$ :**
 
 - • Sample uniformly random strings  $r$  and  $k$ .
 - • Define  $\hat{\theta} = \text{Obf}(\text{PRF}_k(\cdot); r)$ .
 - • Run  $\text{Est}'$  on input  $(\hat{\theta}, m)$ .
 
-## **Hybrid $\mathcal{H}_2$ :**
+**Hybrid $\mathcal{H}_2$ :**
 
 - • By simulation-based obfuscation guarantees of  $\text{Obf}(\cdot)$ , let  $\text{Est}(\cdot)$  be the corresponding efficient oracle Turing machine of  $\text{Est}'$ . (See [Item 1](#) for more details.)
 - • Define the function  $\hat{A} = \text{PRF}_k(\cdot)$ .
 - • Run  $\text{Est}^{\hat{A}}$  on input  $m$ .
 
-## **Hybrid $\mathcal{H}_3$ (as in [Conjecture 4.1](#)):**
+**Hybrid $\mathcal{H}_3$ (as in [Conjecture 4.1](#)):**
 
 - • Sample a uniformly random function  $A$ .
 - • Run  $\text{Est}^A$  on input  $m$ .
@@ -658,7 +646,7 @@ $$\mathbb{E} \left[ \left( E^f - E^H \right)^2 \right] = 2(\mathbb{E}[H^*(X) H^*
 
 Enumerating over all paths of X, Y , we find that when they do not intersect, each path pair has the same probability whether Y runs under f or under H. When they do intersect, the first term is 1, and when they intersect at a heavy vertex, so is the second. This leaves us with
 
-$$2 \, \mathbb{E} \left[ \mathbb{1} \{ X^H \text{ first intersects } Yf \text{ at a light vertex} \} (1 - H^*(X) f^*(Y)) \right].$$
+$$2 \, \mathbb{E} \left[ \mathbb{1} \{ X^H \text{ first intersects } Y^f \text{ at a light vertex} \} (1 - H^*(X) f^*(Y)) \right].$$
 
 Also, once at that first light intersection,  $H^*(X)$  and  $f^*(Y)$  have non-negative correlation, giving
 
@@ -671,8 +659,6 @@ $$\leq 2 \Pr \left[ Y^f \text{ intersects } X^H \text{ before } X^H \text{ gets 
 Now this concerns only first intersections, so it can be determined without ever needing to know  $f$  and  $H$  at any vertex simultaneously. Therefore, as noted above, we can exchange  $Y^f$  with  $Y^H$  and get
 
 $$= 2 \Pr[Y^H \text{ intersects } X^H \text{ before } X^H \text{ gets spiked}].$$
-
-We now focus on bounding this quantity.
 
 We now focus on bounding this quantity. We split it into  $\Pr[X^H$  intersects  $Y^H$  while light], which by definition is at most  $\alpha$ , and  $\Pr[X^H$  intersects  $Y^H$  while heavy but before being spiked], which implies that  $Y^H$  is light just before the intersection, where it gets spiked. This means that for
 
@@ -736,17 +722,17 @@ The structure of A is inspired by the ideas of subsection 3.1: that a product of
 
 algorithm is simple: treat each clause as a polynomial, multiply in one at a time, and truncate to the most important Fourier modes (which often happen to be the lowest-degree modes).
 
-A proof of Theorem 5.1 can thus be decomposed into two lemmas: one confirming that the multiplication and project can indeed be performed in time O(mkL), and one confirming that the proposed A has the error sum property (because M is a product of L functions and subsection 3.1 only applies to pairs of functions, this doesn’t hold automatically).
+A proof of Theorem 5.1 can thus be decomposed into two lemmas: one confirming that the multiplication and project can indeed be performed in time $O(mkL)$, and one confirming that the proposed $A$ has the error sum property (because $M$ is a product of $L$ functions and subsection 3.1 only applies to pairs of functions, this doesn’t hold automatically).
 
 For  $S \subseteq [N]$ , write
 
 $$\chi_S(x) := \prod_{v \in S} x_v, \quad \hat{f}(S) := 2^{-N} \sum_{x \in \{\pm 1\}^N} f(x) \chi_S(x).$$
 
-$$\angle : \{\pm 1\}^N$$
-
 We will make use of the convolution theorem
 
-$$\widehat{fg}(S) = \sum_{T \subseteq [N]} \widehat{f}(T) \widehat{g}(S \Delta T).$$
+$$\widehat{fg}(S) = \sum_{T \subseteq [N]} \widehat{f}(T) \widehat{g}(S \triangle T).$$
+
+Define
 
 $$\omega_i(S) := \prod_{v \in S \cap V_i} (-\epsilon_{iv}),$$
 
@@ -764,13 +750,11 @@ $$\hat{c}_i(\emptyset) = p, \quad |\hat{c}_i(S)| = 2^{-k} \quad (\emptyset \neq 
 
 For  $0 \leq i < L$ , define the second-moment kernel of the unseen suffix by
 
-Ki(x, y) := Eθ>i   j= Y L cj (θ, x) Y L cj (θ, y)   .
-
-i+1 j=i+1
+$$K_i(x, y) := \mathbb{E}_{\theta_{>i}} \left[ \prod_{j=i+1}^{L} c_j(\theta, x) \prod_{j=i+1}^{L} c_j(\theta, y) \right].$$
 
 The Fourier characters diagonalize the associated kernel operator. We define its eigenvalues  $\Lambda_{L-i}(S)$  by
 
-$$2^{-N} \sum_{u \in \{\pm 1\}^N} K_i(x, y) \chi_S(y) = \Lambda_{L-i}(S) \chi_S(x).$$
+$$2^{-N} \sum_{y \in \{\pm 1\}^N} K_i(x, y) \chi_S(y) = \Lambda_{L-i}(S) \chi_S(x).$$
 
  $\Lambda_q(S)$  is the expected squared Fourier weight of  $\chi_S$  in a  $q$ -clause suffix. Note that by symmetry  $\Lambda_q(S)$  should depend on  $S$  only through its size  $|S|$ .
 
@@ -796,9 +780,10 @@ $$f_i^{(m)} = P_{\mathcal{C}_i^{(m)}}(c_i f_{i-1}^{(m)}), \quad 1 \leq i \leq L,
 
 where Fourier projection is defined by
 
+$$\widehat{P_{\mathcal{C}} g}(S) := \mathbf{1}_{\{S \in \mathcal{C}\}} \widehat{g}(S).$$
+
 The returned estimate is
 
-$$\widehat{P_c g}(S) := \mathbf{1}_{\{S \in c\}} \widehat{g}(S).$$
 $$\widehat{f}_L^{(m)}(0).$$
 
 Set  $A_m(\theta) := \hat{f}_L^{(m)}(\emptyset)$ . For  $m \geq 2^N$ , every internal Fourier label is retained, so this estimate is exact.
@@ -807,15 +792,15 @@ Set  $A_m(\theta) := \hat{f}_L^{(m)}(\emptyset)$ . For  $m \geq 2^N$ , every int
 
 *Proof.* Although  $c_i$  has  $2^k$  Fourier coefficients, we apply it using the De Morgan decomposition
 
-For a Fourier polynomial g, write
-
 $$c_i(\theta, x) = 1 - 2^{-k} \prod_{v \in V_i} (1 - \epsilon_{iv} x_v).$$
-a Fourier polynomial  $g$ , write
+
+For a Fourier polynomial  $g$ , write
 
 $$\text{supp}(\widehat{g}) := \{S \subseteq [N] : \widehat{g}(S) \neq 0\}.$$
+
 Define
 
-$$\widehat{H}_i^{(m)}(R) := \sum_{\substack{A \subseteq V_i \\ R \cup A \in \text{supp}(\widehat{f}_{i-1}^{(m))}} \omega_i(A) \widehat{f}_{i-1}^{(m)}(R \cup A), \quad R \subseteq [N] \setminus V_i.$$
+$$\widehat{H}_i^{(m)}(R) := \sum_{\substack{A \subseteq V_i \\ R \cup A \in \text{supp}(\widehat{f}_{i-1}^{(m)})}} \omega_i(A) \widehat{f}_{i-1}^{(m)}(R \cup A), \quad R \subseteq [N] \setminus V_i.$$
 
 <!-- page 31 -->
 
@@ -938,9 +923,7 @@ To represent  $M$  as a tensor network, we draw a node for each of the input ten
 
 <span id="page-33-0"></span>
 
-## M(A, B) = ι1 ι2 A B ι3 ι4 .
-
-(6)
+*[Diagram: $M(A, B) =$ a tensor network with nodes $A$ (top), $A^{\mathsf{T}}$ (bottom) and $B$; the edge $\iota_1$ is an outer arc joining the left sides of $A$ and $A^{\mathsf{T}}$, the edge $\iota_2$ an inner arc joining them, the edge $\iota_3$ joins $A$ to $B$, and the edge $\iota_4$ joins $B$ to $A^{\mathsf{T}}$. Equation (6).]*
 
 Since the input tensors are not symmetric, we attempt to represent each *slot* (index argument) of each tensor by consistent visual placement of incident edges. In this example, the bottom  $A$  is transposed to denote that its first two slots (the left two incident edges) are swapped: both copies of  $A$  have  $\iota_1$  and  $\iota_2$  in the first and second slots, respectively, as defined in (5), but in (6) the top  $A$  has  $\iota_1$  above  $\iota_2$  on the left, while the bottom  $A$  has  $\iota_2$  above  $\iota_1$ .
 
@@ -948,19 +931,13 @@ Since the input tensors are not symmetric, we attempt to represent each *slot* (
 
 The natural Monte Carlo estimator  $\text{Est}_{\text{samp}}$  of  $M(A, B)$  draws independent uniform samples of the index tuple  $\iota = (\iota_1, \iota_2, \iota_3, \iota_4) \in [n]^4$  in order to estimate the mean of the summand of (5) over  $\iota$ , then rescales by  $n^4$  (the number of index tuples) to get an estimate for the sum. That is,
 
-| M(A, B) = Eι1,ι2,ι3,ι4∼Unif([n])[n                                               | 4Aι1ι2ι3Aι1ι2ι4Bι3ι4 =:M(A,B,ι1,ι2,ι3,ι4) {z | } ], |
-|----------------------------------------------------------------------------------|----------------------------------------------|------|
-| Estsamp(A, B, m) = n m 4 t1 Xm Aι (t) 1 ι (t) 2 ι (t) 3 Aι (t) 1 ι (t) 2 ι (t) 4 | Bι (t) 3 ι (t) 4                             |      |
-
-$$\iota_1^{(t)}, \iota_2^{(t)}, \iota_3^{(t)}, \iota_4^{(t)} \sim \text{Unif}([n]) \text{ i.i.d.}$$
+$$\begin{aligned} M(A, B) &= \mathbb{E}_{\iota_1,\iota_2,\iota_3,\iota_4 \sim \text{Unif}([n])} \Big[ \underbrace{n^4 A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4} B_{\iota_3\iota_4}}_{=: M(A, B, \iota_1,\iota_2,\iota_3,\iota_4)} \Big], \\ \text{Est}_{\text{samp}}(A, B, m) &= \frac{n^4}{m} \sum_{t=1}^m A_{\iota_1^{(t)}\iota_2^{(t)}\iota_3^{(t)}} A_{\iota_1^{(t)}\iota_2^{(t)}\iota_4^{(t)}} B_{\iota_3^{(t)}\iota_4^{(t)}} \\ & \qquad \iota_1^{(t)}, \iota_2^{(t)}, \iota_3^{(t)}, \iota_4^{(t)} \sim \text{Unif}([n]) \text{ i.i.d.} \end{aligned}$$
 
 Note that we define  $M(A, B, \iota)$  to include the rescaling factor  $n^4$ , so that its expectation over  $\iota$  is exactly  $M(A, B)$ .
 
 What is the mean squared error of this  $\text{Est}_{\text{samp}}$ , in expectation over the input tensors  $A, B$ ? Intuitively, since all entries of  $A, B$  are  $\Theta(1)$ , the variance of  $n^{-4}M(A, B, \iota)$  over  $\iota$  with  $A, B$  held fixed is also  $\Theta(1)$ , and
 
-EA,B,ι(t) [(M(A, B) − Estsamp(A, B, m))2 ] = 1 m EA,B[Varι [M(A, B, ι)|A, B]]
-
-$$= \Theta\left(\frac{n^8}{m}\right).$$
+$$\begin{aligned} \mathbb{E}_{A,B,\iota^{(t)}}\big[(M(A, B) - \text{Est}_{\text{samp}}(A, B, m))^2\big] &= \frac{1}{m} \mathbb{E}_{A,B}\big[\text{Var}_\iota[M(A, B, \iota) | A, B]\big] \\ &= \Theta\left(\frac{n^8}{m}\right). \end{aligned}$$
 
 In general, the per-sample variance is always  $\Theta(n^{2|E|})$ , where  $|E|$  is the number of edges (Lemma 5.14).
 
@@ -970,25 +947,21 @@ In general, the per-sample variance is always  $\Theta(n^{2|E|})$ , where  $|E|$
 
 ## 5.2.3 The Wick decomposition as a mechanistic estimator
 
-Our mechanistic estimator decomposes M into a sum of Wick terms and greedily sums up all that can be computed in the given computation budget. In the example of (5), there are two terms: we decompose the product of the A copies into its mean and its fluctuation
+Our mechanistic estimator decomposes $M$ into a sum of Wick terms and greedily sums up all that can be computed in the given computation budget. In the example of (5), there are two terms: we decompose the product of the $A$ copies into its mean and its fluctuation
 
-Aι1ι2ι3Aι1ι2ι4 = δι1ι1 | {z } EAA δι2ι2 δι3ι4 + Aι1ι2ι3Aι1ι2ι4 − δι3ι4 | {z } A A .
+$$A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4} = \underbrace{\delta_{\iota_1\iota_1} \delta_{\iota_2\iota_2} \delta_{\iota_3\iota_4}}_{= \mathrm{E}[A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4}]} + \underbrace{A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4} - \delta_{\iota_3\iota_4}}_{:= \langle A_{\iota_1\iota_2\iota_3}, A_{\iota_1\iota_2\iota_4} \rangle}.$$
 
 (Here  $\delta$  is the Kronecker delta. Since  $A$  has i.i.d. standard Gaussian entries, two entries have covariance one if all their indices match, else zero. Of course  $\delta_{\iota_1 \iota_1} = 1$ , but we include it to illustrate the general pattern. ) We say that  $\langle A_{\iota_1 \iota_2 \iota_3}, A_{\iota_1 \iota_2 \iota_4} \rangle$  is the *Wick product* of  $A_{\iota_1 \iota_2 \iota_3}$  and  $A_{\iota_1 \iota_2 \iota_4}$ .
 
 Substituting back into (5) gives
 
-| M(A, B) = X | (δι1ι1 δι2ι2 δι3ι4 +              |             | Aι1ι2ι3Aι1ι2ι4 − δι3ι4 )Bι3ι4 |
-|-------------|-----------------------------------|-------------|-------------------------------|
-| =   n 2X ι3 | } Bι3ι3 + ι1,ι2,ι3,ι4   X ⟨Aι1ι2ι | 3 , Aι1ι2ι4 | } ⟩Bι3ι4 ,                    |
+$$\begin{aligned} M(A, B) &= \sum_{\iota_1,\iota_2,\iota_3,\iota_4} (\delta_{\iota_1\iota_1} \delta_{\iota_2\iota_2} \delta_{\iota_3\iota_4} + A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4} - \delta_{\iota_3\iota_4}) B_{\iota_3\iota_4} \\ &= \underbrace{n^2 \sum_{\iota_3} B_{\iota_3\iota_3}}_{=: W_1} + \underbrace{\sum_{\iota_1,\iota_2,\iota_3,\iota_4} \langle A_{\iota_1\iota_2\iota_3}, A_{\iota_1\iota_2\iota_4} \rangle B_{\iota_3\iota_4}}_{=: W_2}, \end{aligned}$$
 
 and we say that  $M(A, B) = W_1 + W_2$  is the Wick decomposition of  $M$  into Wick terms  $W_1$  and  $W_2$ .
 
 Diagrammatically,
 
-| ι1 A ι3 ι2 AT | B ι4 = | ι2 A A ι1 | ι3 B ι4 + ι1 ι2 AT A ι3 | B ι 4 |
-|---------------|--------|-----------|-------------------------|-------|
-|---------------|--------|-----------|-------------------------|-------|
+*[Diagram: an equation of three tensor networks. Left: a loop starting at the leg $\iota_1$ passes through $A$, the inner edge $\iota_2$ and $A^{\mathsf{T}}$; $A$ is joined to $B$ by the edge $\iota_3$, and $B$ is joined back to $A^{\mathsf{T}}$ by the edge $\iota_4$. Middle (after the equals sign): the $A$ pair is removed and replaced by closed loops for $\iota_1$ and $\iota_2$ and an edge pairing the $\iota_3$ slot with the $\iota_4$ slot of $B$. Right (after the plus sign): the same network as on the left, with angle brackets drawn around the $A$, $A^{\mathsf{T}}$ pair.]*
 
 Notationally, two things have happened:
 
@@ -1003,31 +976,31 @@ Notationally, two things have happened:
 
 <!-- page 36 -->
 
-Theorem 5.4 (Isserlis). Let Z1, . . . , Z2k be jointly Gaussian with mean zero. Then
+Theorem 5.4 (Isserlis). Let $Z_1, \dots, Z_{2k}$ be jointly Gaussian with mean zero. Then
 
-$$E[Z_1 \cdots Z_{2k}] = \sum_{\text{perfect matchings } \{i,j\} \in \sigma} \prod_{\sigma \text{ of } [2k]} E[Z_i Z_j].$$
+$$\mathrm{E}[Z_1 \cdots Z_{2k}] = \sum_{\substack{\text{perfect matchings} \\ \sigma \text{ of } [2k]}} \prod_{\{i,j\} \in \sigma} \mathrm{E}[Z_i Z_j].$$
 
 An obvious special case is the covariance of two standard Gaussians: in our running example, for  $\iota_3, \iota'_3 \in [n]$ ,
 
-E[Bι3ι3Bι ′ 3 ι ′ 3 ] = δι3ι ′ 3 .
+$$\mathrm{E}[B_{\iota_3\iota_3} B_{\iota_3'\iota_3'}] = \delta_{\iota_3\iota_3'}.$$
 
-For fourth moments, there are three pairings (12)(34),(13)(24),(14)(23), corresponding to three terms
+For fourth moments, there are three pairings $(12)(34), (13)(24), (14)(23)$, corresponding to three terms
 
-E[Aι1ι2ι3Aι1ι2ι4Aι ′ 1 ι ′ 2 ι ′ 3 Aι ′ 1 ι ′ 2 ι ′ 4 ] =δι1ι1 δι2ι2 δι3ι4 δι ′ 1 ι ′ 1 δι ′ 2 ι ′ 2 δι ′ 3 ι ′ 4 +δι1ι ′ 1 δι2ι ′ 2 δι3ι ′ 3 δι1ι ′ 1 δι2ι ′ 2 δι4ι ′ 4 +δι1ι ′ 1 δι2ι ′ 2 δι3ι ′ 4 δι1ι ′ 1 δι2ι ′ 2 δι4ι ′ 3 .
+$$\begin{aligned} \mathrm{E}[A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4} A_{\iota_1'\iota_2'\iota_3'} A_{\iota_1'\iota_2'\iota_4'}] = {} & \delta_{\iota_1\iota_1} \delta_{\iota_2\iota_2} \delta_{\iota_3\iota_4} \delta_{\iota_1'\iota_1'} \delta_{\iota_2'\iota_2'} \delta_{\iota_3'\iota_4'} \\ & + \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_3\iota_3'} \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_4\iota_4'} \\ & + \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_3\iota_4'} \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_4\iota_3'}. \end{aligned}$$
 
-Note that the Wick product, by subtracting the mean from Aι1ι2ι3Aι1ι2ι4 , cancels precisely the first term, corresponding to the pairing within the Wick product:
+Note that the Wick product, by subtracting the mean from $A_{\iota_1\iota_2\iota_3} A_{\iota_1\iota_2\iota_4}$, cancels precisely the first term, corresponding to the pairing within the Wick product:
 
-E[⟨Aι1ι2ι3 , Aι1ι2ι4 ⟩⟨Aι ′ 1 ι ′ 2 ι ′ 3 , Aι ′ 1 ι ′ 2 ι ′ 4 ⟩] =δι1ι ′ 1 δ ι1ι ′ 1 δι2ι ′ 2 δι4ι ′ 4 ι2ι ′ 2 δ δ ι3ι ′ 3 δ δ +δι1ι ′ 1 δι2ι ′ 2 ι3ι ′ 4 ι1ι ′ 1 δι2ι ′ 2 δι4ι ′ 3 .
+$$\begin{aligned} \mathrm{E}[\langle A_{\iota_1\iota_2\iota_3}, A_{\iota_1\iota_2\iota_4} \rangle \langle A_{\iota_1'\iota_2'\iota_3'}, A_{\iota_1'\iota_2'\iota_4'} \rangle] = {} & \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_3\iota_3'} \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_4\iota_4'} \\ & + \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_3\iota_4'} \delta_{\iota_1\iota_1'} \delta_{\iota_2\iota_2'} \delta_{\iota_4\iota_3'}. \end{aligned}$$
 
 In fact, this is always the case. In general, when there are multiple factors, we form the Wick product by subtracting out not only the mean but also all lower-order interactions.
 
-<span id="page-35-0"></span>Theorem 5.5 (Wick-Isserlis). Let Z1, . . . , Z2k be jointly Gaussian with mean zero.
+<span id="page-35-0"></span>Theorem 5.5 (Wick-Isserlis). Let $Z_1, \dots, Z_{2k}$ be jointly Gaussian with mean zero.
 
 Define the Wick product to satisfy
 
-$$\prod_{i=1}^l Z_i = \sum_{S \subset [l]} \mathbb{E}[\prod_{i \in S} Z_i] \langle Z_i : i \in [l] \setminus S \rangle$$
+$$\prod_{i=1}^l Z_i = \sum_{S \subseteq [l]} \mathbb{E}\Big[\prod_{i \in S} Z_i\Big] \langle Z_i : i \in [l] \setminus S \rangle$$
 
-for any product of l factors. Note that this uniquely defines a Wick product in terms of Wick products of strictly fewer factors. Then
+for any product of $l$ factors. Note that this uniquely defines a Wick product in terms of Wick products of strictly fewer factors. Then
 
 $$\mathbb{E}[\langle Z_1, \dots, Z_k \rangle \langle Z_{k+1}, \dots, Z_{2k} \rangle] = \sum_{\sigma} \prod_{\{i,j\} \in \sigma} \mathbb{E}[Z_i Z_j],$$
 
@@ -1111,7 +1084,7 @@ s_{v_1}(1) &= s_{v_3}(1) = e_1, \quad s_{v_1}(2) = s_{v_3}(2) = e_2, \\
 s_{v_1}(3) &= s_{v_2}(1) = e_3, \quad s_{v_2}(2) = s_{v_3}(3) = e_4,
 \end{aligned}$$
 
-## with inputs T = (A, B).
+with inputs $T = (A, B)$.
 
 We systematize the ad-hoc calculations of Section 5.2.4 in the following notation.
 
@@ -1121,7 +1094,7 @@ We denote by  $\Pi(\sigma)$  the set of induced equivalence classes on  $E$ . Fu
 
 $$\begin{aligned}\ell(\sigma) &:= |\Pi_{\text{closed}}(\sigma)|, \\ p(\sigma) &:= |\Pi_{\text{open}}(\sigma)|, \\ r(\sigma) &:= \ell(\sigma) + p(\sigma), \\ \text{weight}(\sigma) &:= p(\sigma) + 2\ell(\sigma) = r(\sigma) + \ell(\sigma).\end{aligned}$$
 
-## Since each class has at least one edge in it,
+Since each class has at least one edge in it,
 
 <span id="page-38-1"></span>
 $$\text{weight}(\sigma) = 2r(\sigma) - p(\sigma) \leq 2|E| - p(\sigma). \quad (7)$$
@@ -1256,7 +1229,7 @@ at each step it is not computed. (By Cauchy-Schwarz, the cross-covariances betwe
 
 The Monte Carlo baseline above can be thought of in the following way: for each  $e \in E$ , let  $d_e$  be the number of slots incident to  $e$ . Sample  $x_e \in \mathbb{R}^n$  uniformly from the basis vectors scaled up by  $n^{1/d_e}$ , set  $S = (x_e)_{e \in E}$ , and define a new tensor network  $M_S(T, S)$  where each edge of  $M$  has been replaced by  $x_e^{\otimes d_e}$ . Since  $E[x_e^{\otimes d_e}]$  is the  $d_e$ -ary Kronecker delta tensor,
 
-## ES[MS(T, S)|T] = M(T),
+$$\mathbb{E}_S[M_S(T, S) \mid T] = M(T),$$
 
 and our Monte Carlo estimator is precisely the one that resamples S independently while holding T fixed.
 
@@ -1358,7 +1331,7 @@ Generally, we only believe that mechanistic analysis—and by extension, constan
 
 We can formalize some of these intuitions as a game between a *trainer* who selects  $\theta$ , and an *explainer* who “watches the training process” and produces an “advice” string  $\pi$  containing any information necessary for analyzing  $\theta$ .
 
-Conjecture 6.1 (train-and-explain error sum). For any program M with outputs in [−1, 1], there exists a program Est such that for any randomized program T (the “trainer”) there is a randomized program E (the “explainer”) such that
+Conjecture 6.1 (train-and-explain error sum). For any program $M$ with outputs in $[-1, 1]$, there exists a program Est such that for any randomized program $T$ (the “trainer”) there is a randomized program $E$ (the “explainer”) such that
 
 - • for any  $s \in \{0, 1\}^{\mathbb{N}}$  representing the source of randomness,  $E(s)$  runs in time  $O(\text{time}(T(s)))$  and  $|E(s)| \leq O(|T(s)|)$ ;
 - •  $\text{Est}(\theta, \pi, m)$  runs in time  $m \cdot \text{time}(M(\theta, \cdot))$ ;
@@ -1382,7 +1355,7 @@ $$\sum_{m=0}^{\infty} (E_{x \in \{0,1\}^n} [M(\theta, x)] - \text{Est}(\theta, \
 
 However, the above is trivially true as stated, since the advice string  $\pi$  could encode the exact mean  $E_{x \sim \{0,1\}^n}[M(\theta, x)]$ . One way to make this a nontrivial statement is to split the model parameters into the adversarially chosen part  $\theta$  and a randomly chosen part  $\theta'$  which is chosen after the advice  $\pi$ .
 
-Conjecture 6.3 (worst case computational error sum). For any program M with outputs in [−1, 1], there exists a program Est with description length O(|M|)
+Conjecture 6.3 (worst case computational error sum). For any program $M$ with outputs in $[-1, 1]$, there exists a program Est with description length $O(|M|)$
 
 <!-- page 48 -->
 
@@ -1412,12 +1385,12 @@ both communication complexity and query complexity, and presented mechanistic es
 
 ## References
 
-[AAC+26] Damiano Abram, Gal Arnon, Valerio Cini, Paul Lou, Giulio Malavolta, and Lawrence Roy. Decomposed LWE is equivalent to succinct LWE. Cryptology ePrint Archive, Paper 2026/1829, 2026. 7 [AG07] Søren Asmussen and Peter W Glynn. Stochastic simulation: algorithms and analysis, volume 57. Springer, 2007. 1.2 [AMR25] Damiano Abram, Giulio Malavolta, and Lawrence Roy. Keyhomomorphic computations for RAM: fully succinct randomised encodings and more. In Yael Tauman Kalai and Seny F. Kamara, editors, Advances in Cryptology - CRYPTO 2025 - 45th Annual International Cryptology Conference, Santa Barbara, CA, USA, August 17-21, 2025, Proceedings, Part III, volume 16002 of Lecture Notes in Computer Science, pages 236–268. Springer, 2025. 7 [AMR26] Damiano Abram, Giulio Malavolta, and Lawrence Roy. How to authenticate a non-deterministic computation. Cryptology ePrint Archive, Paper 2026/741, 2026. 4.1 [BC14] Valentin Bonzom and Fr´ed´eric Combes. The calculation of expectation values in Gaussian random tensor theory via meanders. Annales de l’Institut Henri Poincar´e D, 1(4):443–485, 2014. 1.2.2 [BDJ+25] Pedro Branco, Nico D¨ottling, Abhishek Jain, Giulio Malavolta, Surya Mathialagan, Spencer Peters, and Vinod Vaikuntanathan. Pseudorandom obfuscation and applications. In Yael Tauman Kalai and Seny F. Kamara, editors, Advances in Cryptology - CRYPTO 2025 - 45th Annual International Cryptology Conference, Santa Barbara, CA, USA, August 17-21, 2025, Proceedings, Part V, volume 16004 of Lecture Notes in Computer Science, pages 663–698. Springer, 2025. 4.1 [BGI+12] Boaz Barak, Oded Goldreich, Russell Impagliazzo, Steven Rudich, Amit Sahai, Salil P. Vadhan, and Ke Yang. On the (im)possibility of obfuscating programs. J. ACM, 59(2):6:1–6:48, 2012. 4.1, 4.1 [Cho71] Alexandre Joel Chorin. Hermite expansions in Monte-Carlo computation. Journal of Computational Physics, 8(3):472–482, 1971. 1.2.2
+[AAC+26] Damiano Abram, Gal Arnon, Valerio Cini, Paul Lou, Giulio Malavolta, and Lawrence Roy. Decomposed LWE is equivalent to succinct LWE. Cryptology ePrint Archive, Paper 2026/1829, 2026. 7 [AG07] Søren Asmussen and Peter W Glynn. Stochastic simulation: algorithms and analysis, volume 57. Springer, 2007. 1.2 [AMR25] Damiano Abram, Giulio Malavolta, and Lawrence Roy. Keyhomomorphic computations for RAM: fully succinct randomised encodings and more. In Yael Tauman Kalai and Seny F. Kamara, editors, Advances in Cryptology - CRYPTO 2025 - 45th Annual International Cryptology Conference, Santa Barbara, CA, USA, August 17-21, 2025, Proceedings, Part III, volume 16002 of Lecture Notes in Computer Science, pages 236–268. Springer, 2025. 7 [AMR26] Damiano Abram, Giulio Malavolta, and Lawrence Roy. How to authenticate a non-deterministic computation. Cryptology ePrint Archive, Paper 2026/741, 2026. 4.1 [BC14] Valentin Bonzom and Frédéric Combes. The calculation of expectation values in Gaussian random tensor theory via meanders. Annales de l’Institut Henri Poincaré D, 1(4):443–485, 2014. 1.2.2 [BDJ+25] Pedro Branco, Nico Döttling, Abhishek Jain, Giulio Malavolta, Surya Mathialagan, Spencer Peters, and Vinod Vaikuntanathan. Pseudorandom obfuscation and applications. In Yael Tauman Kalai and Seny F. Kamara, editors, Advances in Cryptology - CRYPTO 2025 - 45th Annual International Cryptology Conference, Santa Barbara, CA, USA, August 17-21, 2025, Proceedings, Part V, volume 16004 of Lecture Notes in Computer Science, pages 663–698. Springer, 2025. 4.1 [BGI+12] Boaz Barak, Oded Goldreich, Russell Impagliazzo, Steven Rudich, Amit Sahai, Salil P. Vadhan, and Ke Yang. On the (im)possibility of obfuscating programs. J. ACM, 59(2):6:1–6:48, 2012. 4.1, 4.1 [Cho71] Alexandre Joel Chorin. Hermite expansions in Monte-Carlo computation. Journal of Computational Physics, 8(3):472–482, 1971. 1.2.2
 
 <!-- page 50 -->
 
 [CJHS25] Jielun Chen, Jiaqing Jiang, Dominik Hangleiter, and Norbert Schuch. Sign problem in tensor-network contraction. PRX Quantum, 6(1):010312, 2025. 1.2.2 [CLW+25] Zongchen Chen, Aditya Lonkar, Chunyang Wang, Kuan Yang, and Yitong Yin. Counting random k-SAT near the satisfiability threshold. In Proceedings of the 57th Annual ACM Symposium on Theory of Computing, pages 867–878, 2025. 1.2.1 [CM47]  
-R. H. Cameron and W. T. Martin. The orthogonal development of nonlinear functionals in series of Fourier-Hermite functionals. Annals of Mathematics, 48(2):385–392, 1947. 1.2.2 [CMV13] Supratik Chakraborty, Kuldeep S. Meel, and Moshe Y. Vardi. A scalable approximate model counter. In Principles and Practice of Constraint Programming, volume 8124 of Lecture Notes in Computer Science, pages 200–216, 2013. 1.2.1 [CT24] Lijie Chen and Roei Tell. Hardness vs. randomness, revised: uniform, non-black-box, and instance-wise. SIAM Journal on Computing, pages FOCS21–323, 2024. 1.2 [GC24] Johnnie Gray and Garnet Kin-Lic Chan. Hyperoptimized approximate contraction of tensor networks with arbitrary geometry. Physical Review X, 14(1):011009, 2024. 1.2.2 [GGGY21] Andreas Galanis, Leslie Ann Goldberg, Heng Guo, and Kuan Yang. Counting solutions to random CNF formulas. SIAM Journal on Computing, 50(6):1701–1738, 2021. 1.2.1 [Gol11] Oded Goldreich. In a world of p= bpp. In Studies in Complexity and Cryptography. Miscellanea on the Interplay between Randomness and Computation: In Collaboration with Lidor Avigad, Mihir Bellare, Zvika Brakerski, Shafi Goldwasser, Shai Halevi, Tali Kaufman, Leonid Levin, Noam Nisan, Dana Ron, Madhu Sudan, Luca Trevisan, Salil Vadhan, Avi Wigderson, David Zuckerman, pages 191–232. Springer, 2011. 1.2 [Gur14] Razvan Gurau. Universality for random tensors. Annales de l’Institut Henri Poincar´e, Probabilit´es et Statistiques, 50(4):1474–1525, 2014. 1.2.2 [HHEG20] Jonas Haferkamp, Dominik Hangleiter, Jens Eisert, and Marek Gluza. Contracting projected entangled pair states is average-case hard. Physical Review Research, 2(1):013010, 2020. 1.2.2 [HMT10] Nathan Halko, Per-Gunnar Martinsson, and Joel A. Tropp. Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions, 2010. 5.3
+R. H. Cameron and W. T. Martin. The orthogonal development of nonlinear functionals in series of Fourier-Hermite functionals. Annals of Mathematics, 48(2):385–392, 1947. 1.2.2 [CMV13] Supratik Chakraborty, Kuldeep S. Meel, and Moshe Y. Vardi. A scalable approximate model counter. In Principles and Practice of Constraint Programming, volume 8124 of Lecture Notes in Computer Science, pages 200–216, 2013. 1.2.1 [CT24] Lijie Chen and Roei Tell. Hardness vs. randomness, revised: uniform, non-black-box, and instance-wise. SIAM Journal on Computing, pages FOCS21–323, 2024. 1.2 [GC24] Johnnie Gray and Garnet Kin-Lic Chan. Hyperoptimized approximate contraction of tensor networks with arbitrary geometry. Physical Review X, 14(1):011009, 2024. 1.2.2 [GGGY21] Andreas Galanis, Leslie Ann Goldberg, Heng Guo, and Kuan Yang. Counting solutions to random CNF formulas. SIAM Journal on Computing, 50(6):1701–1738, 2021. 1.2.1 [Gol11] Oded Goldreich. In a world of p= bpp. In Studies in Complexity and Cryptography. Miscellanea on the Interplay between Randomness and Computation: In Collaboration with Lidor Avigad, Mihir Bellare, Zvika Brakerski, Shafi Goldwasser, Shai Halevi, Tali Kaufman, Leonid Levin, Noam Nisan, Dana Ron, Madhu Sudan, Luca Trevisan, Salil Vadhan, Avi Wigderson, David Zuckerman, pages 191–232. Springer, 2011. 1.2 [Gur14] Razvan Gurau. Universality for random tensors. Annales de l’Institut Henri Poincaré, Probabilités et Statistiques, 50(4):1474–1525, 2014. 1.2.2 [HHEG20] Jonas Haferkamp, Dominik Hangleiter, Jens Eisert, and Marek Gluza. Contracting projected entangled pair states is average-case hard. Physical Review Research, 2(1):013010, 2020. 1.2.2 [HMT10] Nathan Halko, Per-Gunnar Martinsson, and Joel A. Tropp. Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions, 2010. 5.3
 
 <!-- page 51 -->
 
@@ -1475,17 +1448,17 @@ and such that  $\text{Est}(T, m)$  takes time  $O(mn^{cs})$  to compute.
 
 ## A.2 Setup
 
-In this section we find the Wick decomposition of the target Y and compute the per-sample time complexity and variance of the Monte Carlo estimator.
+In this section we find the Wick decomposition of the target $Y$ and compute the per-sample time complexity and variance of the Monte Carlo estimator.
 
-Definition A.1. Recall the definition of a tensor network M from Definition 5.6.
+Definition A.1. Recall the definition of a tensor network $M$ from Definition 5.6.
 
-The set of S-copies in M is
+The set of $S$-copies in $M$ is
 
-kT +kS VS := [ T+ Vi . i=k1
+$$V_S := \bigcup_{i=k_T+1}^{k_T+k_S} V_i.$$
 
-We assume throughout that VS is nonempty.
+We assume throughout that $V_S$ is nonempty.
 
-The set of S-covering matchings is
+The set of $S$-covering matchings is
 
 $$\Sigma_S := \{\sigma \in \Sigma : \text{supp}(\sigma) \supseteq V_S\}.$$
 
@@ -1494,19 +1467,19 @@ Lemma A.2.
 <span id="page-52-0"></span>
 $$Y = \sum_{\sigma \in \Sigma_S} W_{\sigma}. \quad (16)$$
 
-Proof. Applying Isserlis to the S-copies in M,
+Proof. Applying Isserlis to the $S$-copies in $M$,
 
 $$Y = \mathbb{E}_S[M(T, S)|T] = \sum_{\substack{\sigma \in \Sigma_S \\ \text{supp } \sigma \subseteq V_S}} M_\sigma = \sum_{\substack{\sigma \in \Sigma_S \\ \text{supp } \sigma \subseteq V_S}} \sum_{\tau \supseteq \sigma} W_\tau = \sum_{\tau \in \Sigma_S} W_\tau,$$
 
-where the first sum is over perfect matchings of S-copies not touching any T-copies.
+where the first sum is over perfect matchings of $S$-copies not touching any $T$-copies.
 
 Lemma A.3.
 
-$$E_T[\text{Var}_S(M(T, S)|T)] = \Theta(n^{w_S}), \quad w_S := \max_{\sigma \in \Sigma \setminus \Sigma_c} \text{weight}(\sigma).$$
+$$E_T[\text{Var}_S(M(T, S)|T)] = \Theta(n^{w_S}), \quad w_S := \max_{\sigma \in \Sigma \setminus \Sigma_S} \text{weight}(\sigma).$$
 
-Proof. Let Mdoub be the doubled tensor network as in the proof of Lemma 5.12. By Isserlis, ET,S[M(T, S) 2 ] = X n ℓdoub(σdoub) ,
+Proof. Let $M_{\text{doub}}$ be the doubled tensor network as in the proof of Lemma 5.12. By Isserlis,
 
-Σdoub perfect
+$$\mathbb{E}_{T,S}[M(T, S)^2] = \sum_{\substack{\sigma_{\text{doub}} \in \Sigma_{\text{doub}} \\ \text{perfect}}} n^{\ell_{\text{doub}}(\sigma_{\text{doub}})},$$
 
 <!-- page 54 -->
 
@@ -1631,7 +1604,7 @@ $$\mathbb{E}_T[(Y(T) - \text{Est}(T, m))^2] = O(n^{cs-K-1} \mathbb{E}_T[\text{Va
 
 There are  $O(n^{K+1-cs})$  values of  $m$  in this interval, so its contribution to the cumulative squared error is  $O(E_T[\text{Var}_S(M(T, S)|T)])$ . There are finitely many intervals, so the sum of their contributions is asymptotically no larger.  $\square$ 
 
-Remark A.11. Na¨ıvely, one might try working purely in the Wick basis (16) and either
+Remark A.11. Naïvely, one might try working purely in the Wick basis (16) and either
 
 - • taking all Wick terms  $W_\sigma$  that are required by the MSE requirement (i.e., all  $j$ -heavy terms),
 - • or taking all Wick terms  $W_\sigma$  that can be individually computed within the time budget (via separately computing each plain term in the inverse decomposition (10)).
@@ -1702,7 +1675,7 @@ $$\ell(\sigma \cup \tau) + \ell(\sigma \cap \tau) \geq \ell(\sigma) + \ell(\tau)
 
 <!-- page 59 -->
 
-## Corollary A.16. Weight is supermodular.
+**Corollary A.16.** *Weight is supermodular.*
 
 *Proof.* Recall weight =  $r + \ell$  and sum Lemmas A.14 and A.15.
 
@@ -1733,7 +1706,7 @@ By convention, the empty graph (which arises as  $\Lambda(\sigma)$  exactly when
 
 $$U_i := \left( \bigcup_{u \in V(H_i)} B_u \right) \setminus B_h.$$
 
-Then the Ui are pairwise disjoint, and G has no edge between Ui and Uj for i ̸= j. Consequently, every connected component of G \ Bh lies within a single territory.
+Then the Ui are pairwise disjoint, and G has no edge between Ui and Uj for  $i \neq j$ . Consequently, every connected component of G \ Bh lies within a single territory.
 
 <!-- page 60 -->
 
@@ -1780,15 +1753,13 @@ If  $O_X$  were contained in a single component  $H_i$  of  $H \setminus u$ , th
 
 Then,
 
-*Proof.* First, since  $\tau_B \subseteq \sigma$ , the partition  $\Pi(\tau_B)$  refines  $\Pi(\sigma)$ . We claim that, moreover, for each  $X \in \Pi(\sigma)$  with  $X \cap B = \emptyset$ , every class  $X' \in \Pi(\tau_B)$  with  $X' \subseteq X$  lies within a single part of  $\pi_B$ . Indeed, any two edges of  $X'$  are joined by a chain of gluings induced by pairs of  $\tau_B$  between edges of  $X'$ ; each such gluing joins two edges outside  $B$  (as  $X' \cap B \subseteq X \cap B = \emptyset$ ) induced by a pair that is not  $B$ -crossing, so it stays within a single part of  $\pi_B$ . Since the classes of  $\Pi(\tau_B)$  contained in  $X$  cover  $X$ , which meets parts  $B_(X)$  parts, there are at least parts  $B_(X)$  of them. Hence,
+$$\sum_{\substack{X \in \Pi_{\text{open}}(\sigma) \\ X \cap B = \emptyset}} (\text{parts}_B(X) - 1) \leq |\{X' \in \Pi_{\text{closed}}(\sigma) : X' \cap B \neq \emptyset\}| + \text{weight}(\tau_B) - \text{weight}(\sigma). \quad (22)$$
+
+*Proof.* First, since  $\tau_B \subseteq \sigma$ , the partition  $\Pi(\tau_B)$  refines  $\Pi(\sigma)$ . We claim that, moreover, for each  $X \in \Pi(\sigma)$  with  $X \cap B = \emptyset$ , every class  $X' \in \Pi(\tau_B)$  with  $X' \subseteq X$  lies within a single part of  $\pi_B$ . Indeed, any two edges of  $X'$  are joined by a chain of gluings induced by pairs of  $\tau_B$  between edges of  $X'$ ; each such gluing joins two edges outside  $B$  (as  $X' \cap B \subseteq X \cap B = \emptyset$ ) induced by a pair that is not  $B$ -crossing, so it stays within a single part of  $\pi_B$ . Since the classes of  $\Pi(\tau_B)$  contained in  $X$  cover  $X$ , which meets $\text{parts}_B(X)$ parts, there are at least $\text{parts}_B(X)$ of them. Hence,
 
 <span id="page-60-3"></span>
 
-| X (partsB(X) X∈Πopen(σ) X∩B=∅    |          |                          | − ≤ {X′ ∈ Πclosed(σ) : X′ ∩ B ̸= ∅}  1) + weight(τB) − weight(σ). |  | (22) |
-|----------------------------------|----------|--------------------------|-------------------------------------------------------------------|--|------|
-| r(τB) = X ) XΠ( X X∈Π( ′∈        |          |                          |                                                                   |  |      |
-|                                  | ≥ r(σ) + | X −1 + X∩B= X∈Π(σ) X∩B=∅ | X∈Π X′∈Π(τB)                                                      |  |      |
-| ≥ r(σ) + X (partsB(X) − 1). (23) |          |                          |                                                                   |  |      |
+$$\begin{aligned} r(\tau_B) &= \sum_{X \in \Pi(\sigma)} \sum_{\substack{X' \in \Pi(\tau_B) \\ X' \subseteq X}} 1 \\ &\geq r(\sigma) + \sum_{\substack{X \in \Pi(\sigma) \\ X \cap B = \emptyset}} \left( -1 + \sum_{\substack{X' \in \Pi(\tau_B) \\ X' \subseteq X}} 1 \right) \\ &\geq r(\sigma) + \sum_{\substack{X \in \Pi(\sigma) \\ X \cap B = \emptyset}} (\text{parts}_B(X) - 1). \end{aligned} \quad (23)$$
 
 Now, by [Lemma A.15\(i.\)](#), every closed class of  $\tau_B$  remains closed in  $\sigma$ . Say that a class  $X \in \Pi(\sigma)$  *meets* a pair  $(v_1, v_2) \in \sigma$  if some edge of  $X$  is incident to  $v_1$  or  $v_2$ . Any newly closed  $X \in \Pi_{\text{closed}}(\sigma) \setminus \Pi_{\text{closed}}(\tau_B)$  must meet some pair in  $\sigma \setminus \tau_B$ ; otherwise, every  $\sigma$ -gluing between edges of  $X$  is also a  $\tau_B$ -gluing, so  $X$  closed by  $\sigma$  would already be closed by  $\tau_B$ . That is,
 
@@ -1903,31 +1874,31 @@ $$\begin{aligned} M(T, S) &:= \sum_{\iota_1, \iota_2, \iota_3, \iota_4 \in [n]} 
 
 <!-- page 65 -->
 
-| M(T, S) = s | ι1 | A | ι2 | B | ι 3 | C | t ι4 |
-|-------------|----|---|----|---|-----|---|------|
-|-------------|----|---|----|---|-----|---|------|
+We name the edges $\iota_1, \iota_2, \iota_3, \iota_4$ after the summation indices. Diagrammatically,
+
+*[Diagram: $M(T, S) =$ a tensor network in which three legs labelled $s$, $s$, $t$ (top to bottom) meet at a vertex $A$, the middle $s$ leg being the edge $\iota_1$; $A$ is joined to $B$ by the edge $\iota_2$, $B$ to $C$ by the edge $\iota_3$, and $C$ to a leg $t$ by the edge $\iota_4$.]*
 
 Let  $t_1, t_2$  denote the two copies of  $t$ , and likewise  $s_1, s_2$  for the two copies of  $s$ .
 
-Since A, B, C appear once each, they can never be matched. Hence,
+Since $A, B, C$ appear once each, they can never be matched. Hence,
 
 $$\Sigma = \{\emptyset, \{(t_1, t_2)\}, \sigma^*, \tau^*\}, \quad \sigma^* := \{(s_1, s_2)\}, \quad \tau^* := \{(s_1, s_2), (t_1, t_2)\},$$
 with  $\Sigma_S = \{\sigma^*, \tau^*\}$ . The pair  $(s_1, s_2)$  glues  $\iota_1$  to itself, leaving the partition of  $E$  unchanged, while  $(t_1, t_2)$  glues  $\iota_1$  to  $\iota_4$ . Moreover, every class is open for every matching, since every edge is incident to one of the never-matched  $A, B, C$ ; thus  $\text{weight}(\sigma) = p(\sigma) = r(\sigma)$ . We tabulate:
 
-| σ          | Π(σ)                   | weight(σ) | Mσ(T, S)              | cost(σ) |
-|------------|------------------------|-----------|-----------------------|---------|
-| ∅          | {ι1}, {ι2}, {ι3}, {ι4} | 4         | M(T, S)               | 2       |
-| {(t1, t2)} | {ι1, ι4}, {ι2}, {ι3}   | 3         | P ι1 s ι1 2 (ABC)ι1ι1 | 3       |
-| σ ∗        | {ι1}, {ι2}, {ι3}, {ι4} | 4         | t TABCt               | 2       |
-|            | {ι1, ι4}, {ι2}, {ι3}   | 3         | tr(ABC)               | 3       |
+| $\sigma$ | $\Pi(\sigma)$ | $\text{weight}(\sigma)$ | $M_\sigma(T, S)$ | $\text{cost}(\sigma)$ |
+|----------|---------------|-----------|------------------|---------|
+| $\emptyset$ | $\{\iota_1\}, \{\iota_2\}, \{\iota_3\}, \{\iota_4\}$ | 4 | $M(T, S)$ | 2 |
+| $\{(t_1, t_2)\}$ | $\{\iota_1, \iota_4\}, \{\iota_2\}, \{\iota_3\}$ | 3 | $\sum_{\iota_1} s_{\iota_1}^2 (ABC)_{\iota_1\iota_1}$ | 3 |
+| $\sigma^*$ | $\{\iota_1\}, \{\iota_2\}, \{\iota_3\}, \{\iota_4\}$ | 4 | $t^{\top} ABC t$ | 2 |
+| $\tau^*$ | $\{\iota_1, \iota_4\}, \{\iota_2\}, \{\iota_3\}$ | 3 | $\text{tr}(ABC)$ | 3 |
 
 Reading off the table,  $c_S = 2$  and  $w_S = \max\{4, 3\} = 4$  (maximizing over the two rows outside  $\Sigma_S$ ).
 
 Hence  $\sigma^*$  is 0-heavy, but
 
-$$\begin{aligned}\text{wcost}(\sigma^*) &= \max\{\cost(\sigma^*), \cost(\tau^*)\} = 3 \\ &> c_S + \max\{w_S - \text{weight}(\sigma^*), 0\} = 2,\end{aligned}$$
+$$\begin{aligned}\text{wcost}(\sigma^*) &= \max\{\text{cost}(\sigma^*), \text{cost}(\tau^*)\} = 3 \\ &> c_S + \max\{w_S - \text{weight}(\sigma^*), 0\} = 2,\end{aligned}$$
 
-## so the hope fails. Explicitly, by (10) and (16),
+so the hope fails. Explicitly, by (10) and (16),
 
 $$\begin{aligned} W_{\tau^*}(T) &= \text{tr}(ABC), \\ W_{\sigma^*}(T) &= t^{\top} ABC t - \text{tr}(ABC), \\ Y(T) &= W_{\sigma^*}(T) + W_{\tau^*}(T) = t^{\top} ABC t. \end{aligned}$$
 
@@ -1961,7 +1932,7 @@ As in [Section 3.1](#), the only property of  $f$  we will use is  $\|f\| \leq 1
 
 <!-- page 67 -->
 
-## that he decodes from Alice’s message, and as computed in Section 3.1, the mean squared error of such an answer is
+that he decodes from Alice’s message, and as computed in Section 3.1, the mean squared error of such an answer is
 
 <span id="page-66-0"></span>
 $$E_{g\sim G} \left[ \left( \langle f, g \rangle - \langle \hat{f}, g \rangle \right)^2 \right] = \sum_{i=1}^N \lambda_i \langle u_i, f - \hat{f} \rangle^2 = \sum_{i=1}^N (\sigma_i \alpha_i - \sigma_i \hat{\alpha}_i)^2, \quad (26)$$
@@ -1980,7 +1951,7 @@ $$\hat{f} := \sum_{i \in I_\epsilon} \frac{\delta k_i}{\sigma_i} u_i, \quad \tex
 
 Both parties know  $G$  and therefore  $A$ , so the eigendecomposition we fixed,  $I_\epsilon$ ,  $s$  and  $\delta$  are shared knowledge and cost nothing to communicate. Everything here is also cheap to compute: the eigendecomposition of  $A$  depends only on  $G$  and can be computed by both parties in advance, after which producing a sketch amounts to  $s$  inner products and roundings.
 
-## Error analysis.
+**Error analysis.**
 
 **Lemma B.2.** *For any  $f$  with  $\|f\| \leq 1$ , the protocol with tolerance  $\epsilon$  has mean squared error at most  $\frac{5}{4}\epsilon^2$ .*
 
@@ -1992,7 +1963,7 @@ Rounding moves each number by at most  $\delta/2$ , so the first sum is at most 
 
 <!-- page 68 -->
 
-### Message length.
+**Message length.**
 
 **Lemma B.3.** *There is a prefix-free binary code for  $\mathbb{Z}$  in which the encoding of  $k$  has length at most  $2\log_2(|k| + 1) + 3$ .*
 
@@ -2058,9 +2029,7 @@ This is a feature of ellipsoids, not of squared error alone. For general sets �
 
 <!-- page 71 -->
 
-## C
-
-## AI disclosure
+## C AI disclosure
 
 Various AI tools (ChatGPT 5.5 and 5.6, Claude Opus 5 and Fable 5, and Gemini 2) made substantial contributions to the content of this paper. The primary use of these tools was to discuss ideas, solve subproblems, find relevant literature, and so on, similar to a human collaborator. This kind of usage is entangled with author contributions and affects most of the paper. In a few specific cases, an AI tool discovered the main idea behind a result, as follows:
 

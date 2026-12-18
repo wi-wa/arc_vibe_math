@@ -2,9 +2,7 @@
 
 <!-- page 1 -->
 
-## Tensor Programs IIb:
-
-## Architectural Universality of Neural Tangent Kernel Training Dynamics
+## Tensor Programs IIb: Architectural Universality of Neural Tangent Kernel Training Dynamics
 
 Greg Yang 1 \* Etai Littwin 2 \*
 
@@ -18,7 +16,7 @@ Yang (2020a) recently showed that the Neural Tangent Kernel (NTK) at initializat
 
 (Jacot et al., 2018)’s pioneering work showed that a multilayer perceptron (MLP) trained by gradient descent (GD) evolves like a linear model. This spurred a flurry of research papers using this insight to tackle the core questions in deep learning theory, from optimization to generalization in both finite and infinite width regimes. (Jacot et al., 2018)’s argument consists of two observations:
 
-<span id="page-0-0"></span>**NTKINIT** For the output of a network  $f(\xi; w)$  with parameters  $w$  given example  $\xi$ , (Jacot et al., 2018) identified the kernel  $\mathcal{K}(\xi, \bar{\xi}) = \langle \nabla f(\xi; w), \nabla f(\bar{\xi}, w) \rangle$ , known as the *Neural Tangent Kernel (NTK)*. They showed that if  $f$  is parametrized and initialized appropriately, then  $\mathcal{K}$  converges to a deterministic kernel  $\hat{\mathcal{K}}$  as the width of the network tends to infinity.
+<span id="page-0-0"></span>**NTKINIT** For the output of a network  $f(\xi; w)$  with parameters  $w$  given example  $\xi$ , (Jacot et al., 2018) identified the kernel  $\mathcal{K}(\xi, \bar{\xi}) = \langle \nabla f(\xi; w), \nabla f(\bar{\xi}, w) \rangle$ , known as the *Neural Tangent Kernel (NTK)*. They showed that if  $f$  is parametrized and initialized appropriately, then  $\mathcal{K}$  converges to a deterministic kernel  $\mathring{\mathcal{K}}$  as the width of the network tends to infinity.
 
 NTKTRAIN As the infinitely wide network is trained by gradient descent, the NTK remains frozen in its initial state, and the network evolves as by kernel gradient descent with kernel K
 
@@ -48,13 +46,13 @@ Under the SGD algorithm, the weight update  $\delta w$  is given by the gradient
 
  $f(\xi, w_0 - \delta w) - f(\xi; w_0) \approx -\eta\chi(\hat{\xi})\mathcal{K}(\xi, \hat{\xi}).$  (2)
 
-where  $\mathcal{K}(\xi, \hat{\xi}) = \langle \nabla_w f(\xi; w_0), \nabla_w f(\hat{\xi}; w_0) \rangle$  is the NTK. The NTK theory of infinitely wide neural networks as first proposed by (Jacot et al., 2018) boils down to the the following observations: *When the width of  $f$  tend to infinity, the NTK  $\mathcal{K}$  converges to a fixed kernel  $\hat{\mathcal{K}}$  at random initialization, independent of the specific instantiation of the weights, and remains frozen during the optimization process. Eq. (2) then gives an accurate description of the output evolution with if we substitute  $\mathcal{K}$  with  $\hat{\mathcal{K}}$ . The seemingly complex optimization trajectory of SGD therefore reduce to the convex trajectory of kernel gradient descent with a time-independent kernel  $\hat{\mathcal{K}}$ .*
+where  $\mathcal{K}(\xi, \hat{\xi}) = \langle \nabla_w f(\xi; w_0), \nabla_w f(\hat{\xi}; w_0) \rangle$  is the NTK. The NTK theory of infinitely wide neural networks as first proposed by (Jacot et al., 2018) boils down to the the following observations: *When the width of  $f$  tend to infinity, the NTK  $\mathcal{K}$  converges to a fixed kernel  $\mathring{\mathcal{K}}$  at random initialization, independent of the specific instantiation of the weights, and remains frozen during the optimization process. Eq. (2) then gives an accurate description of the output evolution with if we substitute  $\mathcal{K}$  with  $\mathring{\mathcal{K}}$ . The seemingly complex optimization trajectory of SGD therefore reduce to the convex trajectory of kernel gradient descent with a time-independent kernel  $\mathring{\mathcal{K}}$ .*
 
 Consider the output of the network  $f \in \mathbb{R}^D$  on the full training dataset. As shown in (Jacot et al., 2018), when the  $L2$  loss is used the evolution of the output  $f_t$  at time  $t$  under continuous time GD (i.e. gradient flow) takes a simple form.
 
-$$f_t - f^* = e^{-\eta \hat{\mathcal{K}}t} (f_0 - f^*).$$
+$$f_t - f^* = e^{-\eta \mathring{\mathcal{K}}t} (f_0 - f^*).$$
 
-where  $\hat{\mathcal{K}} \in \mathbb{R}^{D \times D}$  is the full NTK matrix evaluated on the training data,  $f^*$  is the label function, and  $f_0$  is the output at initialization. Hence, provided  $\hat{\mathcal{K}}$  is full rank, as  $t \rightarrow \infty$  we have that  $f_t \rightarrow f^*$ , and the network can fit the training data perfectly.
+where  $\mathring{\mathcal{K}} \in \mathbb{R}^{D \times D}$  is the full NTK matrix evaluated on the training data,  $f^*$  is the label function, and  $f_0$  is the output at initialization. Hence, provided  $\mathring{\mathcal{K}}$  is full rank, as  $t \rightarrow \infty$  we have that  $f_t \rightarrow f^*$ , and the network can fit the training data perfectly.
 
 Previous Approaches vs Ours A common theme in showing NTKTRAIN for MLP is to derive high-probability bounds on the deviation of the NTK K from its initial value after training (e.g. Allen-Zhu et al. (2018); Du et al. (2018); Zou et al. (2018)).1 Obtaining these bounds usually requires developing ad hoc methods on a per-architecture basis, hindering the scalability of the method to other settings. In the present work we take a more holistic approach, leveraging the recently developed Tensor Programs framework (Yang, 2019b;a; 2020a;b). It consists of two layers of arguments: 1) The bottom layer analyzes how the distribution of (pre- )activations change throughout the course of training; this crucially leverages the mathematical machinery of the Tensor Programs Master Theorem.2 2) The top layer packages
 
@@ -94,11 +92,12 @@ The purpose of this section is to illustrate our key ideas via simple, intuitive
 
 <!-- page 3 -->
 
-## Our goal is to derive, from these insights,
+Our goal is to derive, from these insights,
 
 <span id="page-2-4"></span>**Claim 3.1.** *In the large width limit,  $\tilde{f}_t = f_t(\tilde{\xi})$  changes by*
 
-$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\hat{\chi}_t \dot{\mathcal{K}}(\tilde{\xi}, \xi_t) \quad (3)$$
+$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\mathring{\chi}_t \mathring{\mathcal{K}}(\tilde{\xi}, \xi_t) \quad (3)$$
+
 *at step  $t$ , where  $\mathring{\mathcal{K}}$  is the limiting NTK of the architecture and  $\mathring{\chi}_t = \mathcal{L}'_t(\lim_n f_t)$  is the loss derivative.*
 
 We start with an example derivation for 1-hidden-layer MLP, before moving on to 2-hidden-layers, where the mathematics quickly become much more involved.
@@ -107,59 +106,52 @@ We start with an example derivation for 1-hidden-layer MLP, before moving on to 
 
 ## 3.1. 1 Hidden Layer
 
-Consider a 1-hidden-layer network with nonlinearity φ:
+Consider a 1-hidden-layer network with nonlinearity $\phi$:
 
 $$f = V^\top x, \quad x = \phi(h), \quad h = U\xi$$
 
-where  $\xi \in \mathbb{R}^d$ ,  $U = \frac{u}{\sqrt{d}} \in \mathbb{R}^{n \times d}$ ,  $V = \frac{v}{\sqrt{n}} \in \mathbb{R}^{n \times 1}$ , for
+where  $\xi \in \mathbb{R}^d$ ,  $U = \frac{u}{\sqrt{d}} \in \mathbb{R}^{n \times d}$ ,  $V = \frac{v}{\sqrt{n}} \in \mathbb{R}^{n \times 1}$ , for trainable parameter tensor $u$, initialized iid from $\mathcal{N}(0, 1)$. In the interest of clarity we assume the output layer is not trained, and $d = 1$.
 
-trainable parameter tensor u, initialized iid from N (0, 1). In the interest of clarity we assume the output layer is not trained, and d = 1.
-
-For a vector  $v \in \mathbb{R}^n$ , let  $v = \Theta(n^a)$  mean that “ $v$  has coordinates of order  $n^a$  when  $n$  is large”<sup>9</sup>; likewise for  $o(n^a)$ , etc. Recall the notations  $x_t = x_t(\xi_t)$ ,  $\tilde{x}_t = x_t(\tilde{\xi})$ ,  $\delta x_t = \sqrt{n}(x_t - x_{t-1})$  and likewise for  $h_t, \hat{h}_t, \delta h_t$ . The key insights are as follows:
+For a vector  $v \in \mathbb{R}^n$ , let  $v = \Theta(n^a)$  mean that “ $v$  has coordinates of order  $n^a$  when  $n$  is large”<sup>9</sup>; likewise for  $o(n^a)$ , etc. Recall the notations  $x_t = x_t(\xi_t)$ ,  $\tilde{x}_t = x_t(\tilde{\xi})$ ,  $\delta x_t = \sqrt{n}(x_t - x_{t-1})$  and likewise for  $h_t, \tilde{h}_t, \delta h_t$ . The key insights are as follows:
 
 **Preliminary Calculations** It turns out  $\tilde{x}_{t+1} - \tilde{x}_t = \Theta(1/\sqrt{n}) = o(1)$  so  $\delta \tilde{x}_{t+1} = \sqrt{n}(\tilde{x}_{t+1} - \tilde{x}_t)$  has  $\Theta(1)$  coordinates. Likewise for  $\delta \tilde{h}_{t+1}$ . Consequently, for any  $t$  and input  $\xi$ , by telescoping,
 
-$$h_t(\xi) = h_0(\xi) + o(1).$$
+$$h_t(\xi) = h_0(\xi) + o(1). \quad (4)$$
 
 Using  $\nabla_u f = \frac{1}{\sqrt{n}} dh_t \xi_t^\top$  and  $dh_t = \phi'(h_t) \odot v$ , we have:
 
-$$\delta \tilde{h}_{t+1} = -\chi_t \xi_t^\top \tilde{\xi} \phi'(h_t) \odot v.$$
+$$\delta \tilde{h}_{t+1} = -\chi_t \xi_t^\top \tilde{\xi} \phi'(h_t) \odot v. \quad (5)$$
 
 Also,  $\delta \tilde{x}_{t+1} = \sqrt{n}(\phi(\tilde{h}_t + \frac{\delta \tilde{h}_{t+1}}{\sqrt{n}}) - \phi(\tilde{h}_t))$ . Since  $\delta \tilde{h}_{t+1} = \Theta(1)$ , by intuitive Taylor expansion, we have
 
 $$\delta \tilde{x}_{t+1} \approx \phi'(\tilde{h}_t) \odot \delta \tilde{h}_{t+1}. \quad (6)$$
+
 The change in the output on example  $\tilde{\xi}$  from step  $t$  to step  $t + 1$  is given by:
 
 $$\tilde{f}_{t+1} - \tilde{f}_t = V^\top (\tilde{x}_{t+1} - \tilde{x}_t) = v^\top \delta \tilde{x}_{t+1} / n \quad (7)$$
 
 <span id="page-2-0"></span>**IID Coordinates** By definition  $v$  has iid coordinates. It turns out  $h_t(\xi), \delta h_t(\xi)$  (likewise for  $x$ ) all have approx. iid
 
-<sup>9</sup> More rigorously, we mean that  $\|v\|_2^2/n = \Theta(n^{2a})$ . Note this is *different* from the common interpretation that  $\|v\|_1 = \Theta(n^a)$ .
+<sup>9</sup> More rigorously, we mean that  $\|v\|^2/n = \Theta(n^{2a})$ . Note this is *different* from the common interpretation that  $\|v\| = \Theta(n^a)$ .
 
-<span id="page-2-6"></span>*es by*  
-(3) coordinates of size  $\Theta(1)$  as well.<<sup>10</sup> Let  $Z^{\delta \tilde{x}_t}, Z^v$  denote the random variables encoding the corresponding coordinate distributions; likewise for the other vectors. Note that  $Z^{\delta \tilde{x}_t}, Z^v$  will in general be correlated, reflecting the coordinatewise correlation between  $v$  and  $\delta \tilde{x}_t$ .
+<span id="page-2-6"></span>coordinates of size  $\Theta(1)$  as well.<sup>10</sup> Let  $Z^{\delta \tilde{x}_t}, Z^v$  denote the random variables encoding the corresponding coordinate distributions; likewise for the other vectors. Note that  $Z^{\delta \tilde{x}_t}, Z^v$  will in general be correlated, reflecting the coordinatewise correlation between  $v$  and  $\delta \tilde{x}_t$ .
 
 Law of Large Numbers and Eqs. (5) and (7) imply,
 
-$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = \mathbb{E} Z^v Z^{\delta \tilde{x}_{t+1}}$$
+<span id="page-2-8"></span><span id="page-2-7"></span>
+$$\begin{aligned} \lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t &= \mathbb{E} Z^v Z^{\delta \tilde{x}_{t+1}} && (8) \\ &= -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \, \mathbb{E} \phi'(Z^{\tilde{h}_t}) \phi'(Z^{h_t}) (Z^v)^2. && (9) \end{aligned}$$
 
-<span id="page-2-8"></span><span id="page-2-7"></span>(8)
+where  $\mathring{\chi}_t = \mathcal{L}'_t(\lim_n f_t)$  as in [Claim 3.1](#).
 
-= −˚χtξ t > ˜ξ E φ 0 (Z h˜t )φ 0 (Z ht )(Z v ) 2 . (9)
-
-where  $\hat{\chi}_t = \mathcal{L}'_t(\lim_n f_t)$  as in [Claim 3.1](#).
-
-in the  $n \rightarrow \infty$  limit,  $Z^{\tilde{h}_t} = Z^{h_0(\tilde{\xi})}$  and  $Z^{h_t} = Z^{h_0(\xi_t)}$ .
-
-**Kernel Expression as Gaussian Expectation** By Eq. (4) in the  $n \rightarrow \infty$  limit,  $Z^{\hat{h}_t} = Z^{h_0}(\xi)$  and  $Z^{h_t} = Z^{h_0}(\xi_t)$ . They are independent from  $Z^v$  and jointly Gaussian with variances  $\|\xi\|^2$ ,  $\|\xi_t\|^2$  and covariance  $\xi^\top \xi_t$ . So (using the initialization of  $v$  to simplify  $\mathbb{E}(Z^v)^2 = 1$ ),
+**Kernel Expression as Gaussian Expectation** By Eq. (4), in the  $n \rightarrow \infty$  limit,  $Z^{\tilde{h}_t} = Z^{h_0(\tilde{\xi})}$  and  $Z^{h_t} = Z^{h_0(\xi_t)}$ . They are independent from  $Z^v$  and jointly Gaussian with variances  $\|\tilde{\xi}\|^2$ ,  $\|\xi_t\|^2$  and covariance  $\tilde{\xi}^\top \xi_t$ . So (using the initialization of  $v$  to simplify  $\mathbb{E}(Z^v)^2 = 1$ ),
 
 $$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \mathbb{E} \phi'(Z^{h_t}) \phi'(Z^{\tilde{h}}) \quad (10)$$
 
 This can easily be seen to be Eq. (3) (recall we assumed for simplicity the output layer V is not trained).
 
-Summary Our strategy so far has been computing the form of Z δx˜t and plugging it into Eq. (8) to compute the dynamics of the output in the limit. Note that our approach differs from previous work which mainly focus on proving a bound on the change of the NTK post training. As the architecture gets more complex, bounding the NTK movement becomes quite complex, but our approach easily scales due to the automation provided by the Tensor Programs framework (see Section 4).
+Summary Our strategy so far has been computing the form of $Z^{\delta\tilde{x}_t}$ and plugging it into Eq. (8) to compute the dynamics of the output in the limit. Note that our approach differs from previous work which mainly focus on proving a bound on the change of the NTK post training. As the architecture gets more complex, bounding the NTK movement becomes quite complex, but our approach easily scales due to the automation provided by the Tensor Programs framework (see Section 4).
 
-<span id="page-2-5"></span><span id="page-2-2"></span>In the previous example, the coordinate distribution Z xt (4) took a fairly simple form, which allowed us to intuitively compute the expectation EZ xtZ v . Before introducing a method for computing coordinate distributions in a general architecture, we move on to a slightly more involved ar- (5) chitecture, with the intention of highlighting the intuition behind the general case.
+<span id="page-2-5"></span><span id="page-2-2"></span>In the previous example, the coordinate distribution $Z^{\tilde{x}_t}$ took a fairly simple form, which allowed us to intuitively compute the expectation $\mathbb{E} Z^{\tilde{x}_t} Z^v$. Before introducing a method for computing coordinate distributions in a general architecture, we move on to a slightly more involved ar- chitecture, with the intention of highlighting the intuition behind the general case.
 
 <span id="page-2-11"></span>
 
@@ -169,15 +161,15 @@ Summary Our strategy so far has been computing the form of Z δx˜t and plugging
 
 $$\begin{aligned} f &= V^\top x, \quad x = \phi(h), \quad h = Wz \\ z &= \phi(g), \quad g = U\xi \end{aligned}$$
 
-<span id="page-2-3"></span>where  $U = \frac{u}{\sqrt{d}} \in \mathbb{R}^{n \times d}$ ,  $W = \frac{w}{\sqrt{n}} \in \mathbb{R}^{n \times n}$ ,  $V = \frac{v}{\sqrt{n}} \in$ 
+<span id="page-2-3"></span>where  $U = \frac{u}{\sqrt{d}} \in \mathbb{R}^{n \times d}$ ,  $W = \frac{w}{\sqrt{n}} \in \mathbb{R}^{n \times n}$ ,  $V = \frac{v}{\sqrt{n}} \in \mathbb{R}^{n \times 1}$, for trainable parameters $u, w$, initialized iid from a
 
-<span id="page-2-1"></span>R n×1 , for trainable parameters u, w, initialized iid from a 10Technically, they have iid coordinates only after conditioning on the initial function (GP) f0. Likewise, when we take expectation in this example (e.g. Eqs. (9) and (17)), it’s a conditional expectation of this kind. See Appendix D.1.1 for a rigorous treatment. However, to convey the main intuition, we gloss over this technicality here.
+<span id="page-2-1"></span><sup>10</sup>Technically, they have iid coordinates only after conditioning on the initial function (GP) $f_0$. Likewise, when we take expectation in this example (e.g. Eqs. (9) and (17)), it’s a conditional expectation of this kind. See Appendix D.1.1 for a rigorous treatment. However, to convey the main intuition, we gloss over this technicality here.
 
 <!-- page 4 -->
 
-normal distribution. As before we assume the last layer is not trained, and d = 1.
+normal distribution. As before we assume the last layer is not trained, and $d = 1$.
 
-Again, we want to establish [Claim 3.1](#) for this model. As in the 1-hidden-layer example, the dynamics of the output in the limit is still given by [Eq. \(8\)](#). This time around, the second hidden layer adds nontrivial complexity when evaluating the expectation  $\mathbb{E} Z^v Z^{\tilde{\sigma} \tilde{x} + 1}$ . As we shall see, this complexity arises from the dependency of  $\tilde{x}$  on the  $n \times n$  matrices  $w$  and  $w^\top$ , which will make it *wrong* to naively apply LLN arguments. Resolving this complexity will pave the way to a general strategy which we will then be able to apply in any arbitrary architecture. We now apply the same insights as in the 1-hidden-layer MLP. Namely:
+Again, we want to establish [Claim 3.1](#) for this model. As in the 1-hidden-layer example, the dynamics of the output in the limit is still given by [Eq. \(8\)](#). This time around, the second hidden layer adds nontrivial complexity when evaluating the expectation  $\mathbb{E} Z^v Z^{\delta \tilde{x}_{t+1}}$ . As we shall see, this complexity arises from the dependency of  $\tilde{x}$  on the  $n \times n$  matrices  $w$  and  $w^\top$ , which will make it *wrong* to naively apply LLN arguments. Resolving this complexity will pave the way to a general strategy which we will then be able to apply in any arbitrary architecture. We now apply the same insights as in the 1-hidden-layer MLP. Namely:
 
 - • Eq. (4) continues to hold with  $h$  replaced by any of  $\{x, h, z, g\}$ .
 - • After some brief calculations, with  $dh_t$  denoting the scaled gradient  $\sqrt{n} \nabla_{h_t} f$ ,
@@ -185,49 +177,49 @@ Again, we want to establish [Claim 3.1](#) for this model. As in the 1-hidden-la
   $$\delta \tilde{g}_{t+1} \approx -\chi_t \xi_t^\top \tilde{\xi} \phi'(g_t) \odot (W^\top dh_t) \quad (11)$$
 
   $$\delta \tilde{h}_{t+1} \approx W \delta \tilde{z}_{t+1} - \chi_t \frac{z_t^\top \tilde{z}_t}{n} \phi'(h_t) \odot v. \quad (12)$$
-- • As in the 1-hidden-layer case, for all  $x \in \{g, z, h, x\}$ ,  $x_t(\xi), \delta x_t(\xi)$  have iid coordinates of size  $\Theta(1)$ , as does  $v$  by definition.<sup>11</sup> Let  $Z^{\tilde{\delta} \tilde{x}_t}, Z^v$  denote the (generally correlated) random variables encoding the corresponding coordinate distributions.
+- • As in the 1-hidden-layer case, for all  $x \in \{g, z, h, x\}$ ,  $x_t(\xi), \delta x_t(\xi)$  have iid coordinates of size  $\Theta(1)$ , as does  $v$  by definition.<sup>11</sup> Let  $Z^{\delta \tilde{x}_t}, Z^v$  denote the (generally correlated) random variables encoding the corresponding coordinate distributions.
 - • As in Eq. (7), by naive Taylor expansion we have:
    
   $$\delta \tilde{z}_{t+1} \approx \phi'(\tilde{g}_t) \odot \delta \tilde{g}_{t+1}. \quad (13)$$
 
 - • Eqs. (6) and (7) in the 1-hidden-layer case continue to hold here. Then by Eq. (12) and Law of Large Numbers,
 
-$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = \mathbb{E} Z^v Z^{\tilde{\delta} \tilde{x}_{t+1}} \quad (14)$$
-$$= -\dot{\chi}_t \xi_t^\top \tilde{\xi} \mathbb{E}[Z^{z_t} Z^{\tilde{z}}] \mathbb{E}[\phi'(Z^{h_t}) \phi'(Z^{\tilde{h}})] \quad (15)$$
-$$- \dot{\chi}_t \xi_t^\top \tilde{\xi} \mathbb{E}[\phi'(Z^{\tilde{h}_t}) Z^{W \delta \tilde{z}_{t+1}} Z^v]. \quad (16)$$
-where  $\dot{\chi}_t = \mathcal{L}'_t(\lim_n f_t)$  as in **Claim 3.1**.
+$$\begin{aligned} \lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t &= \mathbb{E} Z^v Z^{\delta \tilde{x}_{t+1}} && (14) \\ &= -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \, \mathbb{E}[Z^{z_t} Z^{\tilde{z}}] \, \mathbb{E}[\phi'(Z^{h_t}) \phi'(Z^{\tilde{h}})] && (15) \\ &\quad - \mathring{\chi}_t \xi_t^\top \tilde{\xi} \, \mathbb{E}[\phi'(Z^{\tilde{h}_t}) Z^{W \delta \tilde{z}_{t+1}} Z^v]. && (16) \end{aligned}$$
 
-In this expression, the first term (Eq. (15)) can easily be seen to correspond to the contribution from w to the NTK. It remains to show that the second (Eq. (16)) corresponds to the contribution from u.
+where  $\mathring{\chi}_t = \mathcal{L}'_t(\lim_n f_t)$  as in **Claim 3.1**.
 
-<span id="page-3-1"></span>Challenge of Analyzing Eq. (16) To do this, we must reason about the coordinate distribution of W δz˜t+1 (encoded by random variable ZW δzt+1 ) and compute the expectation in Eq. (16). To understand why this represents a 11Again, this is technically true only after conditioning on f0; see Footnote 10.
+In this expression, the first term (Eq. (15)) can easily be seen to correspond to the contribution from $w$ to the NTK. It remains to show that the second (Eq. (16)) corresponds to the contribution from $u$.
 
-greater challenge than it might first appear, note that from  $\delta \bar{z}_{t+1} \approx \phi'(\bar{g}_t) \odot \delta \bar{g}_{t+1}$  (Eq. (13)), the term  $W \delta \bar{z}_{t+1}$  hides within itself a dependency on  $W^\top dh_t$  through  $\delta \bar{g}$  (Eq. (11)). While at  $t = 0$ , we may assume  $W^\top$  be independent of  $W$  and obtain the correct results (Gradient Independent Assumption (Yang & Schoenholz, 2017; Yang, 2020a)), this is no longer the case for  $t > 0$ :  $Z^{W \delta \bar{z}_{t+1}}$  will be nontrivially correlated with  $\phi'(Z^{\bar{h}_t})$  and  $Z^v$  (which would be false if  $W^\top$  can be assumed independent of  $W$ ). We will give some intuition why later in Eq. (20). Now, what is this dependence exactly?
+<span id="page-3-1"></span>Challenge of Analyzing Eq. (16) To do this, we must reason about the coordinate distribution of $W\delta\tilde{z}_{t+1}$ (encoded by random variable $Z^{W\delta\tilde{z}_{t+1}}$) and compute the expectation in Eq. (16). To understand why this represents a 11Again, this is technically true only after conditioning on $f_0$; see Footnote 10.
 
-<span id="page-3-9"></span>Claim 3.2. Based on the above discussion and some easy calculations, δz˜t+1 can be written as Φ(W>dht) for some Φ : R → R applied coordinatewise (which will depend on other vectors not of the form W>•). Then it turns out11
+greater challenge than it might first appear, note that from  $\delta \tilde{z}_{t+1} \approx \phi'(\tilde{g}_t) \odot \delta \tilde{g}_{t+1}$  (Eq. (13)), the term  $W \delta \tilde{z}_{t+1}$  hides within itself a dependency on  $W^\top dh_t$  through  $\delta \tilde{g}$  (Eq. (11)). While at  $t = 0$ , we may assume  $W^\top$  be independent of  $W$  and obtain the correct results (Gradient Independent Assumption (Yang & Schoenholz, 2017; Yang, 2020a)), this is no longer the case for  $t > 0$ :  $Z^{W \delta \tilde{z}_{t+1}}$  will be nontrivially correlated with  $\phi'(Z^{\tilde{h}_t})$  and  $Z^v$  (which would be false if  $W^\top$  can be assumed independent of  $W$ ). We will give some intuition why later in Eq. (20). Now, what is this dependence exactly?
+
+<span id="page-3-9"></span>Claim 3.2. *Based on the above discussion and some easy calculations,  $\delta \tilde{z}_{t+1}$  can be written as  $\Phi(W^\top dh_t)$  for some  $\Phi : \mathbb{R} \rightarrow \mathbb{R}$  applied coordinatewise (which will depend on other vectors not of the form  $W^\top \bullet$ ). Then it turns out*<sup>11</sup>
 
 <span id="page-3-0"></span>
-$$Z^{W\delta\bar{z}_{t+1}} = G + Z^{dh_t} \mathbb{E} \frac{\partial Z^{\delta\bar{z}_{t+1}}}{\partial Z^{W\top} dh_t}, \quad (17)$$
+$$Z^{W \delta \tilde{z}_{t+1}} = G + Z^{dh_t} \, \mathbb{E} \frac{\partial Z^{\delta \tilde{z}_{t+1}}}{\partial Z^{W^\top dh_t}}, \quad (17)$$
 
 <span id="page-3-6"></span><span id="page-3-2"></span>
-$$(11) \quad \text{where } G \text{ is some Gaussian variable independent from } Z^0, \\ \text{and } \frac{\partial Z^{\tilde{z}_t+1}}{\partial Z^{\tilde{z}_t+1}} \text{ def } \Phi'(Z^{W^\top dh_t}) \quad$$
+*where  $G$  is some Gaussian variable independent from  $Z^v$ , and*  $\frac{\partial Z^{\delta \tilde{z}_{t+1}}}{\partial Z^{W^\top dh_t}} \stackrel{\text{def}}{=} \Phi'(Z^{W^\top dh_t})$ .
 
-Getting Claim 3.1 Thus, from Eqs. (11) and (13), it follows that:
+**Getting Claim 3.1**  Thus, from Eqs. (11) and (13), it follows that:
 
-$$Z^{\delta \tilde{z}_t + 1} = -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \phi'(Z^{\tilde{g}_t}) \phi'(Z^{g_t}) Z^{W^\top} dh_t \quad (18)$$
+$$Z^{\delta \tilde{z}_{t+1}} = -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \, \phi'(Z^{\tilde{g}_t}) \phi'(Z^{g_t}) Z^{W^\top dh_t} \quad (18)$$
 
-$$\mathbb{E} \frac{\partial Z^{\delta \bar{z}_{t+1}}}{\partial Z^{W^\top d h_t} = -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \mathbb{E}[\phi'(Z^{\bar{g}_t}) \phi'(Z^{g_t})]. \quad (19)$$
+$$\mathbb{E} \frac{\partial Z^{\delta \tilde{z}_{t+1}}}{\partial Z^{W^\top dh_t}} = -\mathring{\chi}_t \xi_t^\top \tilde{\xi} \, \mathbb{E}[\phi'(Z^{\tilde{g}_t}) \phi'(Z^{g_t})]. \quad (19)$$
 
-<span id="page-3-5"></span>Plugging into Eqs. (14) and (17), followed by some straight- (13) forward calculation, then yields Claim 3.1.
+<span id="page-3-5"></span>Plugging into Eqs. (14) and (17), followed by some straight- forward calculation, then yields Claim 3.1.
 
-<span id="page-3-8"></span>(14) **Intuition behind Claim 3.2** Eq. (17) may appear cryptic at first, so let's give some intuition using an example. Suppose  $\Phi$  in Claim 3.2 is actually identity. For brevity, we set  $\mathbf{x} = dh_t, \mathbf{y} = \delta \tilde{z}_{t+1} \in \mathbb{R}^n$ . Then, following straightforward calculation,  $W\mathbf{y} = WW^\top \mathbf{x}$  has coordinates
+<span id="page-3-8"></span>**Intuition behind Claim 3.2** Eq. (17) may appear cryptic at first, so let's give some intuition using an example. Suppose  $\Phi$  in Claim 3.2 is actually identity. For brevity, we set  $\mathbf{x} = dh_t, \mathbf{y} = \delta \tilde{z}_{t+1} \in \mathbb{R}^n$ . Then, following straightforward calculation,  $W\mathbf{y} = WW^\top \mathbf{x}$  has coordinates
 
 <span id="page-3-4"></span><span id="page-3-3"></span>
-$$(16) \quad (W\mathbf{y})_\alpha = \sum_{\gamma \neq \alpha} \mathbf{x}_\gamma \sum_{\beta=1}^n W_{\alpha\beta} W_{\gamma\beta} + \sum_{\beta=1}^n (W_{\alpha\beta})^2 \mathbf{x}_\alpha \quad (20)$$
+$$(W\mathbf{y})_\alpha = \sum_{\gamma \neq \alpha} \mathbf{x}_\gamma \sum_{\beta=1}^n W_{\alpha\beta} W_{\gamma\beta} + \sum_{\beta=1}^n (W_{\alpha\beta})^2 \mathbf{x}_\alpha \quad (20)$$
 
 <span id="page-3-7"></span>Now, the second sum converges via LLN to  $\mathbf{x}_\alpha$  as  $n \rightarrow \infty$ . On the other hand, the first sum will converge via CLT to  $\mathcal{N}(0, \lim \|\mathbf{x}\|^2/n)$ . Thus, in terms of  $Z_s$ , we have
 
 $$Z^{W\mathbf{y}} = G + Z^{\mathbf{x}} = G + Z^{\mathbf{x}} \mathbb{E} \Phi' \quad (21)$$
-for some Gaussian G; this corresponds directly to Eq. (17). 12 For general Φ, a similar intuition applies after Taylor expansion of Φ.
+
+for some Gaussian $G$; this corresponds directly to Eq. (17).<sup>12</sup> For general $\Phi$, a similar intuition applies after Taylor expansion of $\Phi$.
 
 <span id="page-3-10"></span>12This example was worked out in (Yang, 2020a;b) as well, though in different contexts. Readers needing more explanation may see those works.
 
@@ -277,35 +269,35 @@ For example, the programs in Fig. 1 resp. represent a 3-hidden-layer MLP and an 
 
 **IID Coordinates** Any vector  $x \in \mathbb{R}^n$  in the program has roughly iid coordinates. We write  $Z^x$  for the random variable encoding this coordinate distribution. This  $Z^x$  may be correlated with  $Z^y$  for other vector  $y$  in the program, such that, for example,  $\lim_{n \rightarrow \infty} x^\top y/n = \mathbb{E} Z^x Z^y$ .
 
-Nonlin Z ψ(x 1 ,...,xk ) = ψ(Z x 1 , . . . , Zx k ).
+*Nonlin*  $Z^{\psi(x^1, \ldots, x^k)} = \psi(Z^{x^1}, \ldots, Z^{x^k})$.
 
-**MatMul, without  $(W, W^\top)$ -Interaction** Consider a matrix  $W \in \mathbb{R}^{n \times n}$  in the program and any set of  $\mathbb{R}^n$  vectors  $\mathbf{X}$  not dependent on vectors of the form  $W^\top \bullet$ . Then the set of random variables  $\{Z^{Wx} : x \in \mathbf{X}\}$  are jointly Gaussian with mean zero and covariance  $\text{Cov}(Z^{Wx}, Z^{\tilde{W} \tilde{x}}) = \mathbb{E} Z^x Z^{\tilde{x}}$  for any  $x, \tilde{x} \in \mathbf{X}$ . If  $\bar{W} \neq W$  is another matrix in the program and  $\mathbf{Y}$  is a set of such vectors w.r.t.  $\bar{W}$ , then the set  $\{Z^{Wx} : x \in \mathbf{X}\}$  is independent from  $\{Z^{\tilde{W} \tilde{y}} : y \in \mathbf{Y}\}$ .
+**MatMul, without  $(W, W^\top)$ -Interaction** Consider a matrix  $W \in \mathbb{R}^{n \times n}$  in the program and any set of  $\mathbb{R}^n$  vectors  $\mathbf{X}$  not dependent on vectors of the form  $W^\top \bullet$ . Then the set of random variables  $\{Z^{Wx} : x \in \mathbf{X}\}$  are jointly Gaussian with mean zero and covariance  $\text{Cov}(Z^{Wx}, Z^{W\tilde{x}}) = \mathbb{E} Z^x Z^{\tilde{x}}$  for any  $x, \tilde{x} \in \mathbf{X}$ . If  $\bar{W} \neq W$  is another matrix in the program and  $\mathbf{Y}$  is a set of such vectors w.r.t.  $\bar{W}$ , then the set  $\{Z^{Wx} : x \in \mathbf{X}\}$  is independent from  $\{Z^{\tilde{W} y} : y \in \mathbf{Y}\}$ .
 
-MatMul, with (W, W>)-Interaction For general x, ZW x decomposes into a sum of a Gaussian part, identical to ZW x in the above case, and a correction term. This decomposition is a generalization of Eq. (17).
+*MatMul, with $(W, W^\top)$-Interaction*  For general $x$, $Z^{Wx}$ decomposes into a sum of a Gaussian part, identical to $Z^{Wx}$ in the above case, and a correction term. This decomposition is a generalization of Eq. (17).
 
 See Theorem B.4 for formal details.
 
-**NETSOR $^+$  Programs** (Yang, 2019a; 2020a) showed that NETSOR $^+$  suffices to express the forward and backward passes of most architectures such as ResNet (with Batchnorm), but Transformer and other standard architectures require adding to NETSOR $^+$  a new “averaging” instruction<sup>16</sup> that returns the “empirical average”  $\frac{1}{n} \sum_{\alpha=1}^n x_{\alpha}$  of a vector  $x \in \mathbb{R}^n$ . In the  $n \rightarrow \infty$  limit, this scalar converges to  $\mathbb{E} Z^x$  as would be expected from the intuitions above. This extension of NETSOR $^+$  (called NETSOR $^+$ ) also allows us to express the network output and loss derivative (e.g. in contrast to Fig. 1), which will be a technical requirement for unrolling the entirety of SGD training inside a single program, a key step in the proof of our main result. See discussion of proof formalization in Section 5. We can say a NETSOR $^+$  program *represents a network*  $f$  if it computes the body of  $f$ .
+**NETSOR$^{\top+}$  Programs** (Yang, 2019a; 2020a) showed that NETSOR$^\top$  suffices to express the forward and backward passes of most architectures such as ResNet (with Batchnorm), but Transformer and other standard architectures require adding to NETSOR$^\top$  a new “averaging” instruction<sup>16</sup> that returns the “empirical average”  $\frac{1}{n} \sum_{\alpha=1}^n x_{\alpha}$  of a vector  $x \in \mathbb{R}^n$ . In the  $n \rightarrow \infty$  limit, this scalar converges to  $\mathbb{E} Z^x$  as would be expected from the intuitions above. This extension of NETSOR$^\top$  (called NETSOR$^{\top+}$ ) also allows us to express the network output and loss derivative (e.g. in contrast to Fig. 1), which will be a technical requirement for unrolling the entirety of SGD training inside a single program, a key step in the proof of our main result. See discussion of proof formalization in Section 5. We can say a NETSOR$^{\top+}$  program *represents a network*  $f$  if it computes the body of  $f$ .
 
 <span id="page-5-2"></span>
 
 ## 5. Universality of Kernel Dynamics
 
-## standard architecture is represented by a NETSOR>+ pro-
+standard architecture is represented by a NETSOR$^{\top+}$ pro-
 
-## gram. Moreover,
+gram. Moreover,
 
 Theorem 5.1 (Yang (2020a)). For a neural network as in Setup 5.2 below, its Neural Tangent Kernel at initialization has a well-defined infinite-width limit K.
 
-<span id="page-5-3"></span>**Setup 5.2** (Representable NN in NTK Parametrization). Suppose a neural network  $f$  is represented by a NETSOR $^+$  program (in the sense of [Definition 4.2](#)) whose [NONLIN](#) all have polynomially bounded derivatives.<sup>17</sup> Adopt the NTK parametrization: for every matrix parameter  $W \in \mathbb{R}^{n \times n}$  of  $f$ , we factor  $W = \frac{1}{\sqrt{n}}w$  where  $w$  is the trainable parameter; likewise, for each input layer matrix  $U^i \in \mathbb{R}^{n \times d}$ , we factor  $U^i = \frac{1}{\sqrt{d}}u^i$ , and likewise the output matrix  $V = \frac{1}{\sqrt{n}}v$ , such that  $u^i, v$  are trainable. Finally, we randomly initialize all trainable parameters  $i$ id as  $\mathcal{N}(0, 1)$ .
+<span id="page-5-3"></span>**Setup 5.2** (Representable NN in NTK Parametrization). Suppose a neural network  $f$  is represented by a NETSOR$^{\top+}$  program (in the sense of [Definition 4.2](#)) whose [NONLIN](#) all have polynomially bounded derivatives.<sup>17</sup> Adopt the NTK parametrization: for every matrix parameter  $W \in \mathbb{R}^{n \times n}$  of  $f$ , we factor  $W = \frac{1}{\sqrt{n}}w$  where  $w$  is the trainable parameter; likewise, for each input layer matrix  $U^i \in \mathbb{R}^{n \times d}$ , we factor  $U^i = \frac{1}{\sqrt{d}}u^i$ , and likewise the output matrix  $V = \frac{1}{\sqrt{n}}v$ , such that  $u^i, v$  are trainable. Finally, we randomly initialize all trainable parameters  $i$ id as  $\mathcal{N}(0, 1)$ .
 
-<span id="page-5-5"></span>Our main result is to show that the SGD training of such a neural network described in [Setup 5.2](#) reduces to kernel gradient descent with kernel  $\hat{K}$  in the infinite-width limit.
+<span id="page-5-5"></span>Our main result is to show that the SGD training of such a neural network described in [Setup 5.2](#) reduces to kernel gradient descent with kernel  $\mathring{\mathcal{K}}$  in the infinite-width limit.
 
-**Theorem 5.3** (NTkTRAIN is Architecturally Universal). *Consider training a network  $f$  described in [Setup 5.2](#) via SGD with batch-size 1 and (WLOG) learning rate 1. Let  $\xi_t$  be the input and  $\mathcal{L}_t : \mathbb{R} \rightarrow \mathbb{R}$  be the loss function (absorbing the label) at time  $t$ . Suppose  $\mathcal{L}_t$  is continuous for all  $t$ . Then, for any  $\xi$  and  $t$ ,  $f_t(\xi)$  converges almost surely to a random variable  $\hat{f}_t(\xi)$  as width  $\rightarrow \infty$ , such that*
+**Theorem 5.3** (NTkTRAIN is Architecturally Universal). *Consider training a network  $f$  described in [Setup 5.2](#) via SGD with batch-size 1 and (WLOG) learning rate 1. Let  $\xi_t$  be the input and  $\mathcal{L}_t : \mathbb{R} \rightarrow \mathbb{R}$  be the loss function (absorbing the label) at time  $t$ . Suppose  $\mathcal{L}_t$  is continuous for all  $t$ . Then, for any  $\xi$  and  $t$ ,  $f_t(\xi)$  converges almost surely to a random variable  $\mathring{f}_t(\xi)$  as width  $\rightarrow \infty$ , such that*
 
-<span id="page-5-6"></span>f˚t+1(ξ) − f˚t(ξ) = −K˚(ξ, ξt)L 0 t (f˚t(ξt)) (22)
+<span id="page-5-6"></span>$$\mathring{f}_{t+1}(\xi) - \mathring{f}_t(\xi) = -\mathring{\mathcal{K}}(\xi, \xi_t) \mathcal{L}'_t(\mathring{f}_t(\xi_t)) \quad (22)$$
 
-where Kis the infinite-width NTK (at initialization) of the neural network.
+where $\mathring{\mathcal{K}}$ is the infinite-width NTK (at initialization) of the neural network.
 
 The full proof of Theorem 5.3 is given Appendix D.
 
@@ -339,9 +331,7 @@ The collection of paths  $p$  starting with an X-var  $p^0 = x$  and
 
 <span id="page-6-4"></span>
 
-| Paths 𝑝 start with X-va | e d | w ith | G-va |
-|-------------------------|-----|-------|------|
-|-------------------------|-----|-------|------|
+*[Diagram: two rows of layered networks, MLP on top and RNN below, each with three trapezoid layers between input circles on the left and a filled output circle on the right. In each row a blue path with four nodes p^0, p^1, p^2, p^3 runs through the network, with the matrices W^2 = W^{p^1} and W^3 = W^{p^3} (written W = W^{p^1} and W = W^{p^3} for the RNN, whose layers share W, with a bias b feeding in from below). Arrows labelled "Paths p start with X-var" point to p^0 and arrows labelled "and end with G-var" point to p^3.]*
 
 Figure 2: Paths. A graphical illustration of paths in an MLP and RNN. A path p always starts with an X-var and ends with a G-var. In these examples, path length |p| = 4.
 
@@ -421,9 +411,9 @@ Appendix organization The appendix is organized as follows:
 
 In Appendix A we expands upon the examples given in Section 3, while adding some additional details.
 
-In Appendix B we introduce the formal version of the NETSOR>,NETSOR>+ programs.
+In Appendix B we introduce the formal version of the NETSOR$^\top$,NETSOR$^{\top+}$ programs.
 
-In Appendix C we introduce the graphical notation of NETSOR>+ and demonstrate other examples of architectures or computations expressible in Tensor Programs.
+In Appendix C we introduce the graphical notation of NETSOR$^{\top+}$ and demonstrate other examples of architectures or computations expressible in Tensor Programs.
 
 In Appendix D we prove our main result.
 
@@ -441,11 +431,9 @@ $$x(\xi), dx(\xi) \stackrel{\text{def}}{=} \sqrt{n} \frac{\partial f(\xi)}{\part
 
 **Claim 3.1.** *In the large width limit,  $\tilde{f}_t = f_t(\tilde{\xi})$  changes by*
 
-$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\mathring{\chi}_t \mathring{\mathcal{K}}(\tilde{\xi}, \xi_t)$$
+$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\mathring{\chi}_t \mathring{\mathcal{K}}(\tilde{\xi}, \xi_t) \quad (3)$$
 
-(3)
-
-*at step  $t$ , where  $\hat{\mathcal{K}}$  is the limiting NTK of the architecture and  $\hat{\chi}_t = \mathcal{L}'_t (\lim_n f_t)$  is the loss derivative.*
+*at step  $t$ , where  $\mathring{\mathcal{K}}$  is the limiting NTK of the architecture and  $\mathring{\chi}_t = \mathcal{L}'_t (\lim_n f_t)$  is the loss derivative.*
 
 In our calculations we will rely on the following rules relating to the coordinates of any  $\mathbb{R}^n$  (pre-)activation vector  $x(\xi)$  in the large width regime, which we will later formalize:
 
@@ -645,23 +633,23 @@ A NETSOR $\top$  program is just a NETSOR $\top^+$  program without scalars, wit
 
 <!-- page 16 -->
 
-**Setup B.2.** 1) For each initial  $W \in \mathcal{W}$ , we sample iid  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  for some variance  $\sigma_W^2$  associated to  $W$ , independent of other  $W' \in \mathcal{W}$ ; 2) for some multivariate Gaussian  $Z^\mathcal{V} = \{Z^h : h \in \mathcal{V}\} \in \mathbb{R}^\mathcal{V}$ , we sample the initial set of vectors  $\mathcal{V}$  like  $\{h_\alpha : h \in \mathcal{V}\} \sim Z^\mathcal{V}$  iid for each  $\alpha \in [n]$ . 3) For each initial scalar  $\theta \in \mathcal{C}$ , we require  $\theta \xrightarrow{\text{a.s.}} \hat{\theta}$  for some deterministic  $\hat{\theta} \in \mathbb{R}$ .
+**Setup B.2.** 1) For each initial  $W \in \mathcal{W}$ , we sample iid  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  for some variance  $\sigma_W^2$  associated to  $W$ , independent of other  $W' \in \mathcal{W}$ ; 2) for some multivariate Gaussian  $Z^\mathcal{V} = \{Z^h : h \in \mathcal{V}\} \in \mathbb{R}^\mathcal{V}$ , we sample the initial set of vectors  $\mathcal{V}$  like  $\{h_\alpha : h \in \mathcal{V}\} \sim Z^\mathcal{V}$  iid for each  $\alpha \in [n]$ . 3) For each initial scalar  $\theta \in \mathcal{C}$ , we require  $\theta \xrightarrow{\text{a.s.}} \mathring{\theta}$  for some deterministic  $\mathring{\theta} \in \mathbb{R}$ .
 
-The following constructs a random variable  $Z^h$  for every vector  $h$  and a deterministic scalar  $\hat{\theta}$  for every scalar  $\theta$  in the program. The interpretation is that  $h$  will have iid coordinates distributed like  $Z^h$ , and  $\theta$  will converge to  $\hat{\theta}$  as  $n \rightarrow \infty$ .
+The following constructs a random variable  $Z^h$  for every vector  $h$  and a deterministic scalar  $\mathring{\theta}$  for every scalar  $\theta$  in the program. The interpretation is that  $h$  will have iid coordinates distributed like  $Z^h$ , and  $\theta$  will converge to  $\mathring{\theta}$  as  $n \rightarrow \infty$ .
 
-<span id="page-15-3"></span>**Definition B.3** ( $Z^h$  and  $\hat{\theta}$ ). Given a NETSOR $\top^+$  program, we recursively define  $Z^h$  for each vector  $h$  and  $\hat{\theta}$  for each scalar  $\theta$  as follows.
+<span id="page-15-3"></span>**Definition B.3** ( $Z^h$  and  $\mathring{\theta}$ ). Given a NETSOR $\top^+$  program, we recursively define  $Z^h$  for each vector  $h$  and  $\mathring{\theta}$  for each scalar  $\theta$  as follows.
 
 ZINIT If  $h \in \mathcal{V}$ , then  $Z^h$  is defined as in [Setup B.2](#). We also set  $\hat{Z}^h \stackrel{\text{def}}{=} Z^h$  and  $\dot{Z}^h \stackrel{\text{def}}{=} 0$ .
 
 <span id="page-15-5"></span>ZNONLIN<sup>+</sup> Given  $\psi : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$ , previous scalars  $\theta_1, \dots, \theta_l \in \mathbb{R}$  and vectors  $x^1, \dots, x^k \in \mathbb{R}^n$ , we have
 
-$$Z^{\psi(x^1, \dots, x^k; \theta_1, \dots, \theta_l)} \stackrel{\text{def}}{=} \psi(Z^{x^1}, \dots, Z^{x^k}; \hat{\theta}_1, \dots, \hat{\theta}_l). \quad (62)$$
+$$Z^{\psi(x^1, \dots, x^k; \theta_1, \dots, \theta_l)} \stackrel{\text{def}}{=} \psi(Z^{x^1}, \dots, Z^{x^k}; \mathring{\theta}_1, \dots, \mathring{\theta}_l). \quad (62)$$
 
 ZMOMENT Given same setup as above and scalar  $\theta = \frac{1}{n} \sum_{\alpha=1}^n \psi(x_\alpha^1, \dots, x_\alpha^k; \theta_1, \dots, \theta_l)$ , then
 
-$$\hat{\theta} \stackrel{\text{def}}{=} \mathbb{E} \psi(Z^{x^1}, \dots, Z^{x^k}; \hat{\theta}_1, \dots, \hat{\theta}_l). \quad (63)$$
+$$\mathring{\theta} \stackrel{\text{def}}{=} \mathbb{E} \psi(Z^{x^1}, \dots, Z^{x^k}; \mathring{\theta}_1, \dots, \mathring{\theta}_l). \quad (63)$$
 
-Here  $\hat{\theta}_1, \dots, \hat{\theta}_l$  are deterministic, so the expectation is taken over  $Z^{x^1}, \dots, Z^{x^k}$ .
+Here  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$  are deterministic, so the expectation is taken over  $Z^{x^1}, \dots, Z^{x^k}$ .
 
 <span id="page-15-6"></span>ZMATMUL  $Z^{Wx} \stackrel{\text{def}}{=} \hat{Z}^{Wx} + \dot{Z}^{Wx}$  for every matrix  $W$  (with  $\mathcal{N}(0, \sigma_W^2/n)$  entries) and vector  $x$ , where
 
@@ -671,7 +659,7 @@ $$\text{Cov} \left( \hat{Z}^{Wx}, \hat{Z}^{Wy} \right) \stackrel{\text{def}}{=} 
 
 Furthermore,  $\{\hat{Z}^{Wy} : Wy \in \mathcal{V}_W\}$  is mutually independent from  $\{\hat{Z}^v : v \in \mathcal{V} \cup \bigcup_{\bar{W} \neq W} \mathcal{V}_{\bar{W}}\}$ , where  $\bar{W}$  ranges over  $\mathcal{W} \cup \{A^\top : A \in \mathcal{W}\}$ .
 
-<span id="page-15-4"></span>ZDOT We can always unwind  $Z^x = \Phi(\cdots)$ , for some arguments  $(\cdots) = (\{\hat{Z}^{W^\top y^i}\}_{i=1}^k, \{\hat{Z}^{z^i}\}_{i=1}^j; \{\hat{\theta}_i\}_{i=1}^l)$ ,  $z^i \notin \mathcal{V}_{W^\top}$  (where  $\mathcal{V}_{W^\top}$  is defined in [ZHAT](#)), and deterministic function  $\Phi : \mathbb{R}^{k+j+l} \rightarrow \mathbb{R}$ . Define  $\partial Z^x / \partial \hat{Z}^{W^\top y^i} \stackrel{\text{def}}{=} \partial_i \Phi(\cdots)$ . Then we set
+<span id="page-15-4"></span>ZDOT We can always unwind  $Z^x = \Phi(\cdots)$ , for some arguments  $(\cdots) = (\{\hat{Z}^{W^\top y^i}\}_{i=1}^k, \{\hat{Z}^{z^i}\}_{i=1}^j; \{\mathring{\theta}_i\}_{i=1}^l)$ ,  $z^i \notin \mathcal{V}_{W^\top}$  (where  $\mathcal{V}_{W^\top}$  is defined in [ZHAT](#)), and deterministic function  $\Phi : \mathbb{R}^{k+j+l} \rightarrow \mathbb{R}$ . Define  $\partial Z^x / \partial \hat{Z}^{W^\top y^i} \stackrel{\text{def}}{=} \partial_i \Phi(\cdots)$ . Then we set
 
 $$\dot{Z}^{Wx} \stackrel{\text{def}}{=} \sigma_W^2 \sum_{i=1}^k Z^{y^i} \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y^i}}, \quad (65)$$
 
@@ -687,21 +675,21 @@ $$\frac{1}{n} \sum_{\alpha=1}^n \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow
 
 for any vectors  $h^1, \dots, h^k$  in the program, where  $Z^{h^i}$  are as defined in [Definition B.3](#).
 
-<span id="page-15-2"></span>2. Any scalar  $\theta$  in the program tends to  $\hat{\theta}$  almost surely, where  $\hat{\theta}$  is as defined in [Definition B.3](#).
+<span id="page-15-2"></span>2. Any scalar  $\theta$  in the program tends to  $\mathring{\theta}$  almost surely, where  $\mathring{\theta}$  is as defined in [Definition B.3](#).
 
 <!-- page 17 -->
 
-**Remark B.5** (Partial derivative). The partial derivative in **ZDOT** should be interpreted as follows. By a simple inductive argument,  $Z^x$  for every vector  $x$  in the program is defined *uniquely* as a deterministic function  $\varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k})$  of some  $x^1, \dots, x^k$  in  $\mathcal{V}$  or introduced by **MATMUL** (notationally, we are suppressing the possible dependence on limit scalars  $\hat{\theta}_1, \dots, \hat{\theta}_l$ ). For instance, if in a program we have  $A \in \mathcal{W}, v \in \mathcal{V}, y = Av, x = A^\top y$ , then  $Z^x = \hat{Z}^x + \hat{Z}^v$ , so  $\varphi$  is given by  $\varphi(a, b) = a + b$ . Then
+**Remark B.5** (Partial derivative). The partial derivative in **ZDOT** should be interpreted as follows. By a simple inductive argument,  $Z^x$  for every vector  $x$  in the program is defined *uniquely* as a deterministic function  $\varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k})$  of some  $x^1, \dots, x^k$  in  $\mathcal{V}$  or introduced by **MATMUL** (notationally, we are suppressing the possible dependence on limit scalars  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$ ). For instance, if in a program we have  $A \in \mathcal{W}, v \in \mathcal{V}, y = Av, x = A^\top y$ , then  $Z^x = \hat{Z}^x + \hat{Z}^v$ , so  $\varphi$  is given by  $\varphi(a, b) = a + b$ . Then
 
-$$\partial Z^x / \partial \hat{Z}^x \stackrel{\text{def}}{=} \partial_i \varphi(\hat{Z}^1, \dots, \hat{Z}^k), \quad \text{and} \quad \partial Z^x / \partial \hat{Z}^z \stackrel{\text{def}}{=} 0 \text{ for any } z \notin \{x^1, \dots, x^k\}.$$
+$$\partial Z^x / \partial \hat{Z}^{x^i} \stackrel{\text{def}}{=} \partial_i \varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k}), \quad \text{and} \quad \partial Z^x / \partial \hat{Z}^z \stackrel{\text{def}}{=} 0 \text{ for any } z \notin \{x^1, \dots, x^k\}.$$
 
-Note this definition depends on the precise way the program is written, not just on the underlying mathematics. For example, if  $y, z \in \mathcal{V}$  and  $x = \phi(W(y + z))$ , then  $Z^x = \phi(\hat{Z}^{W(y+z)})$  so that  $\partial Z^x / \partial \hat{Z}^{W^y} = \partial Z^x / \partial \hat{Z}^{W^z} = 0$ . If instead, we have  $x = \phi(Wy + Wz)$ , then  $Z^x = \phi(\hat{Z}^{W^y} + \hat{Z}^{W^z})$  so that  $\partial Z^x / \partial \hat{Z}^{W(x+y)} = 0$ . However, in both cases,  $\hat{Z}^{W^\top x} = (Z^y + Z^z) \mathbb{E} \phi'(\hat{Z}^{W(y+z)})$ .
+Note this definition depends on the precise way the program is written, not just on the underlying mathematics. For example, if  $y, z \in \mathcal{V}$  and  $x = \phi(W(y + z))$ , then  $Z^x = \phi(\hat{Z}^{W(y+z)})$  so that  $\partial Z^x / \partial \hat{Z}^{Wy} = \partial Z^x / \partial \hat{Z}^{Wz} = 0$ . If instead, we have  $x = \phi(Wy + Wz)$ , then  $Z^x = \phi(\hat{Z}^{Wy} + \hat{Z}^{Wz})$  so that  $\partial Z^x / \partial \hat{Z}^{W(x+y)} = 0$ . However, in both cases,  $\dot{Z}^{W^\top x} = (Z^y + Z^z) \mathbb{E} \phi'(\hat{Z}^{W(y+z)})$ .
 
 <span id="page-16-0"></span>**Remark B.6** (Partial derivative expectation). The quantity  $\mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}}$  is well defined if  $Z^x$  is differentiable in  $\hat{Z}^{W^\top y}$ . However, even if this is not the case, e.g. if  $x = \theta(W^\top y)$  where  $\theta$  is the Heavyside step function, we can still define this expectation by leveraging Stein's lemma:
 
-In **ZDot**, suppose  $\{W^\top y^i\}_{i=1}^k$  are all elements of  $\mathcal{V}_{W^\top}$  introduced before  $x$ . Define the matrix  $C \in \mathbb{R}^{k \times k}$  by  $C_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^y ^i Z^y ^j$  and define the vector  $b \in \mathbb{R}^k$  by  $b_i \stackrel{\text{def}}{=} \mathbb{E} \hat{Z} W^\top y^i Z^x$ . If  $a = C^+ b$  (where  $C^+$  denotes the pseudoinverse of  $C$ ), then in **ZDot** we may set
+In **ZDot**, suppose  $\{W^\top y^i\}_{i=1}^k$  are all elements of  $\mathcal{V}_{W^\top}$  introduced before  $x$ . Define the matrix  $C \in \mathbb{R}^{k \times k}$  by  $C_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{y^i} Z^{y^j}$  and define the vector  $b \in \mathbb{R}^k$  by  $b_i \stackrel{\text{def}}{=} \mathbb{E} \hat{Z}^{W^\top y^i} Z^x$ . If  $a = C^+ b$  (where  $C^+$  denotes the pseudoinverse of  $C$ ), then in **ZDot** we may set
 
-$$\sigma_W^2 \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z} W^\top y^i} = a_i. \quad (67)$$
+$$\sigma_W^2 \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y^i}} = a_i. \quad (67)$$
 This definition agrees with the partial derivative expectation by Stein's lemma when the latter is well defined. [Theorem B.4](#) holds with this broader definition of partial derivative expectation.
 
 Pseudo-Lipschitz functions are, roughly speaking, functions whose weak derivatives are polynomially bounded.
@@ -721,8 +709,8 @@ We adopt the following assumption for the Master Theorem Theorem B.4.
 
 ## Assumption B.8. Suppose
 
-1. 1. If a function  $\phi(; -) : \mathbb{R}^{0+l} \rightarrow \mathbb{R}$  with only parameter arguments is used in **MOMENT**, then  $\phi$  is continuous in those arguments.
-2. 2. Any other function  $\phi(-; -) : \mathbb{R}^{k+l} \rightarrow \mathbb{R}$  with parameters (where  $k > 0$ ) used in **NONLIN** or **MOMENT** is pseudo-Lipschitz in all of its arguments (both inputs and parameters).
+1. If a function  $\phi(; -) : \mathbb{R}^{0+l} \rightarrow \mathbb{R}$  with only parameter arguments is used in **MOMENT**, then  $\phi$  is continuous in those arguments.
+2. Any other function  $\phi(-; -) : \mathbb{R}^{k+l} \rightarrow \mathbb{R}$  with parameters (where  $k > 0$ ) used in **NONLIN** or **MOMENT** is pseudo-Lipschitz in all of its arguments (both inputs and parameters).
 
 Statement 1 in [Assumption B.8](#) essentially says that if we have scalars  $\theta_1, \dots, \theta_l$  in the program, then we can produce a new scalar by applying a continuous function (a weaker restriction than a pseudo-Lipschitz function) to them. Indeed, if  $\theta_1, \dots, \theta_l$  converge almost surely, then this new scalar does too. In our setting, statement 1 is used to allow any loss function whose derivative is continuous.
 
@@ -775,13 +763,13 @@ Figure 6: Backpropagation (of an MLP  $f$ ) can be implemented in NETSOR  $\top$
 
 <span id="page-18-4"></span>*A4. We assume the last layer embedding is a  $G$ -var.*
 
-Our main result is to show that the SGD training of such a neural network described in [Setup 5.2](#) reduces to kernel gradient descent with kernel  $\hat{K}$  in the infinite-width limit.
+Our main result is to show that the SGD training of such a neural network described in [Setup 5.2](#) reduces to kernel gradient descent with kernel  $\mathring{\mathcal{K}}$  in the infinite-width limit.
 
-**Theorem D.2** (NTKTRAIN is Architecturally Universal). *Consider training a network  $f$  described in [Setup D.1](#) via SGD with batch-size 1 and (WLOG) learning rate 1. Let  $\xi_t$  be the input and  $\mathcal{L}_t : \mathbb{R} \rightarrow \mathbb{R}$  be the loss function (absorbing the label) at time  $t$ . Suppose  $\mathcal{L}_t$  is continuous for all  $t$ . Then, for any  $\xi$  and  $t$ ,  $f_t(\xi)$  converges almost surely to a random variable  $\hat{f}_t(\xi)$  as width  $\rightarrow \infty$ , such that*
+**Theorem D.2** (NTKTRAIN is Architecturally Universal). *Consider training a network  $f$  described in [Setup D.1](#) via SGD with batch-size 1 and (WLOG) learning rate 1. Let  $\xi_t$  be the input and  $\mathcal{L}_t : \mathbb{R} \rightarrow \mathbb{R}$  be the loss function (absorbing the label) at time  $t$ . Suppose  $\mathcal{L}_t$  is continuous for all  $t$ . Then, for any  $\xi$  and  $t$ ,  $f_t(\xi)$  converges almost surely to a random variable  $\mathring{f}_t(\xi)$  as width  $\rightarrow \infty$ , such that*
 
-$$\hat{f}_{t+1}(\xi) - \hat{f}_t(\xi) = -\hat{K}(\xi, \xi_t) \mathcal{L}'_t(\hat{f}_t(\xi_t)) \quad (68)$$
+$$\mathring{f}_{t+1}(\xi) - \mathring{f}_t(\xi) = -\mathring{\mathcal{K}}(\xi, \xi_t) \mathcal{L}'_t(\mathring{f}_t(\xi_t)) \quad (68)$$
 
-where  $\hat{K}$  is the infinite-width NTK (at initialization) of the neural network.
+where  $\mathring{\mathcal{K}}$  is the infinite-width NTK (at initialization) of the neural network.
 
 ### D.1. SGD as a NETSOR $\top^+$ Program
 
@@ -813,7 +801,7 @@ $$v \stackrel{d}{=} \mathbf{f}_{,X} \hat{v}. \quad (72)$$
 
 Given  $\mathbf{v}$  and (the columns of)  $\mathbf{X}$  as vectors and  $\mathbf{f}$  as scalars in a program,  $\hat{v}$  may be defined in the same program via **NONLIN**, where  $\frac{\Sigma^+ \mathbf{f}}{\sqrt{n}}$  and  $\Sigma^+ \mu$  (both finite-dimensional) provide coefficients for the linear combination over (columns of)  $\mathbf{X}$ . Formally, to express the evolution of  $f$  conditioned on  $f_0 = \mathbf{f}$  at initialization, the program will calculate the first forward pass up to  $\mathbf{X}$ , calculate the loss derivatives  $\chi$  assuming  $f_0 = \mathbf{f}$ , and then proceed with the backward pass and later forward/backward passes with  $\mathbf{v}$  replaced by  $\hat{v}$ .
 
-However, since  $\frac{\Sigma^+ \mathbf{f}}{\sqrt{n}}$ ,  $\mu \xrightarrow{\text{a.s.}} 0$  and  $\Sigma^+ \xrightarrow{\text{a.s.}} \hat{\Sigma}^+$  (by rank stability, c.f. (Yang, 2020b, Lemma L.11)), these coefficients of the linear combination converge to 0, so that  $Z^{\hat{v}} = Z^{\mathbf{v}}$ . Intuitively, this means that the distribution of  $\mathbf{v}$  conditioned on the equality  $\mathbf{f} = \mathbf{X}^\top \mathbf{v} / \sqrt{n}$  is asymptotically the same as no conditioning as  $n \rightarrow \infty$ . Thus, for the limit calculation of  $\delta f_t$  and other quantities, it ends up not mattering whether we use  $\hat{v}$  or  $\mathbf{v}$ .
+However, since  $\frac{\Sigma^+ \mathbf{f}}{\sqrt{n}}$ ,  $\mu \xrightarrow{\text{a.s.}} 0$  and  $\Sigma^+ \xrightarrow{\text{a.s.}} \mathring{\Sigma}^+$  (by rank stability, c.f. (Yang, 2020b, Lemma L.11)), these coefficients of the linear combination converge to 0, so that  $Z^{\hat{v}} = Z^{\mathbf{v}}$ . Intuitively, this means that the distribution of  $\mathbf{v}$  conditioned on the equality  $\mathbf{f} = \mathbf{X}^\top \mathbf{v} / \sqrt{n}$  is asymptotically the same as no conditioning as  $n \rightarrow \infty$ . Thus, for the limit calculation of  $\delta f_t$  and other quantities, it ends up not mattering whether we use  $\hat{v}$  or  $\mathbf{v}$ .
 
 **Computing The Loss Derivatives** The loss derivative  $\chi(\xi) = \frac{\partial \mathcal{L}(f(\xi))}{\partial(f(\xi))}$  after the first forward pass given  $f(\xi)$  can be implemented with **MOMENT** instructions using  $\psi(; f(\xi)) = \mathcal{L}'(f(\xi))$ .
 
@@ -854,47 +842,42 @@ $$J^p = \left( \frac{\partial p^2}{\partial p^1} \right)^\top \left( \frac{\part
 
 where  $J_{p:k}, k \leq |p|$  is defined as:
 
-| J p:k def = ( ( v ∂pk+1 ∂pk ) >( ∂p−2 ∂p−3 ) >...( ∂p−2 ∂p−1 ) >v | k k < =  p   p | (77) |
-|-------------------------------------------------------------------|----------------|------|
-|-------------------------------------------------------------------|----------------|------|
+$$J^{p:k} \stackrel{\text{def}}{=} \begin{cases} \left(\frac{\partial p^{k+1}}{\partial p^k}\right)^\top \left(\frac{\partial p^{-2}}{\partial p^{-3}}\right)^\top \cdots \left(\frac{\partial p^{-1}}{\partial p^{-2}}\right)^\top v & k < |p| \\ v & k = |p| \end{cases} \quad (77)$$
 
 Recall that each path  $p$  starts with an X-var  $p^0$ , and alternates between G and X vars. Let  $W^{p^3}$  denote the defining weight matrix of G-var  $p^3$  (i.e  $p^3 = W^{p^3} p^2$ ), and let  $p^2 = \psi(\dots, p^1, \dots)$ . Then we can re-write Eq. (76) as:
 
 <span id="page-20-0"></span>
 $$J^p = \psi'(..., p^1, ...) \odot J^{p:2}, \quad J^{p:2} = (W^{p^3})^\top J^{p:3} \quad (78)$$
 
-Note that [Eq. \(78\)](#) can be written in NETSOR $\top$  language using [MATMUL](#) instructions using the transposed weights, and [NONLIN](#) instructions using  $\psi'$ , which is pseudo-Lipschitz by [Setup D.1](#).
+Note that [Eq. \(78\)](#) can be written in NETSOR$^\top$ language using [MATMUL](#) instructions using the transposed weights, and [NONLIN](#) instructions using  $\psi'$ , which is pseudo-Lipschitz by [Setup D.1](#).
 
 Recall that  $\pi_0$  is the program defining the network architecture. We now write the unrolled SGD of this network in a new program  $\pi$ . Below, recall that lack of time subscript means  $t = 0$  (e.g.  $W$  means  $W_0$ , the initialized value). In addition, feel free to revisit the notations explained before [Appendix A](#).
 
 - • If  $g = Wh \in \pi_0$ , then:
 
-$$\delta \tilde{g}_{t+1} = \sqrt{n}(W_{t+1} \tilde{h}_{t+1} - W_t \tilde{h}_t) = W \delta \tilde{h}_{t+1} + \sqrt{n}(W_{t+1} - W_t) \tilde{h}_t + \sum_s^t (W_{s+1} - W_s) \delta \tilde{h}_{t+1}. \quad (79)$$
+$$\delta \tilde{g}_{t+1} = \sqrt{n}(W_{t+1} \tilde{h}_{t+1} - W_t \tilde{h}_t) = W \delta \tilde{h}_{t+1} + \sqrt{n}(W_{t+1} - W_t) \tilde{h}_t + \sum_{s=0}^t (W_{s+1} - W_s) \delta \tilde{h}_{t+1}. \quad (79)$$
 
-## where, using Eq. (73), we have
+where, using Eq. (73), we have
 
 <span id="page-20-3"></span><span id="page-20-2"></span><span id="page-20-1"></span>
+$$\begin{aligned} \sqrt{n}(W_{t+1} - W_t)\tilde{h}_t &= -\chi_t \sum_{\mathtt{g}, \mathtt{h}: \mathtt{g} = W\mathtt{h}} d\mathtt{g}_t \frac{\mathtt{h}_t^\top \tilde{h}_t}{n} && (80) \\ \sum_{s=0}^t (W_{s+1} - W_s)\delta\tilde{h}_{t+1} &= -\sum_{s=0}^t \frac{\chi_s}{\sqrt{n}} \sum_{\mathtt{g}, \mathtt{h}: \mathtt{g} = W\mathtt{h}} d\mathtt{g}_s \frac{\mathtt{h}_s^\top \delta\tilde{h}_t}{n} && (81) \end{aligned}$$
 
-| √ n(Wt+1 − Wt)h˜ t = −χt X dgt h t > n h˜ t g,h:g=Wh |                     |                            | (80) |
-|------------------------------------------------------|---------------------|----------------------------|------|
-| s=0 Xt (Ws+1 − Ws)δh˜ t+1                            | = − s=0 Xt √ χs n X | ghWh dgs h s > n δh˜ t :g= | (81) |
+**Tensor Program implementation**  Eqs. (79) to (81) may be easily implemented using NETSOR$^{\top+}$ instructions.
 
-Tensor Program implementation Eqs. (79) to (81) may be easily implemented using NETSOR>+ instructions.
-
-For instance, Eq. (80) (assuming the sum sums over a single pair  $\{h, g\}$ ) may be implemented using **MOMENT** and **NONLIN<sup>+</sup>** instructions as follows: the term  $\frac{h_t^\top \hat{h}_t}{n}$  may be implemented by a **MOMENT** instruction with  $\psi(\hat{h}_t, h_t) = \frac{1}{n} \sum_\alpha (\hat{h}_t)_\alpha (h_t)_\alpha$ . The full term is then a **NONLIN<sup>+</sup>** instructions  $\psi(dg_t; \chi_t, \{\frac{h_t^\top \hat{h}_t}{n}\}_h)$  with scalars  $\chi_t, \{\frac{h_t^\top \hat{h}_t}{n}\}_h$  and vector  $dg_t$ .
+For instance, Eq. (80) (assuming the sum sums over a single pair $\{\mathtt{h}, \mathtt{g}\}$) may be implemented using **MOMENT** and **NONLIN<sup>+</sup>** instructions as follows: the term $\frac{\mathtt{h}_t^\top \tilde{h}_t}{n}$ may be implemented by a **MOMENT** instruction with $\psi(\tilde{h}_t, \mathtt{h}_t) = \frac{1}{n} \sum_\alpha (\tilde{h}_t)_\alpha (\mathtt{h}_t)_\alpha$. The full term is then a **NONLIN<sup>+</sup>** instructions $\psi(d\mathtt{g}_t; \chi_t, \{\frac{\mathtt{h}_t^\top \tilde{h}_t}{n}\}_\mathtt{h})$ with scalars $\chi_t, \{\frac{\mathtt{h}_t^\top \tilde{h}_t}{n}\}_\mathtt{h}$ and vector $d\mathtt{g}_t$.
 
 - • If  $g = \psi(h^1, \dots, h^k) \in \pi_0$ , then
 
 $$\delta \tilde{g}_{t+1} = \sqrt{n} \left( \psi(\tilde{h}_t^1 + \frac{\delta \tilde{h}_{t+1}^1}{\sqrt{n}}, \dots, \tilde{h}_t^k + \frac{\delta \tilde{h}_{t+1}^k}{\sqrt{n}}) - \psi(\tilde{h}_t^1, \dots, \tilde{h}_t^k) \right). \quad (82)$$
 
-Tensor Program implementation Eq. (82) may be implemented as a NONLIN+ instruction:
+**Tensor Program implementation**  Eq. (82) may be implemented as a **NONLIN<sup>+</sup>** instruction:
 
 <span id="page-20-5"></span><span id="page-20-4"></span>
 $$\delta \tilde{g}_{t+1} := \psi^* \left( \{\tilde{h}_t^i\}_{i=1}^k \cup \{\delta \tilde{h}_{t+1}^i\}_{i=1}^k; \frac{1}{\sqrt{n}} \right) \quad (83)$$
 
 for a set of vectors  $\{\tilde{h}_t^i\}_{i=1}^k, \{\delta \tilde{h}_{t+1}^i\}_{i=1}^k$  and a scalar  $\frac{1}{\sqrt{n}}$ , where:
 
-$$\psi^\star(\{\mu^i\}_{i=1}^k \cup \{\nu^i\}_{i=1}^k; \theta) \alpha \stackrel{\text{def}}{=} \begin{cases} \frac{\psi(\mu^1 + \theta \nu^1, \dots, \mu^k + \theta \nu^k)_\alpha - \psi(\mu^1, \dots, \mu^k)_\alpha}{\theta} & \theta > 0 \\ \frac{\mu^k}{\sum_{i=1}^k \frac{\partial \psi(\mu^1, \dots, \mu^k)_\alpha}{\partial \mu^i}} \nu^i_\alpha & \theta = 0. \end{cases} \quad (84)$$
+$$\psi^\star(\{\mu^i\}_{i=1}^k \cup \{\nu^i\}_{i=1}^k; \theta)_\alpha \stackrel{\text{def}}{=} \begin{cases} \dfrac{\psi(\mu^1 + \theta\nu^1, \ldots, \mu^k + \theta\nu^k)_\alpha - \psi(\mu^1, \ldots, \mu^k)_\alpha}{\theta} & \theta > 0 \\ \sum_{i=1}^k \dfrac{\partial \psi(\mu^1, \ldots, \mu^k)_\alpha}{\partial \mu^i_\alpha} \nu^i_\alpha & \theta = 0. \end{cases} \quad (84)$$
 
 Since  $\psi'$  is pseudo-Lipschitz by [Setup D.1](#),  $\psi^*$  is pseudo-Lipschitz in all of its inputs as well.
 
@@ -908,26 +891,24 @@ $$\tilde{f}_{t+1} = \frac{v^\top \delta \tilde{x}_{t+1}}{n}, \quad \chi_t = \nab
 
 - • If  $g \in \mathbb{R}^n \in \pi_0$ :
 
-$$g_{t+1}(\xi) = g(\xi) + \frac{1}{\sqrt{n}} \sum_{s=1}^{t+1} \delta g_s(\xi)$$
-
-<span id="page-21-4"></span><span id="page-21-3"></span><span id="page-21-2"></span><span id="page-21-1"></span>(86)
+<span id="page-21-4"></span><span id="page-21-3"></span><span id="page-21-2"></span><span id="page-21-1"></span>
+$$g_{t+1}(\xi) = g(\xi) + \frac{1}{\sqrt{n}} \sum_{s=1}^{t+1} \delta g_s(\xi) \quad (86)$$
 
 **Tensor Program implementation**  $\tilde{g}_{t+1}$  is implemented using a **NONLIN<sup>+</sup>** instruction  $g_{t+1}(\xi) = \psi(g(\xi) \cup \{\delta g_s(\xi)\}_{s=1}^{t+1}; \frac{1}{\sqrt{n}})$  with  $\psi(\mu \cup \{\nu_s\}_{s=1}^{t+1}; \theta) = \mu + \theta \sum_s \nu_s$ .
 
 - • If  $g = Wh \in \pi_0$ , then using Eq. (74):
 
-dg(ξ)t+1 = −1 X J t+1(ξ) (87) p ,p1= J t+1 = ψ p 0 (..., p1 t+1, ...)  (W t+1) p 3 >J t+1 p:3 (88)
+$$\begin{aligned} dg(\xi)_{t+1} &= \sum_{p: p^{-1} = x, p^1 = g} J^p_{t+1}(\xi) && (87) \\ J^p_{t+1} &= \psi'(\ldots, p^1_{t+1}, \ldots) \odot \big((W^{p^3}_{t+1})^\top J^{p:3}_{t+1}\big) && (88) \end{aligned}$$
 
-Using Eq. (76),  $J_{t+1}^p$  is implemented recursively starting from  $J_{t+1}^{p-2} = (W_{t+1}^{p-1})^\top v$ . Plugging in the weights update at time  $t + 1$  (Appendix D.1.2):
+Using Eq. (76),  $J_{t+1}^p$  is implemented recursively starting from  $J_{t+1}^{p:-2} = (W_{t+1}^{p^{-1}})^\top v$ . Plugging in the weights update at time  $t + 1$  (Appendix D.1.2):
 
-$$J_{t+1}^{p:-2} = (W_t^{p-1} + W_{t+1}^{p-1} - W_t^{p-1})^\top v = J_t^{p:-2} - \chi_t \sum_{g,h:g=W_{t+1}^{p-1} h} \frac{h_t}{\sqrt{n}} \frac{d\mathbf{g}_t^\top v}{n} \quad (89)$$
-$$J_{t+1}^p = \psi'(..., p_1^1 + \frac{\delta p_{t+1}^1}{\sqrt{n}}, ...) \odot J_{t+1}^{p:2} \quad (90)$$
+$$\begin{aligned} J^{p:-2}_{t+1} = (W^{p^{-1}}_t + W^{p^{-1}}_{t+1} - W^{p^{-1}}_t)^\top v &= J^{p:-2}_t - \chi_t \sum_{\mathtt{g}, \mathtt{h}: \mathtt{g} = W^{p^{-1}}_{t+1} \mathtt{h}} \frac{\mathtt{h}_t}{\sqrt{n}} \frac{d\mathtt{g}_t^\top v}{n} && (89) \\ J^p_{t+1} &= \psi'\Big(\ldots, p^1_t + \frac{\delta p^1_{t+1}}{\sqrt{n}}, \ldots\Big) \odot J^{p:2}_{t+1} && (90) \end{aligned}$$
 
-Tensor Program implementation dg(ξ)t+1 is implemented using MOMENT and NONLIN+ instructions.
+**Tensor Program implementation**  $dg(\xi)_{t+1}$  is implemented using **MOMENT** and **NONLIN<sup>+</sup>** instructions.
 
 For further illustration, we present in Algorithm 1 a program implementation of the first iteration of SGD on the two hidden layer MLP specified in Appendix A.2, but where only the middle layer w is trained; in Fig. 7 we have its graphical form. Naturally, the following SGD steps can be implemented in a similar fashion.
 
-<span id="page-21-0"></span>**Algorithm 1** NETSOR $\mathbb{T}^+$  program  $\pi_1$  implementing the first update  $\hat{f}_1 - \hat{f}$ . Note that in this example,  $\psi$  represents multiple functions, while  $\phi$  is a fixed function representing the non-linearity of the MLP in [Appendix A.2](#). Technically, we should have  $\hat{v}$  as defined in [Appendix D.1.1](#) instead of  $v$ , but as explained there, this does not affect the limit.
+<span id="page-21-0"></span>**Algorithm 1** NETSOR$^{\top+}$  program  $\pi_1$  implementing the first update  $\tilde{f}_1 - \tilde{f}$ . Note that in this example,  $\psi$  represents multiple functions, while  $\phi$  is a fixed function representing the non-linearity of the MLP in [Appendix A.2](#). Technically, we should have  $\hat{v}$  as defined in [Appendix D.1.1](#) instead of  $v$ , but as explained there, this does not affect the limit.
 
 **Input:**  $\mathcal{W} = \{w\}, \mathcal{V} = \{v, g = g_0(\xi_0), \tilde{g} = g_0(\tilde{\xi})\}, \mathcal{C} = \{f = f_0(\xi_0), \tilde{f} = f_0(\tilde{\xi})\}$ 
 
@@ -935,12 +916,12 @@ For further illustration, we present in Algorithm 1 a program implementation of 
 **NONLIN<sup>+</sup>:**  $z := \phi(g)$   
 **NONLIN<sup>+</sup>:**  $\tilde{z} := \phi(\tilde{g})$   
 **MATMUL:**  $h := Wg$   
-**MATMUL:**  $\hat{h} := W\tilde{g}$   
+**MATMUL:**  $\tilde{h} := W\tilde{g}$   
 **NONLIN<sup>+</sup>:**  $\tilde{z} := \phi(\tilde{g})$   
 **MOMENT:**  $\theta := \psi(z, \tilde{z}) = \frac{z^\top \tilde{z}}{n}$   
-**NONLIN:**  $dh := \psi(v, h) = \phi^f(h) \odot v$   
-**NONLIN<sup>+</sup>:**  $\delta \hat{h}_1 := \psi(dh; \theta, \chi) = -\chi \theta dh$   
-**NONLIN<sup>+</sup>:**  $\delta \tilde{x} := \psi(\tilde{h}, \delta \hat{h}_1; \frac{1}{\sqrt{n}}) = \sqrt{n}(\phi(\tilde{h} + \frac{\delta \hat{h}_1}{\sqrt{n}}) - \phi(\tilde{h}))$   
+**NONLIN:**  $dh := \psi(v, h) = \phi'(h) \odot v$   
+**NONLIN<sup>+</sup>:**  $\delta \tilde{h}_1 := \psi(dh; \theta, \chi) = -\chi \theta dh$   
+**NONLIN<sup>+</sup>:**  $\delta \tilde{x} := \psi(\tilde{h}, \delta \tilde{h}_1; \frac{1}{\sqrt{n}}) = \sqrt{n}(\phi(\tilde{h} + \frac{\delta \tilde{h}_1}{\sqrt{n}}) - \phi(\tilde{h}))$   
 **MOMENT:**  $\tilde{f}_1 - \tilde{f} = \frac{v^\top \delta \tilde{x}}{n}$   
 **Output:**  $\tilde{f}_1 - \tilde{f}$ 
 
@@ -983,7 +964,7 @@ where  $p^i, q^i$  are X-vars for all even  $i$ . Note that for even  $i$ ,  $p^
 
 ## **Proposition D.3.**
 
-$$\hat{\mathcal{K}}(\xi, \tilde{\xi}) = \sum_{p, q: p^{-1} = q^{-1} = x, p \cong q} \langle p(\xi), q(\tilde{\xi}) \rangle. \quad (96)$$
+$$\mathring{\mathcal{K}}(\xi, \tilde{\xi}) = \sum_{p, q: p^{-1} = q^{-1} = x, p \cong q} \langle p(\xi), q(\tilde{\xi}) \rangle. \quad (96)$$
 
 For each weight  $W \in \mathcal{W}$ , the gradient of the output with respect to  $w$  is given by:
 
@@ -992,11 +973,11 @@ $$\nabla_w f(\xi) = \sum_{g, h: g = W h} \frac{dg(\xi) h(\xi)^\top}{n} \quad (97
 
 Here,  $g, h$  represent nodes in program  $\pi_0$  that can be instantiated by an input  $\xi$ . The NTK of  $f$  can be expressed as:
 
-$$\hat{\mathcal{K}}(\xi, \tilde{\xi}) = \lim_{n \rightarrow \infty} \sum_{W \in \mathcal{W}} \langle \nabla_w f(\xi), \nabla_w f(\tilde{\xi}) \rangle \quad (98)$$
+$$\mathring{\mathcal{K}}(\xi, \tilde{\xi}) = \lim_{n \rightarrow \infty} \sum_{W \in \mathcal{W}} \langle \nabla_w f(\xi), \nabla_w f(\tilde{\xi}) \rangle \quad (98)$$
 
 $$= \lim_{n \rightarrow \infty} \sum_{W \in \mathcal{W}} \sum_{g, h: g = W h} \sum_{\mathbf{g}, \mathbf{h}: \mathbf{g} = W \mathbf{h}} \frac{dg(\xi)^\top d\mathbf{g}(\tilde{\xi})}{n} \frac{h(\xi)^\top \mathbf{h}(\tilde{\xi})}{n} \quad (99)$$
 
-$$= \sum_{W \in \mathcal{W}} \sum_{g, h: g = W h} \sum_{\mathbf{g}, \mathbf{h}: \mathbf{g} = W \mathbf{h}} \mathbb{E} [Z^{dg(\xi)} Z^{dg(\tilde{\xi})}] \mathbb{E} [Z^{h(\xi)} Z^{h(\tilde{\xi})}]. \quad (100)$$
+$$= \sum_{W \in \mathcal{W}} \sum_{g, h: g = W h} \sum_{\mathbf{g}, \mathbf{h}: \mathbf{g} = W \mathbf{h}} \mathbb{E} [Z^{dg(\xi)} Z^{d\mathbf{g}(\tilde{\xi})}] \mathbb{E} [Z^{h(\xi)} Z^{\mathbf{h}(\tilde{\xi})}]. \quad (100)$$
 
 Using Eqs. (74) and (78), for any G-var  $g = W h$ , we can write the error term  $dg$  as the summation of errors signals over paths  $p$ :
 
@@ -1031,15 +1012,12 @@ Combining with Eqs. (74), (100) and (102) proves Proposition D.3.
 
 We prove Claim 3.1 by inducting on all G-vars in the network. We begin by proving the following induction hypothesis.
 
-**Definition D.4.** We write  $Z^x \equiv Z^y \pmod{\hat{Z}^{W\bullet}}$  to denote that  $Z^x - Z^y$  is a linear combination of  $\hat{Z}^{Wu}$  for various vectors  $u$ .
+**Definition D.4.** We write  $Z^x \equiv Z^y \;\mathrm{mod}\; \hat{Z}^{W\bullet}$  to denote that  $Z^x - Z^y$  is a linear combination of  $\hat{Z}^{Wu}$  for various vectors  $u$ .
 
-Induction Hypothesis. At any time t and G-var g = W h, the following holds:
+Induction Hypothesis. At any time $t$ and G-var $g = Wh$, the following holds:
 
 <span id="page-24-0"></span>
-
-| Z δg˜t+1 ≡ −χt −1 X :∼= X Z dq−1 hp, qi mod ZˆW• | (107) |
-|--------------------------------------------------|-------|
-|--------------------------------------------------|-------|
+$$Z^{\delta \tilde{g}_{t+1}} \equiv -\chi_t \sum_{p: p^{-1} = g} \sum_{q: q \cong p} Z^{dq^{-1}} \langle p, q \rangle \;\mathrm{mod}\; \hat{Z}^{W\bullet} \quad (107)$$
 
 Here, the sum is over all paths  $p$  with endpoint  $g$  and all paths  $q$  isomorphic to  $p$ . Recall that  $dq^{-1}$  is the (scaled) gradient  $dy$  where  $y = q^{-1}$  is the endpoint of  $q$ .
 
@@ -1051,39 +1029,33 @@ For initial G-vars  $g$ ,  $\delta \tilde{g}_t = 0$  since we are not training t
 
 Suppose  $g = Wh$ , where  $h = \psi(h^1, \dots, h^k)$ , we then have using [Eq. \(91\)](#):
 
-$$Z^{\delta \bar{g}_{t+1}} \equiv \dot{Z}^{W \delta \bar{h}_{t+1}} + \chi_t \sum Z^{d \mathbf{g}_t} \mathbb{E} [Z^{\mathbf{h}_t} Z^{\bar{h}}] \pmod{\hat{Z}^{W \bullet}} \quad (108)$$
+$$Z^{\delta \tilde{g}_{t+1}} \equiv \dot{Z}^{W \delta \tilde{h}_{t+1}} + \chi_t \sum_{\mathtt{g} = W\mathtt{h}} Z^{d\mathtt{g}_t} \, \mathbb{E}\big[Z^{\mathtt{h}_t} Z^{\tilde{h}}\big] \;\mathrm{mod}\; \hat{Z}^{W\bullet} \quad (108)$$
 
-| where Z˙ W δh˜t+1 = X Z y E ∂Zδh˜t+1 ∂ZˆW >y | (109) |
-|----------------------------------------------|-------|
-|----------------------------------------------|-------|
+$$\text{where} \quad \dot{Z}^{W \delta \tilde{h}_{t+1}} = \sum_y Z^y \, \mathbb{E} \frac{\partial Z^{\delta \tilde{h}_{t+1}}}{\partial \hat{Z}^{W^\top y}}. \quad (109)$$
 
 <span id="page-24-2"></span>
 
-| show that | Z˙ W δh˜t+1 = −χt | Note \$\sum _ { \text { g = W h } } Z ^ { d \xi _ { t } } \mathbb { Z } ^ { d \xi _ { t } } \mathbb { E } [ Z ^ { h _ { t } } ]\$ in Eq. (108) can be written as \$\sum _ { \mathrm { p P } ^ { - 1 } = g ,   \mathbf { p }   = 2 \sum _ { q = 2 } Z ^ { d _ { 1 } - 1 } \langle p , q \rangle\$. Therefore, it suffices to 1 X X Z dq −1 hp, qi. p:p− =g, p ≥4 q∼=p | es to ( 110) |
-|-----------|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-|-----------|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
+Note $\sum_{\mathtt{g} = W\mathtt{h}} Z^{d\mathtt{g}_t} \, \mathbb{E}\big[Z^{\mathtt{h}_t} Z^{\tilde{h}}\big]$ in Eq. (108) can be written as $\sum_{\mathtt{p}: \mathtt{p}^{-1} = g, |\mathtt{p}| = 2} \sum_{\mathtt{q} \cong \mathtt{p}} Z^{d\mathtt{q}^{-1}} \langle \mathtt{p}, \mathtt{q} \rangle$. Therefore, it suffices to show that
 
-## Showing Eq. (110) By Eq. (82):
+$$\dot{Z}^{W \delta \tilde{h}_{t+1}} = -\chi_t \sum_{\mathtt{p}: \mathtt{p}^{-1} = g, |\mathtt{p}| \geq 4} \sum_{\mathtt{q} \cong \mathtt{p}} Z^{d\mathtt{q}^{-1}} \langle \mathtt{p}, \mathtt{q} \rangle. \quad (110)$$
+
+**Showing Eq. (110)** By Eq. (82):
 
 <span id="page-24-6"></span><span id="page-24-4"></span><span id="page-24-3"></span><span id="page-24-1"></span>
-$$Z^{\delta \bar{h}_{t+1}} = \sum_{i=1}^k \frac{\partial Z^{\bar{h}}}{\partial Z^{\bar{h}^i}} Z^{\delta \bar{h}_t^i}. \quad (111)$$
+$$Z^{\delta \tilde{h}_{t+1}} = \sum_{i=1}^k \frac{\partial Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i}} Z^{\delta \tilde{h}^i_{t+1}}. \quad (111)$$
 
 Since  $Z^{\tilde{h}^1}, \dots, Z^{\tilde{h}^k}$  do not depend on  $Z^{W^\top y}$  for any  $y$  (by the assumption that we don't use both a matrix and its transpose in the forward pass), from Eq. (111) we have for any  $y$ :
 
 <span id="page-24-5"></span>
-$$\mathbb{E} \left[ \frac{\partial Z^{\delta \tilde{h}_{t+1}}}{\partial \hat{Z}^{W^\top y} \right] = \sum_{i=1}^k \mathbb{E} \left[ \frac{\partial Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i}} \frac{\partial Z^{\delta \tilde{h}_t^i}}{\partial \hat{Z}^{W^\top y} \right]. \quad (112)$$
+$$\mathbb{E}\left[\frac{\partial Z^{\delta \tilde{h}_{t+1}}}{\partial \hat{Z}^{W^\top y}}\right] = \sum_{i=1}^k \mathbb{E}\left[\frac{\partial Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i}} \frac{\partial Z^{\delta \tilde{h}^i_{t+1}}}{\partial \hat{Z}^{W^\top y}}\right]. \quad (112)$$
 
 Applying the induction hypothesis Eq. (107) to each G-var  $h^i$ , we get
 
-| ∂Zδh˜i ∂ZˆW t+1 >y = −χt X 1i X ∼ ∂ZˆW ∂Zdq−1 >y hp, qi mod ZˆW• p:p | (113) |
-|----------------------------------------------------------------------|-------|
-|----------------------------------------------------------------------|-------|
+$$\frac{\partial Z^{\delta \tilde{h}^i_{t+1}}}{\partial \hat{Z}^{W^\top y}} = -\chi_t \sum_{p: p^{-1} = h^i} \sum_{q: q \cong p} \frac{\partial Z^{dq^{-1}}}{\partial \hat{Z}^{W^\top y}} \langle p, q \rangle \;\mathrm{mod}\; \hat{Z}^{W\bullet} \quad (113)$$
 
-Plugging this back into  $\dot{Z}^{W\delta\bar{h}_{t+1}}$  (Eq. (109)), we get
+Plugging this back into  $\dot{Z}^{W\delta\tilde{h}_{t+1}}$  (Eq. (109)), we get
 
-| Z˙ W δh˜t+1 = −χt y X Z | y k i=1 X p X | −1 =h i q:q∼=p X hp | , qi E - ∂Zh˜i ∂Zh˜ ∂ZˆW ∂Zdq−1 >y  | (114) |
-|-------------------------|---------------|---------------------|--------------------------------------|-------|
-|-------------------------|---------------|---------------------|--------------------------------------|-------|
+$$\dot{Z}^{W \delta \tilde{h}_{t+1}} = -\chi_t \sum_y Z^y \sum_{i=1}^k \sum_{p: p^{-1} = h^i} \sum_{q: q \cong p} \langle p, q \rangle \, \mathbb{E}\left[\frac{\partial Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i}} \frac{\partial Z^{dq^{-1}}}{\partial \hat{Z}^{W^\top y}}\right]. \quad (114)$$
 
 <!-- page 26 -->
 
@@ -1124,7 +1096,7 @@ $$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = \mathbb{E} Z^v Z^{
 
 Note that  $Z^{dq^{-1}} = Z^v$  for any path  $q : q^{-1} = x$ . Hence, with Eq. (96), we have
 
-$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\chi_t \sum_{p: p^{-1} = x} \sum_{q \cong p} \langle p, q \rangle = -\chi_t \hat{\mathcal{K}}(\xi_t, \tilde{\xi}) \quad (122)$$
+$$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = -\chi_t \sum_{p: p^{-1} = x} \sum_{q \cong p} \langle p, q \rangle = -\chi_t \mathring{\mathcal{K}}(\xi_t, \tilde{\xi}) \quad (122)$$
 
 as desired.
 
@@ -1147,7 +1119,7 @@ $$\lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t = \mathbb{E} [Z^v Z^
 Evaluating  $\mathbb{E} [Z^v Z^{\delta \tilde{x}_{t+1}}]$  by induction requires altering the path definition so that each path  $p$  may start with an input  $\xi$ , and ends with a G-var (that is, a path either starts with an X-var or an input). We reuse the definition of inner product between  $p \cong q$  in Eq. (95), only when both start with inputs  $\xi, \tilde{\xi}$  respectively then  $\mathbb{E} [Z^{p^0} Z^{q^0}]$  implies  $\xi^\top \tilde{\xi}$ . The remainder of the proof follows the same logic as with Setup D.1. Note that the NTK in this case would yield:
 
 <span id="page-26-0"></span>
-$$\hat{\mathcal{K}}(\xi_t, \tilde{\xi}) = \sum_{q \cong q} \langle p, q \rangle + \mathbb{E} [Z^{x(\xi_t)} Z^{\tilde{x}}]. \quad (125)$$
+$$\mathring{\mathcal{K}}(\xi_t, \tilde{\xi}) = \sum_{q \cong q} \langle p, q \rangle + \mathbb{E} [Z^{x(\xi_t)} Z^{\tilde{x}}]. \quad (125)$$
 
 ##### D.4.2. $W, W^\top$ IN THE FORWARD PASS
 
@@ -1177,10 +1149,10 @@ $$\mathbb{E} \frac{\partial Z^{\delta \tilde{h}_{t+1}}}{\partial \hat{Z}^{W^\top
 
 <!-- page 28 -->
 
-where  $\{h^i\}$  are G-vars. To evaluate the additional term on the RHS of Eq. (129), we use the induction hypothesis to express  $Z^{\delta \bar{h}_{t+1}}$ :
+where  $\{h^i\}$  are G-vars. To evaluate the additional term on the RHS of Eq. (129), we use the induction hypothesis to express  $Z^{\delta \tilde{h}^i_{t+1}}$ :
 
 <span id="page-27-0"></span>
-$$\mathbb{E} \left[ \frac{\partial^2 Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i} \partial \hat{Z}^{W^\top} y} Z^{\delta \tilde{h}_t^i} \right] = -\chi_t \sum_{p: p^{-1} = h^i} \sum_{q \cong p} \langle p, q \rangle \mathbb{E} \left[ \frac{\partial^2 Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i} \partial \hat{Z}^{W^\top} y} Z^{dq^{-1}} \right]. \quad (130)$$
+$$\mathbb{E} \left[ \frac{\partial^2 Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i} \partial \hat{Z}^{W^\top y}} Z^{\delta \tilde{h}^i_{t+1}} \right] = -\chi_t \sum_{p: p^{-1} = h^i} \sum_{q \cong p} \langle p, q \rangle \mathbb{E} \left[ \frac{\partial^2 Z^{\tilde{h}}}{\partial Z^{\tilde{h}^i} \partial \hat{Z}^{W^\top y}} Z^{dq^{-1}} \right]. \quad (130)$$
 
 Using GIA (Yang, 2020a), it is straight forward to show that the expectation on the RHS of Eq. (130) vanishes, leaving us with the first term on the RHS of Eq. (129), as with Setup D.1. Note that the same logic may be applied in Eq. (120), concluding the proof.
 
@@ -1194,15 +1166,11 @@ We assumed in our proof that  $x$ , which represents the final embedding of  $f$
 
 <span id="page-27-1"></span>
 
-| \$\lim _ { n \rightarrow \infty } \hat { f } _ { t + 1 } - \hat { f } _ { t } = - \chi _ { t } \mathbb { E } [ Z ^ { v } Z ^ { ( \bar { x } _ { t + 1 } ) } = - \chi _ { t } \sum _ { t = 1 } ^ { k } \mathbb { E } [ Z ^ { v } \frac { \partial Z ^ { i } } { \partial Z ^ { k } } Z ^ { i k _ { t + 1 } } ]\$ |       |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
-| = −χt i=1 X k E - Z v ∂Zh˜i ∂Zx˜ :−1=hi X q∼=p X Z dhi (ξt) hp, qi                                                                                                                                                                                                                                             | (132) |
-| = −χt X k X 1i ∼ X hp, qi E - ∂Zh˜i ∂Zx˜ ∂Zhi(ξt) ∂Zx(ξt)                                                                                                                                                                                                                                                      | (133) |
-| = −χtK˚(ξt, ˜ξ)                                                                                                                                                                                                                                                                                                 | (134) |
+$$\begin{aligned} \lim_{n \rightarrow \infty} \tilde{f}_{t+1} - \tilde{f}_t &= -\chi_t \mathbb{E}\left[Z^v Z^{\delta \tilde{x}_{t+1}}\right] = -\chi_t \sum_{i=1}^k \mathbb{E}\left[Z^v \frac{\partial Z^{\tilde{x}}}{\partial Z^{\tilde{h}^i}} Z^{\delta \tilde{h}_{t+1}}\right] && (131) \\ &= -\chi_t \sum_{i=1}^k \mathbb{E}\left[Z^v \frac{\partial Z^{\tilde{x}}}{\partial Z^{\tilde{h}^i}} \sum_{p: p^{-1} = h^i} \sum_{q \cong p} Z^{dh^i(\xi_t)} \langle p, q \rangle\right] && (132) \\ &= -\chi_t \sum_{i=1}^k \sum_{p: p^{-1} = h^i} \sum_{q \cong p} \langle p, q \rangle \mathbb{E}\left[\frac{\partial Z^{\tilde{x}}}{\partial Z^{\tilde{h}^i}} \frac{\partial Z^{x(\xi_t)}}{\partial Z^{h^i(\xi_t)}}\right] && (133) \\ &= -\chi_t \mathring{\mathcal{K}}(\xi_t, \tilde{\xi}) && (134) \end{aligned}$$
 
-It is straightforward to show that the expression for  $\hat{\mathcal{K}}(\hat{\mathcal{C}}_t, \hat{\xi})$  in Eq. (133) represents the NTK if this case.
+It is straightforward to show that the expression for  $\mathring{\mathcal{K}}(\xi_t, \tilde{\xi})$  in Eq. (133) represents the NTK if this case.
 
-## D.4.5. NETWORK SPECIFIED BY NETSOR>+
+## D.4.5. NETWORK SPECIFIED BY NETSOR$^{\top+}$
 
 If the network is more generally represented by a  $\text{NETSOR}^{\top^+}$  program instead of just a  $\text{NETSOR}^{\top}$  program, then our proof can be very simply modified to accommodate as follows: The new operation allowed in such a network is the production of a scalar through **MOMENT**, say  $a = \frac{1}{n} \sum_{\alpha=1}^n \psi(x_{\alpha}^1, \dots, x_{\alpha}^k; \theta^1, \dots, \theta^l)$ . By a similar inductive argument as before, we will see that 1)  $x_t^i = x_0^i + o(1)$  for all  $i \in [k]$  and  $\theta_t^j = \theta_0^j + o(1)$  for all  $j \in [l]$ , so that  $a_t = a_0 + o(1)$ ; 2) in the backward pass, any backpropagation through  $a$  will zero out: For example, if  $a$  is only used later in a **NONLIN**  $z = \psi(y; a)$ , then  $\frac{1}{\sqrt{n}} \nabla_a f = \langle dz, \partial_a \psi(y; a) \rangle / n$  will converge to 0 because of GIA (as  $dz$  is linear in the final layer), and the error signal at  $x^i$  times  $\sqrt{n}$  is the constant vector with entries  $\frac{1}{\sqrt{n}} \nabla_a f$ , which is  $o(1)$ .
 

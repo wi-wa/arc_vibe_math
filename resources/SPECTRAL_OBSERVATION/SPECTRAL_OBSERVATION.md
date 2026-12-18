@@ -190,7 +190,7 @@ All moment estimates (S6) pass to the limit. The same convergence in  $\ell^1$  
 
 Use  $z$  in  $|z - t| \leq t/2$  for real  $t \geq 1$ , and  $B_z = A_z - b$ . In (S7) take the field with parameter  $z$  and  $F = \bar{B}_z |B_z|^{2q-2}$ ,  $q \geq 1$  integral. For  $w = z, \bar{z}$ ,
 
-## $$|D_z A_w| \leq C(S_t^2 + S_t/t).$$
+$$|D_z A_w| \leq C(S_t^2 + S_t/t).$$
 
 Indeed the field has bounded modulus, differentiating  $S_w$  costs  $CS_t/t$  and differentiating  $Q_w$  costs  $CS_t/t^2$ . Thus
 
@@ -205,7 +205,7 @@ Let  $t = e^u$ ,  $s = e^v$ ,  $u, v \geq 0$ . Put  $X_u = Y(t) - \mu_{\beta,a}$
 
 $$\sqrt{t}B_t = \beta X_u + R_u, \quad R_u = \frac{Yb(t)^2 + \alpha Y(t) + (1-b)(Y(t) - tY'(t))}{\sqrt{t}}, \quad \|R_u\|_p \leq C_p e^{-u/2}. \quad (\text{S9})$$
 
-## The derivative of the statistic at a second scale is
+The derivative of the statistic at a second scale is
 
 $$K_{uv} = -\sqrt{t} D_t X_v = \sqrt{t} s \sum_i \frac{x_i}{(x_i + t)(x_i + s)^2} = -\sqrt{t} s \partial_s \frac{t S_t - s S_s}{t - s}.$$
 
@@ -264,7 +264,7 @@ Let  $f$  be a bounded real step function of compact support in  $[0, \infty)$ .
 
 $$Z = \int_0^{\infty} f(u) X_u du, \quad L_f = \iint f(u) f(v) C(u - v) du dv.$$
 
-## Apply (S11) to products and integrate, or use Riemann sums and (S8). For integers $p \geq 2$ ,
+Apply (S11) to products and integrate, or use Riemann sums and (S8). For integers $p \geq 2$ ,
 
 $$\mathbb{E}[H Z^p] = (p-1)L_f \mathbb{E}[H Z^{p-2}] + O_{p,H,f} \left( \|Z\|_p^{p-1} + \|Z\|_p^{p-2} \right). \quad (\text{S12})$$
 
@@ -312,7 +312,7 @@ The right side is tight by page 5. Conditional Markov, first restricting this ri
 
 For a positive ordered list  $x$  with  $\sum_i 1/x_i < \infty$  and at least  $r$  entries, let  $f_x$  be the density of the following auxiliary variable, independent of the matrix angles given  $x$ .
 
-$$U_x = \sum G_i/x_i, \quad \begin{cases} G_i \text{ independent Gamma variables of shape and rate } b, \quad r = 1, \\ G_i = a_i^*, \quad a_i \in \mathbb{F}^r \text{ independent standard Gaussian.} \quad r > 1. \end{cases}$$
+$$U_x = \sum_i G_i/x_i, \quad \begin{cases} G_i \text{ independent Gamma variables of shape and rate } b, & r = 1, \\ G_i = g_i g_i^*, \ g_i \in \mathbb{F}^r \text{ independent standard Gaussian}, & r > 1. \end{cases}$$
 
 Each real component of  $g_i$  has variance  $1/\beta$ . Thus  $\mathbb{E}G_i = I$ , with scalar interpretation at  $r = 1$ . For  $r > 1$  use Lebesgue measure on the real vector space  $\mathcal{H}$  of Hermitian matrices. Set  $D = \dim_{\mathbb{R}} \mathcal{H} = r + \beta r(r - 1)/2$ , including  $D = 1$  for  $r = 1$ . The sum exists almost surely by the finite expected trace at fixed  $x$ .
 
@@ -320,11 +320,11 @@ An exact finite identity
 
 For  $N$  large enough and  $H_N$  positive definite,
 
-ΦN (x) = constN,HN fx(HN ) i1 Y N x i −br . (S14)
+$$\Phi_N(x) = \mathrm{const}_{N,H_N}\, f_x(H_N) \prod_{i=1}^N x_i^{-br}. \quad (\text{S14})$$
 
 For  $r = 1$  use the independent gamma variables before division by  $x_i$ . Given their sum, the proportions are Dirichlet and independent of the sum. Changing the rates to  $bx_i$  multiplies the joint density at arguments  $z_i$  by  $\prod_i x_i^b \exp[-b \sum_i (x_i - 1) z_i]$ .
 
-For  $r > 1$  let  $G$  have rows  $g_i^*$ . Given  $U = G^*G$ , the frame  $GU^{-1/2}$  is Haar by left invariance Scaling row  $i$  by  $x_i^{-1/2}$  multiplies the density at  $G$  by  $\prod_i x_i^{br} \exp[-b \operatorname{tr}(G^*(X - I)G)]$ . In both cases condition on the unscaled Gram variable at  $H_N$ . Its density and  $\exp(b \operatorname{tr} H_N)$  are independent of  $x$ . This proves (S14), first almost everywhere in the argument and then by continuity.
+For  $r > 1$  let  $G$  have rows  $g_i^*$ . Given  $U = G^*G$ , the frame  $GU^{-1/2}$  is Haar by left invariance. Scaling row  $i$  by  $x_i^{-1/2}$  multiplies the density at  $G$  by  $\prod_i x_i^{br} \exp[-b \operatorname{tr}(G^*(X - I)G)]$ . In both cases condition on the unscaled Gram variable at  $H_N$ . Its density and  $\exp(b \operatorname{tr} H_N)$  are independent of  $x$ . This proves (S14), first almost everywhere in the argument and then by continuity.
 
 ## Why the limiting density stays positive and finite
 
@@ -372,9 +372,7 @@ Take a weakly convergent subsequence of the probabilities  $\nu_N/Z'_N$  in comp
 
 Place sites  $0 = p_0 < \cdots < p_l = P_0$  with powers  $\alpha_j > -1$ . Fix numbers of particles in the bounded intervals between sites and let  $K$  be their sum. Write  $z$  for the ordered bounded particles and  $P_0 + u_i$  for the  $N$  particles to the right. For the full list  $X$  use the density
 
-$$\text{const } \Delta(X)^\beta \prod_{x \in X} \left( e^{-bx/N} \prod_{j=0}^l |x - p_j|^{\alpha_j} \right).$$
-
-(S18)
+$$\text{const } \Delta(X)^\beta \prod_{x \in X} \left( e^{-bx/N} \prod_{j=0}^l |x - p_j|^{\alpha_j} \right). \quad (\text{S18})$$
 
 Observe only the right coordinates  $u = (u_i)$  in their translated frame. Put
 
@@ -455,7 +453,7 @@ Choosing the same  $m$  for two laws with the same  $\beta, h$  proves equivalen
 
 The limits of page 7 transfer by absolute continuity. The restored m entries add m to the limiting mean and leave the limiting variance unchanged. Since
 
-## µβ,h+2m + m = µβ,h,
+$$\mu_{\beta,h+2m} + m = \mu_{\beta,h},$$
 
 this proves (S2). Distinct parameter pairs yield disjoint events of full measure for the two laws completing Theorem A. The translated Gaussian and integrated Brownian limits also transfer. Page 8 permits the marginal density of  $y$  as a change of measure. Restoring the points changes the centered field by  $-\sum_{i \leq m} w_i / (w_i + e^u)$ , which tends to zero and has finite time integral almost surely.
 
@@ -574,7 +572,7 @@ Theorem C gives sufficient data for eventual success. We now ask how much can be
 
 A determinantal point process has joint intensities  $\det[K(x_i, x_j)]$  relative to a background measure. We use Hermitian locally trace-class kernels  $0 \leq K \leq I$  with the diagonal given by local spectral expansion. Hide a region  $A$ , let  $N$  count its points and observe the full configuration  $Y$  on a deterministic exterior set  $W$ . Write
 
-$$S = \text{Var } N, \quad \mathcal{M} = \inf_g \mathbb{E}(N - g(Y))^2, \quad p_{\text{hit}} = \sup_a \mathbb{P}\{N = g(Y)\}, \quad \mathcal{I} = I(N; Y) \quad \text{in bits.}$$
+$$S = \text{Var } N, \quad \mathcal{M} = \inf_g \mathbb{E}(N - g(Y))^2, \quad p_{\text{hit}} = \sup_g \mathbb{P}\{N = g(Y)\}, \quad \mathcal{I} = I(N; Y) \quad \text{in bits.}$$
 
 Both optimizations allow all measurable predictors. For exact guesses use integer values. The ambient process and its parameters are known. The models and coordinates are as follows.
 
@@ -588,7 +586,7 @@ Both optimizations allow all measurable predictors. For exact guesses use intege
 
 Let  $R \rightarrow \infty$  and  $w = R^\alpha$  with  $0 < \alpha < 1$ . Optimize over deterministic exterior observations of volume or length at most  $|W_w|$ . Then
 
-inf W M ∼ (1 − α)S, sup W phit ∼ p 2π(1 − α)S 1 , sup W I = 2 1 log2 1 − α 1 + o(1). (D1)
+$$\inf_W \mathcal{M} \sim (1 - \alpha) S, \qquad \sup_W p_{\text{hit}} \sim \frac{1}{\sqrt{2\pi(1 - \alpha)S}}, \qquad \sup_W \mathcal{I} = \frac{1}{2} \log_2 \frac{1}{1 - \alpha} + o(1). \quad (\text{D1})$$
 
 The shell attains all three asymptotics. Its proof for the two edges appears on pages 25–26 and for the bulk and lattice on pages 31–32. Its linear prediction rule on page 19, with a linear taper and rounding for guesses, attains the first two. The variance  $S$  is asymptotic to  $c_d R^{d-1} \log R$  for the Fermi sphere,  $\pi^{-2} \log R$  on the lattice or for the sine kernel, and  $(2\pi^2)^{-1} \log R$  for either edge. The constant  $c_d$  is given on page 31.
 
@@ -604,9 +602,7 @@ All unmarked logarithms are natural. The optimization in (D1) fixes the size of 
 
 Assume  $\mathbb{E}N < \infty$ . Let  $K_{AB} = \mathbf{1}_A K \mathbf{1}_B$  denote a block,  $K_A = K_{AA}$ , and  $U$  the complement of  $A \cup W$ . Define
 
-| B = S − ( = tr | ∥ 2 HS ∥K K AW − 1AK2 )1A + ∥KAU ∥ 2 HS ≥ 0, | (D2) |
-|----------------|----------------------------------------------|------|
-| S = tr(KA      | − K2 A).                                     |      |
+$$\begin{aligned} B &= S - \|K_{AW}\|_{\mathrm{HS}}^2 \\ &= \operatorname{tr} \mathbf{1}_A (K - K^2) \mathbf{1}_A + \|K_{AU}\|_{\mathrm{HS}}^2 \ \geq 0, \\ S &= \operatorname{tr}(K_A - K_A^2). \end{aligned} \quad (\text{D2})$$
 
 Here  $\|T\|_{\text{HS}}^2 = \text{tr}(TT^*)$ . For a projection,  $B$  is simply the integral of  $|K(x, y)|^2$  across  $A$  and the unseen exterior  $U$ . For a general contraction there is also a contribution from  $K - K^2$  even when  $U$  is empty.
 
@@ -614,18 +610,15 @@ Here  $\|T\|_{\text{HS}}^2 = \text{tr}(TT^*)$ . For a projection,  $B$  is simpl
 
 $$\mathcal{M} = \mathbb{E}V \geq B, \quad \mathbb{P}\{V < (1 - \delta)^2 B\} \leq \frac{1}{2\delta^2 B}, \quad 1 - p_{\text{hit}} \geq \frac{B}{3 + 2B}. \quad (\text{D3})$$
 
-The first and third inequalities hold also at B = 0.
+The first and third inequalities hold also at $B = 0$.
 
 ## A matching construction
 
 Use a bounded real weight  $f$  equal to one on  $A$  and zero on  $U$ . Require  $\int |f| K(x, x) dx < \infty$ , writing  $dx$  for the background measure. The observable predictor and its mean squared error are
 
-$$g_f(Y) = \int f(x) K(x, x) dx - \sum_{x \in Y} f(x),$$
-2
+$$\begin{aligned} g_f(Y) &= \int f(x) K(x, x)\, dx - \sum_{x \in Y} f(x), \\ \mathcal{E}(f) &= \operatorname{Var} \sum_x f(x) = \frac{1}{2} \iint |f(x) - f(y)|^2 |K(x, y)|^2\, dx\, dy + \operatorname{tr} f(K - K^2) f. \end{aligned} \quad (\text{D4})$$
 
-$$\mathcal{E}(f) = \text{Var} \sum f(x) = \frac{1}{2} \iint |f(x) - f(y)|^2 |K(x, y)|^2 dx dy + \text{tr} f(K - K^2) f. \quad (D4)$$
-
-The identity follows by expanding the one- and two-point intensities. In trace formulas a function denotes the multiplication operator. Rounding gives a failure probability at most 4E(f). The infimum of (D4) is a quadratic minimization problem. For a finite set, solve the linear system of covariance normal equations. With an ordinary shell use f = 1 inside and decrease linearly from one to zero over width w unless another taper is specified.
+The identity follows by expanding the one- and two-point intensities. In trace formulas a function denotes the multiplication operator. Rounding gives a failure probability at most $4\mathcal{E}(f)$. The infimum of (D4) is a quadratic minimization problem. For a finite set, solve the linear system of covariance normal equations. With an ordinary shell use $f = 1$ inside and decrease linearly from one to zero over width $w$ unless another taper is specified.
 
 ## Why a variance bound alone is insufficient
 
@@ -765,11 +758,9 @@ Let  $\mu = \mathbb{E}N$ ,  $X = (N - \mu)/\sqrt{S}$  and  $\rho = 1 - \alpha$ .
 
 **Theorem D4.** For every allowed  $W$  there is a randomized map  $Q_W$  from integers to configurations on  $W$  such that
 
-sup ∥L(N, YW ) − L(N, QW (J))∥TV = o(1).
+$$\sup_W \| \mathcal{L}(N, Y_W) - \mathcal{L}(N, Q_W(J)) \|_{\mathrm{TV}} = o(1). \quad (\text{D9})$$
 
-(D9)
-
-The map uses J and private randomness. It has no access to N. For every loss in [0, 1] depending on the count and the decision, a rule based on J can therefore match or improve the risk from any allowed observation up to o(1).
+The map uses $J$ and private randomness. It has no access to $N$. For every loss in [0, 1] depending on the count and the decision, a rule based on $J$ can therefore match or improve the risk from any allowed observation up to $o(1)$.
 
 This comparison in the spirit of Blackwell [21] averages over the given count distribution. There is no uniform claim conditional on each possible count. Simulation preserves a joint law, without reconstructing the actual exterior. The same proof works in Theorem D3 when  $b_0/S \rightarrow \rho \in (0, 1)$  and a matching estimator exists.
 
@@ -921,7 +912,7 @@ $$d_M = \inf_{a_1, \dots, a_M \in \mathbb{R}} \mathbb{E} \min_{j \leq M} |Z - a_
 
 Theorem D6. In the setting of Theorem D1,
 
-MM S −→ 1 − α + α dM, M2 S −→ 1 − 2α π . (D15)
+$$\frac{\mathcal{M}_M}{S} \longrightarrow 1 - \alpha + \alpha\, d_M, \qquad \frac{\mathcal{M}_2}{S} \longrightarrow 1 - \frac{2\alpha}{\pi}. \quad (\text{D15})$$
 
 At  $\alpha = 3/4$ , the full record removes 75% of the original squared error. With a single binary message the greatest possible reduction tends to  $3/(2\pi)$ , about 47.75%. Sending the sign of  $J - \mu$  attains this second limit.
 
@@ -1158,15 +1149,13 @@ This appendix derives the class of fixed-site laws used on pages 12–13. Here t
 
 $$W(x) = \prod_{j=0}^r |x - p_j|^{\alpha_j}, \quad \mathcal{W}(X) = \prod_{x \in X} W(x) \prod_{x < x' \text{ in } X} (x' - x)^\beta$$
 
-<x′ in X
-
 for a finite set of distinct moving particles off the sites. All densities use ordered Lebesgue coordinates. Assume a simple configuration with no points at the marked sites and  $\sum_x (1+x)^{-1} < \infty$  almost surely. Number the particles in each bounded chamber  $(p_{j-1}, p_j)$ , with counts  $\mathbf{k} = (k_1, \dots, k_r)$ . Write  $z = (z_i)_{i \leq K}$  for all these positions in order,  $K = \sum k_j$ . Write  $P + u_i$  for the remaining points,  $0 < u_1 < u_2 < \dots$ , possibly finite in number.
 
 ## The conditional rule (G)
 
 For every  $R > 0$ , condition on  $\mathbf{k}$ , the count  $n$  of  $u_i < R$ , and the tail  $y$  of all  $u_i \geq R$ . The joint law of  $z, u_1, \dots, u_n$  has density proportional to
 
-## $$\mathcal{W}(X) \prod_{y_j \in y} \prod_{x \in X} \left(1 - \frac{x - P}{y_j}\right)^\beta, \quad X = \{z_i\}_{i \leq K} \cup \{P + u_i\}_{i \leq n}. \quad (\text{G})$$
+$$\mathcal{W}(X) \prod_{y_j \in y} \prod_{x \in X} \left(1 - \frac{x - P}{y_j}\right)^\beta, \quad X = \{z_i\}_{i \leq K} \cup \{P + u_i\}_{i \leq n}. \quad (\text{G})$$
 
 Here  $z$  ranges over its assigned chambers and  $0 < u_1 < \cdots < u_n < R$ . Far products converge by reciprocal summability. The integral is finite and positive since all exponents exceed  $-1$  and all gaps in a bounded window are bounded above. Factoring the density at a smaller cutoff proves consistency. A countable unbounded sequence of cutoffs suffices. In particular any fixed location is almost surely unoccupied.
 
@@ -1175,11 +1164,11 @@ Here  $z$  ranges over its assigned chambers and  $0 < u_1 < \cdots < u_n < R$ .
 Put  $N(L) = \#\{i : u_i \leq L\}$  and  $\theta = \sum_{j=0}^r \alpha_j + \beta K$ . Under (G) the scale  $d$  exists almost surely as a finite limit
 
 $$d = \lim_{L \rightarrow \infty} \frac{\pi N(L)}{2\sqrt{L}}. \quad (\text{G1})$$
-For fixed  $\mathbf{k}$  and  $d > 0$  there is exactly one law  $\Pi_{\mathbf{k},d}^\alpha$ . At  $d = 0$  the last count  $l$  is finite. The allowed values are  $l = 0$  and those  $l \geq 1$  with
+For fixed  $\mathbf{k}$  and  $d > 0$  there is exactly one law  $\Pi_{\mathbf{k},d}^{\boldsymbol{\alpha}}$ . At  $d = 0$  the last count  $l$  is finite. The allowed values are  $l = 0$  and those  $l \geq 1$  with
 
 $$\theta + \beta(l-1) < -1. \quad (\text{G2})$$
 
-For each such l the unique law has density proportional to W(X) on its full chamber. All solutions are mixtures of these laws.
+For each such $l$ the unique law has density proportional to $\mathcal{W}(X)$ on its full chamber. All solutions are mixtures of these laws.
 
 The parameters are recoverable from the configuration. Conditioning on  $\mathbf{k}$  preserves (G), so we work at fixed  $\mathbf{k}$ . Constants may depend on the fixed sites, exponents,  $\beta$  and  $\mathbf{k}$ , and on  $d$  where fixed. For  $r = 0, d = 1$  the law is the Bessel process in the normalization of [2] with  $a = (1 + \alpha_0)/b - 1$ .
 
@@ -1191,7 +1180,7 @@ Keep z fixed when differentiating right particles. For t > 0 define
 
 $$S_t = \sum_i \frac{1}{u_i + t}, \quad Q_t = \sum_i \frac{1}{(u_i + t)^2}, \quad v_t(u) = \frac{u}{u + t}, \quad D_v = \sum_i v(u_i) \partial_{u_i}, \quad D_t = D_{v_t}.$$
 
-## The part of the force due to the marked sites and bounded chambers, multiplied by u, is
+The part of the force due to the marked sites and bounded chambers, multiplied by u, is
 
 $$H_z(u) = \alpha_r + \sum_{j < r} \alpha_j \frac{u}{u + P - p_j} + \beta \sum_{i \leq K} \frac{u}{u + P - z_i}.$$
 
@@ -1226,9 +1215,7 @@ Indeed  $|w| \leq 1$  and  $|w(u)|/u \leq 1/s$ . The derivative of  $aS_a^2$  co
 
 Using (G4) first with  $s = 1, F = h$ , and then with  $F = (A_t - A_s)h$ , gives
 
-$$\sup_{t>1} \mathbb{E}[\mathbf{1}_{S_1 \leq M} (tS_t^2 + |A_t|)] \leq C_M, \quad \mathbb{E}[\mathbf{1}_{S_1 \leq M} |A_t - A_s|^2] \leq C_M/s.$$
-
-(G6)
+$$\sup_{t \geq 1} \mathbb{E}[\mathbf{1}_{S_1 \leq M} (tS_t^2 + |A_t|)] \leq C_M, \quad \mathbb{E}[\mathbf{1}_{S_1 \leq M} |A_t - A_s|^2] \leq C_M/s. \quad (\text{G6})$$
 
 For the first inequality use (G3) and  $S_t \leq S_1$ . For the second use the derivative bounds on page 37. The derivative of the cutoff costs at most  $C_M/s$  times  $|A_t| + |A_s|$  on  $S_1 \leq 2M$ , handled by the first inequality at  $2M$ .
 
@@ -1244,7 +1231,7 @@ Changing a bounded window preserves  $d$ . Disintegrate (G) by  $d$  using count
 $$\mathbb{E}[(A_s - bd^2)F + D_s F] = 0. \quad (\text{G8})$$
 Here we use functions of finitely many  $S_a$  for  $a > 0$ , multiplied by a cutoff in  $S_1$ . The argument for (G4) applies verbatim and  $|D_t S_a| \leq S_a / t$ . For  $s < 1$  the same cutoff proof works at fixed  $s$ .
 
-## Why only finitely many particles survive when d = 0
+## Why only finitely many particles survive when $d = 0$
 
 Use  $F = h$  in (G8). Since  $D_s h \geq 0$ ,  $bs\mathbb{E}[S_s^2 h] \leq C\mathbb{E}[S_sh]$ . Cauchy–Schwarz gives  $\mathbb{E}[sS_sh] \leq C/b$ . Let  $M$  and then  $s$  go to infinity. Fatou yields a finite expected last count. Given count  $l$ , restricting to all  $u_i < R$  gives the density  $\mathcal{W}$  truncated at  $P + R$ . These restrictions exhaust the law. For  $l \geq 1$ , sending the largest particle to infinity with all others in disjoint compact intervals forces (G2). Conversely, each right particle above one in  $u$  contributes at most  $C(1 + u)^{\theta + \beta(l-1)}$  after bounding each gap by the product of the two factors  $1 + u_i$ . Near the sites all single powers are integrable. This proves sufficiency, including the automatic case  $l = 0$ .
 
@@ -1303,7 +1290,7 @@ Now allow any positive Radon measure  $\mu$  on  $[0, \infty)$  with  $M = \mu\o
 
 $$L_v^\alpha = (1-b)\mu v' + b \iint \frac{v(x) - v(y)}{x - y} d\mu(x) d\mu(y) + \sum_i \alpha_j \mu \left( \frac{v(x)}{x - p_j} \right).$$
 
-## At coincidences use the derivative. The proposed hierarchy is
+At coincidences use the derivative. The proposed hierarchy is
 
 $$\mathbb{E} [e^{-\mu f} \{L_v^\alpha - bd_*^2 V(0) - \mu(v f')\}] = 0. \quad (\text{L})$$
 
@@ -1345,7 +1332,7 @@ This follows by expansion, with no cross term between distinct marked sites. The
 
 Tilt by  $e^{-M}/\mathbb{E}e^{-M}$  and write  $\hat{\mathbb{E}}$  for the tilted expectation. By the analytic continuation on page 41 and differentiation along compact tests, (L) gives
 
-$$\hat{\mathbb{E}}[(L_v^0 - bd_*^2 V(0) - \mu(v\omega'))Z + \mathcal{D}_v Z] = 0, \quad \mathcal{D}_v(\mu h) = \mu(vh'). \quad (\text{G13})$$
+$$\hat{\mathbb{E}}[(L_v^\alpha - bd_*^2 V(0) - \mu(v\omega'))Z + \mathcal{D}_v Z] = 0, \quad \mathcal{D}_v(\mu h) = \mu(vh'). \quad (\text{G13})$$
 
 Here  $Z$  may be  $e^{i\mu h}$  times a polynomial in smooth compact linear statistics, with the product and chain rules. Complex fields follow by linearity. The tilted law has all moments of  $M$ .
 
@@ -1353,7 +1340,7 @@ Here  $Z$  may be  $e^{i\mu h}$  times a polynomial in smooth compact linear sta
 
 Take smooth amplitudes  $p, q$  with compact support away from all sites,  $v = pe^{i\lambda x}$  and  $Z = \mu(qe^{-i\lambda x})e^{i\mu h}$ . Divide (G13) by  $i\lambda$  and average over  $1 \leq \lambda \leq T$ . On a fixed compact square the divided difference after division is uniformly bounded, converges to zero off the diagonal and has leading diagonal term  $p(x)e^{i\lambda x}$ . Outside a sufficiently large square the integrated remainder from this term is  $O(M^2/\lambda)$  before multiplying by  $Z$ . All undifferentiated single-field terms vanish. The derivative of the oscillating statistic contributes  $-\mu(pq)e^{i\mu h}$ . Since the averaged phase  $e^{i\lambda(x-z)}$  selects  $x = z$ , domination by  $C(1 + M)^3$  yields
 
-## Eb " e iµh X x atom p(x)q(x){(1 − b)m2 x + bm3 x} − µ(pq) !# = 0, mx = µ{x}.
+$$\hat{\mathbb{E}} \left[ e^{i\mu h} \left( \sum_{x \text{ atom}} p(x) q(x) \{ (1 - b) m_x^2 + b m_x^3 \} - \mu(pq) \right) \right] = 0, \qquad m_x = \mu\{x\}.$$
 
 Use Fourier uniqueness on finite families of  $h$ , then a countable determining family of  $p$ , choosing  $q = 1$  near its support. The random measure in parentheses vanishes almost surely. This eliminates diffuse mass and gives  $(m_x - 1)(1 + bm_x) = 0$  at every positive atom. The tilted and original laws are equivalent. Both are simple off the sites.
 
@@ -1363,7 +1350,7 @@ Take  $\text{supp } v \Subset J$  inside one chamber. Approximate  $\mathbf{1}_J
 
 $$v'(x) + v(x) \left( \sum_j \frac{\alpha_j}{x - p_j} + \beta \sum_{y \neq x} \frac{1}{x - y} - \omega'(x) \right).$$
 
-The exterior force is smooth on compact subintervals by reciprocal summability. Now condition as in (G) under the tilted law, and isolate one coordinate at a time in boxes of disjoint ordered intervals. On the single-point event the other positions, absence of extra points, and conditioning data can all be tested outside J.
+The exterior force is smooth on compact subintervals by reciprocal summability. Now condition as in (G) under the tilted law, and isolate one coordinate at a time in boxes of disjoint ordered intervals. On the single-point event the other positions, absence of extra points, and conditioning data can all be tested outside $J$.
 
 <!-- page 43 -->
 

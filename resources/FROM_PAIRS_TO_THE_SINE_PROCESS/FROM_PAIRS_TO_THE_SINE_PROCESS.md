@@ -12,10 +12,7 @@ Remove a typical point. How little information can the remaining configuration c
 
 **Main claims for review.** For stationary unit-intensity point processes satisfying the contact assumption on page 2, let  $m(R)$  be the infimum of the reduced Palm translation information  $I_R$ . A minimizer exists at every finite  $R > 0$ . Write  $R_c = 6/5$ ,  $\lambda_0 = 7.83734743894 \dots$  and  $I_* = 4\pi^2/3$ .
 
-|              | m(R) = 0                              |                                                                            | (0 < R ≤ 1), |            |
-|--------------|---------------------------------------|----------------------------------------------------------------------------|--------------|------------|
-|              |                                       | \$m ( R ) = 8 \lambda _ 0 ( R - 1 ) / R ^ 3 \quad ( 1 < R \leq R _ c ) ,\$ |              | c, > R c), |
-| m(R) − 8λ0(R | − 1)/R 3 (R − R) 5 ≍ I∗ − m(R) ≍ R −2 | c                                                                          | (R ↓ Rc, R   |            |
+$$\begin{cases} m(R)=0 & (0<R\le 1),\\ m(R)=\dfrac{8\lambda_0(R-1)}{R^3} & (1<R\le R_c),\\ m(R)-\dfrac{8\lambda_0(R-1)}{R^3}\asymp (R-R_c)^5 & (R\downarrow R_c,\ R>R_c),\\ I_*-m(R)\asymp R^{-2} & (R\to\infty).\end{cases}$$
 
 Every family  $P_R$  with  $I_R(P_R) - m(R) \rightarrow 0$  converges on every fixed bounded interval in total variation to the unit-intensity sine process. This includes all choices of exact minimizers.
 
@@ -37,13 +34,11 @@ Scope. The proof distinguishes these changes from additional singularities of m(
 
 Let  $P$  be a stationary law of locally finite counting measures  $X$  on  $\mathbb{R}$ , with intensity one. Write  $N_h = X[0, h]$  and assume
 
-lim inf h0 h −2EP[Nh(Nh − 1)] = 0.
+$$\liminf_{h\downarrow 0} h^{-2}\,\mathbb{E}_P[N_h(N_h-1)]=0.\quad (1)$$
 
-(1)
+Covering a bounded interval with  $O(1/h)$  cells along this sequence proves simplicity. Without a contact restriction Poisson input would have zero information at every radius. Write  $\tau_x$  for right translation. The reduced Palm law, denoted by  $\mathbb{P}^{!0}$  with expectation  $\mathbb{E}^{!0}$ , is specified by
 
-Covering a bounded interval with  $O(1/h)$  cells along this sequence proves simplicity. Without a contact restriction Poisson input would have zero information at every radius. Write  $\tau_x$  for right translation. The reduced Palm law, denoted by  $\mathbb{P}^{10}$  with expectation  $\mathbb{E}^{10}$ , is specified by
-
-$$\mathbb{E}_P \sum_{x \in X} G(x, X - \delta_x) = \int_{\mathbb{R}} \mathbb{E}^{10} G(x, \tau_x \eta) \, dx.$$
+$$\mathbb{E}_P \sum_{x \in X} G(x, X - \delta_x) = \int_{\mathbb{R}} \mathbb{E}^{!0} G(x, \tau_x \eta) \, dx.$$
 
 It describes the view from a typical particle after its removal. We restore the point at zero when talking about successive gaps or components.
 
@@ -51,13 +46,13 @@ It describes the view from a typical particle after its removal. We restore the 
 
 Use the real span of  $f(\eta) = \int v(u)U(\tau_u\eta) du$  where  $v$  is smooth of compact support,  $U$  is bounded continuous depending on a compact set  $K$ , and  $K - \text{supp } v \subset (-R, R)$ . The translation derivative  $Df$  replaces  $v$  by  $-v'$ . Set
 
-$$I_R(P) = \sup_f \{2\mathbb{E}^{10} D f - \mathbb{E}^{10} f^2\}, \quad m(R) = \inf_P I_R(P), \quad I_\infty = \sup_{R<\infty} I_R.$$
+$$I_R(P) = \sup_f \{2\mathbb{E}^{!0} D f - \mathbb{E}^{!0} f^2\}, \quad m(R) = \inf_P I_R(P), \quad I_\infty = \sup_{R<\infty} I_R.$$
 
 The open observation window is important. A point at its endpoint cannot affect the derivative of an allowed test. The functional uses the population law. A short list of tests ordinarily provides only a lower bound on the supremum.
 
-If the information is finite, scaling the tests and applying Riesz representation gives a score  $H$  on their closed  $L^2$  span with  $\mathbb{E}^{10}H^2 = I_R$  and  $\mathbb{E}^{10}Hf = \mathbb{E}^{10}Df$ . Thus
+If the information is finite, scaling the tests and applying Riesz representation gives a score  $H$  on their closed  $L^2$  span with  $\mathbb{E}^{!0}H^2 = I_R$  and  $\mathbb{E}^{!0}Hf = \mathbb{E}^{!0}Df$ . Thus
 
-$$I_R = 2\mathbb{E}^{10} D f - \mathbb{E}^{10} f^2 + \mathbb{E}^{10} (H - f)^2. \quad (2)$$
+$$I_R = 2\mathbb{E}^{!0} D f - \mathbb{E}^{!0} f^2 + \mathbb{E}^{!0} (H - f)^2. \quad (2)$$
 
 The information is convex under mixing laws of equal intensity and is nondecreasing in radius.
 
@@ -79,7 +74,7 @@ Fix finite  $I_R$ ,  $R < \infty$ , and an open interval  $A$  of length  $a \le
 
 ## Condition on the other sites within A
 
-By optimizing scalar multiples of the tests,  $\mathbb{E}^{10}Df$  is represented on their closed span in  $L^2$  by some  $H$  of squared norm  $I_R$ . In the Campbell measure on page 2 take  $x \in A$  and retain only  $\zeta = (X - \delta_x)|_A$ . Call this finite measure  $C_A$ . Disintegrate it as  $\mu_\zeta(dx)Q(d\zeta)$  with conditional probabilities  $\mu_\zeta$  and second marginal  $Q$  of mass  $a$ . Let  $H_A$  be the conditional mean of  $H(\tau_{-x}(X - \delta_x))$  given  $(x, \zeta)$  under this restriction.
+By optimizing scalar multiples of the tests,  $\mathbb{E}^{!0}Df$  is represented on their closed span in  $L^2$  by some  $H$  of squared norm  $I_R$ . In the Campbell measure on page 2 take  $x \in A$  and retain only  $\zeta = (X - \delta_x)|_A$ . Call this finite measure  $C_A$ . Disintegrate it as  $\mu_\zeta(dx)Q(d\zeta)$  with conditional probabilities  $\mu_\zeta$  and second marginal  $Q$  of mass  $a$ . Let  $H_A$  be the conditional mean of  $H(\tau_{-x}(X - \delta_x))$  given  $(x, \zeta)$  under this restriction.
 
 For  $v \in C_c^\infty(A)$ , continuous local  $U$  supported strictly inside  $A$ , the test on page 2 is permitted.
 
@@ -152,15 +147,15 @@ In this normalization denote the information by J. The Palm law is taken per poi
 
 ## A description using a stationary sequence of gaps
 
-Let  $G_i$  be the two-sided sequence of successive gaps under the Palm law, with  $G_0$  immediately to the right of the tag. It is stationary under index shifts. To see this, sum a bounded site mark over a long interval before and after moving each tag to its successor. Only two end marks can differ, so Campbell gives equal expectations. The gaps are finite almost surely under the Palm law. Disjoint intervals from each site to the next cover almost every location on nonempty realizations, giving  $\mathbb{E}^{10} G_0 \leq 1/R$ . Stationarity rules out a last or first site by translation invariance of its distribution.
+Let  $G_i$  be the two-sided sequence of successive gaps under the Palm law, with  $G_0$  immediately to the right of the tag. It is stationary under index shifts. To see this, sum a bounded site mark over a long interval before and after moving each tag to its successor. Only two end marks can differ, so Campbell gives equal expectations. The gaps are finite almost surely under the Palm law. Disjoint intervals from each site to the next cover almost every location on nonempty realizations, giving  $\mathbb{E}^{!0} G_0 \leq 1/R$ . Stationarity rules out a last or first site by translation invariance of its distribution.
 
 Conversely a stationary positive gap sequence of mean  $a$  gives intensity  $1/a$  by placing its Palm tag at zero and averaging spatial translations over the first gap with normalization  $1/a$ . The sequence sums diverge in both directions by the ergodic theorem. Stationarity of this construction follows by cancellation of the two end integrals under the shift to the next site. To recover the Palm sequence, sum a marked Campbell test over all sites and shift indices in each summand to make that site the tag. The resulting spatial integrals tile  $\mathbb{R}$  exactly. Mixing with the empty process permits intensity  $R$  if  $a \leq 1/R$ .
 
 ## Clipping and convexity
 
-Replace gaps longer than one by one. This preserves the visible configuration and every permitted derivative, since no new site enters the open window. It also preserves (1) by Campbell at small distances. For gaps  $G_i \leq 1$ ,  $1 - \mathbb{E}^{10}G_0$  measures the mean reduction from a full unit gap. The feasible constraint is  $1 - \mathbb{E}^{10}G_0 \geq t$ . Mixtures of stationary Palm sequences mix both this quantity and the local Palm law linearly. The supremum defining  $J$  is convex. Thus  $F$  is finite, nondecreasing and convex, hence continuous in the interior. Continuity at zero follows by convexity and  $F(0) = 0$  from the shifted lattice.
+Replace gaps longer than one by one. This preserves the visible configuration and every permitted derivative, since no new site enters the open window. It also preserves (1) by Campbell at small distances. For gaps  $G_i \leq 1$ ,  $1 - \mathbb{E}^{!0}G_0$  measures the mean reduction from a full unit gap. The feasible constraint is  $1 - \mathbb{E}^{!0}G_0 \geq t$ . Mixtures of stationary Palm sequences mix both this quantity and the local Palm law linearly. The supremum defining  $J$  is convex. Thus  $F$  is finite, nondecreasing and convex, hence continuous in the interior. Continuity at zero follows by convexity and  $F(0) = 0$  from the shifted lattice.
 
-**No wasted gap length.** Pages 6–7 prove  $F(t) \geq 8\lambda_0 t$  with  $\lambda_0 > 0$ . Convexity then implies strict increase. If a minimizing law for  $R > 1$  had  $\mathbb{E}^{10} \min(G_0, 1) < 1/R$ , clipping would make its cost feasible at a strictly larger  $t$ . Hence every optimizer has  $G_i \leq 1$  and  $\mathbb{E}^{10} G_i = 1/R$ . It has no empty component. In original units its gaps never exceed  $R$ .
+**No wasted gap length.** Pages 6–7 prove  $F(t) \geq 8\lambda_0 t$  with  $\lambda_0 > 0$ . Convexity then implies strict increase. If a minimizing law for  $R > 1$  had  $\mathbb{E}^{!0} \min(G_0, 1) < 1/R$ , clipping would make its cost feasible at a strictly larger  $t$ . Hence every optimizer has  $G_i \leq 1$  and  $\mathbb{E}^{!0} G_i = 1/R$ . It has no empty component. In original units its gaps never exceed  $R$ .
 
 <!-- page 6 -->
 
@@ -180,7 +175,7 @@ The decreasing function  $B_s(1)$  on  $[0, 8]$  has opposite signs at 7 and 8. 
 
 Let  $A = \varphi'^2 + \lambda_0(1-u)\varphi^2$ . Then  $A' = -\lambda_0\varphi^2$ . Integrating  $A'$  and  $(1-u)A'$  and using  $\int \varphi'^2 = \lambda_0 \int (1-u)\varphi^2$  gives
 
-Z 1 0 (1 − u)g(u) du = 3 1 , Z 1 0 g g ′2 = 4λ0 3 . (6)
+$$\int_0^1 (1-u)g(u)\,du=\frac13,\qquad \int_0^1 \frac{g'^2}{g}=\frac{4\lambda_0}{3}.\quad (6)$$
 
 For  $s < \lambda_0$ ,  $s > 0$ , the bounded scores  $h_s = 2\varphi'_s/\varphi_s$  vanish with their derivatives at 1. They satisfy
 
@@ -334,13 +329,13 @@ This is a statement about the middle sites of runs. It does not constrain every 
 
 ## How large must connected groups become?
 
-Return to original units. Let  $q_R = \mathbb{P}^{10}(G_+ \geq R)$ , where  $G_+$  now denotes a physical gap. At an optimizer the only possible separating gap is exactly  $R$ . For  $0 < a < R$ , a void interval of length  $a$  has probability  $\mathbb{E}^{10}(G_+ - a)_+$  by integrating possible left endpoints within each gap. Page 5 rules out an empty component of the process. By the estimate on page 12,
+Return to original units. Let  $q_R = \mathbb{P}^{!0}(G_+ \geq R)$ , where  $G_+$  now denotes a physical gap. At an optimizer the only possible separating gap is exactly  $R$ . For  $0 < a < R$ , a void interval of length  $a$  has probability  $\mathbb{E}^{!0}(G_+ - a)_+$  by integrating possible left endpoints within each gap. Page 5 rules out an empty component of the process. By the estimate on page 12,
 
 $$(R - a)q_R \leq \mathbb{P}(N_a = 0) \leq \frac{3}{2a^2}.$$
 
 Choosing  $a = 2R/3$  gives  $q_R \leq 81/(8R^3)$ . For a tagged component of size at most  $k$ , some separating gap occurs among the next  $k$  gaps. Index stationarity and a union bound give
 
-$$\mathbb{P}^{10}(\text{component size} \leq k) \leq \min\{1, 81k/(8R^3)\}. \quad (11)$$
+$$\mathbb{P}^{!0}(\text{component size} \leq k) \leq \min\{1, 81k/(8R^3)\}. \quad (11)$$
 
 This holds for R > 1 and every optimizer. Infinite components are allowed. In particular a sequence of bounded-size cluster models cannot stay optimal as the observation radius grows.
 
@@ -392,7 +387,7 @@ The square root of each difference vanishes at both ends and is Lipschitz with c
 
 Choose a typical particle and place an interval of length R around it, with the position of the tag uniform in the interval. Its expected number of other sites is
 
-$$C_R(P) = \mathbb{E}^{10} \sum_{x \in \eta} (1 - |x|/R)_+ = \frac{\mathbb{E}_P[N_R(N_R - 1)]}{R} = R - 1 + \frac{\text{Var} N_R}{R}. \quad (16)$$
+$$C_R(P) = \mathbb{E}^{!0} \sum_{x \in \eta} (1 - |x|/R)_+ = \frac{\mathbb{E}_P[N_R(N_R - 1)]}{R} = R - 1 + \frac{\text{Var} N_R}{R}. \quad (16)$$
 
 The middle equality follows by Campbell. All minimizers therefore have  $R - 1 \leq C_R(P) \leq R - 1 + B(R)^2/R$ .
 
@@ -524,9 +519,9 @@ The best explicit check here concerns the law constructed on page 9. Its normali
 
 Write  $D_{\text{tr}} = J_{\text{trial}} - 8\lambda_0 t$ ,  $d = 6(t - 1/6)$ ,  $\ell = 16d$  and  $Z = \int_0^1 \varphi^2$ . In the last integral on page 9 set  $x = 1 - \ell u$  and  $n = (1 - u)/8$ . Then
 
-Dtr d 5 = 4 · 164λ 2 0 Z 1 0 u 4 (1 − u) K(ℓu) 2 p(1 − ℓu) − n p(1 − ℓu) du, K(y) = 2 R 1 0 vBλ0 Bλ0 (y) (yv) dv .
+$$\frac{D_{\text{tr}}}{d^5}=4\cdot 16^4\lambda_0^2\int_0^1 u^4(1-u)\,K(\ell u)^2\,\frac{p(1-\ell u)}{p(1-\ell u)-n}\,du,\qquad K(y)=\frac{2\int_0^1 v B_{\lambda_0}(yv)\,dv}{B_{\lambda_0}(y)}.$$
 
-This follows by integrating  $B'_{\lambda_0}(y) = -\lambda_0 y B_{\lambda_0}(y)$ . Thus the ratio has a finite positive limit with  $K(0) = 1$  and  $p(1) \rightarrow 1/(2Z)$ . For  $d \leq 1/64$ , put  $f_0 = 1 - \lambda_0 \ell^3/6$ . Then  $f_0 \leq B_{\lambda_0}(\ell u) \leq 1$  and  $1 \leq K(\ell u) \leq 1/f_0$ . With  $b = (1+d)/2$ , the factor  $n/p$  lies between  $Z(1-u)/(8b)$  and  $Z(1-u)/(8bf_0^2)$ .
+This follows by integrating  $B''_{\lambda_0}(y) = -\lambda_0 y B_{\lambda_0}(y)$ . Thus the ratio has a finite positive limit with  $K(0) = 1$  and  $p(1) \rightarrow 1/(2Z)$ . For  $d \leq 1/64$ , put  $f_0 = 1 - \lambda_0 \ell^3/6$ . Then  $f_0 \leq B_{\lambda_0}(\ell u) \leq 1$  and  $1 \leq K(\ell u) \leq 1/f_0$ . With  $b = (1+d)/2$ , the factor  $n/p$  lies between  $Z(1-u)/(8b)$  and  $Z(1-u)/(8bf_0^2)$ .
 
 ## Rational enclosures for the trial family
 

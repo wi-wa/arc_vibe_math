@@ -4,9 +4,7 @@
 
 ## 01 PRINCIPAL RESULTS
 
-## Local stability of Fermi seas
-
-## and the sine process
+## Local stability of Fermi seas and the sine process
 
 How much can an entire local probability law change at low energy?
 
@@ -150,11 +148,9 @@ We also use a vector version. Swap the modes with a fresh system in that pattern
 
 ## Removing arbitrarily high frequencies
 
-We first prove (6) for a fixed B. The proof for growing intervals later needs a different outer estimate. Write H = 1 − K. The one-particle space relevant to the outside modes in a measurement on B is the range of HB. Its orthogonal projection R satisfies
+We first prove (6) for a fixed $B$. The proof for growing intervals later needs a different outer estimate. Write $H = 1 - K$. The one-particle space relevant to the outside modes in a measurement on $B$ is the range of $HB$. Its orthogonal projection $R$ satisfies
 
-$$R \leq C_B HBH.$$
-
-(9)
+$$R \leq C_B HBH. \quad (9)$$
 
 Indeed  $\|BKB\| \leq 1 - c_B$  with  $c_B > 0$  uniformly for sufficiently large  $T$ . The integral kernels on  $B$  converge uniformly by Riemann sums to the continuous Fourier-band kernel. Uniform kernel convergence on a bounded cube gives convergence in Hilbert–Schmidt norm. The limiting compression is compact and has norm strictly less than one. An eigenvector of eigenvalue one would be both supported in  $B$  and band limited, impossible by analyticity. Thus  $BHB \geq c_B$  on  $L^2(B)$ , and  $R = HB(BHB|_{L^2(B)})^{-1}BH$ . Constants can depend on  $K$  here.
 
@@ -172,9 +168,7 @@ Local overlap of a thin collection of modes
 
 If  $U \subset K$  has  $m$  modes and  $P_U$  is its projection, then
 
-$$\|BP_U\|_1 \leq C_{B,K} \sqrt{m/V}.$$
-
-(10)
+$$\|BP_U\|_1 \leq C_{B,K} \sqrt{m/V}. \quad (10)$$
 
 Expand  $V^{-1/2}e^{ip\cdot x}$  into its power series on  $K \times B$ . Each multi-index gives a rank-one operator of trace norm at most  $\sqrt{m|B|/V} C^{|\alpha|}/\alpha!$ . Sum absolutely. More generally weights  $s_p \geq 0$  on the columns replace  $m$  by  $\sum s_p^2$ . For a one-dimensional interval of length  $l$  and modes in an interval of width at most  $C_0/l$ , removing a common phase and rescaling gives the corresponding bound  $C \sqrt{l \sum s_p^2/T}$ .
 
@@ -229,9 +223,7 @@ $$\|Y(v) - Y_1(v)\| \leq Cs_U^2 \|v\|_2. \quad (13)$$
 
 In the expansion of  $Y_1(v)$  in  $c_q, c_q^*$  the coefficient of  $c_q$  is the normalized trace of  $\{c_q^*, Y(v)\}$  on the active algebra. All terms from higher odd degrees have zero trace after this derivative. In particular this coefficient has modulus at most
 
-$$C\|Be_q\|_2\|v\|_2.$$
-
-(14)
+$$C\|Be_q\|_2\|v\|_2. \quad (14)$$
 
 This trace only extracts coefficients. The actual input states may have arbitrary correlations.
 
@@ -305,16 +297,13 @@ Finally  $V^{-1} \sum r_p \lesssim \sqrt{e}$  for  $E \leq e \leq 1$ , by splitt
 
 For the off-diagonal block put  $\lambda = \sqrt{e}$  and  $b_{pq} = w_p + w_q + \lambda$ . The kernel on  $B$  has the form
 
-$$C_z(x, y) = V^{-1} \sum_{p \neq q} e^{i(p-q) \cdot z} C_{pq} e^{ip \cdot x - iq \cdot y}.$$
+$$C_z(x, y) = V^{-1} \sum_{p,q} e^{i(p-q) \cdot z} C_{pq}\, e^{ip \cdot x - iq \cdot y}.$$
+
 For scalar factors  $|\alpha_{pq}| \leq 1$ , Parseval and weighted Cauchy–Schwarz give
 
-| V −1X p,q e i(p−q)·zαpqCpq 2,z = X k V −1 p−q=k X αpqCpq | (18) |
-|----------------------------------------------------------|------|
-|----------------------------------------------------------|------|
+$$\begin{aligned} \Big\| V^{-1} \sum_{p,q} e^{i(p-q) \cdot z} \alpha_{pq} C_{pq} \Big\|_{2,z}^2 &= \sum_k \Big| V^{-1} \sum_{p-q=k} \alpha_{pq} C_{pq} \Big|^2 \\ &\leq \chi_T(\lambda)\, V^{-1} \sum_{p,q} b_{pq} |C_{pq}|^2 \lesssim e\, \chi_T(\lambda). \end{aligned} \quad (18)$$
 
-$$\leq \chi_T(\lambda) V^{-1} \sum_{p,q} b_{pq} |C_{pq}|^2 \lesssim e \chi_T(\lambda).$$
-
-Expand each of the last two plane waves in the kernel into powers on K × B. Normalize the momentum monomials to be bounded by one. Each pair of multi-indices now contributes a rank-one spatial kernel with scalar coefficient bounded in root mean square by (18), times its convergent Taylor majorant. This yields
+Expand each of the last two plane waves in the kernel into powers on $K \times B$. Normalize the momentum monomials to be bounded by one. Each pair of multi-indices now contributes a rank-one spatial kernel with scalar coefficient bounded in root mean square by (18), times its convergent Taylor majorant. This yields
 
 $$\| \|BC_z B\|_1 \|_{2,z} \lesssim \sqrt{e\chi_T(\sqrt{e})}.$$
 
@@ -393,13 +382,15 @@ $$H_l(e) = \log \left( 2 + \frac{1}{l(\sqrt{e} + 1/T)} \right).$$
 
 **Theorem C.** For  $0 < e \leq 1$  the following bounds hold uniformly.
 
-|                                   | E(ω)≤e sup Dl(ω, ω∗) ≍ min(1, lq eHl(e)),                                                                          | 21   |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------------------|------|
-| Dl(ω, G(γ)) ≤ Clq E(ω).           |                                                                                                                    |      |
-| For translation-invariant inputs, |                                                                                                                    |      |
-|                                   | ∥ω0,Bl − (ω∗)0,Bl ∥1 ≤ Cl√ E.                                                                                      | (22) |
-| for every input with E ≤ 1,       | For any fixed \$l\$ and all sufficiently large \$T\$ there is a fixed short interval \$J \subset B _ l\$ such that |      |
-|                                   | Dl(ω, ω∗) ≤ Cl √ E + ∥vJ (ω; ·) − vJ (ω∗; ·)∥2,z                                                                 | (23) |
+$$\begin{aligned} \sup_{E(\omega) \leq e} D_l(\omega, \omega_*) &\asymp \min\!\left(1, l\sqrt{e H_l(e)}\right), \\ D_l(\omega, \mathcal{G}(\gamma)) &\leq C l \sqrt{E(\omega)}. \end{aligned} \quad (21)$$
+
+For translation-invariant inputs,
+
+$$\|\omega_{0,B_l} - (\omega_*)_{0,B_l}\|_1 \leq C l \sqrt{E}. \quad (22)$$
+
+For any fixed  $l$  and all sufficiently large  $T$  there is a fixed short interval  $J \subset B_l$  such that for every input with  $E \leq 1$,
+
+$$D_l(\omega, \omega_*) \leq C_l \left( \sqrt{E} + \|v_J(\omega; \cdot) - v_J(\omega_*; \cdot)\|_{2,z} \right). \quad (23)$$
 
 Thus for a particular sequence of inhomogeneous states, control of the translated void probability at order  $\sqrt{E}$  suffices for the same control of the full local state on fixed windows. In (23) the observation of one type of event is repeated over positions. One value at a single prescribed location does not suffice.
 
@@ -415,11 +406,9 @@ All local lengths are in units of the mean particle spacing of the sea. The ener
 
 ## High energies without a logarithm
 
-Put  $d(p) = ||p| - \pi|$  and  $U = \{d(p) \leq 1/l\}$ . On each side of each edge divide its complement into consecutive cells  $D_j$ , of  $m_j \asymp T/l$  modes and width at most  $C/l$ , numbered outward from  $j = 1$ . Stop the two inward sequences at zero, assigning the zero mode just once. One can use groups of  $\lceil T/(10l) \rceil$  modes, merging a short final group with its predecessor. Then  $d(p) \asymp j/l$  and  $w_p \geq cj/l$  on  $D_j$ . There are at most four cells of each index. Let  $h_j = T^{-1} \sum_{p \in D_j} r_p$ , with the side index suppressed in sums. Then
+Put  $d(p) = ||p| - \pi|$  and  $U = \{d(p) \leq 1/l\}$ . On each side of each edge divide its complement into consecutive cells  $D_j$ , of  $m_j \asymp T/l$  modes and width at most  $C/l$ , numbered outward from  $j = 1$ . Stop the two inward sequences at zero, assigning the zero mode just once. One can use groups of  $\lfloor T/(10l) \rfloor$  modes, merging a short final group with its predecessor. Then  $d(p) \asymp j/l$  and  $w_p \geq cj/l$  on  $D_j$ . There are at most four cells of each index. Let  $h_j = T^{-1} \sum_{p \in D_j} r_p$ , with the side index suppressed in sums. Then
 
-$$\sum_i jh_j \leq ClE.$$
-
-(24)
+$$\sum_j jh_j \leq ClE. \quad (24)$$
 
 In each cell choose real orthonormal polynomials  $v_{jn}$  in the momentum coordinate with counting measure,  $0 \leq n < m_j$ , regarded as Fourier coefficient vectors or as physical wave functions. We use
 
@@ -458,7 +447,7 @@ The factorial tail at log(1 +j) is bounded by any fixed inverse power, with a co
 
 After the outer replacement only  $U$  is active. For  $u = 2^{-j}/l$  successively take  $u/2 < d(p) \leq u$ , separating the four sides. A strip  $d(p) \leq u$  has at most  $CTu$  modes, since on the odd circle the closest distance is  $\pi/T$ . By (10) on each edge  $s_U \leq C\sqrt{lu}$  for the current active strip. Equation (13) costs  $Clu$  per unit local vector. The weighted trace bound in (15) is  $C\sqrt{lE/u}$  because  $w_p \geq \pi d(p)$ . Thus for two inputs with equal covariance the inner cost is
 
-## $$C \sum lu \sqrt{lE/u} \leq Cl\sqrt{E}.$$
+$$C \sum lu \sqrt{lE/u} \leq Cl\sqrt{E}.$$
 
 This proves the second part of (21). In fact it suffices to keep the Gaussian state with that covariance on  $U$  and the sea outside  $U$ . The error from the original state is still  $Cl\sqrt{E}$ . The outer replacement retains the marginal on  $U$  exactly.
 
@@ -610,7 +599,7 @@ We prove Theorem A. First we summarize the passage to finite quantum states, giv
 
 $$\mathbb{E}_P \sum_{x \in X} \{v'(x) + v(x)h(\tau_{-x}(X - \delta_x))\} H(X - \delta_x) = 0. \quad (33)$$
 
-For fixed smooth compactly supported v the two sides define finite signed measures on the deleted configuration. Thus H can now be any bounded measurable test, by uniqueness on a determining class.
+For fixed smooth compactly supported $v$ the two sides define finite signed measures on the deleted configuration. Thus $H$ can now be any bounded measurable test, by uniqueness on a determining class.
 
 ## A bound at the collision set
 
@@ -618,11 +607,9 @@ Multiplicity is excluded by (1) and Campbell. For the first positive point  $d$ 
 
 The score equation for a convolution of this measurable test is valid by (33). Smooth with a compactly supported approximate identity  $a_\epsilon(t) = \epsilon^{-1}a(t/\epsilon)$ . Then  $- \int a'_\epsilon m \rightarrow m'(0)$  by differentiability and the smoothed test converges to  $f$  in Palm  $L^2$  by continuity along translations almost surely. Cauchy–Schwarz yields  $\mathbb{E}^0(d + \lambda)^{-2} \leq I(P)$ . Let  $\lambda \downarrow 0$ .
 
-A typical particle has infinitely many successors and predecessors since a stationary nonempty configuration cannot have a first or last point. Shifting the root to its next neighbor preserves the Palm law, by averaging over a long interval and losing at most two endpoints in a bounded test. Jensen applied to each sum of j intervening gaps gives
+A typical particle has infinitely many successors and predecessors since a stationary nonempty configuration cannot have a first or last point. Shifting the root to its next neighbor preserves the Palm law, by averaging over a long interval and losing at most two endpoints in a bounded test. Jensen applied to each sum of $j$ intervening gaps gives
 
-$$\mathbb{E}^0 \sum_{x \in n} x^{-2} \leq 2\zeta(2) I(P).$$
-
-(34)
+$$\mathbb{E}^0 \sum_{x \in \eta} x^{-2} \leq 2\zeta(2) I(P). \quad (34)$$
 
 In particular the trace of a square-root wave function at collision faces can be controlled without assuming another inverse moment. This is the one place where the small-gap hypothesis enters the upper bound.
 
@@ -636,13 +623,11 @@ On  $\Lambda = (0, T)$  let  $p_n$  be the subprobability measure of the ordered
 
 $$\partial_i p_n = b_i p_n, \quad b_i = \mathbb{E}_P [h(\tau_{-x_i}(X - \delta_{x_i})) \mid X|_{\Lambda}].$$
 
-Indeed on disjoint ordered rational subintervals take v supported in the ith one in (33). In H require the other positions to be in the prescribed other intervals, with no remaining points in Λ in the deleted configuration. Include arbitrary tests of the other positions. Tensor products and a countable cover give the assertion.
+Indeed on disjoint ordered rational subintervals take $v$ supported in the $i$th one in (33). In $H$ require the other positions to be in the prescribed other intervals, with no remaining points in $\Lambda$ in the deleted configuration. Include arbitrary tests of the other positions. Tensor products and a countable cover give the assertion.
 
 Both mass and derivative masses are locally finite. Mollifying on smaller boxes and applying local compactness for functions of bounded variation gives a density. The equation makes it locally  $W^{1,1}$ . Apply the chain rule to  $\sqrt{p_n + \epsilon}$  and exhaust the chamber. The squared derivative is bounded by  $|b_i|^2 p_n / 4$ . Conditional Jensen and Campbell give
 
-$$4 \sum_{n>1} \int |\nabla \sqrt{p_n}|^2 \leq TI(P).$$
-
-(35)
+$$4 \sum_{n \geq 1} \int |\nabla \sqrt{p_n}|^2 \leq TI(P). \quad (35)$$
 
 Extend  $\sqrt{p_n}/\sqrt{n!}$  antisymmetrically to  $\Lambda^n$ . By (34), the integral of  $p_n \sum_{i < n} (x_{i+1} - x_i)^{-2}$  is finite for each  $n$ . Cut off near minimum gap  $\epsilon$  with transition to  $2\epsilon$ . The additional squared gradient cost tends to zero by this integrability on shrinking sets. Extend the cut functions and pass in  $H^1$ . The resulting sector vectors have squared norms equal to the sector masses. Take the direct sum of the rank-one density matrices including the empty sector. The position law is exactly the original box marginal.
 
@@ -812,13 +797,11 @@ Let  $U$  multiply by  $e^{i\theta f_l}$  and  $P = P_*$ . On the sea subspace s
 
 $$\langle A_j \Psi_*, e^{i\theta Z} \Psi_* \rangle = D_\theta \det \left[ \langle w_j^\sigma, U M^{-1} v_j^\tau \rangle \right]_{\sigma, \tau=+, -}. \quad (40)$$
 
-To verify it, order an occupied orthonormal basis beginning with  $v_j^+, v_j^-$ . The state  $A_j\Psi$ , replaces these first two vectors by  $w_j^+, w_j^-$  in the same order. Exterior-power multiplication gives the determinant with two rows replaced. Multiply on the right by  $M^{-1}$ . The untouched rows become identity rows, leaving the displayed minor. The phase of the ordered sea cancels.
+To verify it, order an occupied orthonormal basis beginning with  $v_j^+, v_j^-$ . The state  $A_j\Psi_*$  replaces these first two vectors by  $w_j^+, w_j^-$  in the same order. Exterior-power multiplication gives the determinant with two rows replaced. Multiply on the right by  $M^{-1}$ . The untouched rows become identity rows, leaving the displayed minor. The phase of the ordered sea cancels.
 
 Write  $D = [0, l]$ ,  $b_j = b_j(D)$ . The entries of the minor are
 
-(41)
-
-$$i\theta \langle w_j^\sigma, f_l v_j^\tau \rangle + O_f(\theta^2 b_j^2).$$
+$$i\theta \langle w_j^\sigma, f_l v_j^\tau \rangle + O_f(\theta^2 b_j^2). \quad (41)$$
 
 Indeed the row  $w$  is orthogonal to the occupied space, so replace  $U$  on the left by  $U - 1$ , supported on  $D$ . Also  $\|(M^{-1} - 1)v\| \leq 2\|P(U - 1)v\| \leq C\theta\|1_D v\|$ . Both endpoints thus supply one local overlap. This feature makes the sum of remainders uniform.
 
@@ -836,7 +819,7 @@ Indeed  $G_j\Psi_* = A_j\Psi_*$ , and each error is  $O_f(\theta^3 b_j^4)$ , sum
 
 ## The same edge
 
-Whenever the displaced center lies in  $[0, l]$ , unfold it there. The carriers at  $+\pi$  in  $w_j^+ v_j^+$  cancel. The remaining phases have absolute arguments at most  $2l \max_r a_r \leq C\kappa$  on the support of  $f_l$ , where the maximum is over nonzero coefficients. Fix  $\kappa$  sufficiently small. Since  $b_r \geq 0$  and  $\sum b_r \geq c\sqrt{m}$  for large  $m$  by Riemann sums,
+Whenever the displaced center lies in  $[0, l]$ , unfold it there. The carriers at  $+\pi$  in  $\overline{w_j^+} v_j^+$  cancel. The remaining phases have absolute arguments at most  $2l \max_r a_r \leq C\kappa$  on the support of  $f_l$ , where the maximum is over nonzero coefficients. Fix  $\kappa$  sufficiently small. Since  $b_r \geq 0$  and  $\sum b_r \geq c\sqrt{m}$  for large  $m$  by Riemann sums,
 
 $$\Re a_j \geq c_f lm/T \geq c'_f \kappa.$$
 
@@ -844,15 +827,13 @@ The average number of centers in  $[0, l]$  is  $ml/T \geq \kappa/2$ . Thus  $\m
 
 ## Opposite edges
 
-Every frequency in the product  $w_j^+ v_j^-$  has magnitude at least  $\pi$  for sufficiently large  $l$ . Smoothness gives  $\left| \int f_l(x) e^{i\xi x} \, dx \right| \leq C_N l (1 + l|\xi|)^{-N}$ . Summing coefficients in absolute value gives  $\sup_j |d_j| \leq C_N l^{-N}$ , uniformly in  $y, T$ . Also  $\sum_j |d_j| \leq C \sum_j b_j^2 \leq C'$ . Their squared sum tends uniformly to zero.
+Every frequency in the product  $\overline{w_j^+} v_j^-$  has magnitude at least  $\pi$  for sufficiently large  $l$ . Smoothness gives  $\left| \int f_l(x) e^{i\xi x} \, dx \right| \leq C_N l (1 + l|\xi|)^{-N}$ . Summing coefficients in absolute value gives  $\sup_j |d_j| \leq C_N l^{-N}$ , uniformly in  $y, T$ . Also  $\sum_j |d_j| \leq C \sum_j b_j^2 \leq C'$ . Their squared sum tends uniformly to zero.
 
 Choose first  $l \geq l_0$  large enough, then  $\theta$  fixed sufficiently small. The average derivative in (42) is at most  $-c_0 < 0$  uniformly. By page 28, for  $0 < t \leq t_0$  small and the translation-averaged state  $\omega_t$ ,
 
-$$|(\omega_t - \omega_*)(F)| \geq c_1 t.$$
+$$|(\omega_t - \omega_*)(F)| \geq c_1 t. \quad (43)$$
 
-(43)
-
-The order of the choices is important. Both t0 and c1 are independent of l and of all sufficiently large T. This proves a position-law lower bound already on finite circles.
+The order of the choices is important. Both $t_0$ and $c_1$ are independent of $l$ and of all sufficiently large $T$. This proves a position-law lower bound already on finite circles.
 
 <!-- page 31 -->
 
@@ -860,9 +841,9 @@ The order of the choices is important. Both t0 and c1 are independent of l and o
 
 ## Transferring the response to a block of gaps
 
-Let L be a large integer and l = L/10. From a root at zero consider the real bounded test
+Let $L$ be a large integer and $l = L/10$. From a root at zero consider the real bounded test
 
-H(ξ) = 1{#ξ(0,2l]<L} l 1 Z l 0 F(τ−sξ) ds.
+$$H(\xi) = \mathbf{1}_{\{\#\xi(0,2l] < L\}} \frac{1}{l} \int_0^l F(\tau_{-s}\xi)\, ds.$$
 
 Here  $\xi$  is the rooted configuration including zero. The support of  $F$  is  $[0, l]$ . The test is determined by the first  $L$  gaps, since the  $L$ th successor decides the cutoff. It is also a rooted-window test on  $[-L, L]$ . In the invariant density-one circle laws its Palm expectation is the ordinary expectation of  $FW$ , where
 
@@ -964,7 +945,7 @@ For real λ, Feynman–Kac and the variational principle for the top of the spec
 
 $$\log \mathbb{E}_{Q_T} \exp \left( \lambda T \int_0^t \bar{F}(X_s) \, ds \right) \leq t \sup_{\|g\|_2=1} \left\{ \lambda T \int \bar{F}|g|^2 \, dQ_T - \mathcal{D}(g) \right\}$$
 
-## $$\leq C t T \lambda^2 L^2.$$
+$$\leq C t T \lambda^2 L^2.$$
 
 For bounded measurable  $F$  the first step also follows by expanding the exponential in time-ordered integrals and using the Markov property, giving the matrix element of  $e^{t(\mathcal{L} + \lambda T\bar{F})}$  between constants. The second step optimizes (47) in  $\sqrt{\mathcal{D}(g)}$ . Chernoff for both signs gives (48).
 
@@ -1002,9 +983,9 @@ The lower bound already holds with  $F_z$  the projection onto a void in  $z + J
 
 **Upper bound.** For  $E \leq 1$  put  $s = \sqrt{E}$ . By (7) the gain is at most  $C\lambda s\sqrt{\chi_T(s)} - s^2$ . If  $s \geq \lambda$  use monotonicity and optimize. If  $s < \lambda$ , use  $s^2\chi_T(s) \leq \lambda^2\chi_T(\lambda)$  and the uniform lower bound on  $\chi_T(\lambda)$ . For  $E > 1$  the trivial bound  $2\lambda - E$  suffices, including the range  $\lambda \geq 1/2$  by increasing the constant.
 
-Lower bound. At a maximizing transfer for χT (λ) repeat the disjoint pair construction on page 12 with
+Lower bound. At a maximizing transfer for $\chi_T(\lambda)$ repeat the disjoint pair construction on page 12 with
 
-αpq = wp + wq + λ bλ .
+$$\alpha_{pq} = \frac{b\lambda}{w_p + w_q + \lambda}.$$
 
 This costs at most  $b^2\lambda^2\chi_T(\lambda)$  and yields  $M \asymp b\lambda\chi_T(\lambda)$  for  $0 < b \leq 1/4$ . Multiply the negative void projection by  $\cos(k \cdot z)$ . The first-order void signal integrated against this cosine is at least  $c|J|M$ , and (20) costs at most  $C|J|^2M$ . Fix  $J$  small and then  $b$  small so the gain dominates the energy.
 
@@ -1071,13 +1052,13 @@ $$a = \frac{d}{dt} \omega_t (\cos(\theta Z)) \Big|_{t=0}, \quad c_E = \frac{m}{T
 
 The coefficient  $c_E$  counts both edges. The last column normalizes the observed change by  $l$  times the square root of the available information bound  $4E_T$  at infinitesimal  $t$ .
 
-| l  | T      | 105a     | l2 cE    | 105  a /(2l | √ cE) |
-|----|--------|----------|----------|-------------|-------|
-| 4  | 1 025  | −4.77864 | 0.317443 |             | 4.241 |
-| 8  | 2 049  | −4.78330 | 0.317753 |             | 4.243 |
-| 16 | 4 097  | −4.78561 | 0.317908 |             | 4.244 |
-| 32 | 8 193  | −4.78676 | 0.317986 |             | 4.244 |
-| 64 | 16 385 | −4.78734 | 0.318025 |             | 4.245 |
+| $l$ | $T$ | $10^5 a$ | $l^2 c_E$ | $10^5 \lvert a\rvert/(2l\sqrt{c_E})$ |
+|----:|----:|----:|----:|----:|
+| 4 | 1 025 | $-4.77864$ | 0.317443 | 4.241 |
+| 8 | 2 049 | $-4.78330$ | 0.317753 | 4.243 |
+| 16 | 4 097 | $-4.78561$ | 0.317908 | 4.244 |
+| 32 | 8 193 | $-4.78676$ | 0.317986 | 4.244 |
+| 64 | 16 385 | $-4.78734$ | 0.318025 | 4.245 |
 
 The signal persists after averaging translations. The normalized response changes little across this range. This statistic was chosen to make the sign explicit, with no attempt to maximize the constant. At fixed  $l = 16$  we also increased the number of groups from 4 to 64 at  $T = 32lm + 1$ . The signed derivative went from  $-4.8574 \cdot 10^{-5}$  to  $-4.7935 \cdot 10^{-5}$ .
 
@@ -1095,20 +1076,20 @@ For each odd  $T$ , take the transfer  $2\pi$  of page 13 with  $0 < r \leq 1$ .
 
 $$X = T^{-1} \sum_{0 < r \leq 1} (4\pi r + 1/T)^{-1}, \quad E = T^{-1} \sum_{0 < r \leq 1} 4\pi r \alpha_r^2$$
 
-on the half-shifted grid, together with the root mean square void probability change v for an interval of length 0.1. This uses a particular strip of momenta and a particular transfer. The supremum in (5) could be larger.
+on the half-shifted grid, together with the root mean square void probability change $v$ for an interval of length 0.1. This uses a particular strip of momenta and a particular transfer. The supremum in (5) could be larger.
 
-| T      |         | X |                | E    |               | v | v/√ E   |
-|--------|---------|---|----------------|------|---------------|---|---------|
-| 129    | 0.06266 |   | 1.4881 · 10−7  |      | 1.3521 · 10−5 |   | 0.03505 |
-| 513    | 0.07991 |   | 1.2030         | 10−8 | 4.3359 · 10−6 |   | 0.03953 |
-| 2 049  | 0.09739 |   | 9.2061 · 10−10 |      | 1.3230 · 10−6 |   | 0.04360 |
-| 8 193  | 0.11494 |   | 6.8043 · 10−11 |      | 3.9053 · 10−7 |   | 0.04734 |
-| 32 769 | 0.13250 |   | 4.9074 · 10−12 |      | 1.1255 · 10−7 |   | 0.05081 |
+| $T$ | $X$ | $E$ | $v$ | $v/\sqrt{E}$ |
+|----:|----:|----:|----:|----:|
+| 129 | 0.06266 | $1.4881 \cdot 10^{-7}$ | $1.3521 \cdot 10^{-5}$ | 0.03505 |
+| 513 | 0.07991 | $1.2030 \cdot 10^{-8}$ | $4.3359 \cdot 10^{-6}$ | 0.03953 |
+| 2 049 | 0.09739 | $9.2061 \cdot 10^{-10}$ | $1.3230 \cdot 10^{-6}$ | 0.04360 |
+| 8 193 | 0.11494 | $6.8043 \cdot 10^{-11}$ | $3.9053 \cdot 10^{-7}$ | 0.04734 |
+| 32 769 | 0.13250 | $4.9074 \cdot 10^{-12}$ | $1.1255 \cdot 10^{-7}$ | 0.05081 |
 
 The code uses the determinant for the empty interval with 30 Gauss–Legendre nodes and 64 equally spaced phases per period. As a normalization check it compares the change of the compressed trace against the direct integral of  $2M \cos(2\pi x)$  from page 12. The numerical void change is small in absolute value. Its ratio to  $\sqrt{E}$  increases with the partial sum  $X$ , as expected for the inhomogeneous construction.
 
 ## A check with a non-Gaussian input
 
-The program compares a coherent superposition of occupations {1, 2} and {0, 3} with its dephased mixture. The two states have the same one-particle density. It adds a fresh mode and applies the rotation of page 7. For an observable equal to a product of two spatial mode counts, it extracts the linear component by normalized Majorana traces. At 23 angles the difference of the linear contributions was below 10−12, while the nonlinear contribution reached 0.125 in absolute value. This checks the cancellation in a case where the full derivatives differ.
+The program compares a coherent superposition of occupations $\{1, 2\}$ and $\{0, 3\}$ with its dephased mixture. The two states have the same one-particle density. It adds a fresh mode and applies the rotation of page 7. For an observable equal to a product of two spatial mode counts, it extracts the linear component by normalized Majorana traces. At 23 angles the difference of the linear contributions was below $10^{-12}$, while the nonlinear contribution reached 0.125 in absolute value. This checks the cancellation in a case where the full derivatives differ.
 
 Reproduction. Run python Fermi-Checks.py with Python 3.10 or later and NumPy. The code checks orthonormality, covariance cancellation, determinant reduction, numerical refinement, signed response and the count normalization. No simulation of the infinite point process or the Dyson dynamics is used.

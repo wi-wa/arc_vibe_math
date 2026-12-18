@@ -95,4 +95,4 @@ The last row only reads the last vector. Conditioning gives $\mathbb E\|H_\ell\|
 
 # RELATION TO MOTIVATION
 
-This extends [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.pdf|polynomial cumulant propagation]] to ReLU. At $d=2$ over $16\le N\le512$, the source reports $Ne_0$ between $0.027$ and $0.038$, $N^2e_1$ between $0.059$ and $0.080$, and $V_N$ between $0.046$ and $0.057$. These tests leave the need for the logarithmic factor unresolved.
+This extends [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.md|polynomial cumulant propagation]] to ReLU. At $d=2$ over $16\le N\le512$, the source reports $Ne_0$ between $0.027$ and $0.038$, $N^2e_1$ between $0.059$ and $0.080$, and $V_N$ between $0.046$ and $0.057$. These tests leave the need for the logarithmic factor unresolved.

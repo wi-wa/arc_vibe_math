@@ -42,7 +42,7 @@ $$T(d) \geq c d \log(1/\epsilon(d))$$
 
 for an absolute c > 0 and all sufficiently large d, as stated in Theorem 2.4. The dimension threshold may depend on the memory sequence. Under the same accuracy and success requirements, the integrated projection argument also gives the explicit tradeoff
 
-## $$T \geq \frac{c d \log(1/\epsilon)}{1 + M/d^2}$$
+$$T \geq \frac{c d \log(1/\epsilon)}{1 + M/d^2}$$
 
 for every nonnegative integer  $M$  and all  $d$  above an absolute threshold (Corollary 2.5). In particular, the same precision bound holds with absolute constants throughout  $M \leq d^2$ . The underlying success-probability bounds (17), (30), and Proposition 5.4 retain explicit dependence on arbitrary  $M$ .
 
@@ -163,7 +163,7 @@ We impose the following measurability convention. The original experiment is joi
 
 <span id="page-6-1"></span>For the lower bounds, let  $S \sim \sigma$  be independent of the feature rows. We call the probability of  $\operatorname{arccos}\langle \widehat{S}, S \rangle \leq \epsilon$ , including all learner randomness, the *uniform-sphere average success probability*. **Theorem 2.4** (Finite-memory precision bound). *Let  $M(d) = o(d^2)$  be a sequence of nonnegative integers and let  $0 < \epsilon(d) \leq 1/10$ . There is an absolute  $c > 0$  such that, for all sufficiently large  $d$ , every learner in the experiment above whose uniform-sphere average success satisfies*
 
-## $$\mathbb{P}\{\arccos\langle \hat{S}, S \rangle \leq \epsilon(d)\} \geq \frac{2}{3}$$
+$$\mathbb{P}\{\arccos\langle \widehat{S}, S \rangle \leq \epsilon(d)\} \geq \frac{2}{3}$$
 
 must use
 
@@ -292,9 +292,7 @@ $$\nu(B(b, t)) \leq K t^\beta \quad (b \in \mathbb{R}^d, t > 0). \quad (7)$$
 
 If  $F$  is an affine  $j$ -plane,  $k \geq 1$  is an integer, and  $\beta - j - k \geq 1$ , then  $\nu(F) = 0$  and
 
-$$\int \operatorname{dist}(x, F)^{-k} d\nu(x) \leq C^d K R^{\beta-k},$$
-
-(8)
+$$\int \operatorname{dist}(x, F)^{-k} d\nu(x) \leq C^d K R^{\beta-k}, \quad (8)$$
 
 provided  $j, k \leq d$ .
 
@@ -323,7 +321,7 @@ For every  $P$ , this version vanishes when  $\|u - Pz\| > R$ .
 
 *Proof.* When  $K = 0$ , the measure is zero and the assertion is immediate. For  $K > 0$ , let  $v_k$  be the unit-ball volume and define
 
-$$g_{\delta}(P, u) = \frac{\nu\{x : \|Px - u\| \leq \delta\}}{\nu \delta^k}.$$
+$$g_{\delta}(P, u) = \frac{\nu\{x : \|Px - u\| \leq \delta\}}{v_k \delta^k}.$$
 
 These are jointly measurable nonnegative functions. Expanding their  $q$ th powers and using Tonelli's theorem expresses the integrated moment through  $q$  points  $x_1, \dots, x_q$  drawn from  $\nu$ . The intersection of the  $q$  label balls of radius  $\delta$  has volume at most  $v_k \delta^k$ ; it is empty unless  $\|P(x_i - x_1)\| \leq 2\delta$  for  $i \geq 2$ .
 
@@ -557,7 +555,7 @@ The functions  $f_w$  are measurable. The variables  $z$  in the second line are
 
 $$f_w \mu_{c,r} \leq \sum_i a_i \mu_{c_i, \rho_i}, \quad \sum_i a_i (r/\rho_i)^\alpha \leq \exp(Cd) q_w^\theta. \quad (22)$$
 
-The first inequality is an inequality of finite positive measures on S d−1 : it holds after evaluating both sides on every measurable set. The constant C is independent of the parent cap and of the kernels. Proof. We prove a bound for nonnegative tests and then convert it into a countable positive domination.
+The first inequality is an inequality of finite positive measures on $S^{d-1}$: it holds after evaluating both sides on every measurable set. The constant $C$ is independent of the parent cap and of the kernels. Proof. We prove a bound for nonnegative tests and then convert it into a countable positive domination.
 
 *Cap tests and their local mass.* Put  $\rho_j = r2^{-j}$  and choose a finite  $\rho_j/2$ -net  $N_j$  of the sphere for every  $j \geq 0$ . Take as a dictionary the parent cap, indexed by  $*$ , together with all  $B(c', \rho_j)$ ,  $c' \in N_j$ . Repetitions may have separate indices. For this countable index set  $I$ , write  $B_i = B(c_i, \rho_i)$  and
 
@@ -576,7 +574,7 @@ $$\nu(D(b, t)) \leq D^d t^\lambda \quad (b \in \mathbb{R}^d, t > 0). \quad (24)$
 For  $0 < t \leq 1/4$ , suppose the ball meets the rescaled cap, and choose a point  $s_0 \in B$  whose image lies in it. The corresponding sphere points are all within  $2rt$  of  $s_0$ . Set
 
 <span id="page-16-0"></span>
-$$j = \left| \log_2 \frac{1}{4t} \right|, \quad \rho = \rho_j; \quad 4rt \leq \rho < 8rt, \quad \rho \leq r.$$
+$$j = \left\lfloor \log_2 \frac{1}{4t} \right\rfloor, \quad \rho = \rho_j; \quad 4rt \leq \rho < 8rt, \quad \rho \leq r.$$
 
 A center in  $N_j$  within  $\rho/2$  of  $s_0$  gives a dictionary cap containing those points, since  $2rt + \rho/2 \leq \rho$ . Its constraint and the two-sided cap estimate imply
 
@@ -584,7 +582,7 @@ $$\begin{aligned}\nu(D(b, t)) &\leq \frac{\sigma(B_i)}{\sigma(B)} \int h d\mu_{c
 
 An empty intersection has zero mass. For  $t > 1/4$ , use the mass bound and  $1 \leq 4^\lambda t^\lambda$ . These estimates prove (24).
 
-The quantitative test estimate. All hypotheses of Theorem 3.5 now hold for ν. Indeed, the test, parent cap, and measure are fixed before the fresh matrix X is drawn. For every orthonormal
+The quantitative test estimate. All hypotheses of Theorem 3.5 now hold for $\nu$. Indeed, the test, parent cap, and measure are fixed before the fresh matrix $X$ is drawn. For every orthonormal
 
 <!-- page 18 -->
 
@@ -741,9 +739,7 @@ prove this analytic estimate, then use it on distance shells to propagate finite
 
 Throughout this section, fix an integer  $d \geq 16$  and put
 
-| k = q = ⌊d/8⌋, α = d/2. | (33) |
-|-------------------------|------|
-|-------------------------|------|
+$$k = q = \lfloor d/8 \rfloor, \qquad \alpha = d/2. \quad (33)$$
 
 These choices give
 
@@ -770,42 +766,38 @@ $$\sigma(B_r(z)) \leq C^d r^{d-1}. \quad (35)$$
 *Every measurable  $h : S^{d-1} \rightarrow [0, 1]$  has finite potential. Moreover, for  $0 < \epsilon \leq 1/10$ ,*
 
 <span id="page-21-2"></span>
-$$\sup_{z \in \mathbb{R}^d} \int_{|s-z| < \epsilon} \|s - z\|^{-\alpha} \, d\sigma(s) \leq C^d \epsilon^{d-1-\alpha}. \quad (36)$$
+$$\sup_{z \in \mathbb{R}^d} \int_{\|s-z\| \leq \epsilon} \|s - z\|^{-\alpha} \, d\sigma(s) \leq C^d \epsilon^{d-1-\alpha}. \quad (36)$$
 
 *Proof.* The ambient estimate (35) follows from Lemma 2.3, with  $2^{d-1}$  absorbed into  $C^d$ . For dyadic outer radii  $r_m = \epsilon 2^{-m}$ , the shell  $r_m/2 < \|s - z\| \leq r_m$  contributes at most  $(2/r_m)^\alpha C^d r_m^{d-1}$ . The point  $s = z$  has zero  $\sigma$ -measure, and  $\sum_{m\geq 0} 2^{-m(d-1-\alpha)} \leq 2$ . Summing proves (36). The same argument at radius  $1/10$ , together with the kernel bound  $10^\alpha$  outside that ball, proves  $V(h) < \infty$  uniformly over  $0 \leq h \leq 1$ .  $\square$ 
 
 The potential bounds the measure of a tube around any affine subspace through an ambient center. We use that fact to integrate successive inverse distances when computing the Gaussian projection moment.
 
-<span id="page-21-5"></span>**Lemma 5.2** (Inverse distance to an anchored affine space). *Let  $h : S^{d-1} \rightarrow [0, 1]$  be measurable,  $z \in \mathbb{R}^d$ ,  $\rho > 0$ , and let  $F$  be an affine subspace through  $z$  of dimension  $\ell \leq q-1$ . Then  $F \cap B_\rho(z)$  has zero  $h$  d $\sigma$  mass, and*
+<span id="page-21-5"></span>**Lemma 5.2** (Inverse distance to an anchored affine space). *Let  $h : S^{d-1} \rightarrow [0, 1]$  be measurable,  $z \in \mathbb{R}^d$ ,  $\rho > 0$ , and let  $F$  be an affine subspace through  $z$  of dimension  $\ell \leq q-1$ . Then  $F \cap B_\rho(z)$  has zero  $h \, d\sigma$  mass, and*
 
 <span id="page-21-4"></span>
 
-| Z B(z) dist(s, F) −kh(s) dσ(s) ≤ C dV (h)ρ α−k | (37) |
-|------------------------------------------------|------|
-|------------------------------------------------|------|
+$$\int_{B_\rho(z)} \text{dist}(s, F)^{-k} h(s) \, d\sigma(s) \leq C^d V(h) \rho^{\alpha-k}. \quad (37)$$
 
 <!-- page 23 -->
 
-## Proof. For every ambient center c and radius r > 0, definition (34) gives
+*Proof.* For every ambient center $c$ and radius $r > 0$, definition (34) gives
 
 <span id="page-22-1"></span>
 
-| Z Br(c) h dσ ≤ V (h)r α | (38) |
-|-------------------------|------|
-|-------------------------|------|
+$$\int_{B_r(c)} h \, d\sigma \leq V(h) r^\alpha. \quad (38)$$
 
 Fix  $0 < r \leq \rho$ . A maximal  $r$ -separated subset of  $F \cap B_\rho(z)$  has at most  $(1 + 2\rho/r)^\ell \leq (3\rho/r)^\ell$  points, by comparing disjoint radius- $r/2$  balls in  $F$  with the radius- $(\rho + r/2)$  ball. It is an  $r$ -net. The orthogonal projection onto  $F$  of any point in  $B_\rho(z)$  lies in  $F \cap B_\rho(z)$ , since  $z \in F$ . Consequently the part of  $B_\rho(z)$  within distance  $r$  of  $F$  is covered by the corresponding ambient radius- $2r$  balls.
 
 Equation (38) yields
 
 <span id="page-22-2"></span>
-$$\int_{B_o(z) \cap \{\text{dist}(s, F) < r\}} h(s) d\sigma(s) \leq 3^\ell 2^\alpha V(h) \rho^\ell r^{\alpha-\ell}. \quad (39)$$
+$$\int_{B_\rho(z) \cap \{\text{dist}(s, F) \leq r\}} h(s) d\sigma(s) \leq 3^\ell 2^\alpha V(h) \rho^\ell r^{\alpha-\ell}. \quad (39)$$
 
 This includes  $\ell = 0$ , with a one-point net. Since  $\alpha - \ell > 0$ , letting  $r$  decrease to zero shows that  $F \cap B_\rho(z)$  has zero mass.
 
 Every point of  $B_\rho(z)$  is within distance  $\rho$  of  $F$ . Apply (39) on the shells with outer distance  $r_m = \rho 2^{-m}$  and bound the inverse power there by  $(2/r_m)^k$ . Their sum is at most
 
-$$3^\ell 2^{\alpha+k} V(h) \rho^{\alpha-k} \sum_{m>0} 2^{-m(\alpha-\ell-k)}.$$
+$$3^\ell 2^{\alpha+k} V(h) \rho^{\alpha-k} \sum_{m \geq 0} 2^{-m(\alpha-\ell-k)}.$$
 
 Here  $\alpha - \ell - k \geq \alpha - (q - 1) - k \geq 2$ , so the series is at most 2. Since  $\ell \leq d/8$ ,  $\alpha = d/2$ , and  $k \leq d/8$ , the remaining constant is at most  $C^d$ . This proves (37).  $\square$ 
 
@@ -813,7 +805,7 @@ Here  $\alpha - \ell - k \geq \alpha - (q - 1) - k \geq 2$ , so the series is at
 
 ## 5.2 A density at fixed affine offsets
 
-The next estimate uses q points anchored at the chosen center z. Their images under each Gaussian row have an anchored Gram matrix as covariance. The inverse-distance bound just proved will integrate the negative determinant power in the joint Gaussian density.
+The next estimate uses $q$ points anchored at the chosen center $z$. Their images under each Gaussian row have an anchored Gram matrix as covariance. The inverse-distance bound just proved will integrate the negative determinant power in the joint Gaussian density.
 
 <span id="page-22-6"></span>**Lemma 5.3** (Projection density at deterministic offsets). *Let  $z \in \mathbb{R}^d$ ,  $\rho > 0$ , let  $H \subset S^{d-1} \cap B_\rho(z)$  be measurable, and let  $h : S^{d-1} \rightarrow [0, 1]$  be measurable. Fix these objects before drawing a  $k$  by  $d$  standard Gaussian matrix  $X$ . The pushforward of  $h\mathbf{1}_H d\sigma$  by  $s \mapsto Xs$  admits a single jointly Borel function*
 
@@ -822,14 +814,14 @@ $$R : \mathbb{R}^{k \times d} \times \mathbb{R}^k \longrightarrow [0, \infty]$$
 *such that  $R(X, \cdot)$  is its Lebesgue density for every full-row-rank  $X$ , and, for every fixed  $b \in \mathbb{R}^k$ ,*
 
 $$(\mathbb{E}_X R(X, Xz + b)^q)^{1/q} \leq C^d V(h) \rho^{\alpha-k}. \quad (40)$$
-The same function R is used for all b. Moreover,
+The same function $R$ is used for all $b$. Moreover,
 
 <span id="page-22-5"></span><span id="page-22-4"></span><span id="page-22-3"></span>
 $$R(X, y) = 0 \quad \text{if} \quad \|y - Xz\| > \|X\|_{\text{op}} \rho. \quad (41)$$
 
 *Proof.* Let  $\mu$  be the finite Borel measure given by  $\mu(E) = \int_E h \mathbf{1}_H\, d\sigma$  on Borel subsets of the sphere. For  $\eta > 0$ , let  $B_\eta^k = \{u \in \mathbb{R}^k : \|u\| \leq \eta\}$  and let  $\text{vol}_k$  denote  $k$ -dimensional Lebesgue measure. Define
 
-$$R_\eta(X, y) = \frac{1}{\text{vol}_k(B_\eta^k)} \int \mathbf{1}_{\{\|x_t - y\| \leq \eta\}}\, d\mu(t). \quad (42)$$
+$$R_\eta(X, y) = \frac{1}{\text{vol}_k(B_\eta^k)} \int \mathbf{1}_{\{\|Xt - y\| \leq \eta\}}\, d\mu(t). \quad (42)$$
 The integrand is Borel in  $(X, y, t)$ , so the parameter integral is Borel in  $(X, y)$ . We first prove (40) with  $R_\eta$  in place of  $R$ , uniformly in  $\eta$ .
 
 <!-- page 24 -->
@@ -843,7 +835,7 @@ If  $G$  is nonsingular, their joint density is bounded everywhere by  $(2\pi)^{
 The singular tuples have zero  $\mu^q$  mass. Indeed, at the first linearly dependent vector  $t_j - z$ , the point  $t_j$  lies in  $z + \text{span}(t_1 - z, \dots, t_{j-1} - z)$ , an affine space through  $z$  of dimension at most  $q - 1$ . Lemma 5.2 assigns zero  $\mu$  mass to it. The degeneracy set is measurable, and Fubini's theorem applied at each  $j$  proves the claim. For a nonsingular tuple, Gram–Schmidt triangularizes the matrix with columns  $t_j - z$  with diagonal entries equal to the successive orthogonal distances. Taking the determinant of its Gram matrix gives
 
 <span id="page-23-0"></span>
-$$(\det G)^{-k/2} = \prod_{i=1}^q \text{dist}(t_j, z + \text{span}(t_1 - z, \dots, t_{j-1} - z))^{-k}. \quad (43)$$
+$$(\det G)^{-k/2} = \prod_{j=1}^q \text{dist}(t_j, z + \text{span}(t_1 - z, \dots, t_{j-1} - z))^{-k}. \quad (43)$$
 
 Integrate this product first in  $t_q$ , then in  $t_{q-1}$ , and so on. For every nonsingular prefix, Lemma 5.2 bounds the next integral by  $C^d V(h) \rho^{\alpha-k}$ . The exceptional prefixes have zero product measure by the same degeneracy argument. It follows that the integral of (43) is at most  $(C^d V(h) \rho^{\alpha-k})^q$ . The ball volumes cancel in the moment expansion, and the Gaussian prefactor is at most one. Thus
 
@@ -853,9 +845,7 @@ for every  $\eta > 0$  and every fixed  $b$ .
 Now choose the function once and for all:
 
 <span id="page-23-1"></span>
-$$R(X, y) = \liminf_{m \rightarrow \infty} R_{1/m}(X, y).$$
-
-(44)
+$$R(X, y) = \liminf_{m \rightarrow \infty} R_{1/m}(X, y). \quad (44)$$
 
 It is jointly Borel. To see that it is a density, fix a full-row-rank  $X$ . Set  $D = (XX^\top)^{1/2}$  and  $P = D^{-1}X$ , so  $D$  is invertible,  $P$  has orthonormal rows, and  $X = DP$ . Lemma 2.1 makes  $P_\#\sigma$  absolutely continuous, and the invertible map  $D$  preserves absolute continuity. Since  $\mu \leq \sigma$ , the pushforward  $X_\#\mu$  is also absolutely continuous. The Lebesgue differentiation theorem [15, Theorem 1.6.19], applied to its  $L^1$  density, shows that (44) equals that density almost everywhere in  $y$ . A Gaussian  $X$  has full row rank almost surely, since each successive Gaussian row avoids the span of the preceding rows.
 
@@ -880,9 +870,9 @@ $$p_{\text{succ}} = \mathbb{P}\{\arccos\langle \hat{S}, S \rangle \leq \epsilon\
 <span id="page-24-2"></span>
 $$p_{\text{succ}} \leq BJ^N, \quad B = C_0^d \epsilon^{d/2-1}, \quad J = 1 + C_0^d(1+L)W^{1/q}. \quad (45)$$
 
-This includes T = 0. No asymptotic assumption on M is needed for this estimate.
+This includes $T = 0$. No asymptotic assumption on $M$ is needed for this estimate.
 
-We first bound the potential of each terminal output law. To control its increase across a block, we apply Lemma 5.3 at Xz + b and then integrate over b. The factor 1 + L in (45) counts the distance shells and remains in the final parameter argument.
+We first bound the potential of each terminal output law. To control its increase across a block, we apply Lemma 5.3 at $Xz + b$ and then integrate over $b$. The factor $1 + L$ in (45) counts the distance shells and remains in the final parameter argument.
 
 Use the fixed-seed and Borel-kernel convention of Section 2: first fix an admissible shared seed, under which the initial state is independent of the signal and rows, and then apply Lemma 2.6 to choose Borel rules. These rules define continuations from every state. All bounds below are uniform in the fixed rules; after proving the conditional bound, we average the original conditional success probabilities over the seed.
 
@@ -897,9 +887,7 @@ $$h_{i-1}(v, s) = \mathbb{E}_X \sum_{w \in \mathcal{V}_i} K_{v,w}^{(i)}(X, Xs) h
 
 <span id="page-24-4"></span>
 
-| V (h) ≤ C d ϵ d−1−α | (47) |
-|---------------------|------|
-|---------------------|------|
+$$V(h) \leq C^d \epsilon^{d-1-\alpha}. \quad (47)$$
 
 <!-- page 26 -->
 
@@ -918,13 +906,11 @@ The maximum is finite by Lemma 5.1. Lemma 5.5 gives  $V_N \leq C^d \epsilon^{d-1
 <span id="page-25-5"></span>**Lemma 5.6** (One shell across a block). *For  $1 \leq i \leq N$ ,  $v \in \mathcal{V}_{i-1}$ ,  $z \in \mathbb{R}^d$ , and  $\rho > 0$ , let  $H_\rho(z) = \{s \in S^{d-1} : \rho/2 < \|s - z\| \leq \rho\}$ . Then*
 
 <span id="page-25-4"></span>
-$$\int_{H\rho(z)} \frac{h_{i-1}(v, s)}{\|s - z\|^\alpha} d\sigma(s) \leq C^d W^{1/q} V_i. \quad (48)$$
+$$\int_{H_\rho(z)} \frac{h_{i-1}(v, s)}{\|s - z\|^\alpha} d\sigma(s) \leq C^d W^{1/q} V_i. \quad (48)$$
 
 *Proof.* For each successor  $w$ , use the particular density  $R_w(X, y)$  of Lemma 5.3 for the measure  $h_i(w, \cdot) \mathbf{1}_{H_\rho(z)} d\sigma$ . Tonelli's theorem, (46), and pushforward integration give
 
-| Z Hρ(z) hi−1(v, ∥s − z∥ s) α dσ(s) | ≤ (2/ρ) αEX Z Rk w X K(i) v,w(X, y)Rw(X, y) dy ≤ (2/ρ) αEX Z ∥y−Xz∥≤∥X∥opρ max w Rw(X, y) dy. | (49) |
-|------------------------------------|-----------------------------------------------------------------------------------------------|------|
-|------------------------------------|-----------------------------------------------------------------------------------------------|------|
+$$\begin{aligned} \int_{H_\rho(z)} \frac{h_{i-1}(v, s)}{\|s - z\|^\alpha} d\sigma(s) &\leq (2/\rho)^\alpha \mathbb{E}_X \int_{\mathbb{R}^k} \sum_w K^{(i)}_{v,w}(X, y) R_w(X, y) \, dy \\ &\leq (2/\rho)^\alpha \mathbb{E}_X \int_{\|y - Xz\| \leq \|X\|_{\text{op}} \rho} \max_w R_w(X, y) \, dy. \end{aligned} \quad (49)$$
 
 <span id="page-25-2"></span>The pushforward identity used in the first inequality holds for every full-row-rank  $X$ , hence almost surely. The second inequality uses the probability-vector property of  $K^{(i)}$  and (41).
 
@@ -945,8 +931,6 @@ Putting  $t = D_0(j - 1)\sqrt{d}$  proves (50) after increasing  $D_0$ , since  
 <span id="page-25-3"></span>For every deterministic  $b \in \mathbb{R}^k$ , Hölder's inequality and (40) give
 
 $$\begin{aligned}\mathbb{E}_X \left[ \mathbf{1}_{E_j} \max_w R_w(X, Xz + b) \right] &\leq \mathbb{P}(E_j)^{1-1/q} \left( \sum_w \mathbb{E}_X R_w(X, Xz + b)^q \right)^{1/q} \\&\leq \mathbb{P}(E_j)^{1-1/q} W^{1/q} C^d V_i \rho^{\alpha-k}.\end{aligned}\quad (52)$$
-
-$$\leq \mathbb{P}(E_j)^{1-1/q} W^{1/q} C^d V_i \rho^{\alpha-k}.$$
 
 <!-- page 27 -->
 

@@ -81,9 +81,7 @@ We also provide a technical supplement, Appendix S, containing precise descripti
 
 ## 2 Problem statement
 
-## 2.1
-
-## MLP definition
+## 2.1 MLP definition
 
 We consider MLPs with equal input dimension, output dimension, and hidden dimensions, and without a final activation function. We do not incorporate bias terms, but we show how to adapt our algorithms to work for these in Appendix F. A formal definition is as follows.
 
@@ -94,9 +92,7 @@ where the activation functions are applied coordinatewise.
 
 In our theoretical results, we consider polynomial activation functions, but this is not a practical limitation. In our experiments, our default choice of activation function is the rectified linear unit,  $\text{ReLU}(z) := \max(z, 0)$ , and we consider other activation functions in Appendix F.
 
-## 2.2
-
-## Central estimation problem
+## 2.2 Central estimation problem
 
 The central problem we consider is as follows. Given weights  $\boldsymbol{\theta} \in \mathbb{R}^{(L+1) \times n \times n}$  drawn independently from  $\mathcal{N} \left( 0, \frac{2}{n} \right)$  (following He et al. [2015]), estimate
 
@@ -178,9 +174,7 @@ Typically,  $|\text{Cov}[Z_i, Z_j]|$  is  $O(\frac{1}{\sqrt{n}})$  when  $i \neq
 
 <span id="page-4-2"></span>
 
-## 4.1
-
-## Basic cumulant propagation algorithm
+## 4.1 Basic cumulant propagation algorithm
 
 With the above preliminaries in place, we can now roughly describe our sample-free estimation procedures. We begin with the basic version of our algorithm, before going on to describe variants. Our algorithm first picks some maximum order  $K$  of cumulants to track. In our theoretical results, we choose  $K$  to achieve  $O(\varepsilon^2)$  error, and in our experiments, we treat  $K$  as a hyperparameter. Given  $K$ , we start with the input distribution  $\mathcal{N}(0, \mathbf{I}_n)$ , which has second-order cumulant matrix  $\mathbf{I}_n$  and all other cumulants equal to 0. We then proceed through each operation in the network, updating the estimated cumulants at each step.
 
@@ -191,8 +185,8 @@ Once we reach the output of the network, we return the final estimated first-ord
 
 As stated so far, the error of this algorithm is too large, because of the problem with sizes of cumulants with repeated indices described in Section 3.4. To remedy this, we make two further adjustments.
 
-1. 1. **Power cumulants.** Instead of taking Hermite expansions of the activation function only, we take Hermite expansions of *powers* of the activation function, and use these to estimate the *power cumulants* of the activation output. The  $k^{\text{th}}$ -order power cumulants of  $X$  are the cumulants of the form  $\kappa [X_{i_m}^{\alpha_1}, \dots, X_{i_m}^{\alpha_m}]$  with  $\alpha_1, \dots, \alpha_m \geq 1$ ,  $\alpha_1 + \dots + \alpha_m = k$  and  $i_1, \dots, i_m$  *distinct*, from which we can obtain the  $k^{\text{th}}$ -order cumulants of  $X$  by applying the partition formula and its inverse version. For example, when  $K = 2$ , we compute Gaussian variances exactly, while continuing to use an approximation for off-diagonal Gaussian covariances.
-2. 2. **Extra full trace for odd  $K$ .** When the maximum cumulant order  $K$  is odd, we also track a single number corresponding to the *full trace* of the  $(K + 1)^{\text{th}}$ -order cumulant tensor,  $\sum_{i=1}^n \kappa [X_{i_1}, X_{i_1}, X_{i_2}, X_{i_2}, \dots, X_{i_{(K+1)/2}}, X_{i_{(K+1)/2}}]$ . For example, when  $K = 1$ , we also track the covariance matrix trace  $\sum_{i=1}^n \text{Var}[X_i]$ .
+1. **Power cumulants.** Instead of taking Hermite expansions of the activation function only, we take Hermite expansions of *powers* of the activation function, and use these to estimate the *power cumulants* of the activation output. The  $k^{\text{th}}$ -order power cumulants of  $X$  are the cumulants of the form  $\kappa [X_{i_m}^{\alpha_1}, \dots, X_{i_m}^{\alpha_m}]$  with  $\alpha_1, \dots, \alpha_m \geq 1$ ,  $\alpha_1 + \dots + \alpha_m = k$  and  $i_1, \dots, i_m$  *distinct*, from which we can obtain the  $k^{\text{th}}$ -order cumulants of  $X$  by applying the partition formula and its inverse version. For example, when  $K = 2$ , we compute Gaussian variances exactly, while continuing to use an approximation for off-diagonal Gaussian covariances.
+2. **Extra full trace for odd  $K$ .** When the maximum cumulant order  $K$  is odd, we also track a single number corresponding to the *full trace* of the  $(K + 1)^{\text{th}}$ -order cumulant tensor,  $\sum_{i=1}^n \kappa [X_{i_1}, X_{i_1}, X_{i_2}, X_{i_2}, \dots, X_{i_{(K+1)/2}}, X_{i_{(K+1)/2}}]$ . For example, when  $K = 1$ , we also track the covariance matrix trace  $\sum_{i=1}^n \text{Var}[X_i]$ .
 
 To help explain our sample-free estimation procedures more precisely, we provide pseudocode for the cases K = 1 and K = 2 in Appendix B. A precise and fully general formulation is significantly more involved, and is given in Appendix S.4. Python implementations are given at https://github.com/alignment-research-center/mlp\_kprop.
 
@@ -218,7 +212,7 @@ Unlike the augmented version of our algorithm, the factorized version offers a s
 
 Our main theoretical results are as follows.
 
-<span id="page-5-3"></span>**Theorem 5.1.** Fix an integer  $L \geq 0$  and polynomial activation functions  $\phi_1, \dots, \phi_L$ . Given weights  $\boldsymbol{\theta} \in \mathbb{R}^{(L+1) \times n \times n}$  drawn independently from  $\mathcal{N} \left( 0, \frac{n}{2} \right)$  for an integer  $n \geq 1$ , write  $M_{\boldsymbol{\theta}}: \mathbb{R}^n \rightarrow \mathbb{R}^n$  for the MLP with  $L$  hidden layers, width  $n$ , activation functions  $\phi_1, \dots, \phi_L$  and weights  $\boldsymbol{\theta}$ . Then there is an estimation procedure  $\mathbb{G} \left( \boldsymbol{\theta}, \varepsilon \right)$  such that for every noticeable<sup>8</sup> function  $0 < \varepsilon(n) \leq 1$  and every output index  $i$ , as  $n \rightarrow \infty$ ,
+<span id="page-5-3"></span>**Theorem 5.1.** Fix an integer  $L \geq 0$  and polynomial activation functions  $\phi_1, \dots, \phi_L$ . Given weights  $\boldsymbol{\theta} \in \mathbb{R}^{(L+1) \times n \times n}$  drawn independently from  $\mathcal{N} \left( 0, \frac{2}{n} \right)$  for an integer  $n \geq 1$ , write  $M_{\boldsymbol{\theta}}: \mathbb{R}^n \rightarrow \mathbb{R}^n$  for the MLP with  $L$  hidden layers, width  $n$ , activation functions  $\phi_1, \dots, \phi_L$  and weights  $\boldsymbol{\theta}$ . Then there is an estimation procedure  $\mathbb{G} \left( \boldsymbol{\theta}, \varepsilon \right)$  such that for every noticeable<sup>8</sup> function  $0 < \varepsilon(n) \leq 1$  and every output index  $i$ , as  $n \rightarrow \infty$ ,
 
 $$\mathbb{E}_{\boldsymbol{\theta}} \left[ \left( \mathbb{G}(\boldsymbol{\theta}, \varepsilon(n))_i - \mathbb{E}_{X \sim \mathcal{N}(0, \mathbf{I}_n)} [M_{\boldsymbol{\theta}}(X)]_i \right)^2 \right] = O\left(\varepsilon(n)^2\right)$$
 
@@ -242,7 +236,7 @@ at most  $c'_K L n^{K+1}$ , and the runtime of the factorized version is at most
 
 <span id="page-5-5"></span>
 
-<sup>9</sup>A mean squared error of  $\varepsilon(n)^2 = O\left(\frac{1}{n^2}\right)^{\frac{1}{2}}$  is achieved with  $K \geq 2$ , which costs as much as sampling with  $\Omega(n)$  samples.
+<sup>9</sup>A mean squared error of  $\varepsilon(n)^2 = O\left(\frac{1}{n^2}\right)$  is achieved with  $K \geq 2$ , which costs as much as sampling with  $\Omega(n)$  samples.
 
 <!-- page 7 -->
 
@@ -454,13 +448,11 @@ The diagram summation formula for cumulants is our key tool for propagating cumu
 
 <span id="page-14-3"></span>**Definition A.1.** Let  $\underline{k} := (k_1, \dots, k_r)$  be an  $r$ -tuple of non-negative integers. A *diagram* on  $\underline{k}$  is a partition  $\pi$  of the set
 
-| [ =1 | \$V : = \bigcup \{ ( v , 1 ) , ( v , 2 ) , \dots , ( v , k _ v ) \} .\$ |
-|------|-------------------------------------------------------------------------|
-|------|-------------------------------------------------------------------------|
+$$V := \bigcup_{v=1}^r \{(v, 1), (v, 2), \dots, (v, k_v)\}.$$
 
 We say that  $\pi$  is connected to mean that for any two elements  $(v_{\text{start}}, w_{\text{start}}), (v_{\text{end}}, w_{\text{end}}) \in V$ , there is a sequence  $(v_1, w_1), \dots, (v_m, w_m) \in V$  with  $(v_1, w_1) = (v_{\text{start}}, w_{\text{start}}), (v_m, w_m) = (v_{\text{end}}, w_{\text{end}})$  and for all  $i = 1, \dots, m-1$ , either  $v_i = v_{i+1}$  or  $(v_i, w_i)$  and  $(v_{i+1}, w_{i+1})$  lie in the same part of  $\pi$ . In other words, every two elements of  $V$  are linked by a path for which consecutive points lie either in the same one of the  $r$  sets used to define  $V$  or in the same part of  $\pi$ . (In the degenerate case in which  $k_v = 0$  for some  $v$ , we consider  $\pi$  to be connected if and only if  $r = 1$ .) The set of all connected diagrams on  $\underline{k}$  is denoted  $\text{cDia}(\underline{k})$ .
 
-We say that  $\pi$  is  $[\leq M]$ -*mixed* to mean that every part  $S \in \pi$  of size at most  $M$  satisfies  $\{(v_1, w_1), (v_2, w_2)\} \subseteq S$  for some  $v_1 \neq w_2$ .
+We say that  $\pi$  is  $[\leq M]$ -*mixed* to mean that every part  $S \in \pi$  of size at most  $M$  satisfies  $\{(v_1, w_1), (v_2, w_2)\} \subseteq S$  for some  $v_1 \neq v_2$ .
 
 The set of all connected  $[\leq M]$ -mixed diagrams on  $\underline{k}$  is denoted  $\text{cDia}_{[\leq M]}(\underline{k})$ .
 
@@ -545,7 +537,7 @@ In this Appendix we provide pseudocode for the basic version of our cumulant pro
 
 Mean propagation tracks both the mean and the trace of the covariance matrix of activations.<sup>12</sup> Tracking the entire diagonal of the covariance matrix would have lower mean squared error, but we provide the version that is consistent with our more general formulation. Pseudocode is as follows.
 
-## --- **Algorithm 1** Mean propagation ( $K = 1$ ) ---
+**Algorithm 1** Mean propagation ( $K = 1$ )
 
 **Require:** weights  $\mathbf{W}^{(1)}, \dots, \mathbf{W}^{(L+1)} \in \mathbb{R}^{n \times n}$ , activation functions  $\phi_1, \dots, \phi_L : \mathbb{R} \rightarrow \mathbb{R}$ 
 
@@ -569,7 +561,7 @@ Covariance propagation tracks both the mean and the full covariance matrix of ac
 
 <span id="page-16-2"></span>
 
-## --- **Algorithm 2** Covariance propagation ( $K = 2$ ) ---
+**Algorithm 2** Covariance propagation ( $K = 2$ )
 
 **Require:** weights  $\mathbf{W}^{(1)}, \dots, \mathbf{W}^{(L+1)} \in \mathbb{R}^{n \times n}$ , activation functions  $\phi_1, \dots, \phi_L : \mathbb{R} \rightarrow \mathbb{R}$ 
 
@@ -617,7 +609,7 @@ To help explain the ablated version of cumulant propagation described in Appendi
 
 For mean propagation, the ablated version no longer tracks the trace of the covariance matrix. This amounts to omitting lines 2, 5, 8 and 10, and replacing  $\sigma_i^2$  by the default value 1 in line 7. Since only the mean is tracked, the use of power cumulants makes no difference.
 
-For covariance propagation, the ablated version no longer uses the power cumulants of the outputs of activation functions. This amounts to omitting lines 8 and 11, and removing the condition i ̸= j from line 12.
+For covariance propagation, the ablated version no longer uses the power cumulants of the outputs of activation functions. This amounts to omitting lines 8 and 11, and removing the condition  $i \neq j$  from line 12.
 
 <!-- page 19 -->
 
@@ -661,14 +653,12 @@ This depth scaling is worse than Monte Carlo sampling, whose error does not incr
 
 <span id="page-20-0"></span>
 
-## E
-
-## Power cumulant ablation
+## E Power cumulant ablation
 
 As discussed in Section 6.4, we checked the performance of an ablated version of our algorithm without the two adjustments described in Section 4.1. Specifically, the differences between the basic and ablated versions of our algorithm are as follows:
 
-1. 1. As discussed in Section 3.3, we use the Hermite-based diagram summation formula for cumulants, Theorem A.2, to compute the cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$  from the cumulants of  $Z_1, \dots, Z_n$  for a non-linear activation function  $\phi: \mathbb{R} \rightarrow \mathbb{R}$ . The basic version of our algorithm uses this formula to compute the power cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$ , as defined in Section 4.1, by taking Hermite expansions of *powers* of  $\phi$ . It then uses these power cumulants to obtain the cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$ . The ablated version of our algorithm instead uses the Hermite-based diagram summation formula to compute the cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$  directly, only taking Hermite expansions of  $\phi$  itself.
-2. 2. When the maximum cumulant order  $K$  is odd, the basic version of our algorithm tracks the full trace of the  $(K+1)^{\text{th}}$ -order cumulant tensor, as defined in Section 4.1. The ablated version of our algorithm instead approximates this as zero. When  $K$  is even, there is no difference between the two algorithms in this respect.
+1. As discussed in Section 3.3, we use the Hermite-based diagram summation formula for cumulants, Theorem A.2, to compute the cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$  from the cumulants of  $Z_1, \dots, Z_n$  for a non-linear activation function  $\phi: \mathbb{R} \rightarrow \mathbb{R}$ . The basic version of our algorithm uses this formula to compute the power cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$ , as defined in Section 4.1, by taking Hermite expansions of *powers* of  $\phi$ . It then uses these power cumulants to obtain the cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$ . The ablated version of our algorithm instead uses the Hermite-based diagram summation formula to compute the cumulants of  $\phi(Z_1), \dots, \phi(Z_n)$  directly, only taking Hermite expansions of  $\phi$  itself.
+2. When the maximum cumulant order  $K$  is odd, the basic version of our algorithm tracks the full trace of the  $(K+1)^{\text{th}}$ -order cumulant tensor, as defined in Section 4.1. The ablated version of our algorithm instead approximates this as zero. When  $K$  is even, there is no difference between the two algorithms in this respect.
 
 To help explain precisely what we mean by this, we explain how to ablate the pseudocode for K = 1 (mean propagation) and K = 2 (covariance propagation) in Appendix B.3.
 
@@ -763,9 +753,7 @@ Figure 10 compares the mean squared error of our sample-free estimation procedur
 
 <span id="page-23-0"></span>
 
-## G
-
-## Low probability estimation baselines
+## G Low probability estimation baselines
 
 Our results on low probability estimation are given in Section 6.6. Here we explain our four baseline methods to which we compare cumulant propagation.
 
@@ -786,7 +774,7 @@ Our results on mechanistic distillation are given in Section 6.7. Here we provid
 
 We distill a random teacher MLP  $M_{\theta_T}$  with hidden dimension  $n_T$  and  $L$  hidden layers into a student MLP  $M_{\theta_S}$  with hidden dimension  $n_S$  and the same number of hidden layers. Both networks have input and output dimension  $n$ , use ReLU activation functions and are initialized using He initialization [He et al., 2015]. We optimize the student parameter  $\theta_S$  to minimize the loss
 
-n 1 Xn EX∼N(0,In) h (MθT (X) i − MθS (X) i ) 2 i .
+$$\frac{1}{n} \sum_{i=1}^n \mathbb{E}_{X \sim \mathcal{N}(0, \mathbf{I}_n)} \left[ (M_{\theta_T}(X)_i - M_{\theta_S}(X)_i)^2 \right].$$
 
 In our experiments, we take  $n = n_T = 16$ ,  $n_S = 8$  and  $L = 4$ , since the learning problem can be challenging for much larger  $n_T$ .
 
@@ -794,7 +782,7 @@ We train the student network in two different ways. The first way uses ordinary 
 
 To estimate the above loss with cumulant propagation, we stack the hidden layer activations of the teacher and student networks into vectors of length  $n_T + n_S$ . This allows the output of both networks to be computed as the output of a single network whose  $\ell^{\text{th}}$  weight matrix is the block diagonal matrix
 
-W(ℓ) = W(ℓ) 0 W(ℓ) T 0 S ! ,
+$$\mathbf{W}^{(\ell)} = \begin{pmatrix} \mathbf{W}_T^{(\ell)} & \mathbf{0} \\ \mathbf{0} & \mathbf{W}_S^{(\ell)} \end{pmatrix},$$
 
 where  $\mathbf{W}_T^{(\ell)}$  and  $\mathbf{W}_S^{(\ell)}$  are the  $\ell^{\text{th}}$  weight matrices of the teacher and student networks respectively. We run cumulant propagation to estimate the mean and covariance matrix of this combined network, starting from a Gaussian input with covariance matrix
 
@@ -834,15 +822,15 @@ Entrywise operation tracking: Unlike sampling baselines, our cumulant propagatio
 
 $$\alpha_{n,d} := \frac{\dim \mathcal{S}^d(\mathbb{R}^n)}{\dim \mathcal{T}^d(\mathbb{R}^n)} = \binom{n+d-1}{d} n^{-d}.$$
 
-## (See Appendix S.3.1 for notation.)
+(See Appendix S.3.1 for notation.)
 
 More generally, given an integer partition  $\lambda = (1^{c_1} 2^{c_2} \dots d^{c_d}) \vdash d$  with  $c = \sum_i c_i$  blocks, the adjustment factor for  $\lambda$ -symmetric tensors is
 
-απ,n := dim T dim S λ d(Rn) (R n) = i=1 Y d  n + ci − 1 ci  n −ci .
+$$\alpha_{\pi,n} := \frac{\dim \mathcal{S}^\lambda(\mathbb{R}^n)}{\dim \mathcal{T}^d(\mathbb{R}^n)} = \prod_{i=1}^d \binom{n + c_i - 1}{c_i} n^{-c_i}.$$
 
 Now consider the symmetric contraction operation  $- \odot \mathbf{W}: \mathcal{S}^d(\mathbb{R}^n) \rightarrow \mathcal{S}^d(\mathbb{R}^n)$ . The optimal path is to contract the weight matrices  $\mathbf{W}$ 's into the  $d$ -tensor one at a time. Over full tensors,  $\mathbf{W}$ -contraction takes  $2n^{d+1}$  FLOPs: there are  $n^d$  output entries, and each takes  $2n$  FLOPs to compute (counting add and multiply separately). Thus  $- \odot \mathbf{W}$  takes  $2dn^{d+1}$  FLOPs total. Over symmetric tensors, observe that the intermediate after contracting in the  $i^{\text{th}} W$  is  $(1^i 2^{d-i})$ -symmetric, and thus only needs  $\dim \Sigma^{(1^i 2^{d-i})}(\mathbb{R}^n) = \alpha_{(1^i 2^{d-i})} n^d$  entries to represent. The total number of FLOPs over symmetric tensors can thus be multiplied by the adjustment factor
 
-$$\beta_{d,n} := \frac{1}{d} \sum_{i=1}^d \alpha_{(1^i 2^{d-i})},_n = \frac{1}{dn^d} \sum_{i=1}^d \binom{n+i-1}{i} \binom{n+d-i-1}{d-i}.$$
+$$\beta_{d,n} := \frac{1}{d} \sum_{i=1}^d \alpha_{(1^i 2^{d-i}),n} = \frac{1}{dn^d} \sum_{i=1}^d \binom{n+i-1}{i} \binom{n+d-i-1}{d-i}.$$
 
 As  $n \rightarrow \infty$ , the adjustment factors approach
 
@@ -864,16 +852,11 @@ Note that there may be algorithms for performing symmetric tensor contractions e
 
 <span id="page-27-0"></span>
 
-| K Basic | Augmented | Factorized | Factorized augmented |
-|---------|-----------|------------|----------------------|
-|---------|-----------|------------|----------------------|
-
-$$\begin{aligned} 1 & \quad 4n^2L + 66nL + \dots \\ 2 & \quad 7n^3L + 26n^2L + \dots \quad 11n^3L + 150n^2L + \dots. \end{aligned}$$
-
-$$2 \quad 7n^3L + 26n^2L + \dots$$
-
+| $K$ | Basic | Augmented | Factorized | Factorized augmented |
+|---|---|---|---|---|
+| 1 | $4n^2L + 66nL + \dots$ | | | |
+| 2 | $7n^3L + 26n^2L + \dots$ | $11n^3L + 150n^2L + \dots$ | | |
 | 3 | $\frac{7}{3}n^4L + 252n^3L + \dots$ | $\frac{7}{3}n^4L + 260n^3L + \dots$  | $30n^3L^2 + 39n^3L + \dots$           | $72n^3L^2 + 264n^3L + \dots$  |
-|---|-------------------------------------|--------------------------------------|---------------------------------------|-------------------------------|
 | 4 | $\frac{5}{4}n^5L + 224n^4L + \dots$ | $\frac{5}{4}n^5L + 3083n^4L + \dots$ | $24n^4L^2 + \frac{79}{3}n^4L + \dots$ | $60n^4L^2 + 1069n^4L + \dots$ |
 
 Table 1: Cumulant propagation FLOP counts expressed as polynomials for a ReLU MLP with width  $n$  and  $L$  hidden layers. All 4 versions are identical for  $K = 1$ , and the factorized versions are identical to their unfactorized counterparts for  $K = 2$ . Fractional coefficients arise essentially because the number of distinct entries of a symmetric tensor is a polynomial with fractional coefficients (e.g.  $\frac{1}{2}n^2 + \frac{1}{2}n$  for a symmetric matrix).
@@ -934,9 +917,7 @@ We will now give a motivating overview of the algorithms and proofs, which shoul
 
 <span id="page-29-1"></span>
 
-## S.1.1
-
-## Basic structure of cumulant propagation
+## S.1.1 Basic structure of cumulant propagation
 
 The first intuition is simple: to estimate the mean output of an MLP, we will track estimates for the distribution (or statistics of the distribution) of (pre-)activations at each layer, starting at the input distribution (which we assume is Gaussian), and alternately passing through linear layers and non-linear activation layers, to produce an estimate for the distribution of the final layer. Define the following notation, which will serve to describe the MLP layer-by-layer:
 
@@ -953,25 +934,23 @@ The intuition that higher cumulants decay as  $n \rightarrow \infty$  is proven 
 
 <span id="page-29-0"></span>
 
-| E  κr[Z (ℓ) ]i1,...,ir 2  =   O(n 2−r 1− ) if r is appears even, and with each even value multiplicity, in i1, . . . , ir otherwise. | (2) |
-|------------------------------------------------------------------------------------------------------------------------------------------|-----|
-|------------------------------------------------------------------------------------------------------------------------------------------|-----|
+$$\mathbb{E}\left[\left|\kappa_r[Z^{(\ell)}]_{i_1,\dots,i_r}\right|^2\right] = \begin{cases} O(n^{2-r}) & \text{if } r \text{ is even, and each value in } i_1, \dots, i_r \text{ appears with even multiplicity,} \\ O(n^{1-r}) & \text{otherwise.} \end{cases} \quad (2)$$
 
 This heuristically suggests that for integers  $K \geq 1$ , to get mean squared error (MSE)  $O(n^{-K})$  we can do the following:
 
 - • If  $K$  is even, estimate all cumulants of order at most  $K$ ;
-- • If  $K$  is odd, estimate all cumulants of order at most  $K$  *and* the elements  $\kappa_{K+1}[Z^{(\ell)}]_{i_1, i_1, \dots, i_{\frac{K-1}{2}}, i_{\frac{K+1}{2}}}$ . (As a more efficient bookkeeping device, we track these terms via the scalar harmonic component of  $\kappa_{K+1}$  – see Section S.2.2).
+- • If  $K$  is odd, estimate all cumulants of order at most  $K$  *and* the elements  $\kappa_{K+1}[Z^{(\ell)}]_{i_1, i_1, \dots, i_{\frac{K+1}{2}}, i_{\frac{K+1}{2}}}$ . (As a more efficient bookkeeping device, we track these terms via the scalar harmonic component of  $\kappa_{K+1}$  – see Section S.2.2).
 
 This is indeed what we do in a class of algorithms we call cumulant propagation (so K is not literally the maximum cumulant degree propagated, but it serves the same moral purpose). These algorithms estimate the cumulants listed above at each preactivation and activation layer.
 
-In our main results, our algorithm is given only the tolerance parameter  $\varepsilon$ . In this case, for each  $n$ , we take  $K$  to be the smallest integer such that  $\frac{1}{nK} \leq \varepsilon^2$  (note that we could have chosen any multiple of  $\frac{1}{nK}$  arbitrarily). This choice of  $K$  ensures that the mean squared error is  $O(\varepsilon^2)$ . To be fast enough,
+In our main results, our algorithm is given only the tolerance parameter  $\varepsilon$ . In this case, for each  $n$ , we take  $K$  to be the smallest integer such that  $\frac{1}{n^K} \leq \varepsilon^2$  (note that we could have chosen any multiple of  $\frac{1}{n^K}$  arbitrarily). This choice of  $K$  ensures that the mean squared error is  $O(\varepsilon^2)$ . To be fast enough,
 
 <!-- page 31 -->
 
 we require the time taken to be  $O(n^{K+1})$ .<sup>16</sup> Therefore, to prove the validity of cumulant propagation, we wish to prove that for each integer  $K \geq 1$ ,
 
-1. 1. Tracking the cumulants listed above does indeed produce  $\text{MSE} O(n^{-K})$ . This is our main result, Theorem S.2.15.
-2. 2. Tracking these cumulants takes time  $O(n^{K+1})$ . This is easily verified during the description of the algorithm in Sections S.2.6 and S.4.
+1. Tracking the cumulants listed above does indeed produce  $\text{MSE } O(n^{-K})$ . This is our main result, Theorem S.2.15.
+2. Tracking these cumulants takes time  $O(n^{K+1})$ . This is easily verified during the description of the algorithm in Sections S.2.6 and S.4.
 
 Note that for this analysis to hold, we require that  $K$  is bounded above by a constant. This is exactly where the requirement that  $\varepsilon(n)$  is noticeable comes from.
 
@@ -981,7 +960,7 @@ Let us now look at each stage of the algorithms in more detail.
 
 Tracking cumulants through the linear step is simple but expensive: cumulants are multi-linear, so the cumulants of degree r transform as
 
-κr[Z (ℓ) ]i1,...,ir = j1j=1 Xn κr[X(ℓ−1)]j1,...,jr s=1 Yr W(ℓ) is,js
+$$\kappa_r[Z^{(\ell)}]_{i_1,\dots,i_r} = \sum_{j_1,\dots,j_r=1}^n \kappa_r[X^{(\ell-1)}]_{j_1,\dots,j_r} \prod_{s=1}^r \mathbf{W}^{(\ell)}_{i_s,j_s}$$
 
 which takes  $O(n^{r+1})$ -time, and so can be done for cumulants up to degree  $K$ . We call this *symmetric contraction* (see Definition S.2.3). For harmonic components of cumulants of degree  $> K$ , we must figure out how to propagate the harmonic component itself rather than the whole tensor, but this is relatively routine.
 
@@ -989,16 +968,16 @@ which takes  $O(n^{r+1})$ -time, and so can be done for cumulants up to degree  
 
 The more challenging part of the problem is how to propagate the cumulants through the (possibly non-linear) activation function, i.e.  $X^{(\ell)} = \phi_\ell(Z^{(\ell)})$ . The polynomial algorithm deals with this non-linearity in the following way: since  $\phi_\ell$  is a polynomial, the cumulant  $\kappa_r[X^{(\ell)}]_{i_1, \dots, i_r}$  can be expanded out by multi-linearity to a linear combination of cumulants of the form
 
-κr[(Z i1 (ℓ) ) k1 , ...,(Z i (ℓ) ) kr ]
+$$\kappa_r[(Z_{i_1}^{(\ell)})^{k_1}, \dots, (Z_{i_r}^{(\ell)})^{k_r}]$$
 
 A simple combinatorial argument shows that a cumulant of powers can be written as a polynomial in the cumulants of the underlying random variables (see Lemma S.7.1), in particular
 
-$$\kappa_r[(Z_{i_1}^{(\ell)})^{k_1}, \dots, (Z_{i_r}^{(\ell)})^{k_r}] = \sum_{\pi \vdash [k_1] \sqcup \dots \sqcup [k_r]} \prod_{S \in \pi} \kappa \left[ Z_{i_v}^{(\ell)} : (v, l) \in S \right]$$
+$$\kappa_r[(Z_{i_1}^{(\ell)})^{k_1}, \dots, (Z_{i_r}^{(\ell)})^{k_r}] = \sum_{\substack{\pi \vdash [k_1] \sqcup \dots \sqcup [k_r] \\ \text{connected}}} \prod_{S \in \pi} \kappa \left[ Z_{i_v}^{(\ell)} : (v, l) \in S \right]$$
 
 where  $\pi$  is a partition (see Section S.2 for the precise definition of the notation). Combining this with the multi-linearity proves that, if  $\phi(t) = \sum_{k=0}^D \frac{1}{k!} a_k t^k$  is a polynomial,
 
 <span id="page-30-1"></span>
-$$\kappa_r[\phi(Z)]_{i_1, \dots, i_r} = \sum_{\underline{k} \in \{0, \dots, D\}^r} \frac{1}{\underline{k}!} \left( \prod_{v=1}^r a_{k_v} \right) \sum_{\pi \vdash [k_1] \sqcup \dots \sqcup [k_r]} \prod_{S \in \pi} \kappa[Z_{i_v} : (v, l) \in S]. \quad (3)$$
+$$\kappa_r[\phi(Z)]_{i_1, \dots, i_r} = \sum_{\underline{k} \in \{0, \dots, D\}^r} \frac{1}{\underline{k}!} \left( \prod_{v=1}^r a_{k_v} \right) \sum_{\substack{\pi \vdash [k_1] \sqcup \dots \sqcup [k_r] \\ \text{connected}}} \prod_{S \in \pi} \kappa[Z_{i_v} : (v, l) \in S]. \quad (3)$$
 
 This is the simplest form of what we call a diagram summation formula, in particular this is the polynomial diagram summation formula (see Theorem S.2.1). This diagram summation formula allows us to propagate our estimates for (the harmonic components of) the cumulants through the non-linearity.
 
@@ -1040,7 +1019,7 @@ So once again, when some indices are equal, any truncation of (5) will fail. The
 
 <!-- page 33 -->
 
-1. 1. We can explicitly sum this infinite collection of  $\Theta(1)$  terms. By the orthogonality property for Hermite polynomials,
+1. We can explicitly sum this infinite collection of  $\Theta(1)$  terms. By the orthogonality property for Hermite polynomials,
 
 $$\widehat{\phi}_0^Z = \mathbb{E}[\phi^2] = \mathbb{E} \left[ \sum_{k_1, k_2=0}^{\infty} \frac{\sigma^{k_1+k_2}}{k_1! k_2!} \widehat{\phi}_{k_1}^Z \widehat{\phi}_{k_2}^Z \text{He}_{k_1} (\sigma^{-1} Z) \text{He}_{k_2} (\sigma^{-1} Z) \right] = \sum_{k=0}^{\infty} \frac{1}{k!} \left( \widehat{\phi}_k^Z \right)^2 \sigma^{2k}$$
 
@@ -1050,7 +1029,7 @@ $$\kappa_2[\phi(Z)]_{i,i} = \widehat{\phi}_0^Z - (\widehat{\phi}_0^Z)^2.$$
 
 We can always do this summation to remove the  $\Theta(1)$  terms in (5) when indices are repeated.<sup>17</sup>
 
-1. 2. Alternatively, by writing the cumulant in terms of expectations and collecting equal indices, we can write any cumulant as a polynomial in cumulants of powers with pairwise distinct indices. For example,
+2. Alternatively, by writing the cumulant in terms of expectations and collecting equal indices, we can write any cumulant as a polynomial in cumulants of powers with pairwise distinct indices. For example,
 
 $$\begin{aligned} \kappa_2[\phi(Z)]_{i,i} &= \kappa_1[\phi^2(Z)]_i - \kappa_1[\phi(Z)]_i^2 \\ \kappa_3[\phi(Z)]_{i,i,j} &= \kappa_2[\phi^2(Z), \phi(Z)]_{i,j} - 2\kappa_2[\phi(Z)]_{i,j} \kappa_1[\phi(Z)]_i. \end{aligned}$$
 
@@ -1095,9 +1074,7 @@ Next, we compute bounds for the expected sizes of the error cumulants (the diffe
 
 Applying the error bound to the final first-order cumulant gives the required result. See Theorem S.2.15 for the proof for the polynomial algorithm, Section S.5 for the adjustments required for the Hermite-based algorithms, and Section S.6 for a discussion of the non-polynomial setting.
 
-## S.1.6
-
-## Supplement structure
+## S.1.6 Supplement structure
 
 The supplement is structured as follows.
 
@@ -1111,9 +1088,7 @@ The supplement is structured as follows.
 
 <span id="page-33-0"></span>
 
-## S.2
-
-## Polynomial algorithm
+## S.2 Polynomial algorithm
 
 In this Section we will prove Theorem 5.1, the main theoretical result of this paper, in the case that the algorithm used is the polynomial algorithm (note that as per Section S.4, this algorithm does not agree with the basic algorithm, even in the case that the activation functions are polynomials).
 
@@ -1138,9 +1113,9 @@ The polynomial algorithm uses a significantly simpler version of Theorem A.2 tha
 
 <span id="page-34-2"></span>**Theorem S.2.1** (Polynomial diagram summation formula for cumulants). *Let  $Z \in \mathbb{R}^n$  be a random variable with finite moments and let  $\phi: \mathbb{R} \rightarrow \mathbb{R}$  be a polynomial. Then*
 
-$$\kappa [\phi(Z_{j_1}), \dots, \phi(Z_{j_r})] = \sum_{k \in \mathbb{Z}_+^\infty} \left( \prod_{v=1}^r \frac{1}{k_v!} \phi^{(k_v)}(0) \right) \sum_{\pi \in \text{cDia}(k)} \prod_{S \in \pi} \kappa [Z_{j_v} : (v, w) \in S].$$
+$$\kappa [\phi(Z_{j_1}), \dots, \phi(Z_{j_r})] = \sum_{\underline{k} \in \mathbb{Z}_{\geq 0}^r} \left( \prod_{v=1}^r \frac{1}{k_v!} \phi^{(k_v)}(0) \right) \sum_{\pi \in \text{cDia}(\underline{k})} \prod_{S \in \pi} \kappa [Z_{j_v} : (v, w) \in S].$$
 
-This is proven in Section S.7. See Definition A.1 for the definition of cDia(k).
+This is proven in Section S.7. See Definition A.1 for the definition of $\text{cDia}(\underline{k})$.
 
 <span id="page-34-0"></span>
 
@@ -1148,7 +1123,7 @@ This is proven in Section S.7. See Definition A.1 for the definition of cDia(k).
 
 **Definition S.2.2.** The *trace*  $\text{tr}: \mathcal{S}^r(\mathbb{R}^n) \rightarrow \mathcal{S}^{r-2}(\mathbb{R}^n)$  is defined by
 
-(tr T)i1,...,ir−2 = i=1 Xn Ti,i,i1,...,ir−2 .
+$$(\operatorname{tr} \mathbf{T})_{i_1, \dots, i_{r-2}} = \sum_{i=1}^n \mathbf{T}_{i,i,i_1, \dots, i_{r-2}}.$$
 
 for  $\mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n)$ . Also, for  $r \in \{0, 1\}$ , define  $\text{tr} : \mathcal{S}^r(\mathbb{R}^n) \rightarrow \{0\}$  to be the zero map. The *cup*  $g: \mathcal{S}^r(\mathbb{R}^n) \rightarrow \mathcal{S}^{r+2}(\mathbb{R}^n)$  is defined by
 
@@ -1156,13 +1131,11 @@ $$g(\mathbf{T})_{i_1, \dots, i_{r+2}} = \sum_{\substack{u, v \in [r+2] \\ u < v}
 
 where  $\delta$  is the Kronecker delta. More generally, for  $\mathbf{M} \in \mathcal{S}^2(\mathbb{R}^n)$ , the  $\mathbf{M}$ -cup  $g_{\mathbf{M}}: \mathcal{S}^r(\mathbb{R}^n) \rightarrow \mathcal{S}^{r+2}(\mathbb{R}^n)$  is defined by
 
-$$g_{\mathbf{M}}(\mathbf{T})_{i_1, \dots, i_{r+2}} = \sum_{u, v \in [r+2]} \mathbf{M}_{i_u, i_v} \mathbf{T}_{\{i_s: s \notin \{u, v\}\}}.$$
+$$g_{\mathbf{M}}(\mathbf{T})_{i_1, \dots, i_{r+2}} = \sum_{\substack{u, v \in [r+2] \\ u < v}} \mathbf{M}_{i_u, i_v} \mathbf{T}_{\{i_s: s \notin \{u, v\}\}}.$$
 
-u<v
+<span id="page-34-1"></span>**Definition S.2.3.** For a rank-$r$ tensor $\mathbf{T}$ and a matrix $\mathbf{W}$ define the *symmetric contraction of $\mathbf{T}$ with $\mathbf{W}$* to be the rank-$r$ tensor
 
-<span id="page-34-1"></span>Definition S.2.3. For a rank-r tensor T and a matrix W define the symmetric contraction of T with W to be the rank-r tensor
-
-(T ⊙ W)i1,...,ir := n j=1 Tj1,...,jr s=1 Yr Wis,js ..,j X
+$$(\mathbf{T} \odot \mathbf{W})_{i_1, \dots, i_r} := \sum_{j_1, \dots, j_r = 1}^n \mathbf{T}_{j_1, \dots, j_r} \prod_{s=1}^r \mathbf{W}_{i_s, j_s}$$
 
 This operation can be computed in  $O(n^{r+1})$  operations by multiplying in the matrix one index at a time.
 
@@ -1180,9 +1153,11 @@ $$h_{r-2s}(\mathbf{T}) = \sum_{0 \leq t \leq \lfloor \frac{r-2s}{2} \rfloor} c_{
 
 <!-- page 36 -->
 
-1 c s,t = (−1)t h 2 s+ts!t!(r + r + 2 − 2s − t − )s+t+1 n 2 − 2s − 1
+*where*
 
-with  $(a)_t := a(a + 1) \dots (a + t - 1)$  (the Pochhammer symbol).
+$$c^{\mathrm{h}}_{s,t} = (-1)^t \frac{r + \frac{n}{2} - 2s - 1}{2^{s+t} s! t! (r + \frac{n}{2} - 2s - t - 1)_{s+t+1}}$$
+
+*with*  $(a)_t := a(a + 1) \dots (a + t - 1)$  *(the Pochhammer symbol).*
 
 This is proven in Section S.8.1. For convenience, we notate
 
@@ -1226,9 +1201,9 @@ When computing the cumulants of  $\phi(Z)$  in terms of the cumulants of  $Z$ , 
 
 **Definition S.2.7.** We define a *tensor diagram* as a tuple  $D = (V_1, V_2, E, I, \{T_v\}_{v \in V_1})$  where
 
-1. 1.  $B_D := (V_1, V_2, E)$  is a finite bipartite (multi-)graph (i.e. we allow multiple edges),
-2. 2.  $I \subset V_2$
-3. 3. For each  $v \in V_1$ ,  $T_v$  is a symmetric tensor sequence with  $\deg(v) = \text{rank}(T_v)$ .
+1.  $B_D := (V_1, V_2, E)$  is a finite bipartite (multi-)graph (i.e. we allow multiple edges),
+2.  $I \subset V_2$
+3. For each  $v \in V_1$ ,  $T_v$  is a symmetric tensor sequence with  $\deg(v) = \text{rank}(T_v)$ .
 
 Let  $\text{rank}(D) := |V_2 \setminus I|$ . Call  $D$  *connected* if  $B_D$  is connected; call it *fully-contracted* if  $\text{rank}(D) = 0$ . We say the diagram  $D$  is *at layer  $\ell$*  if every tensor sequence is at layer  $\ell$ .
 
@@ -1261,11 +1236,9 @@ $$\mathbb{E}_{\mathbf{W}} [\|\mathbf{W} M \mathbf{W}^T\|_F^2] = \left( \frac{2}{
 
 <span id="page-37-1"></span>
 
-| M M W W        | M M | M + M |                                       |
-|----------------|-----|-------|---------------------------------------|
-| (a) ∥WMW⊤∥ 2 F |     |       | (b) n(Tr(M))2 + n∥M∥ 2 F + n 2∥M∥ 2 F |
+*[Diagram: Figure 12, two panels. (a) labelled $\|\mathbf{W}M\mathbf{W}^\top\|_F^2$: two boxes labelled $M$, one above the other, each with two wires labelled $\mathbf{W}$ (four copies of $\mathbf{W}$ in total) on its right; the outer two $\mathbf{W}$ wires are joined by a large arc on the right and the inner two $\mathbf{W}$ wires by a smaller nested arc. (b) labelled $n(\mathrm{Tr}(M))^2 + n\|M\|_F^2 + n^2\|M\|_F^2$: three diagrams joined by plus signs, each with two boxes $M$ stacked vertically, one diagram per pairing of the four copies of $\mathbf{W}$. In the first, each box has its own two wires joined by a small arc and a separate closed curve stands to the right; in the second, the boxes are joined by two crossing arcs, with a closed loop to the right; in the third, the boxes are joined by two nested arcs, with a closed loop to the right.]*
 
-**Figure 12:** A diagrammatic proof of the identity  $\mathbb{E}_{\mathbf{W}} [\|\mathbf{W}M \mathbf{W}^{\top}\|_F^2] = \left(\frac{2}{n}\right)^2 (n\text{Tr}(M)^2 + n\|M\|_F^2 + n^2\|M\|_F^2)$  for a symmetric  $n \times n$  matrix  $M$ . Each loop in the right hand side diagrams contributes a factor of  $n$ . The diagrams on the right are obtained by replacing the four copies of  $\mathbf{W}$  with each of the three possible pairings. Explicitly, we replace  $\prod_{r=1}^4 \mathbf{W} i_{r,j_r}$  with  $\delta_{i_1,i_2} \delta_{i_3,i_4} \delta_{j_1,j_2} \delta_{j_3,j_4} + \delta_{i_1,i_3} \delta_{i_2,i_4} \delta_{j_1,j_3} \delta_{j_2,j_4} + \delta_{i_1,i_4} \delta_{i_2,i_3} \delta_{j_1,j_4} \delta_{j_2,j_3}$ .
+**Figure 12:** A diagrammatic proof of the identity  $\mathbb{E}_{\mathbf{W}} [\|\mathbf{W}M \mathbf{W}^{\top}\|_F^2] = \left(\frac{2}{n}\right)^2 (n\text{Tr}(M)^2 + n\|M\|_F^2 + n^2\|M\|_F^2)$  for a symmetric  $n \times n$  matrix  $M$ . Each loop in the right hand side diagrams contributes a factor of  $n$ . The diagrams on the right are obtained by replacing the four copies of  $\mathbf{W}$  with each of the three possible pairings. Explicitly, we replace  $\prod_{r=1}^4 \mathbf{W}_{i_r,j_r}$  with  $\delta_{i_1,i_2} \delta_{i_3,i_4} \delta_{j_1,j_2} \delta_{j_3,j_4} + \delta_{i_1,i_3} \delta_{i_2,i_4} \delta_{j_1,j_3} \delta_{j_2,j_4} + \delta_{i_1,i_4} \delta_{i_2,i_3} \delta_{j_1,j_4} \delta_{j_2,j_3}$ .
 
 We also have a form of Cauchy-Schwartz for tensor diagrams given below. Both results are proven in Section S.8.2.
 
@@ -1277,17 +1250,15 @@ We also have a form of Cauchy-Schwartz for tensor diagrams given below. Both res
 - •  $I(D_i) = I(D)$
 - •  $T_{(j,v)} = T_v$  for all  $j = 1, 2, v \in U_i$ .
 
-Then all entries of D1, D2 are non-negative, and
+Then all entries of  $D_1, D_2$  are non-negative, and
 
 $$D_{i_1, \dots, i_r}^2 \leq (D_1)_{i_1, \dots, i_r} (D_2)_{i_1, \dots, i_r}.$$
 
-In addition, if Di have n ρi -growth, then D has n 2 1 (ρ1+ρ2) -growth.
+In addition, if  $D_i$  have  $n^{\rho_i}$ -growth, then  $D$  has  $n^{\frac{1}{2}(\rho_1+\rho_2)}$ -growth.
 
 <span id="page-37-3"></span>
 
-## S.2.5
-
-## Cumulant analysis for polynomial activation functions
+## S.2.5 Cumulant analysis for polynomial activation functions
 
 In this section, we will discuss the cumulant tensors of the layers (both pre- and post-activation). As previously discussed, we are considering the cumulants for fixed weights – the distribution comes from the input  $X^{(0)} \sim \mathcal{N}(0, I_n)$ . The main result is the following Proposition. The discovery and proof of this Proposition was pivotal to our understanding of the proposed algorithms (both in the polynomial and Hermite-based settings), and so we provide the proof here rather than delaying it to Section S.8.
 
@@ -1300,9 +1271,11 @@ Then, D has n-growth.
 
 Before proving this result, let us first recap some simple facts about the cumulants. For the 0-th layer, the cumulants are trivial:
 
-κr[X(0)] =  0, Inif r = 2 , o/w To compute the cumulants after applying the linear layer, we apply symmetric contraction of the weights matrix W(ℓ) ,
+$$\kappa_r[X^{(0)}] = \begin{cases} I_n, & \text{if } r = 2 \\ 0, & \text{o/w} \end{cases}$$
 
-$$\kappa_T \left[ Z^{(\ell)} \right] = \kappa_T \left[ X^{(\ell-1)} \right] \odot \mathbf{W}^{(\ell)}$$
+To compute the cumulants after applying the linear layer, we apply symmetric contraction of the weights matrix $\mathbf{W}^{(\ell)}$,
+
+$$\kappa_r \left[ Z^{(\ell)} \right] = \kappa_r \left[ X^{(\ell-1)} \right] \odot \mathbf{W}^{(\ell)}$$
 
 <!-- page 39 -->
 
@@ -1364,13 +1337,13 @@ are tracked at all.
 
 The algorithm proceeds as follows:
 
-1. 1. For  $r \in [R]$ , initialize tensors
+1. For  $r \in [R]$ , initialize tensors
 
 $$\tilde{\eta}_r[X^{(0)}] := h_{\leq r-2s_K(r)}(\kappa_r[X^{(0)}]) = \begin{cases} 1 & r = 2 \text{ and } K = 1 \\ \mathbf{I}_n & r = 2 \text{ and } K > 1 \\ 0 & r \neq 2. \end{cases}$$
 
-1. 2. For  $1 \leq \ell \leq L$ , repeat the following:
+2. For  $1 \leq \ell \leq L$ , repeat the following:
 
-1. 1. (a) Compute the tensors
+1. (a) Compute the tensors
 
 $$\begin{aligned} \mathbf{T}_r^{(\ell)} &:= \tilde{\eta}_r[X^{(\ell-1)}] \odot \mathbf{W}^{(\ell)} & \forall r \in [R] \\ \mathbf{M}_{i,j}^{(\ell)} &:= \begin{cases} (\mathbf{W}^{(\ell)} \mathbf{W}^{(\ell)\top})_{i,j} & K > 1 \text{ or } i = j \\ 0 & \text{otherwise.} \end{cases} \end{aligned}$$
 
@@ -1435,7 +1408,7 @@ The number of diagrams, and their coefficients, are independent of  $n$ . This c
 
 For the inductive step, assume that  $\Delta_r[Z^{(\ell)}]$  has  $n^{-K/2}$ -growth for some  $\ell \in 0, \dots, L-1$ . We would like to prove the same result for  $\Delta_r[Z^{(\ell+1)}]$ . Let  $p \geq 2$  be an even integer (the exponent in the definition of tensor growth).
 
-## **General case: $K$ is even or $r \neq K+1$**
+**General case: $K$ is even or $r \neq K+1$**
 
 It is clear from the definitions that
 
@@ -1513,36 +1486,38 @@ Here, we introduce basic terminology for tensors, partitions, and diagonals.
 
 **Definition S.3.1** (Diagonals of tensors). Given  $\pi \vdash [r]$  and indices  $j_1, j_2 \in [r]$ , we say  $j_1 \sim_{\pi} j_2$  when  $j_1$  and  $j_2$  lie in the same block of  $\pi$ , and we say the indices  $(i_1, \dots, i_r)$  are of *type*  $\pi$  to mean that, for all  $j_1, j_2 \in [r]$ ,  $i_{j_1} = i_{j_2}$  if and only if  $j_1 \sim_{\pi} j_2$ . Then, for  $\mathbf{T} \in \mathcal{T}^r(\mathbb{R}^n)$ , the  $\pi$ -*diagonal* of  $\mathbf{T}$  is defined by
 
-(DπT)i1,...,ir :=  0 otherwise. Ti1,...,ir type(i1, . . . , ir) = π
+$$(\mathfrak{D}_\pi \mathbf{T})_{i_1,\dots,i_r} := \begin{cases} \mathbf{T}_{i_1,\dots,i_r} & \text{type}(i_1,\dots,i_r) = \pi \\ 0 & \text{otherwise.} \end{cases}$$
 
 In this way, each integer partition  $\pi \vdash [r]$  defines an orthogonal projection  $\mathfrak{D}_\pi: \mathcal{T}^r(\mathbb{R}^n) \rightarrow \mathcal{T}^r(\mathbb{R}^n)$ . It is also clear that, for any  $\mathbf{T}$ ,
 
-T = X DπT, π⊢[d]
+$$\mathbf{T} = \sum_{\pi \vdash [d]} \mathfrak{D}_\pi \mathbf{T},$$
 
 whence the images of the  $\mathfrak{D}_\pi$ 's in fact form an orthogonal decomposition of  $\mathcal{T}^r(\mathbb{R}^n)$ .
 
 **Definition S.3.2** (Diagonal slices of symmetric tensors). We say that  $\pi \vdash [r]$  has *type* equal to the *integer partition*  $\lambda = (\lambda_1, \dots, \lambda_b) \vdash r$ , written  $\text{type}(\pi) = \lambda$ , if  $\lambda_i$  is the size of the  $i^{\text{th}}$  largest block of  $\pi$  and  $b$  is the number of blocks in  $\pi$ .<sup>18</sup> By convention,  $\lambda_1 \geq \dots \geq \lambda_b$ . Suppose now  $\mathbf{T}$  is *symmetric*, which we write  $\mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n)$ . Then, all  $\mathfrak{D}_\pi \mathbf{T}$ 's for  $\pi$ 's associated with the same  $\lambda$  are equal up to permutation, whence
 
 <span id="page-43-2"></span>
-$$\mathfrak{D}_\lambda \mathbf{T} := \sum_{\pi \vdash [r]} \mathfrak{D}_\pi \mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n). \quad (8)$$
+$$\mathfrak{D}_\lambda \mathbf{T} := \sum_{\substack{\pi \vdash [r] \\ \text{type}(\pi) = \lambda}} \mathfrak{D}_\pi \mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n). \quad (8)$$
 
-<span id="page-43-1"></span>type(π)=λ
+<span id="page-43-1"></span>
 
-When manipulating diagonals algorithmically, it suffices to track only diagonal slices (D˜ λT)i1,...,ib := (DλT)i1,...,i1 | {z } ,...,ib,...,ib | {z } . (9)
+When manipulating diagonals algorithmically, it suffices to track only *diagonal slices*
 
-Note that  $\widehat{\mathfrak{D}}_\lambda \mathbf{T}$  is *not* symmetric. In fact, writing  $\lambda$  in the alternative notation  $\lambda = (1^{b_1} 2^{b_2} \dots r^{b_r})$  (denoting that there are  $b_i$  blocks of size  $i$ ), we find that  $\widehat{\mathfrak{D}}_\lambda \mathbf{T}$  is invariant with respect to the action of the Young subgroup  $\prod_i S_{b_i}$  induced by the integer partition  $(b_1, \dots, b_d) \vdash b$ . That is,  $\widehat{\mathfrak{D}}_\lambda \mathbf{T}$  is only invariant to permutations of indices corresponding to equally sized blocks of  $\lambda$ . We call such tensors  $\lambda$ -symmetric and denote their subspace  $\mathcal{S}^\lambda(\mathbb{R}^n) \subseteq \mathcal{T}^b(\mathbb{R}^n)$ .
+$$(\tilde{\mathfrak{D}}_\lambda \mathbf{T})_{i_1,\dots,i_b} := (\mathfrak{D}_\lambda \mathbf{T})_{\underbrace{i_1,\dots,i_1}_{\lambda_1 \text{ times}},\dots,\underbrace{i_b,\dots,i_b}_{\lambda_b \text{ times}}}. \quad (9)$$
 
-We write the Moore-Penrose pseudoinverse of  $\tilde{\mathfrak{D}}_{\lambda}$  as  $\hat{\mathfrak{D}}_{\lambda}^{-1}: \mathcal{S}^{\lambda}(\mathbb{R}^n) \rightarrow \mathcal{S}^r(\mathbb{R}^n)$ , which has the following explicit form:
+Note that  $\tilde{\mathfrak{D}}_\lambda \mathbf{T}$  is *not* symmetric. In fact, writing  $\lambda$  in the alternative notation  $\lambda = (1^{b_1} 2^{b_2} \dots r^{b_r})$  (denoting that there are  $b_i$  blocks of size  $i$ ), we find that  $\tilde{\mathfrak{D}}_\lambda \mathbf{T}$  is invariant with respect to the action of the Young subgroup  $\prod_i S_{b_i}$  induced by the integer partition  $(b_1, \dots, b_d) \vdash b$ . That is,  $\tilde{\mathfrak{D}}_\lambda \mathbf{T}$  is only invariant to permutations of indices corresponding to equally sized blocks of  $\lambda$ . We call such tensors  $\lambda$ -symmetric and denote their subspace  $\mathcal{S}^\lambda(\mathbb{R}^n) \subseteq \mathcal{T}^b(\mathbb{R}^n)$ .
 
-$$(\tilde{\mathfrak{D}}_\lambda^{-1} \mathbf{T})_{\overbrace{i_1, \dots, i_1}_{\lambda_1 \text{ times}}, \dots, \overbrace{i_b, \dots, i_b}_{\lambda_b \text{ times}}} = \mathbf{T}_{i_1, \dots, i_b} \\ (\tilde{\mathfrak{D}}_\lambda^{-1} \mathbf{T})_{i_1, \dots, i_r} = 0 \quad \text{if type(type(} i_1, \dots, i_r)) \neq \lambda.$$
+We write the Moore-Penrose pseudoinverse of  $\tilde{\mathfrak{D}}_{\lambda}$  as  $\tilde{\mathfrak{D}}_{\lambda}^{-1}: \mathcal{S}^{\lambda}(\mathbb{R}^n) \rightarrow \mathcal{S}^r(\mathbb{R}^n)$ , which has the following explicit form:
+
+$$\begin{aligned}(\tilde{\mathfrak{D}}_\lambda^{-1} \mathbf{T})_{\underbrace{i_1, \dots, i_1}_{\lambda_1 \text{ times}}, \dots, \underbrace{i_b, \dots, i_b}_{\lambda_b \text{ times}}} &= \mathbf{T}_{i_1, \dots, i_b} \\ (\tilde{\mathfrak{D}}_\lambda^{-1} \mathbf{T})_{i_1, \dots, i_r} &= 0 \qquad \text{if } \text{type}(\text{type}(i_1, \dots, i_r)) \neq \lambda.\end{aligned}$$
 
 Then
 
-D˜ λD˜ −1 λ = idSλ(Rn) , D˜ −1 λ D˜ λ = Dλ.
+$$\tilde{\mathfrak{D}}_\lambda \tilde{\mathfrak{D}}_\lambda^{-1} = \mathrm{id}_{\mathcal{S}^\lambda(\mathbb{R}^n)}, \qquad \tilde{\mathfrak{D}}_\lambda^{-1} \tilde{\mathfrak{D}}_\lambda = \mathfrak{D}_\lambda.$$
 
-As a slight abuse of notation, we may consider  $\widehat{\mathcal{Q}}_{\underline{u}} \mathbf{T}$  for arbitrary (possibly unsorted, not necessarily positive)  $\underline{u} \in \mathbb{Z}_{\geq 0}^b$  satisfying  $\sum_i u_i = r$ . In this case, we treat the diagonal slice as constant along indices corresponding to zero entries of  $\underline{u}$ , excepting that we still enforce that any repeated-index entry is zero. That is,
+As a slight abuse of notation, we may consider  $\tilde{\mathfrak{D}}_{\underline{u}} \mathbf{T}$  for arbitrary (possibly unsorted, not necessarily positive)  $\underline{u} \in \mathbb{Z}_{\geq 0}^b$  satisfying  $\sum_i u_i = r$ . In this case, we treat the diagonal slice as constant along indices corresponding to zero entries of  $\underline{u}$ , excepting that we still enforce that any repeated-index entry is zero. That is,
 
-(D˜ uT)i1,...,ib := 1[all ji distinct]Ti1,...,i1 ,...,ib,...,ib | {z } . | {z } u1 times
+$$(\tilde{\mathfrak{D}}_{\underline{u}} \mathbf{T})_{i_1,\dots,i_b} := \mathbb{1}[\text{all } j_i \text{ distinct}] \mathbf{T}_{\underbrace{i_1,\dots,i_1}_{u_1 \text{ times}},\dots,\underbrace{i_b,\dots,i_b}_{u_b \text{ times}}}.$$
 
 (Note that (9) also gives zero entries when any  $j_i$  is repeated—this follows from the definition of  $\mathfrak{D}_\lambda$ . Thus the two definitions of  $\tilde{\mathfrak{D}}$  we give coincide for  $\lambda \vdash d$ .) We let  $\tilde{\mathfrak{D}}_{\underline{u}}^{-1}$  denote the Moore-Penrose pseudoinverse of  $\tilde{\mathfrak{D}}_{\underline{u}}$ .
 
@@ -1558,15 +1533,9 @@ As a slight abuse of notation, we may consider  $\widehat{\mathcal{Q}}_{\underli
 
 **Theorem A.2**, the Hermite-based diagram summation formula for cumulants, serves as our basic formula for propagating cumulants through non-linear activation functions. We restate the requisite definitions and provide a combinatorial restatement here, and defer the proof to S.7. This combinatorial restatement is possible simply due to the fact that in a diagram (see Definition A.1) there is an ordering of the points in each  $[k_j]$  which doesn't affect the value of the corresponding term. Grouping terms that are equal up to permuting these points gives the combinatorial statement below.
 
-**Definition S.3.3.** Let  $r \in \mathbb{Z}_{>0}$  and  $\underline{k} \in \mathbb{Z}_{>0}^r$ . A *vector partition* of  $\underline{k}$  is a tuple of tuples in lexicographically descending order that sum to  $\underline{k}$ :
+**Definition S.3.3.** Let  $r \in \mathbb{Z}_{>0}$  and  $\underline{k} \in \mathbb{Z}_{\geq 0}^r$ . A *vector partition* of  $\underline{k}$  is a tuple of tuples in lexicographically descending order that sum to  $\underline{k}$ :
 
-$$\nu = (\underline{u}_1, \dots, \underline{u}_b) \in (\mathbb{Z}_{\geq 0}^r)^b$$
-
-s.t.  $k_j = \sum_{i=1}^b u_{i,j} \quad \forall j \in [r]$ .
-
-## $$\underline{u}_i \geq_{\text{lex}} \underline{u}_{i+1}$$
-
-$$\forall i \in [b - 1].$$
+$$\begin{aligned}\nu &= (\underline{u}_1, \dots, \underline{u}_b) \in (\mathbb{Z}_{\geq 0}^r)^b \\ \text{s.t.} \quad k_j &= \sum_{i=1}^b u_{i,j} \qquad \forall j \in [r]. \\ \underline{u}_i &\geq_{\text{lex}} \underline{u}_{i+1} \qquad \forall i \in [b - 1].\end{aligned}$$
 
 We call the  $\underline{u}_i$  *blocks* of the vector partition. Each vector partition is an equivalence class of diagrams modulo the forgetting of the distinction between vertices in the same group  $\{(v, w) : w \in \{1, \dots, k_v\}\}$ . In this way, the relationship between diagrams and vector partitions is analogous to the relationship between set partitions and integer partitions; we thus write  $\nu = \text{type}(\pi)$  if the diagram  $\pi$  is in the equivalence class induced by the vector partition  $\nu$ . We also say that the type of each block  $S \in \pi$  is its corresponding vector in  $\nu$ :
 
@@ -1574,14 +1543,13 @@ $$\text{type}(S)_i = \#\{w \in [k_i] : (v, w) \in S\}.$$
 
 Taking this perspective, we can define the properties *connected* and  $[\leq M]$ -*mixed* analogously to the definitions for diagrams. We denote the set of all vector partitions of  $\underline{k}$  by  $\text{Vec}(\underline{k})$ , and the subset of connected  $[\leq M]$ -mixed vector partitions by  $\text{cVec}_{[\leq M]}(\underline{k})$ .
 
-<span id="page-44-4"></span>**Proposition S.3.4.** *Fix  $\nu \in \text{Vec}(\underline{k})$ , and for each  $0 \leq \underline{u} \leq \underline{k}$  (entrywise) let  $\nu(\underline{u})$  denote the number of times  $\underline{u}$  appears in  $\nu$ . Then, the number of diagrams with type  $\nu$  is*
+<span id="page-44-4"></span>**Proposition S.3.4.** *Fix  $\nu \in \text{Vec}(\underline{k})$ , and for each  $\underline{0} \leq \underline{u} \leq \underline{k}$  (entrywise) let  $\nu(\underline{u})$  denote the number of times  $\underline{u}$  appears in  $\nu$ . Then, the number of diagrams with type  $\nu$  is*
 
-c vec ν := Qk  ν(u)! Qr i=1 i (u !)ν(u)  .
+$$c_\nu^{\text{vec}} := \frac{\prod_{i=1}^r k_i!}{\prod_{\underline{u}=\underline{0}}^{\underline{k}} \left( \nu(\underline{u})! \prod_{i=1}^r (u_i!)^{\nu(\underline{u})} \right)}.$$
 
 <span id="page-44-3"></span><span id="page-44-1"></span>**Theorem S.3.5** (Combinatorial restatement of A.2). *Let  $Z \in \mathbb{R}^n$  be a random variable with finite moments and let  $\phi: \mathbb{R} \rightarrow \mathbb{R}$  be a polynomial, which we think of as acting coordinatewise on  $Z$ . Then*
 
-$$\kappa_r[\phi(Z)]_{j_1, \dots, j_r} = \sum_{\mathbf{k} \in \mathbb{Z}_{\geq 0}} \left( \prod_{v=1}^r \frac{1}{k_v!} \hat{\phi}_{k_v}^{(\mathbb{E}[Z_{j_v}], \text{Var}(Z_{j_v}))} \right) \sum_{\nu \in \text{cvec}[]_{\leq 2}(k)} c_{\nu}^{\text{vec}} \prod_{\underline{u} \in \nu} (\tilde{\mathcal{A}}_{\underline{u}} \kappa|_{\underline{u}}[Z])_{j_1, \dots, j_r}.$$
-(10)
+$$\kappa_r[\phi(Z)]_{j_1, \dots, j_r} = \sum_{\underline{k} \in \mathbb{Z}_{\geq 0}^r} \left( \prod_{v=1}^r \frac{1}{k_v!} \widehat{\phi}_{k_v}^{(\mathbb{E}[Z_{j_v}], \text{Var}(Z_{j_v}))} \right) \sum_{\nu \in \text{cVec}_{[\leq 2]}(\underline{k})} c_{\nu}^{\text{vec}} \prod_{\underline{u} \in \nu} (\tilde{\mathfrak{D}}_{\underline{u}} \kappa_{|\underline{u}|}[Z])_{j_1, \dots, j_r}. \quad (10)$$
 
 Both of these results are proven in Section S.7.4. When  $\phi$  is not a polynomial, the sum in (10) is infinite and possibly diverges (for polynomials  $\phi$ , all Hermite coefficients of degree larger than  $\deg(\phi)$  are zero, so this summation is finite). It turns out that, for large enough  $n$ , a careful truncation of the series via a condition (14) on vector partitions results in an approximation of the cumulant that is sufficient to obtain the desired MSE bound; see Section S.6 for the analysis. Our cumulant propagation algorithm uses this truncation.
 
@@ -1593,7 +1561,9 @@ Section S.3.2 provides a summation formula for cumulants after applying a coordi
 
 **Definition S.3.6.** Let  $X$  be an  $\mathbb{R}^n$ -valued random variable, and  $r \geq 1$ . For a multi-exponent  $\underline{\alpha} \in \mathbb{Z}_{\geq 1}^r$ , define the power cumulant
 
-κ P α[X]i1,...,ir =  0 κ[X i1 α1 , ..., Xαr ir ] if i1, ..., ir are pairwise distinct o/w
+$$\kappa^{\mathsf{P}}_{\underline{\alpha}}[X]_{i_1,\dots,i_r} = \begin{cases} \kappa[X_{i_1}^{\alpha_1}, \dots, X_{i_r}^{\alpha_r}] & \text{if } i_1, \dots, i_r \text{ are pairwise distinct} \\ 0 & \text{o/w.} \end{cases}$$
+
+This is a tensor in $\mathcal{S}^{\alpha}(\mathbb{R}^n)$, the set of tensors invariant under permutations in $\mathrm{Stab}_{S_r}(\alpha)$.
 
 <!-- page 46 -->
 
@@ -1601,11 +1571,11 @@ The standard cumulant tensors can be written as a sum of products of these tenso
 
 <span id="page-45-2"></span>**Proposition S.3.7** (Power cumulant partition formula). *Cumulants can be computed from power cumulants slicewise: for each  $\lambda \vdash r$  with  $b$  blocks,*
 
-$$\tilde{\mathcal{D}}_{\lambda} \kappa_r[X] = \sum_{\nu \in \text{Vec}(\lambda)} c_{\nu}^{\text{vec}} c_{\nu}^{\text{P}} \prod_{\underline{u} \in \nu} \tilde{\mathcal{D}}_{\underline{u}} \kappa_{|\underline{u}|^\text{P}}[X],$$
+$$\tilde{\mathfrak{D}}_{\lambda} \kappa_r[X] = \sum_{\nu \in \text{Vec}(\lambda)} c_{\nu}^{\text{vec}} c_{\nu}^{\mathsf{P}} \prod_{\underline{u} \in \nu} \tilde{\mathfrak{D}}_{\underline{u}} \kappa^{\mathsf{P}}_{|\underline{u}|}[X],$$
 
 where the product is taken elementwise and
 
-$$c_{\nu}^{\text{P}} := \sum_{\omega \vdash \nu} \mathbb{1}[\omega \text{ totally disconnected}] (-1)^{|\omega|-1} (|\omega| - 1)!.$$
+$$c_{\nu}^{\mathsf{P}} := \sum_{\omega \vdash \nu} \mathbb{1}[\omega \text{ totally disconnected}] (-1)^{|\omega|-1} (|\omega| - 1)!.$$
 
 Here the sum is over set partitions  $\omega$  of  $\nu$  (which itself is a set of tuples in  $[b]$ ),  $|\omega|$  is the number of blocks in  $\omega$ , and  $\omega$  is said to be totally disconnected if for each block of  $\omega$ , all tuples in that block have disjoint support in  $[b]$ .
 
@@ -1619,7 +1589,7 @@ In this section, we provide explicit expressions for the Hermite coefficients of
 
 <span id="page-45-0"></span>**Proposition S.3.8.** *Let  $\phi = \text{ReLU}$ . Fix  $\mu \in \mathbb{R}$  and  $\sigma^2 \in \mathbb{R}_{>0}$  and let  $Z \sim \mathcal{N}(\mu, \sigma^2)$ . Write  $\alpha = \mu/\sigma$ , let  $\text{He}_i$  denote the  $i^{\text{th}}$  standard probabilist's Hermite polynomial, and let  $\varphi$  and  $\Phi$  denote the standard Gaussian probability density function and cumulative distribution function, respectively. Then, for any  $k \in \mathbb{Z}_{\geq 0}$  and  $p \in \mathbb{Z}_{>0}$ ,*
 
-$$\widehat{\phi}^p_k^{(\mu, \sigma^2)} = \begin{cases} p! \Phi(\alpha) & k = p \\ p! (-1)^{k-p-1} \sigma^{-(k-p)} \text{He}_{k-p-1}(\alpha) \varphi(\alpha) & k > p \\ \sigma^{p-k} (P_{1,p,k}(\alpha) \varphi(\alpha) + P_{2,p,k}(\alpha) \Phi(\alpha)) & k < p \end{cases}$$
+$$\widehat{\phi^p}_k^{(\mu, \sigma^2)} = \begin{cases} p! \Phi(\alpha) & k = p \\ p! (-1)^{k-p-1} \sigma^{-(k-p)} \text{He}_{k-p-1}(\alpha) \varphi(\alpha) & k > p \\ \sigma^{p-k} (P_{1,p,k}(\alpha) \varphi(\alpha) + P_{2,p,k}(\alpha) \Phi(\alpha)) & k < p \end{cases}$$
 
 where
 
@@ -1643,23 +1613,29 @@ We say  $\gamma$  is *totally disconnected* (t.d.) if it contains only self-loop
 
 <span id="page-46-4"></span>**Proposition S.3.10.** *There exist coefficients  $c_{\lambda, \gamma}^{\text{g}}$  such that, for any  $\mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n)$ , any integer  $0 \leq s \leq \lfloor \frac{r}{2} \rfloor$ , and any  $\lambda = (\lambda_1, \dots, \lambda_b) = (1^{b_1} \dots r^{b_r}) \vdash r$  with  $b$  blocks,*
 
-(11)
+$$\mathrm{tr}^s\, \mathfrak{D}_\lambda \mathbf{T} = \sum_{\gamma \in \Gamma_{t.d.}([b],s)} \left( c^{\mathrm{g}}_{\lambda,\gamma} \mathbb{1}_{\lambda \geq d_\gamma} \tilde{\mathfrak{D}}^{-1}_{(\lambda - d_\gamma)} \operatorname*{Sum}_{\{j : \lambda_j = d_\gamma(j)\}} \tilde{\mathfrak{D}}_\lambda \mathbf{T} \right), \quad (11)$$
 
-$$\text{tr}^s \mathfrak{D}_\lambda \mathbf{T} = \sum_{\gamma \in \Gamma_{t,d} ([b], s)} \left( c_{\lambda, \gamma}^g \mathbb{1}_{\lambda \geq d_\gamma} \tilde{\mathfrak{D}}_{(\lambda-d_\gamma)}^{-1} \sum_{\{j: \lambda_j = d_\gamma(j)\}} \tilde{\mathfrak{D}}_\lambda \mathbf{T} \right), \quad (11)$$
-where  $\text{Sum}_{\{j: \lambda_j = d_\gamma(j)\}}$  is the operator that sums along indices  $\{j : \lambda_j = d_\gamma(j)\}$  and the difference between  $\lambda$  and  $d_\gamma$  is taken entrywise. Explicitly,
+where  $\mathrm{Sum}_{\{j: \lambda_j = d_\gamma(j)\}}$  is the operator that sums along indices  $\{j : \lambda_j = d_\gamma(j)\}$  and the difference between  $\lambda$  and  $d_\gamma$  is taken entrywise. Explicitly,
 
 <span id="page-46-2"></span><span id="page-46-1"></span>
-$$c_{\lambda, \gamma}^g := \frac{2^s s! r! \prod_{i \in [b]} (\lambda_i - d_{\gamma}(i) + 1) d_{\gamma}(i)}{(r - 2s + 1)_{2s} \prod_{i \in [r]} b_j ! \prod_{i \in [b]} \lambda_i ! 2^{\gamma(\{i\})} \prod_{\{i, j\} \subset [b]} \gamma(\{i, j\})!}.$$
+
+$$c^{\mathrm{g}}_{\lambda,\gamma} := \frac{2^s s! r! \prod_{i \in [b]} (\lambda_i - d_\gamma(i) + 1)_{d_\gamma(i)}}{(r - 2s + 1)_{2s} \prod_{j \in [r]} b_j! \prod_{i \in [b]} \lambda_i! 2^{\gamma(\{i\})} \prod_{\{i,j\} \subseteq [b]} \gamma(\{i,j\})!}.$$
+
+Provided  $\tilde{\mathfrak{D}}_\lambda \mathbf{T}$ , (11) can be computed in  $O(n^{r-2s})$  time, faster than the  $O(n^r)$  time of naïvely applying  $\tilde{\mathfrak{D}}_\lambda^{-1}$  then  $\mathrm{tr}^s$  in sequence.
 
 <span id="page-46-5"></span>**Proposition S.3.11.** *There exist coefficients  $\tilde{c}_{\lambda, \gamma}^g$  such that, given an integer  $0 \leq s \leq \lfloor \frac{r}{2} \rfloor$  and  $\lambda = (\lambda_1, \dots, \lambda_b) = (1^{b_1} \dots r^{b_r}) \vdash r$  with  $b$  blocks, for any  $\mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n)$  and  $\mathbf{M} \in \mathcal{S}^2(\mathbb{R}^n)$ ,*
 
-|                                                                                                         |                   |                              |                                                                           | D˜ λg s M(T) = γ∈Γ([b]s) X c˜ g λ,γT ⊙γ M, |                |                           | (12) |
-|---------------------------------------------------------------------------------------------------------|-------------------|------------------------------|---------------------------------------------------------------------------|--------------------------------------------|----------------|---------------------------|------|
-| where (T \$\odot _ { \gamma }\$ M) \$\in \mathcal { S } ^ \lambda ( \mathbb { R } ^ n )\$ is defined by |                   |                              |                                                                           |                                            |                |                           |      |
-|                                                                                                         | (T ⊙γ M)i1,...,ib | = ( (D˜ 0 λ−dγ T)i1,...,ib Q |                                                                           |                                            | {u,v}∈γ Miu,iv | otherwise. i all distinct |      |
-| Explicitly,                                                                                             |                   |                              | c˜ g λ,γ := Q ib Q i∈[b] 2 γ({i}) (λi − Q dγ(i) ib + 1)dγ γ({i, (i) j})!. |                                            |                |                           |      |
+$$\tilde{\mathfrak{D}}_\lambda g^s_{\mathbf{M}}(\mathbf{T}) = \sum_{\gamma \in \Gamma([b],s)} \tilde{c}^{\mathrm{g}}_{\lambda,\gamma} \mathbf{T} \odot_\gamma \mathbf{M}, \quad (12)$$
 
-Equation 12 can be computed in  $O(n^b)$  time, faster than the  $O(n^{r+2s})$  time of naïvely applying  $g_{\mathbf{w}}$  and  $\mathfrak{D}_\lambda$  in sequence.
+where  $(\mathbf{T} \odot_\gamma \mathbf{M}) \in \mathcal{S}^\lambda(\mathbb{R}^n)$  is defined by
+
+$$(\mathbf{T} \odot_\gamma \mathbf{M})_{i_1,\dots,i_b} = \begin{cases} (\tilde{\mathfrak{D}}_{\lambda - d_\gamma} \mathbf{T})_{i_1,\dots,i_b} \prod_{\{u,v\} \in \gamma} \mathbf{M}_{i_u,i_v} & \underline{i} \text{ all distinct} \\ 0 & \text{otherwise.} \end{cases}$$
+
+Explicitly,
+
+$$\tilde{c}^{\mathrm{g}}_{\lambda,\gamma} := \frac{\prod_{i \in [b]} (\lambda_i - d_\gamma(i) + 1)_{d_\gamma(i)}}{\prod_{i \in [b]} 2^{\gamma(\{i\})} \prod_{\{i,j\} \subseteq [b]} \gamma(\{i,j\})!}.$$
+
+Equation 12 can be computed in  $O(n^b)$  time, faster than the  $O(n^{r+2s})$  time of naïvely applying  $g_{\mathbf{W}}$  and  $\mathfrak{D}_\lambda$  in sequence.
 
 We defer the proofs to Section S.8.4.
 
@@ -1671,13 +1647,11 @@ In this section, we describe in detail the basic cumulant propagation algorithm 
 
 Our basic cumulant propagation estimator takes  $O(n^{K+1})$  time and incurs  $O(n^{-K})$  MSE for all *integral*  $K \geq 0$ , thus matching sampling for non-integral  $K$  as well (by taking the floor). The factorized version of this algorithm takes only  $O(n^K)$  time to compute the same estimate (and thus obtain the same MSE). The augmented version improves the constant factor of the leading-order term in MSE without worsening the leading-order term in time (assuming unfactorized).
 
-Propagating the harmonic projections through a linear layer W is conceptually easy (but is asymptotically the most expensive step): we simply apply the symmetric contraction ⊙W and replace cups with WW⊤-cups. For nonlinearities, we use the formulae in Section S.3.5 to move from the harmonic to the diagonal decomposition, apply the power cumulant combinatorics in the diagonal setting, then project back to harmonics.
+Propagating the harmonic projections through a linear layer $\mathbf{W}$ is conceptually easy (but is asymptotically the most expensive step): we simply apply the symmetric contraction $\odot\mathbf{W}$ and replace cups with $\mathbf{W}\mathbf{W}^\top$-cups. For nonlinearities, we use the formulae in Section S.3.5 to move from the harmonic to the diagonal decomposition, apply the power cumulant combinatorics in the diagonal setting, then project back to harmonics.
 
 <span id="page-46-3"></span>
 
-## S.4.1
-
-## Basic algorithm
+## S.4.1 Basic algorithm
 
 The input to the algorithm is the following data:
 
@@ -1788,9 +1762,7 @@ For ease of exposition, we demonstrate the factorized form of the basic algorith
 
 <span id="page-49-0"></span>
 
-| Ti1,i2,i3 = 6 1 ∈S X j=1 X J Aiσ(1),jBiσ(2),jCiσ(3),j | (15) |
-|-------------------------------------------------------|------|
-|-------------------------------------------------------|------|
+$$\mathbf{T}_{i_1,i_2,i_3} = \frac{1}{6} \sum_{\sigma \in S_3} \sum_{j=1}^J \mathbf{A}_{i_{\sigma(1)},j} \mathbf{B}_{i_{\sigma(2)},j} \mathbf{C}_{i_{\sigma(3)},j} \quad (15)$$
 
 where  $J$  is the number of factors and  $\mathbf{A}, \mathbf{B}, \mathbf{C} \in \mathbb{R}^{n \times J}$ . Throughout,  $J = O(n)$ . We notate (15) sans indices as
 
@@ -1798,38 +1770,38 @@ $$\mathbf{T} = F(\mathbf{A}, \mathbf{B}, \mathbf{C}).$$
 
 It is easily verified that sums of factored tensors are factored by concatenation:
 
-$$F(\mathbf{A}, \mathbf{B}, \mathbf{C}) + F(\mathbf{A}', \mathbf{B}', \mathbf{C}') = F([\mathbf{A} \quad \mathbf{A}'], [\mathbf{B} \quad \mathbf{B}'], [\mathbf{C} \quad \mathbf{C}']).$$
+$$F(\mathbf{A}, \mathbf{B}, \mathbf{C}) + F(\mathbf{A}', \mathbf{B}', \mathbf{C}') = F\left([\mathbf{A} \quad \mathbf{A}'], [\mathbf{B} \quad \mathbf{B}'], [\mathbf{C} \quad \mathbf{C}']\right).$$
 
 Hence summing factored tensors sums the number of factors.
 
 The symmetric contraction of a factored tensor is
 
 $$F(\mathbf{A}, \mathbf{B}, \mathbf{C}) \odot \mathbf{W} = F(\mathbf{WA}, \mathbf{WB}, \mathbf{WC}).$$
+
 When  $J = O(n)$ , the factors of the symmetric contraction can be computed in  $O(n^3)$  time—this is what gives us the asymptotic improvement over the naïve  $O(n^4)$  linear step.
 
 **Diagonals of factored tensors** Let  $*$  denote the entrywise (Hadamard) matrix product. Then
 
-$$(\tilde{\mathfrak{D}}_{(3)}F(\mathbf{A}, \mathbf{B}, \mathbf{C}))_i = \sum_{j=1}^J (\mathbf{A} * \mathbf{B} * \mathbf{C})_{i,j},$$
-<span id="page-49-1"></span>(D˜ (2,1)F(A, B, C))i1,i2 = 1[i1 ̸= i2] 3 1 X J ((B ∗ C)i1,jAi2,j + (A ∗ C)i1,jBi2,j + (A ∗ B)i1,jCi2,j ).
+<span id="page-49-1"></span>
+$$\begin{aligned}(\tilde{\mathfrak{D}}_{(3)}F(\mathbf{A}, \mathbf{B}, \mathbf{C}))_i &= \sum_{j=1}^J (\mathbf{A} * \mathbf{B} * \mathbf{C})_{i,j}, \\ (\tilde{\mathfrak{D}}_{(2,1)}F(\mathbf{A}, \mathbf{B}, \mathbf{C}))_{i_1,i_2} &= \mathbb{1}[i_1 \neq i_2] \frac{1}{3} \sum_{j=1}^J \left((\mathbf{B} * \mathbf{C})_{i_1,j}\mathbf{A}_{i_2,j} + (\mathbf{A} * \mathbf{C})_{i_1,j}\mathbf{B}_{i_2,j} + (\mathbf{A} * \mathbf{B})_{i_1,j}\mathbf{C}_{i_2,j}\right). \quad (16)\end{aligned}$$
 
-When  $J = O(n)$ , these can be computed in  $O(n^3)$  time. (16)
+When  $J = O(n)$ , these can be computed in  $O(n^3)$  time.
 
 **Factoring diagonals** For  $T \in \mathcal{S}^3(\mathbb{R}^n)$ ,
 
 <span id="page-49-2"></span>
 
-| D(3)T = F((D | (3)T n ⊤ , In, In), )1 \$\mathfrak { D } _ { ( 2 , 1 ) } \mathbf { T } = 3 F ( \tilde { \mathfrak { D } } _ { ( 2 , 1 ) } \mathbf { T } , \mathbf { I } _ n , \mathbf { I } _ n ) .\$ | (17) |
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
+$$\begin{aligned}\mathfrak{D}_{(3)}\mathbf{T} &= F((\tilde{\mathfrak{D}}_{(3)}\mathbf{T})\mathbf{1}_n^\top, \mathbf{I}_n, \mathbf{I}_n), \\ \mathfrak{D}_{(2,1)}\mathbf{T} &= 3F(\tilde{\mathfrak{D}}_{(2,1)}\mathbf{T}, \mathbf{I}_n, \mathbf{I}_n). \quad (17)\end{aligned}$$
 
 where  $\mathbf{1}_n \in \mathbb{R}^n$  is the all-ones vector and  $\mathbf{I}_n \in \mathbb{R}^{n \times n}$  is the identity matrix.
 
 **Factoring the diagram summation formula** We now consider factoring (13) when  $\lambda = (1, 1, 1)$ . Suppose we are at layer  $\ell$  of cumulant propagation. Let  $\mu$  and  $\sigma^2$  be the propagated estimates for mean and variance respectively, and write
 
-$$\mathbf{f}_k^{(\ell)} := \hat{\phi}_{\ell k}^{(\mu_k, \sigma_k^2)}, \quad \mathbf{Q}_{\underline{u}}^{(\ell)} := \hat{\mathcal{D}}_{\underline{u}} g_{\mathbf{M}^{(\ell)}}^{s_3(\underline{u})} \mathbf{T}_{|\underline{u}|}^{(\ell)}, \quad \mathbf{M}^{(\ell)} := \mathbf{W} \mathbf{W}^\top.$$
+$$\mathbf{f}_k^{(\ell)} := \widehat{\phi}_{\ell\, k}^{(\mu_k, \sigma_k^2)}, \quad \mathbf{Q}_{\underline{u}}^{(\ell)} := \tilde{\mathfrak{D}}_{\underline{u}}\, g_{\mathbf{M}^{(\ell)}}^{s_3(\underline{u})} \mathbf{T}_{|\underline{u}|}^{(\ell)}, \quad \mathbf{M}^{(\ell)} := \mathbf{W}\mathbf{W}^\top.$$
+
 where  $\mathbf{T}$  comes from Step 2a. Recall each  $\mathbf{Q}_{\underline{u}}^{(\ell)}$  is computed using (12). Then, grouping diagrams by orbits under permutations of indices,
 
-$$(\tilde{\mathfrak{D}}_{(1,1,1)} \tilde{\kappa}^P [X^{(\ell)}])_{i_1, i_2, i_3} = \mathbb{1}[i_j \text{ all distinct}] \left( \right. \\ \sum_{\sigma \in A_3} \sum_{k_1, \dots, k_4 \in [2]} \frac{1}{k!} (\mathbf{f}_{k_1}^{(\ell)})_{i_{\sigma(1)}} (\mathbf{f}_{k_2+k_3}^{(\ell)})_{i_{\sigma(2)}} (\mathbf{f}_{k_4}^{(\ell)})_{i_{\sigma(3)}} (\mathbf{Q}_{(k_1, k_2)}^{(\ell)})_{i_{\sigma(1)}, i_{\sigma(2)}} (\mathbf{Q}_{(k_3, k_4)}^{(\ell)})_{i_{\sigma(2)}, i_{\sigma(3)}} \\ + (\mathbf{f}_1^{(\ell)})_{i_{\sigma(1)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(2)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(1)}} (\mathbf{Q}_{(1,1,1)}^{(\ell)})_{i_1, i_2, i_3} \\ + \sum_{\sigma \in A_2} \frac{1}{2} (\mathbf{f}_2^{(\ell)})_{i_{\sigma(1)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(2)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(3)}} (\mathbf{Q}_{(2,1,1)}^{(\ell)})_{i_{\sigma(1)}, i_{\sigma(2)}, i_{\sigma(3)}} \left. \right. \\$$
+$$\begin{aligned}(\tilde{\mathfrak{D}}_{(1,1,1)} \tilde{\kappa}^{\mathsf{P}}[X^{(\ell)}])_{i_1, i_2, i_3} = \mathbb{1}[i_j \text{ all distinct}] \Bigg( &\sum_{\sigma \in A_3} \sum_{k_1, \dots, k_4 \in [2]} \frac{1}{\underline{k}!} (\mathbf{f}_{k_1}^{(\ell)})_{i_{\sigma(1)}} (\mathbf{f}_{k_2+k_3}^{(\ell)})_{i_{\sigma(2)}} (\mathbf{f}_{k_4}^{(\ell)})_{i_{\sigma(3)}} (\mathbf{Q}_{(k_1, k_2)}^{(\ell)})_{i_{\sigma(1)}, i_{\sigma(2)}} (\mathbf{Q}_{(k_3, k_4)}^{(\ell)})_{i_{\sigma(2)}, i_{\sigma(3)}} \\ &+ (\mathbf{f}_1^{(\ell)})_{i_{\sigma(1)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(2)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(1)}} (\mathbf{Q}_{(1,1,1)}^{(\ell)})_{i_1, i_2, i_3} \\ &+ \sum_{\sigma \in A_3} \frac{1}{2} (\mathbf{f}_2^{(\ell)})_{i_{\sigma(1)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(2)}} (\mathbf{f}_1^{(\ell)})_{i_{\sigma(3)}} (\mathbf{Q}_{(2,1,1)}^{(\ell)})_{i_{\sigma(1)}, i_{\sigma(2)}, i_{\sigma(3)}} \Bigg),\end{aligned}$$
 
 <!-- page 51 -->
 
@@ -1885,57 +1857,61 @@ This is  $2n$  factors total.
 
 <!-- page 52 -->
 
-## (a) From the previous layer, we have
+(a) From the previous layer, we have
 
-## $$\tilde{\eta}_1[X^{(\ell-1)}] \in \mathcal{S}^1(\mathbb{R}^n),$$
+$$\tilde{\eta}_1[X^{(\ell-1)}] \in \mathcal{S}^1(\mathbb{R}^n),$$
 
 $$\begin{aligned}\tilde{\eta}_2[X^{(\ell-1)}] &\in \mathcal{S}^2(\mathbb{R}^n) \\ \mathbf{A}^{(\ell-1)}, \mathbf{B}^{(\ell-1)}, \mathbf{C}^{(\ell-1)} &\in \mathbb{R}^{n \times J^{(\ell-1)}} \\ \tilde{\eta}_4[X^{(\ell-1)}] &\in \mathcal{S}^1(\mathbb{R}^n).\end{aligned}$$
 
 where implicitly  $\tilde{\eta}_3[X^{(\ell-1)}] = F(\mathbf{A}^{(\ell-1)}, \mathbf{B}^{(\ell-1)}, \mathbf{C}^{(\ell-1)})$ , but we never explicitly compute this tensor. Compute and store
 
 $$\begin{aligned} \mathbf{T}_r^{(\ell)} &:= \tilde{\eta}_r[X^{(\ell-1)}] \odot \mathbf{W}^{(\ell)} \quad \forall r \in \{1, 2, 4\} \\ \mathbf{M}^{(\ell)} &:= \mathbf{W}^{(\ell)} \mathbf{W}^{(\ell)\top}, \end{aligned}$$
+
 which take time  $O(n^3)$ , as well as  $\mathbf{W}^{(\ell)} \mathbf{A}^{(\ell-1)}$ ,  $\mathbf{W}^{(\ell)} \mathbf{B}^{(\ell-1)}$ ,  $\mathbf{W}^{(\ell)} \mathbf{C}^{(\ell-1)}$ . which take time  $O(n^2 J^{(\ell-1)})$ .
 
 <span id="page-51-0"></span>
 
-## (b) Compute power cumulants via diagram summation:
+(b) Compute power cumulants via diagram summation:
 
-<span id="page-51-2"></span>i. As in Step 2b, compute the estimated pre-activation mean and variance vectors. Then, for each  $r \in \{4\}$  and  $\lambda \vdash r$ , if  $\lambda$  has no more than 2 blocks and  $\lambda \neq (3, 1)$ , compute  $\tilde{\mathcal{D}}_\lambda(\tilde{\kappa}^P [X^{(\ell)}])$  using (13). Note that this sum involves terms of the form
+<span id="page-51-2"></span>i. As in Step 2b, compute the estimated pre-activation mean and variance vectors. Then, for each  $r \in [4]$  and  $\lambda \vdash r$ , if  $\lambda$  has no more than 2 blocks and  $\lambda \neq (3, 1)$ , compute  $\tilde{\mathfrak{D}}_\lambda(\tilde{\kappa}^{\mathsf{P}} [X^{(\ell)}])$  using (13). Note that this sum involves terms of the form
 
-$$\tilde{\mathcal{D}}_\lambda \mathbf{T}_3^{(\ell-1)} = \tilde{\mathcal{D}}_\lambda F(\mathbf{W}^{(\ell)} \mathbf{A}^{(\ell-1)}, \mathbf{W}^{(\ell)} \mathbf{B}^{(\ell-1)}, \mathbf{W}^{(\ell)} \mathbf{C}^{(\ell-1)}).$$
+$$\tilde{\mathfrak{D}}_\lambda \mathbf{T}_3^{(\ell-1)} = \tilde{\mathfrak{D}}_\lambda F(\mathbf{W}^{(\ell)} \mathbf{A}^{(\ell-1)}, \mathbf{W}^{(\ell)} \mathbf{B}^{(\ell-1)}, \mathbf{W}^{(\ell)} \mathbf{C}^{(\ell-1)}).$$
+
 for  $\lambda \in \{(3), (2, 1)\}$ . Compute these terms using (16) applied to the cached values of the  $\mathbf{W}^{(\ell)}$ -transformed previous-layer factors from Step (b) i.
 
 ii. Compute the  $(1, 1, 1)$  slice in factored form. Explicitly,
 
 $$\begin{aligned}\hat{\mathbf{A}}^{(\ell)} &:= \begin{bmatrix} \mathbf{A}_{\text{two},1}^{(\ell)} & \mathbf{A}_{\text{two},2}^{(\ell)} & \mathbf{A}_{(1,1,1)}^{(\ell)} & \mathbf{A}_{(2,1,1),1}^{(\ell)} & \mathbf{A}_{(2,1,1),2}^{(\ell)} \end{bmatrix} \\ \hat{\mathbf{B}}^{(\ell)} &:= \begin{bmatrix} \mathbf{B}_{\text{two},1}^{(\ell)} & \mathbf{B}_{\text{two},2}^{(\ell)} & \mathbf{B}_{(1,1,1)}^{(\ell)} & \mathbf{B}_{(2,1,1),1}^{(\ell)} & \mathbf{B}_{(2,1,1),2}^{(\ell)} \end{bmatrix} \\ \hat{\mathbf{C}}^{(\ell)} &:= \begin{bmatrix} \mathbf{C}_{\text{two},1}^{(\ell)} & \mathbf{C}_{\text{two},2}^{(\ell)} & \mathbf{C}_{(1,1,1)}^{(\ell)} & \mathbf{C}_{(2,1,1),1}^{(\ell)} & \mathbf{C}_{(2,1,1),2}^{(\ell)} \end{bmatrix}\end{aligned}$$
 
-with the factors defined as in (18), 19, 20. (The (1, 1, 1) factors make use of the W(ℓ) - transformed previous-layer factors from Step (b) i.) Then
+with the factors defined as in (18), 19, 20. (The $(1, 1, 1)$ factors make use of the $\mathbf{W}^{(\ell)}$-transformed previous-layer factors from Step (b) i.) Then
 
-D˜ (1,1,1)(˜κ P [X(ℓ) ])i1,i2,i3 = 1[all ij distinct]F(Aˆ (ℓ) , Bˆ (ℓ) , Cˆ (ℓ) )i1,i2,i3 ,
+$$\tilde{\mathfrak{D}}_{(1,1,1)}(\tilde{\kappa}^{\mathsf{P}}[X^{(\ell)}])_{i_1,i_2,i_3} = \mathbb{1}[\text{all } i_j \text{ distinct}] F(\hat{\mathbf{A}}^{(\ell)}, \hat{\mathbf{B}}^{(\ell)}, \hat{\mathbf{C}}^{(\ell)})_{i_1,i_2,i_3},$$
 
-though we never explicitly evaluate this expression for the full tensor  $\widehat{\mathcal{D}}_{(1,1,1)}(\tilde{\kappa}^P [X^{(\ell)}])$ . Note that this step adds  $4n$  factors to those propagated from the previous layer.
+though we never explicitly evaluate this expression for the full tensor  $\tilde{\mathfrak{D}}_{(1,1,1)}(\tilde{\kappa}^{\mathsf{P}} [X^{(\ell)}])$ . Note that this step adds  $4n$  factors to those propagated from the previous layer.
 
-<span id="page-51-1"></span>(c) For  $r \in [4]$  and  $\lambda \vdash r$  with no more than 2 blocks and excluding  $(3, 1)$ , compute  $\mathfrak{D}_\lambda \tilde{\kappa}_r [X^{(\ell)}]$  using (S.3.7) as in Step 2c of the basic algorithm.
+<span id="page-51-1"></span>(c) For  $r \in [4]$  and  $\lambda \vdash r$  with no more than 2 blocks and excluding  $(3, 1)$ , compute  $\tilde{\mathfrak{D}}_\lambda \tilde{\kappa}_r [X^{(\ell)}]$  using (S.3.7) as in Step 2c of the basic algorithm.
 
 (d) Form the  $\tilde{\eta}_r[X^{(\ell)}]$  tensors:
 
 - i. For  $r \in \{1, 2, 4\}$ , compute  $\eta_r[X^{(\ell)}]$  as in Step 2d of the basic algorithm, using  $\tilde{\mathfrak{D}}_\lambda \tilde{\kappa}_r[X^{(\ell)}]$  computed in Step (c).
 - ii. On the  $(1, 1, 1)$ -diagonal, cumulants and power cumulants coincide. Thus the factorization  $F(\hat{\mathbf{A}}^{(\ell)}, \hat{\mathbf{B}}^{(\ell)}, \hat{\mathbf{C}}^{(\ell)})$  computed in Step (b) ii agrees with  $\eta_3[X^{(\ell)}]$  on the  $(1, 1, 1)$ -diagonal, but we need to subtract out the other  $\lambda$ -diagonals and replace them with the values from Step (c). That is, for  $\lambda \in \{(3,), (2, 1)\}$ , define the diagonal adjustment
 
-$$\mathbf{D}_\lambda := \tilde{\mathcal{D}}_\lambda \tilde{\kappa}_\tau [X^{(\ell)}] - \tilde{\mathcal{D}}_\lambda F(\hat{\mathbf{A}}^{(\ell)}, \hat{\mathbf{B}}^{(\ell)}, \hat{\mathbf{C}}^{(\ell)})$$
+$$\mathbf{D}_\lambda := \tilde{\mathfrak{D}}_\lambda \tilde{\kappa}_r [X^{(\ell)}] - \tilde{\mathfrak{D}}_\lambda F(\hat{\mathbf{A}}^{(\ell)}, \hat{\mathbf{B}}^{(\ell)}, \hat{\mathbf{C}}^{(\ell)})$$
 
-where the first term on the right hand side was computed in Step (c) and the second is computed using (16). Factor Dλ using (17):
+where the first term on the right hand side was computed in Step (c) and the second is computed using (16). Factor $\mathbf{D}_\lambda$ using (17):
 
-$$\mathbf{D}_\lambda = F(\mathbf{A}_\lambda^{(\ell)}, \mathbf{B}_\lambda^{(\ell)}, \mathbf{C}_\lambda^{(\ell)}) \quad \forall \lambda \in \{(3), (2, 1)\}$$
+$$\mathbf{D}_\lambda = F(\mathbf{A}_\lambda^{(\ell)}, \mathbf{B}_\lambda^{(\ell)}, \mathbf{C}_\lambda^{(\ell)}) \quad \quad \forall \lambda \in \{(3), (2, 1)\}$$
 
 <!-- page 53 -->
 
-## then append the factored diagonals to the existing factors:
+then append the factored diagonals to the existing factors:
 
-$$\begin{aligned}\mathbf{A}^{(\ell)} &:= [\hat{\mathbf{A}}^{(\ell)} \quad \mathbf{A}_{(3)}^{(\ell)} \quad \mathbf{A}_{(2,1)}^{(\ell)}], \\ \mathbf{B}^{(\ell)} &:= [\hat{\mathbf{B}}^{(\ell)} \quad \mathbf{B}_{(3)}^{(\ell)} \quad \mathbf{B}_{(2,1)}^{(\ell)}], \\ \mathbf{C}^{(\ell)} &:= [\hat{\mathbf{C}}^{(\ell)} \quad \mathbf{C}_{(3)}^{(\ell)} \quad \mathbf{C}_{(2,1)}^{(\ell)}].\end{aligned}$$
+$$\begin{aligned}\mathbf{A}^{(\ell)} &:= \left[\hat{\mathbf{A}}^{(\ell)} \quad \mathbf{A}_{(3)}^{(\ell)} \quad \mathbf{A}_{(2,1)}^{(\ell)}\right], \\ \mathbf{B}^{(\ell)} &:= \left[\hat{\mathbf{B}}^{(\ell)} \quad \mathbf{B}_{(3)}^{(\ell)} \quad \mathbf{B}_{(2,1)}^{(\ell)}\right], \\ \mathbf{C}^{(\ell)} &:= \left[\hat{\mathbf{C}}^{(\ell)} \quad \mathbf{C}_{(3)}^{(\ell)} \quad \mathbf{C}_{(2,1)}^{(\ell)}\right].\end{aligned}$$
+
 We thus obtain factors  $\mathbf{A}^{(\ell)}, \mathbf{B}^{(\ell)}, \mathbf{C}^{(\ell)}$  satisfying
 
 $$\tilde{\eta}_3[X^{(\ell)}] = F(\mathbf{A}^{(\ell)}, \mathbf{B}^{(\ell)}, \mathbf{C}^{(\ell)}),$$
+
 The diagonal adjustment adds another  $2n$  factors. In total,  $J^{(\ell)} = J^{(\ell-1)} + 6n$ .
 
 The number of factors at layer  $\ell$  is then  $J^{(\ell)} = 6n\ell$ . The leading-order in time computation at each layer is the propagation of cumulant factors through the linearity (Step (b) i), which takes time  $O(n^2 J^{(\ell-1)}) = O(n^3\ell)$ . Thus, the time complexity for an  $L$ -layer MLP is  $O(n^3L^2)$ , which is an improvement in  $n$ -dependence but worsening in  $L$ -dependence compared to the basic algorithm's  $O(n^4L)$ .
@@ -1961,7 +1937,7 @@ Then, D has n-growth.
 
 As before, define
 
-∆r[X (ℓ) ] := κr[X (ℓ) ] − κr[X ˜ (ℓ) ]
+$$\begin{aligned}\Delta_r[X^{(\ell)}] &:= \kappa_r[X^{(\ell)}] - \tilde{\kappa}_r[X^{(\ell)}] \\ \Delta_r[Z^{(\ell)}] &:= \kappa_r[Z^{(\ell)}] - \tilde{\kappa}_r[Z^{(\ell)}]\end{aligned}$$
 
 To analyze the basic algorithm, we must understand the error incurred by truncating the Hermite-based diagram summation formula for cumulants (see step (2b) of the description of the basic algorithm in Section S.4.1), as well as the asymptotic behavior of the Hermite coefficients. This can be easily done for polynomial activation functions (see Proposition S.5.3), and we believe it to be possible for quite general activation functions (see the discussion in Section S.6). For now, we formalize this analytic requirement in the following definition.
 
@@ -1969,27 +1945,26 @@ To analyze the basic algorithm, we must understand the error incurred by truncat
 
 1. for all  $k_0 \geq 0$ ,  $r \geq 1$  and  $\underline{\alpha} \in \mathbb{Z}_{\geq 1}^r$ , the tensor sequence
 
-$$R_{\underline{\alpha}, k_0}^{\text{P}} [\phi(Z)]_{j_1, \dots, j_r} := 1(j_1, \dots, j_r \text{ distinct})$$
-
-$$- \sum_{\substack{k \in \mathbb{Z}_{\geq 0}^r \\ |k| \leq k_0}} \frac{1}{k!} \prod_{a=1} \left( \phi^{\alpha_a} k_a \right) j_a \pi \in \text{cl} .$$
+$$\begin{aligned}R^{\mathsf{P}}_{\underline{\alpha}, k_0}[\phi(Z)]_{j_1, \dots, j_r} := 1(j_1, \dots, j_r \text{ distinct}) \cdot \Bigg( &\kappa^{\mathsf{P}}_{\underline{\alpha}}[\phi(Z)] \\ &- \sum_{\substack{\underline{k} \in \mathbb{Z}_{\geq 0}^r \\ |\underline{k}| \leq k_0}} \frac{1}{\underline{k}!} \prod_{a=1}^r \left( \widehat{\phi^{\alpha_a}}_{k_a}^{(\mathbb{E}[Z], \text{Var}[Z])} \right)_{j_a} \sum_{\pi \in \text{cDia}_{[\leq 2]}(\underline{k})} \prod_{S \in \pi} \kappa\left[Z_{j_v} : (v, w) \in S\right] \Bigg)\end{aligned}$$
 
 <!-- page 54 -->
 
 has  $n^{-\frac{k_0+1}{4}}$ -growth.
 
-2. For any  $\alpha, k \geq 0$ , the rank-1 tensor sequences  $\widehat{\phi}^{\alpha}_k^{(\mathbb{E}[Z], \text{Var}[Z])}$  have  $O(1)$ -growth.
+2. For any  $\alpha, k \geq 0$ , the rank-1 tensor sequences  $\widehat{\phi^{\alpha}}_{k}^{(\mathbb{E}[Z], \text{Var}[Z])}$  have  $O(1)$ -growth.
 
 3. If  $\mu, \sigma^2 \in \mathbb{R}^n$  are rank-1 tensor sequences such that  $\mathbb{E}[Z] - \mu$  and  $\text{Var}[Z] - \sigma^2$  have  $n^{-k_0}$ -growth, then
 
-$$\Delta \widehat{\phi}^{\alpha}_k := \widehat{\phi}^{\alpha}_k^{(\mathbb{E}[Z], \text{Var}[Z])} - \widehat{\phi}^{\alpha}_k^{(\mu, \sigma^2)}$$
+$$\Delta \widehat{\phi^{\alpha}}_k := \widehat{\phi^{\alpha}}_{k}^{(\mathbb{E}[Z], \text{Var}[Z])} - \widehat{\phi^{\alpha}}_{k}^{(\mu, \sigma^2)}$$
+
 has  $n^{-k_0}$ -growth.
 
 <span id="page-53-3"></span><span id="page-53-2"></span>We prove that polynomials are tame with respect to  $Z^{(\ell)}$  in Section S.5.3. Our main result is the following theorem, which does not assume that the activation functions are polynomials:
 
 <span id="page-53-4"></span><span id="page-53-0"></span>Theorem S.5.2. Suppose that we use the basic algorithm to estimate cumulants of an MLP. Assume that
 
-1. 1. for all  $\ell \in [L]$ ,  $\phi_\ell$  is tame with respect to  $Z^{(\ell)}$ ; and
-2. 2. for all  $\ell \in [L + 1]$ , the conclusion of Proposition S.2.12 holds: connected fully-contracted diagrams of (pre-)activation cumulants have  $n$ -growth.
+1. for all  $\ell \in [L]$ ,  $\phi_\ell$  is tame with respect to  $Z^{(\ell)}$ ; and
+2. for all  $\ell \in [L + 1]$ , the conclusion of Proposition S.2.12 holds: connected fully-contracted diagrams of (pre-)activation cumulants have  $n$ -growth.
 
 <span id="page-53-1"></span>*Then, for all  $r \geq 1$  and  $\ell \in [L + 1]$ , the tensor sequence  $\Delta_r[Z^{(\ell)}]$  has  $n^{-(K/2)}$  growth.*
 
@@ -2002,21 +1977,22 @@ Assume that for some  $\ell \in 0, \dots, L-1$ , the conclusion holds that for a
 For  $r \geq K + 2$ , note that the basic algorithm assigns  $\tilde{\kappa}_r[Z^{(\ell+1)}] = 0$ , so it suffices to prove that the tensor  $\kappa_r[Z^{(\ell+1)}]$  has  $n^{-K/2}$ -growth. This follows precisely from Corollary S.2.14. For  $1 \leq r \leq K$ , we simply have
 
 $$\Delta_r[Z^{(\ell+1)}] = \Delta_r[X^{(\ell)}] \odot \mathbf{W}^{(\ell+1)}.$$
+
 Therefore, by Proposition S.2.9,
 
-E h ∆r[Z (ℓ+1)] i1,...,ir p i =  2 n pr/2 X E[Dπ,1](Dπ,2)i1,...,ir
+$$\mathbb{E}\left[\Delta_r[Z^{(\ell+1)}]^p_{i_1,\dots,i_r}\right] = \left(\frac{2}{n}\right)^{pr/2} \sum_{\pi \in \mathcal{P}_2([p] \times [r])} \mathbb{E}[D_{\pi,1}](D_{\pi,2})_{i_1,\dots,i_r}$$
 
 where the diagrams  $D_{\pi,1}$  are now fully-contracted tensor diagrams with  $p$  copies of  $\Delta_r[X^{(\ell)}]$ , and the value of  $D_{\pi,2}$  is always 0 or 1. We must prove that each of the diagrams  $D_{\pi,1}$  has  $n^{p(r-K)/2}$ -growth.
 
-## Error of power cumulants:
+**Error of power cumulants:**
 
-The first step is to show that  $\Delta_{\underline{\alpha}}^\mathcal{P}[X^{(\ell)}]$  has  $n^{-K/2}$ -growth, where this tensor is defined in the obvious way. By tameness of  $\phi^{(\ell)}$ , for any  $j_1, \dots, j_r$  distinct,
+The first step is to show that  $\Delta^{\mathsf{P}}_{\underline{\alpha}}[X^{(\ell)}]$  has  $n^{-K/2}$ -growth, where this tensor is defined in the obvious way. By tameness of  $\phi^{(\ell)}$ , for any  $j_1, \dots, j_r$  distinct,
 
-$$\kappa_{\underline{\alpha}}^{\text{P}}[X^{(\ell)}] - \sum_{\substack{\underline{k} \in \mathbb{Z}_{\geq 0}^r \\ |\underline{k}| \leq 2K-1}} \frac{1}{\underline{k}!} \left( \prod_{a=1}^r \widehat{\phi}_{\ell \ k_a}^{\alpha_a} \left( \mathbb{E}[Z_{ja}^{(\ell)}], \text{Var}[Z_{ja}^{(\ell)}] \right) \right) \sum_{\pi \in \text{cDia}_{[\leq 2]}(\underline{k})} \prod_{S \in \pi} \kappa \left[ Z_{j_v}^{(\ell)} : (v, w) \in S \right]$$
-has  $n^{-K/2}$ -growth, and therefore to prove that the power cumulants have  $n^{-K/2}$ -growth, it suffices to prove this for the difference
+$$\kappa^{\mathsf{P}}_{\underline{\alpha}}[X^{(\ell)}] - \sum_{\substack{\underline{k} \in \mathbb{Z}_{\geq 0}^r \\ |\underline{k}| \leq 2K-1}} \frac{1}{\underline{k}!} \left( \prod_{a=1}^r \widehat{\phi^{\alpha_a}}_{\ell\ k_a}^{\left(\mathbb{E}\left[Z^{(\ell)}_{j_a}\right], \text{Var}\left[Z^{(\ell)}_{j_a}\right]\right)} \right) \sum_{\pi \in \text{cDia}_{[\leq 2]}(\underline{k})} \prod_{S \in \pi} \kappa\left[Z^{(\ell)}_{j_v} : (v, w) \in S\right]$$
 
-$$\prod_{a=1}^r \widehat{\phi}_{\ell \ k_a}^{\alpha_a} \left( \mathbb{E}[Z_{ja}^{(\ell)}], \text{Var}[Z_{ja}^{(\ell)}] \right) \prod_{S \in \pi} \kappa \left[ Z_{j_v}^{(\ell)} : (v, w) \in S \right] - \prod_{a=1}^r \widehat{\phi}_{\ell \ k_a}^{\alpha_a} \left( \tilde{\kappa}_1 [Z_{ja}^{(\ell)}], \tilde{\kappa}_2 [Z_{ja}^{(\ell)}]_{j_a, j_a} \right) \prod_{S \in \pi} \tilde{\kappa} \left[ Z_{j_v}^{(\ell)} : (v, w) \in S \right]$$
+has $n^{-K/2}$-growth, and therefore to prove that the power cumulants have $n^{-K/2}$-growth, it suffices to prove this for the difference
 
+$$\prod_{a=1}^r \widehat{\phi^{\alpha_a}}_{\ell\ k_a}^{\left(\mathbb{E}\left[Z^{(\ell)}_{j_a}\right], \text{Var}\left[Z^{(\ell)}_{j_a}\right]\right)} \prod_{S \in \pi} \kappa\left[Z^{(\ell)}_{j_v} : (v, w) \in S\right] - \prod_{a=1}^r \widehat{\phi^{\alpha_a}}_{\ell\ k_a}^{\left(\tilde{\kappa}_1\left[Z^{(\ell)}_{j_a}\right], \tilde{\kappa}_2\left[Z^{(\ell)}\right]_{j_a,j_a}\right)} \prod_{S \in \pi} \tilde{\kappa}\left[Z^{(\ell)}_{j_v} : (v, w) \in S\right]$$
 <!-- page 55 -->
 
 for any  $\underline{k} \in \mathbb{Z}_{\geq 0}^r$  with  $|\underline{k}| \leq 2K - 1$ , and  $\pi \in \text{cDia}_{[\leq 2]}(\underline{k})$  satisfying  $k(\pi) \leq K$  where
@@ -2066,7 +2042,7 @@ Again, we are required to prove that these diagrams have  $n^{p(r-K)/2}$ -growth
 
 *Proof.* First, we prove condition (2) of the tameness condition. Let  $\alpha, k \geq 0$ , then
 
-$$(\mu, \sigma^2) \mapsto \widehat{\phi}^\alpha_k^{(\mu, \sigma^2)}$$
+$$(\mu, \sigma^2) \mapsto \widehat{\phi^\alpha}_k^{(\mu, \sigma^2)}$$
 
 is a polynomial map. We can consider each monomial individually, for example  $\mu^a(\sigma^2)^b$  for  $a, b \geq 1$ . We get, for  $p \geq 2$  even, by Proposition S.2.9,
 
@@ -2080,9 +2056,9 @@ $$(\Delta\mu_i)^a (\Delta\kappa_2)_{i,i}^b \kappa_1[Z^{(\ell)}]_i^c \kappa_2[Z^{
 
 has  $n^{-K/2}$ -growth. Since, by assumption, the  $\Delta$  vectors have  $n^{-K/2}$ -growth, we are done by applying the already proven part (2) of tameness for polynomials.
 
-Now we prove condition (1) of tameness for polynomials. Only a finite number of Hermite coefficients are non-zero, so we see that for any  $\underline{\alpha}, k_0, \ell$ , the quantity  $R_{\underline{\alpha}, k_0}^P[\phi(Z^{(\ell)})]$  is a sum of terms of the form
+Now we prove condition (1) of tameness for polynomials. Only a finite number of Hermite coefficients are non-zero, so we see that for any  $\underline{\alpha}, k_0, \ell$ , the quantity  $R_{\underline{\alpha}, k_0}^{\mathsf{P}}[\phi(Z^{(\ell)})]$  is a sum of terms of the form
 
-$$\frac{1}{\underline{k}!} \left( \prod_{a=1}^r \widehat{\phi}^{\alpha_a}_{k_a}(\mathbb{E}[Z], \text{Var}[Z]) \right) \prod_{S \in \pi} \kappa[Z_{j_v} : (v, w) \in S] \quad (21)$$
+$$\frac{1}{\underline{k}!} \left( \prod_{a=1}^r \widehat{\phi^{\alpha_a}}_{k_a}^{(\mathbb{E}[Z], \text{Var}[Z])} \right) \prod_{S \in \pi} \kappa[Z_{j_v} : (v, w) \in S] \quad (21)$$
 
 for a connected  $[\leq 2]$ -mixed partition  $\pi$  of  $\{(v, w) : v \in \{1, \dots, m\}, w \in \{1, \dots, k_v\}\}$  for some  $\underline{k} \in \mathbb{Z}_{\geq 0}^m$  with  $|\underline{k}| > k_0$ . It suffices to prove that the term above has  $n^{-\frac{k_0+1}{4}}$ -growth. The Hermite product has  $n^0$ -growth by condition (2).
 
@@ -2415,7 +2391,7 @@ $$\tilde{\mathfrak{D}}_{\lambda} \kappa_r[X] = \sum_{\nu \in \text{Vec}(\lambda)
 
 where the product is taken elementwise and
 
-$$c_{\nu}^{\text{P}} := \sum_{\omega \vdash \nu} \mathbb{1}[\omega \text{ totally disconnected}] (-1)^{|\omega|-1} (|\omega| - 1)!.$$
+$$c_{\nu}^{\mathsf{P}} := \sum_{\omega \vdash \nu} \mathbb{1}[\omega \text{ totally disconnected}] (-1)^{|\omega|-1} (|\omega| - 1)!.$$
 
 Here the sum is over set partitions  $\omega$  of  $\nu$  (which itself is a set of tuples in  $[b]$ ),  $|\omega|$  is the number of blocks in  $\omega$ , and  $\omega$  is said to be totally disconnected if for each block of  $\omega$ , all tuples in that block have disjoint support in  $[b]$ .
 
@@ -2510,7 +2486,7 @@ $$g_{\mathbf{M}}^m = \sum_{\rho \in \text{Pair}([r], m)} g_{\mathbf{M}, \rho}. \
 
 $$(\mathbf{P}_\sigma \mathbf{T})_{i_1, \dots, i_r} = \mathbf{T}_{i_{\sigma(1)}, \dots, i_{\sigma(r)}}.$$
 
-## Now we can prove the required results. Specifically,
+Now we can prove the required results. Specifically,
 
 **Proposition S.3.10.** *There exist coefficients  $c_{\lambda, \gamma}^g$  such that, for any  $\mathbf{T} \in \mathcal{S}^r(\mathbb{R}^n)$ , any integer  $0 \leq s \leq \lfloor \frac{r}{2} \rfloor$ , and any  $\lambda = (\lambda_1, \dots, \lambda_b) = (1^{b_1} \dots r^{b_r}) \vdash r$  with  $b$  blocks,*
 

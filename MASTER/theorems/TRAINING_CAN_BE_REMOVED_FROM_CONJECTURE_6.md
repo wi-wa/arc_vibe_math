@@ -89,4 +89,4 @@ Finally (1) implies (2) since $z_N=0$ and (3) since zero-cost training permits n
 
 # RELATION TO MOTIVATION
 
-Each assertion implies [[THE_ERROR_SUM_IS_UNBOUNDED_IN_THE_COMPUTATIONAL_SETTING|Conjecture 6]]. The amplified slope offsets the $1+T/s$ cost of simulating training inside inference. With inputs-only training this is the advice-free average case of [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC’s conjecture]].
+Each assertion implies [[THE_ERROR_SUM_IS_UNBOUNDED_IN_THE_COMPUTATIONAL_SETTING|Conjecture 6]]. The amplified slope offsets the $1+T/s$ cost of simulating training inside inference. With inputs-only training this is the advice-free average case of [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.md|ARC’s conjecture]].

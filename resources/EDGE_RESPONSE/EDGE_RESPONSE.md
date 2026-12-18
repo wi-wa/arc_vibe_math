@@ -166,9 +166,7 @@ $$K(x, t) = \frac{f(x)g(t) - u(x)f(t)/t}{1 - x/t}.$$
 
 We claim, uniformly in the exterior truncation, that
 
-$$\|C_0\|_1 \leq C_1(M/R)^{1/4}, \quad \|C - C_0\|_1 \leq C_1(M/R)^{3/4}.$$
-
-(8)
+$$\|C_0\|_1 \leq C_1(M/R)^{1/4}, \quad \|C - C_0\|_1 \leq C_1(M/R)^{3/4}. \quad (8)$$
 
 ## On the positive half-line
 
@@ -188,7 +186,7 @@ Both near factors have bounded  $L^2$  norm. The first far norm is at most  $CR^
 
 ## Identification on the infinite exterior
 
-By (6)–(8), the error after (7) is  $O(M/R)$ . On the near block  $\mathcal{D}'_{D_A}[f f^*] = \bar{P}_M$  by trace-norm differentiability and (5). On the far block  $\mathcal{D}'_{D_B}[g g^*] = -d(P_{\star}^R - P_{\bar{A}}^R)$  with both laws truncated, by affinity and page 3. This proves (1) on every truncation.
+By (6)–(8), the error after (7) is  $O(M/R)$ . On the near block  $\mathcal{D}'_{D_A}[f f^*] = \dot{P}_M$  by trace-norm differentiability and (5). On the far block  $\mathcal{D}'_{D_B}[g g^*] = -d(P_{\star}^R - P^{\bar{R}})$  with both laws truncated, by affinity and page 3. This proves (1) on every truncation.
 
 For a finite signed measure, the variation masses of its restrictions to increasing generating sigma fields increase to its full mass. Apply conditional expectation convergence to its sign under its normalized variation. This passes (1) to  $B_R$  without differentiating an infinite-trace determinant.
 
@@ -230,13 +228,11 @@ Fix  $A = A_M$ , let  $K_A$  denote compression, and put  $T = (I - K_A)^{-1}$ .
 
 Define the extended resolvent and its diagonal by
 
-$$L = K + K_A T K_A, \quad l(x) = L(x, x), \quad Z = \int_A l(x) \, dx = \text{tr}(T K_A).$$
+$$L = K + K_{\cdot A} T K_{A \cdot}, \quad l(x) = L(x, x), \quad Z = \int_A l(x) \, dx = \text{tr}(T K_A).$$
 
-Here  $K_A$  maps functions on  $A$  to the full space. The restricted kernel  $L_B$  on any finite exterior window  $B$  is the kernel given a void in  $A$ . The probability of one point in  $A$  is  $\det(I - K_A)Z > 0$ . Under this conditioning the point  $U$  has density  $l/Z$ , and the process in  $B$  given  $U = x$  has kernel
+Here  $K_{\cdot A}$  maps functions on  $A$  to the full space. The restricted kernel  $L_B$  on any finite exterior window  $B$  is the kernel given a void in  $A$ . The probability of one point in  $A$  is  $\det(I - K_A)Z > 0$ . Under this conditioning the point  $U$  has density  $l/Z$ , and the process in  $B$  given  $U = x$  has kernel
 
-$$L_B - L_{Bx}L_{xB}/l(x).$$
-
-(11)
+$$L_B - L_{Bx}L_{xB}/l(x). \quad (11)$$
 
 For a direct verification, factor the determinant of  $I + K \operatorname{diag}(-I + zv, W)$  on  $A \cup B$  first at the increment  $-I$  on  $A$ . The factor is  $\det(I - K_A)$  and the remaining determinant is  $\det(I + L \operatorname{diag}(zv, W))$ . At  $z = 0$  this gives the void formula. The coefficient of  $z$  is the integral against  $v(x)$  of
 
@@ -253,6 +249,7 @@ $$S_{b,B}(t, u) = \int_A b(x) L(x, t) L(x, u) dx, \quad t, u \in B.$$
 Rank-one affinity in (11) and the cancellation of the constant term give the exact signed law
 
 $$\mathbb{E}_1[b(U) \mathbf{1}_{\{Y_B \in \cdot\}}] = -Z^{-1} \mathcal{D}'_{L_B}[S_{b,B}]. \quad (12)$$
+
 Here  $Y_B$  denotes the record in  $B$ . Integration in trace norm is justified by the Hilbert–Schmidt property of the cross block. Equation (12) retains the full observation.
 
 <!-- page 9 -->
@@ -293,20 +290,19 @@ If all  $a_j$  vanished,  $bQ^2 dx$  would be a finite signed measure with all m
 
 Write  $B = B_R$  for now and  $S_b = S_{b,B}$ . For each  $j \geq 0$  put
 
-Wj (t, u) = X t −p−1u −q−1 , W−1 = 0.
-
-$$\sum_{p+q=j, p,q \geq 0}$$
+$$W_j(t,u) = \sum_{p+q=j,\ p,q \geq 0} t^{-p-1}u^{-q-1}, \qquad W_{-1} = 0.$$
 
 The expansion through weight  $\kappa$  is obtained by retaining terms of weight at most  $\kappa$  from
 
 $$\sum_{j \geq 0} W_j(t, u) \left\{ a_j H(t) H(u) - c_j [H(t) Q(u) + Q(t) H(u)] + d_j Q(t) Q(u) \right\}. \quad (15)$$
+
 Here and below the sum denotes an asymptotic expansion. On the negative Airy half-line the geometric series need not converge pointwise.
 
 ## Proof with an explicit remainder
 
 For  $t > R \geq 2M$  expand each factor  $L(x, t)$  in (13) using
 
-$$\frac{1}{t-x} = \sum_{n=0}^{N-1} \frac{x^p}{t^{p+1}} + \frac{x^N}{t^N(t-x)}.$$
+$$\frac{1}{t-x} = \sum_{p=0}^{N-1} \frac{x^p}{t^{p+1}} + \frac{x^N}{t^N(t-x)}.$$
 
 On  $A \times B$ ,  $t - x \geq t/2$  even for negative  $x$ . The  $p$ th summand of  $L$  has Hilbert–Schmidt norm  $O_M(R^{-p-1/4})$  for its  $H(t)$  term and  $O_M(R^{-p-3/4})$  for its  $Q(t)$  term by (14). The two remainder norms satisfy the corresponding estimates with  $p = N$ . Constants here may depend on the expansion order.
 
@@ -350,11 +346,11 @@ If the expression in (18) times  $R^{\kappa+1/2}$  has a nonzero limit, form the
 
 Set  $q_s = R^{1/4}Q(Rs)$  and  $p_s = R^{-1/4}H(Rs)$ . In integrals on fixed compact subintervals of  $(1, \infty)$ , (4) and (14) give the weak limits
 
-q s −→ 2 s −1/2 2π , p2 s −→ s 2π 1/2 , qsps −→ 0.
+$$q_s^2 \longrightarrow \frac{s^{-1/2}}{2\pi}, \qquad p_s^2 \longrightarrow \frac{s^{1/2}}{2\pi}, \qquad q_sp_s \longrightarrow 0.$$
 
 Indeed the phases have no stationary point there after rescaling. Products in distinct integration variables have the product limits by boundedness and approximation by separated continuous functions. Between separated supports,
 
-$$RL(R_s, R_t) = (q_s p_t - p_s q_t) / (t - s).$$
+$$RL(Rs, Rt) = (q_s p_t - p_s q_t) / (t - s).$$
 
 Use (16) to retain only the first nonzero weight in (18). The trace error is  $O_b(R^{-\kappa-1})$  because the other operators are bounded. The leading  $S(Rs, Rt)$  scales as  $R^{-\kappa-3/2}$ . The  $m$  integrations and  $m - 1$  factors of  $L$  then leave  $R^{-\kappa-1/2}$ .
 
@@ -362,7 +358,7 @@ Use (16) to retain only the first nonzero weight in (18). The trace error is  $O
 
 At integer weight  $\kappa = n$ , put  $a = a_n$ ,  $d' = d_{n-1}$ , taking  $d' = 0$  for  $n = 0$ . After scaling, the kernel for  $S$  is  $aW_n(s, t)p_sp_t + d'W_{n-1}(s, t)q_sq_t$ . Its averaged diagonal is
 
-(n + 1)a + nd′ 2π s −n−3/2 .
+$$\frac{(n+1)a + nd'}{2\pi}\, s^{-n-3/2}.$$
 
 This works unless  $(n+1)a+nd'=0$ . At weight  $n+1/2$ , the scaled kernel is  $-c_n W_n(s, t)(p_s q_t + q_s p_t)$ . Multiplying by  $RL(Rt, Rs)$  and averaging gives  $-c_n W_n(s, t)/((2\pi)^2 \sqrt{st})$ . This is nonzero with constant sign.
 
@@ -370,7 +366,7 @@ This works unless  $(n+1)a+nd'=0$ . At weight  $n+1/2$ , the scaled kernel is  $
 
 Now  $n \geq 1$  and  $d' \neq a$ . With  $v$  the middle variable in the trace and  $s, t$  the others, the scaled product  $S(s, t)L(t, v)L(v, s)$  after averaging and removing the common factor  $1/((2\pi)^3\sqrt{stv})$  gives
 
-$$\frac{a s tW_n(s, t) + d' v W_{n-1}(s, t)}{(v - s)(v - t)}$$
+$$\frac{a s tW_n(s, t) + d' v W_{n-1}(s, t)}{(v - s)(v - t)}.$$
 
 Sum over the three choices of  $v$ . Write  $D = stv$  and  $H_j^*$  for the complete homogeneous polynomial of degree  $j$  in  $1/s, 1/t, 1/v$ , with  $H_{-1}^* = 0$ . The numerator is
 
@@ -483,7 +479,7 @@ The preceding calculation can be checked against numbers predicted from the head
 
 $$\lim_{R \rightarrow \infty} \left( \sqrt{R} T_1, R T_2, R^{3/2} T_3 \right) = \frac{1}{Z} \left( I_1 a_0, -I_1 I_2 c_0, I_1 I_2 I_3 (d_0 - a_1) \right).$$
 
-Each moment on the right is evaluated for its own score. In the third entry  $2a_1 + d_0 = 0$ . In the Bessel example on page 15 the three limits are 0.02325536,  $-0.0002572651$  and  $-7.33168 10^{-8}$ . The last row of the numerical table differs from these predictions by approximately 0.00032%, 0.0073% and 0.135%, respectively.
+Each moment on the right is evaluated for its own score. In the third entry  $2a_1 + d_0 = 0$ . In the Bessel example on page 15 the three limits are 0.02325536,  $-0.0002572651$  and  $-7.33168\,10^{-8}$ . The last row of the numerical table differs from these predictions by approximately 0.00032%, 0.0073% and 0.135%, respectively.
 
 ## Independent Airy calculation
 
@@ -491,7 +487,7 @@ Take  $M = 1$ . For numerical integration truncate the head to  $[-12, 1]$ . Use
 
 The probes use the full cross kernels calculated from  $K$  and  $T = (I - K_A)^{-1}$ . The prediction uses only moments of the three scores and the window integrals. Entries below are ratios of measured scaled traces to the predicted limits.
 
-| R     | One interval Two intervals |        | Three intervals |
+| $R$   | One interval | Two intervals | Three intervals |
 |-------|----------------------------|--------|-----------------|
 | 128   | 0.9572                     | 0.9775 | −5.4443         |
 | 256   | 0.9966                     | 0.9646 | −1.7080         |
@@ -504,9 +500,9 @@ The probes use the full cross kernels calculated from  $K$  and  $T = (I - K_A)^
 | 32768 | 1.0000                     | 0.9998 | 0.9794          |
 | 65536 | 1.0000                     | 0.9999 | 0.9897          |
 
-The predicted three-interval limit is approximately  $-4.62708 10^{-16}$  in this normalization. The scaled trace at  $R = 2048$  is  $-3.10714 10^{-16}$ . The discrepancy is still about 33%. The sign changed between 512 and 1024. At 65536 the relative error is about 1.03%.
+The predicted three-interval limit is approximately  $-4.62708\,10^{-16}$  in this normalization. The scaled trace at  $R = 2048$  is  $-3.10714\,10^{-16}$ . The discrepancy is still about 33%. The sign changed between 512 and 1024. At 65536 the relative error is about 1.03%.
 
-Numerical method. From 2048 onward we integrate in panels of at most six phase radians and expand 1/(u − t) between separated windows around the first midpoint. The geometric ratio is below 0.0041. Seven terms avoid forming dense far matrices. At 2048 both methods agree within 10−6 relatively. Increasing to nine terms and refining the quadrature changed ratios by less than 2 10−6 . These are numerical checks, with no rigorous error certificate.
+Numerical method. From 2048 onward we integrate in panels of at most six phase radians and expand $1/(u-t)$ between separated windows around the first midpoint. The geometric ratio is below 0.0041. Seven terms avoid forming dense far matrices. At 2048 both methods agree within $10^{-6}$ relatively. Increasing to nine terms and refining the quadrature changed ratios by less than $2\,10^{-6}$. These are numerical checks, with no rigorous error certificate.
 
 <!-- page 17 -->
 
@@ -658,15 +654,13 @@ Indeed for rank-one increments  $J$ ,  $(\text{tr } FJ)^2 = \text{tr}(FJ FJ)$ , 
 
 Thus  $\mathbb{E}V \geq B$  and
 
-$$P_0\{V < (1 - \eta)^2 B\} \leq 1/(2\eta^2 B).$$
+$$P_0\{V < (1 - \eta)^2 B\} \leq 1/(2\eta^2 B). \quad (23)$$
 
-(23)
-
-Use the finite cells on page 4 for continuous records. Joint variation convergence gives mean variation convergence of posteriors under the limiting record law, by inserting the approximating conditional kernel with the limiting marginal. Conditional first two moments converge in probability by truncation and uniform exponential moments of counts. Also B converges by trace-norm convergence. Pass (23) using the open event. Almost every posterior is a subsequential limit of Bernoulli sums with its first two moments.
+Use the finite cells on page 4 for continuous records. Joint variation convergence gives mean variation convergence of posteriors under the limiting record law, by inserting the approximating conditional kernel with the limiting marginal. Conditional first two moments converge in probability by truncation and uniform exponential moments of counts. Also $B$ converges by trace-norm convergence. Pass (23) using the open event. Almost every posterior is a subsequential limit of Bernoulli sums with its first two moments.
 
 ## Local probabilities and entropy
 
-For Bernoulli sums of variance  $v \rightarrow \infty$  the masses satisfy  $\sqrt{vp_j} = \phi((j - \mu)/\sqrt{v}) + o(1)$  uniformly, with  $\phi$  the normal density. At scaled frequency  $t$  the centered log characteristic function is  $-t^2/2 + O(|t|^3/\sqrt{v})$  for bounded  $t$ , and the modulus is at most  $e^{-2t^2/\pi^2}$  up to  $\pi\sqrt{v}$ . Fourier inversion proves the claim, also for the indicated limits. Entropy is  $\frac{1}{2} \log_2(2\pi ev) + o(1)$  by the Gaussian upper bound after adding uniform unit noise, and for the lower bound summing  $-p_j \log_2(\sqrt{v}p_j)$  on growing central ranges after taking the limit on each fixed range. Omitted terms are eventually nonnegative.
+For Bernoulli sums of variance  $v \rightarrow \infty$  the masses satisfy  $\sqrt{v}p_j = \phi((j - \mu)/\sqrt{v}) + o(1)$  uniformly, with  $\phi$  the normal density. At scaled frequency  $t$  the centered log characteristic function is  $-t^2/2 + O(|t|^3/\sqrt{v})$  for bounded  $t$ , and the modulus is at most  $e^{-2t^2/\pi^2}$  up to  $\pi\sqrt{v}$ . Fourier inversion proves the claim, also for the indicated limits. Entropy is  $\frac{1}{2} \log_2(2\pi ev) + o(1)$  by the Gaussian upper bound after adding uniform unit noise, and for the lower bound summing  $-p_j \log_2(\sqrt{v}p_j)$  on growing central ranges after taking the limit on each fixed range. Omitted terms are eventually nonnegative.
 
 With  $\eta = B^{-1/8}$  the exceptional probability in (23) is  $O(B^{-3/4})$  and  $V/B \rightarrow 1$  in probability by (22). The local estimate gives mean maximal mass  $\sim 1/\sqrt{2\pi B}$ . The entropy lower bound off the exception and Jensen's upper bound give conditional entropy  $\frac{1}{2} \log_2(2\pi eB) + o(1)$ . Subtract from marginal entropy to obtain (21).
 

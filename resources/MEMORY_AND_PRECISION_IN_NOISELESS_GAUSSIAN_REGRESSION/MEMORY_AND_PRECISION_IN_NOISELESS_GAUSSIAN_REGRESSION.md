@@ -67,7 +67,7 @@ Write  $\sigma_d$  for uniform probability on  $S^{d-1}$ . Our main statement as
 
 <span id="page-2-0"></span>**Theorem 1.2** (Memory and precision). *For every fixed finite  $A > 0$ , there are constants  $c_A > 0$  and  $d_A$  such that the following holds. Let  $d \geq d_A$ , let  $0 \leq M \leq Ad^2$  be an integer, and let  $0 < \epsilon \leq 1/10$ . For any learner in Definition 1.1, draw  $S \sim \sigma_d$  independently of the rows and the learner's data-independent randomness. If*
 
-## $$\mathbb{P}\{\arccos\langle \hat{s}, S \rangle \leq \epsilon\} \geq \frac{2}{3},$$
+$$\mathbb{P}\{\arccos\langle \hat{s}, S \rangle \leq \epsilon\} \geq \frac{2}{3},$$
 
 then its prescribed horizon satisfies
 
@@ -83,7 +83,7 @@ for all sufficiently large d, where c > 0 is absolute. The dimension threshold m
 
 <span id="page-2-2"></span>Corollary 1.4 (A guarantee for every signal). The conclusions of Theorem 1.2 and Corollary 1.3 also hold when their average-success assumption is replaced by
 
-## $$\mathbb{P}\{\arccos\langle \hat{s}, s \rangle \leq \epsilon\} \geq \frac{2}{3} \quad \text{for every } s \in S^{d-1},$$
+$$\mathbb{P}\{\arccos\langle \hat{s}, s \rangle \leq \epsilon\} \geq \frac{2}{3} \quad \text{for every } s \in S^{d-1},$$
 
 where this probability is over the rows and the learner’s randomness.
 
@@ -231,17 +231,19 @@ $$\mu(B(x, r)) \leq Hr^\beta \quad (x \in \mathbb{R}^d, r > 0). \quad (9)$$
 
 For 
 $$0 \leq j \leq p - 2$$
+
 , put
 
 $$J_j = 1 + 3^j 2^\beta \frac{m}{\beta - j - m},$$
 
 <!-- page 8 -->
 
-and define
+*and define*
 
-<span id="page-7-4"></span>B = (2π) −m(p−1)/(2p)HRβ−m(1−1/p)   p Y−2 Jj   1/p . (10)
+<span id="page-7-4"></span>
+$$\mathcal{B} = (2\pi)^{-m(p-1)/(2p)} H R^{\beta - m(1-1/p)} \left( \prod_{j=0}^{p-2} J_j \right)^{1/p}. \quad (10)$$
 
-Then ηµ has a nonnegative jointly Borel density F with respect to λm, which can be chosen to vanish outside Ez,R, and
+*Then  $\eta_\mu$  has a nonnegative jointly Borel density  $F$  with respect to  $\lambda_m$ , which can be chosen to vanish outside  $\mathcal{E}_{z,R}$ , and*
 
 <span id="page-7-6"></span>
 $$\|F\|_{L^p(\lambda_m)} \leq \mathcal{B}. \quad (11)$$
@@ -257,7 +259,7 @@ Projection loses  $m(1 - 1/p)$  powers of the support radius. The volume of the 
 $$\mu\{s : \text{dist}(s, L) \leq t\} \leq 3^j 2^\beta H R^j t^{\beta-j}, \quad (12)$$
 $$\int \text{dist}(s, L)^{-m} d\mu(s) \leq J_j H R^{\beta-m}. \quad (13)$$
 
-<span id="page-7-3"></span><span id="page-7-2"></span>(13)
+<span id="page-7-3"></span><span id="page-7-2"></span>
 
 For a tuple  $(s_1, \dots, s_p)$ , let  $V = [s_2 - s_1, \dots, s_p - s_1]$ . The matrix  $V$  has full column rank for  $\mu^{\otimes p}$ -almost every tuple, and
 
@@ -397,9 +399,9 @@ which proves  $v_m \leq (2\pi e/m)^{m/2}$ .
 This supplies an absolute  $C_E$  in (20). For any full-block choice  $m = p$  with  $d/16 \leq p \leq d$ , one can instead use  $d/p \leq 16$  directly to obtain
 
 <span id="page-11-4"></span>
-$$\lambda_p(\mathcal{E}_{z,R}) \leq (\sqrt{32\pi e} R)^p.$$
+$$\lambda_p(\mathcal{E}_{z,R}) \leq (\sqrt{32\pi e} \, R)^p. \quad (21)$$
 
-(21)
+$\square$
 
 <span id="page-11-0"></span>
 
@@ -409,18 +411,17 @@ Fix an incoming state and a block of  $m$  Gaussian rows. Its complete exact dat
 
 <span id="page-11-3"></span>**Lemma 4.1** (Backward block bound). *Let  $1 \leq m \leq q$  and  $N \geq 1$ . Suppose the measurable functions  $h_1, \dots, h_N : S^{d-1} \rightarrow [0, 1]$  have local mass at a common scale  $R > 0$ , as in (5). Let  $g_j : \mathbb{R}^{m \times d} \times \mathbb{R}^m \rightarrow [0, 1]$  be Borel routing probabilities with  $\sum_{j=1}^N g_j \leq 1$ , and define*
 
-$$h(s) = \sum_{i=1}^N h_j(s) \int g_j(A, As) d\gamma_m(A).$$
+$$h(s) = \sum_{j=1}^N h_j(s) \int g_j(A, As) d\gamma_m(A).$$
 
-Then, for every  $z \in S^{d-1}$  and  $r > 0$ ,
+*Then, for every  $z \in S^{d-1}$  and  $r > 0$ ,*
 
 <span id="page-11-2"></span><span id="page-11-1"></span>
-$$\int_{B(z,r)} h d\sigma \leq \exp(Cd) N^{1/q} (Rr)^a.$$
+$$\int_{B(z,r)} h \, d\sigma \leq \exp(Cd) N^{1/q} (Rr)^a. \quad (22)$$
 
-(22)
-
-Equivalently, h has local mass at scale
+*Equivalently, $h$ has local mass at scale*
 
 $$R' = R \exp(Cd/a) N^{1/(aq)}. \quad (23)$$
+
 *Proof.* Fix  $z \in S^{d-1}$  and  $r > 0$ , and let  $\mu_j = \mathbf{1}_{B(z,r)} h_j \sigma$ . This is a finite Borel measure supported on  $B(z,r)$ . If an ambient ball  $B(x,t)$  has positive  $\mu_j$ -mass, choose a point of its intersection with the sphere. The intersection is contained in a sphere-centered ball of radius  $2t$ . The local bound therefore gives
 
 $$\mu_j(B(x, t)) \leq (2Rt)^a \quad (x \in \mathbb{R}^d, t > 0).$$
@@ -577,6 +578,7 @@ We apply the block bound to the fresh continuations just constructed. At every s
 
 <span id="page-16-1"></span>
 $$\mathbb{P}\{\arccos\langle \hat{s}, S \rangle \leq \epsilon\} \leq \min \left\{ 1, \left[ 2\epsilon \exp\left( C \left( 1 + \frac{M}{d^2} \right) \left[ \frac{T}{q} \right] \right) \right]^a \right\}, \quad (27)$$
+
 where  $0 < \epsilon \leq 1/10$  and  $a = (d - 1)/2$ ,  $q = \lfloor (d - 1)/8 \rfloor$  as in (4). The probability includes data-independent initialization, the shared seed, and fresh random choices.
 
 *Proof.* Use the angular score in Lemma 5.1. Fix a seed and a prior-preserving Borel replacement as in Section 5.2, with prior  $\sigma$ . If  $T = 0$ , its output is a signal-independent mixture of terminal laws. Lemma 2.1 gives local mass at scale  $\epsilon$ . The radius-two ball about a sphere point covers  $S^{d-1}$ , so total success is at most  $(2\epsilon)^a$ , as required when  $\lceil T/q \rceil = 0$ . We may now suppose  $T \geq 1$ .
@@ -607,6 +609,7 @@ Rounding the horizon up to a whole number of blocks loses less than one block. A
 
 <span id="page-17-1"></span>
 $$\Pr\{\|\hat{S} - S\| \leq \epsilon\} \leq \frac{1}{2} + \frac{T}{2d(1 - \epsilon^2)}. \quad (29)$$
+
 *More generally, for  $0 < b_0 < 1$  and  $0 \leq \epsilon < \sqrt{1 - b_0}$ ,*
 
 $$\Pr\{\|\hat{S} - S\| \leq \epsilon\} \leq \frac{1}{2} + \frac{1}{2} \Pr\{\|u\|^2 \geq b_0\} \leq \frac{1}{2} + \frac{T}{2b_0d}. \quad (30)$$
@@ -614,6 +617,7 @@ $$\Pr\{\|\hat{S} - S\| \leq \epsilon\} \leq \frac{1}{2} + \frac{1}{2} \Pr\{\|u\|
 <span id="page-17-2"></span>For a unit output one also has
 
 $$\mathbb{E}\langle \hat{S}, v \rangle = 0, \quad \mathbb{E}\langle \hat{S}, S \rangle \leq \mathbb{E}\|u\| \leq \sqrt{T/d}. \quad (31)$$
+
 *Proof.* The projection  $P_U$  is a Borel function of  $A$ , since  $P_U = \lim_{\eta \downarrow 0} A^{\text{T}}(AA^{\text{T}} + \eta I)^{-1} A$ ; for a matrix with no rows it is zero. Conditional on  $A$ , reflection across  $U$  sends  $S = u + v$  to  $u - v$ . It preserves uniform spherical measure and the data  $(A, AS)$ , because  $Av = 0$ , so the output kernel is the same at both signals. If  $\|v\| > \epsilon$ , the reflected signals have distance greater than  $2\epsilon$ ; a fixed estimate can succeed for at most one of them. Averaging the common output kernel over the reflected pair gives success at most one half on this event. On its complement use the bound one. Therefore
 
 <span id="page-17-3"></span>
@@ -651,9 +655,11 @@ $$T \geq q \left( \frac{L - \log 3}{\log K_A} - 1 \right). \quad (33)$$
 Let  $H_A = 2(\log 3 + \log K_A)$ . If  $L \geq H_A$ , this gives
 
 $$T \geq \frac{qL}{2 \log K_A} \geq \frac{dL}{32 \log K_A}.$$
+
 If  $L < H_A$ , (32) instead gives  $T > d/4 > dL/(4H_A)$ . Thus the same choice
 
 $$c_A = \min \left\{ \frac{1}{32 \log K_A}, \frac{1}{4H_A} \right\} > 0$$
+
 works uniformly over  $0 < \epsilon \leq 1/10$  and  $M \leq Ad^2$  for this fixed  $A$ . No positive constant uniform as  $A$  tends to infinity is asserted.  $\square$ 
 
 *Proof of Corollary 1.3.* Since  $M(d) = o(d^2)$ , there is a dimension  $d_M$  after which  $M(d) \leq d^2$ . Apply Theorem 1.2 with the numerical choice  $A = 1$  at every  $d \geq d_M$ , so  $K_1 = e^{2C}$  in the preceding proof. Its constant  $c_1$  is absolute, and the eventual dimension threshold may depend on the memory sequence through  $d_M$ . The argument applies separately at every accuracy  $0 < \epsilon(d) \leq 1/10$ , so it requires neither monotonicity of that sequence nor a relation between memory and accuracy.  $\square$ 
@@ -672,32 +678,33 @@ We state this common step before applying the projection theorem to a lower-dime
 
 <span id="page-19-4"></span>**Lemma 7.1** (Selection on a common data domain). *Let  $(E, \mathcal{E}, \lambda)$  be a measure space, let  $\mathcal{D} \in \mathcal{E}$  have finite measure, let  $p > 1$ , let  $U \geq 0$ , and let  $N \geq 1$  be an integer. Suppose finite nonnegative measures  $\eta_1, \dots, \eta_N$  are supported on  $\mathcal{D}$ , and that for every measurable  $0 \leq g \leq 1$ ,*
 
-For measurable routes  $g_j \geq 0$  with  $\sum_j g_j \leq 1$ ,
+<span id="page-19-2"></span>
+$$\int g \, d\eta_j \leq U \left( \int_{\mathcal{D}} g \, d\lambda \right)^{1-1/p} \quad (1 \leq j \leq N). \quad (34)$$
 
-<span id="page-19-2"></span><span id="page-19-1"></span>
+*For measurable routes  $g_j \geq 0$  with  $\sum_j g_j \leq 1$ ,*
 
-| \$\int g d \eta _ j \leq U \left ( \int _ { D } g d \lambda \right ) ^ { 1 - 1 / p } \quad ( 1 \leq j \leq N ) .\$ |      |
-|--------------------------------------------------------------------------------------------------------------------|------|
-| X N Z gj dηj ≤ N 1/pU λ(D) 1−1/p                                                                                   | (35) |
+<span id="page-19-1"></span>
+$$\sum_{j=1}^N \int g_j \, d\eta_j \leq N^{1/p} U \, \lambda(\mathcal{D})^{1-1/p}. \quad (35)$$
 
 *A sufficient condition for (34) is  $\eta_j = f_j \lambda$ , where  $f_j \geq 0$  vanishes outside  $\mathcal{D}$  and  $\|f_j\|_{L^p(\lambda)} \leq U$ .*
 
-In particular, if  $r > 0$ ,  $m, \beta \in \mathbb{R}$ , and positive constants  $H, V, L$  satisfy
+*In particular, if  $r > 0$ ,  $m, \beta \in \mathbb{R}$ , and positive constants  $H, V, L$  satisfy*
 
 $$U \leq H L r^{\beta - m(1 - 1/p)}, \quad \lambda(\mathcal{D}) \leq V r^m,$$
 
-## then the right side of (35) is at most
+*then the right side of (35) is at most*
 
 <span id="page-19-3"></span>
 $$N^{1/p} H V^{1-1/p} L r^\beta. \quad (36)$$
 
-| Proof. Each \$g _ j\$ lies in [0,1]. Put \$b _ j = \int _ D g _ j d \lambda\$. Equation (34) and Hölder on the finite index set give |                       |                        |        |
-|--------------------------------------------------------------------------------------------------------------------------------------|-----------------------|------------------------|--------|
-| Z gj j X                                                                                                                             | dηj ≤ U j X b j 1−1/p | ≤ UN1/p   j X bj   | 1 −1/p |
+*Proof.* Each  $g_j$  lies in  $[0,1]$ . Put  $b_j = \int_{\mathcal{D}} g_j \, d\lambda$ . Equation (34) and Hölder on the finite index set give
+
+$$\sum_j \int g_j \, d\eta_j \leq U \sum_j b_j^{1-1/p} \leq U N^{1/p} \left( \sum_j b_j \right)^{1-1/p}.$$
 
 Since  $\sum_j g_j \leq 1$ , we have  $\sum_j b_j \leq \lambda(\mathcal{D})$ , proving (35). Under the density condition, Hölder gives
 
 $$\int g d\eta_j \leq U \left( \int_{\mathcal{D}} g^{p/(p-1)} d\lambda \right)^{1-1/p} \leq U \left( \int_{\mathcal{D}} g d\lambda \right)^{1-1/p},$$
+
 because  $0 \leq g \leq 1$ . Finally the powers of  $r$  in the two assumed bounds add to  $\beta$ , giving (36).  $\square$ 
 
 The test formulation accommodates a direct open-set limit even when one chooses not to infer a strong  $L^p$  density from that limit. The density formulation applies to the other passages. In both cases, the reference measure and the common support must be the ones specified by the corresponding projection estimate.
@@ -729,6 +736,7 @@ with  $d - 2n$  zero coordinates. Each coordinate pair contributes  $1/n$  to th
 Write  $\text{pr} : \mathbb{R}^d \rightarrow \mathbb{R}^n$  for projection onto the first  $n$  coordinates. Then  $\text{pr} \iota(u) = u/\sqrt{n}$ . On  $[-1/2, 1/2]$ , the derivative of  $a \mapsto \sqrt{1 - a^2}$  has absolute value at most  $1/\sqrt{3}$ . The mean value theorem therefore gives
 
 $$\|\iota(u) - \iota(v)\| \leq \frac{2}{\sqrt{n}} \|u - v\| \quad (u, v \in Q). \quad (38)$$
+
 Set
 
 $$\alpha = \frac{n}{4}, \quad \beta = n - \alpha = \frac{3n}{4}, \quad p = \left\lfloor \frac{n}{4} \right\rfloor \geq 2. \quad (39)$$
@@ -741,6 +749,7 @@ $$\mathcal{B}(z, r) = Q \cap B_n(z, \sqrt{n} r),$$
 where  $B_j(x, t)$  is the closed Euclidean ball in  $\mathbb{R}^j$ . The local bound for a function  $f : Q \rightarrow [0, 1]$  will be
 
 $$\int_{B(z, r)} f(u) du \leq Lr^\beta \quad (z \in \mathbb{R}^n, r > 0). \quad (40)$$
+
 We will propagate the coefficient L backward through the stream.
 
 Fix a terminal state and stopping index, after fixing the independent rule seed. Its output law is independent of the signal. Let  $f_{\text{term}}(u)$  be the probability that this output has angular error at most  $\epsilon$  at  $\iota(u)$ . For a fixed unit output  $\hat{s}$ , angular error at most  $\epsilon$  implies chordal error at most  $\epsilon$ . Projection onto the first coordinates then gives
@@ -858,6 +867,7 @@ $$T \geq c d \log(1/\epsilon). \quad (50)$$
 *Proof.* Use the seedwise convention just established, and first start from any prescribed initial state. For  $T > 0$ , partition the stream into  $m = \lceil T/p \rceil$  consecutive blocks, each of length at most  $p = k_0$ . Lemma 5.1, with angular terminal score and signal  $\iota(u)$ , represents the preceding success function by the exact block formula in Corollary 8.2. For a block of length  $k$ , its Borel routes have at most
 
 $$N \leq (k + 2)2^M \quad (51)$$
+
 destinations. The stopping offsets are local to this block, including an immediate stop; its continuing functions use fresh future samples. These are the same phase and terminal-state conventions as in that lemma.
 
 For  $n \geq 8$ ,  $p \geq n/8$ ,  $d \leq 2n + 1$ , and  $M \leq d^2$ ,
@@ -878,9 +888,7 @@ If  $\log(1/\epsilon) \geq 24 \log D$ , its right side is at least  $\log(1/\eps
 
 For the all-accuracy conclusion (50), assume the stated every-signal guarantee. It gives the cube-average premise just used. It also gives uniform-sphere average success at least  $2/3$  for the same original learner. The reflection consequence (32) therefore forces  $T > d/4$ . For  $\log(1/\epsilon) < 24 \log D$ , this implies
 
-## T > d 4 > d log(1/ϵ) .
-
-## 96 log D
+$$T > \frac{d}{4} > \frac{d \log(1/\epsilon)}{96 \log D}.$$
 
 Combining the two ranges proves (50), for example with  $c = 1/(192 \log D)$ , after increasing the universal dimension threshold as needed. The memory condition  $M \leq d^2$  in particular holds eventually for every sequence  $M(d) = o(d^2)$ .  $\square$ 
 
@@ -931,15 +939,13 @@ Thus one can also obtain the projection bound by inserting this Gram estimate in
 
 An enclosing-ball alternative. The common ellipsoid may instead be enclosed in the larger label ball
 
-$$\mathcal{R}_A = B_k(A\iota(u_*), 4r\|A\|_{\text{op}}).$$
-
-(57)
+$$\mathcal{R}_A = B_k(A\iota(u_*), 4r\|A\|_{\text{op}}). \quad (57)$$
 
 Thus every density in Lemma 8.1, with the same  $z, r, u_*,$  also vanishes almost everywhere outside  $\{(A, y) : y \in \mathcal{R}_A\}$ . Its volume has the bound
 
-$$\mathbb{E}_{A \sim \gamma_{\kappa}} | \mathcal{R}_A | = (4r)^k \mathbb{E} \text{ vol}_k B_k(0, \|A\|_{\text{op}}) \leq 4^k e^{Cd} r^k \leq C_2^n r^k, \quad (58)$$
+$$\mathbb{E}_{A \sim \gamma_k} | \mathcal{R}_A | = (4r)^k \mathbb{E} \text{ vol}_k B_k(0, \|A\|_{\text{op}}) \leq 4^k e^{Cd} r^k \leq C_2^n r^k, \quad (58)$$
 
-after a universal increase of C2, where |RA| is k-dimensional Lebesgue volume. This estimate follows independently from the Gaussian net bound in Lemma B.3, not from the smaller ellipsoid’s volume. It gives the same block bound, although the direct proof above uses the exact projected ellipsoid and does not require this enlargement.
+after a universal increase of $C_2$, where $|\mathcal{R}_A|$ is $k$-dimensional Lebesgue volume. This estimate follows independently from the Gaussian net bound in Lemma B.3, not from the smaller ellipsoid’s volume. It gives the same block bound, although the direct proof above uses the exact projected ellipsoid and does not require this enlargement.
 
 <span id="page-25-0"></span>
 
@@ -953,20 +959,17 @@ We retain the notation  $\eta_\mu, \lambda_m, \mathcal{E}_{z,R}$  of Section 3 a
 
 ## A.1 A direct bound for measurable tests
 
-<span id="page-25-5"></span>Proposition A.1 (A direct inequality for measurable tests). Under the assumptions of Proposition 3.2, the exact image measure satisfies
+<span id="page-25-5"></span>Proposition A.1 (A direct inequality for measurable tests). *Under the assumptions of Proposition 3.2, the exact image measure satisfies*
 
 <span id="page-25-3"></span>
-$$\eta_{\mu}(E) \leq \mathcal{B} \lambda_m(E)^{1-1/p}$$
+$$\eta_\mu(E) \leq \mathcal{B} \lambda_m(E)^{1-1/p} \quad (59)$$
 
-for every Borel set  $E$  of finite  $\lambda_m$ -measure. In particular  $\eta_\mu \ll \lambda_m$ , and the same inequality holds on the  $\lambda_m$ -completion after extending  $\eta_\mu$  to that completion. For every  $\lambda_m$ -completed-measurable  $0 \leq \varphi \leq 1$ ,
+*for every Borel set  $E$  of finite  $\lambda_m$ -measure. In particular  $\eta_\mu \ll \lambda_m$ , and the same inequality holds on the  $\lambda_m$ -completion after extending  $\eta_\mu$  to that completion. For every  $\lambda_m$ -completed-measurable  $0 \leq \varphi \leq 1$ ,*
 
 <span id="page-25-4"></span>
-$$\eta_\mu(E) \leq \mathcal{B} \lambda_m(E)^{1-1/p} \quad (59)$$
- $\lambda_m$ -measure. In particular  $\eta_\mu \ll \lambda_m$ , and the same inequality holds ending  $\eta_\mu$  to that completion. For every  $\lambda_m$ -completed-measurable
+$$\int \varphi \, d\eta_\mu \leq \mathcal{B} \left( \int_{\mathcal{E}_{z,R}} \varphi \, d\lambda_m \right)^{1-1/p}. \quad (60)$$
 
-$$\int \varphi d\eta_\mu \leq \mathcal{B} \left( \int_{\mathcal{E}_{z,B}} \varphi d\lambda_m \right)^{1-1/p}. \quad (60)$$
-
-An infinite integral on the right is allowed.
+*An infinite integral on the right is allowed.*
 
 *Proof.* Let  $\rho_\delta = (v_m \delta^m)^{-1} \mathbf{1}_{B(0, \delta)}$  be the uniform probability density of the radius- $\delta$  ball in  $\mathbb{R}^m$ , and set  $U_\delta(A, y) = \int \rho_\delta(y - As) d\mu(s)$ . After translating the common label variable by  $As_1$ , the tuple kernel in its  $p$ th moment becomes
 
@@ -1057,23 +1060,20 @@ For completeness, fix a small translation radius on which the translation norm i
 
 The fiber difference norm is at most  $2\mu(\mathbb{R}^d)$ . Because  $F$  and  $F_\delta$  are jointly measurable, these norms are measurable functions of  $A$ . Dominated convergence in  $\gamma_m$  therefore proves the joint  $L^1$  limit. Choose a sequence  $\delta_i \downarrow 0$  for which  $\sum_i \|F_{\delta_i} - F\|_{L^1(\lambda_m)} < \infty$ . Tonelli's theorem implies  $F_{\delta_i} \rightarrow F$  almost everywhere. Fatou's lemma and (16) then give  $\int F^p d\lambda_m \leq \mathcal{B}^p$ . The density identity from Lemma A.3 now applies to arbitrary bounded  $\lambda_m$ -completed-measurable functions of the exact matrix-label pair.  $\square$ 
 
-<span id="page-28-2"></span>Proposition A.5 (A pointwise joint density version). Assume the same hypotheses as in Proposition A.4. For the Gaussian density ϕδ, define
+<span id="page-28-2"></span>Proposition A.5 (A pointwise joint density version). Assume the same hypotheses as in Proposition A.4. For the Gaussian density  $\phi_\delta$ , define
 
 $$w_\delta(r) = v_m r^m \frac{r}{\delta^2} \phi_\delta(r e_1), \quad r > 0, \quad (64)$$
 
 *where  $e_1$  is a unit coordinate vector. This is a probability density on  $(0, \infty)$ , and  $\phi_\delta$  is the corresponding mixture of uniform ball densities. Define*
 
 <span id="page-28-0"></span>
+$$F^\sharp(A, y) = \begin{cases} \lim_{i \to \infty} F_{1/i}(A, y), & \text{if this limit exists and is finite,} \\ 0, & \text{otherwise.} \end{cases} \quad (65)$$
 
-| F ♯ (A, y) =   i→ li F1/i(A, y), if h this limit exists and is finite, m ∞ | (65) |
-|------------------------------------------------------------------------------|------|
-|------------------------------------------------------------------------------|------|
+*Then  $F^\sharp$  is jointly Borel. For every full-row-rank  $A$ ,  $F^\sharp(A, \cdot)$  is a density of  $A_{\#}\mu$  up to a Lebesgue null set, and it is a density of  $\eta_\mu$  with respect to  $\lambda_m$ . Moreover*
 
-*Then  $F^{\sharp}$  is jointly Borel. For every full-row-rank  $A$ ,  $F^{\sharp}(A, \cdot)$  is a density of  $A_{\#}\mu$  up to a Lebesgue null set, and it is a density of  $\eta_{\mu}$  with respect to  $\lambda_m$ . Moreover*
+$$\int (F^\sharp)^p \, d\lambda_m \leq \mathcal{B}^p. \quad (66)$$
 
-| Z (F ♯ ) p dλm ≤ Bp                                                                                                                                                | (66) |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
-| Proof. The negative radial derivative of the Gaussian is \$- \frac { d } { d r } \phi _ \delta ( r e _ 1 ) = ( r / \delta ^ 2 ) \phi _ \delta ( r e _ 1 )\$. Hence |      |
+*Proof.* The negative radial derivative of the Gaussian is  $-\frac{d}{dr} \phi_\delta(r e_1) = (r/\delta^2) \phi_\delta(r e_1)$ . Hence
 
 <span id="page-28-1"></span>
 $$\int_{\|y\|}^{\infty} \frac{w_{\delta}(r)}{v_m r^m} dr = \phi_{\delta}(y).$$
@@ -1178,9 +1178,7 @@ The exact image domain  $\mathcal{E}_{z,R}$  has the volume in Lemma 3.7. The la
 <span id="page-31-2"></span>**Lemma B.3** (Projected support volume). *For a standard Gaussian  $m$ -by- $d$  matrix  $A$ , where  $1 \leq m \leq d$ ,*
 
 <span id="page-31-3"></span>
-$$\mathbb{E} \operatorname{vol}_m B(0, \|A\|_{\text{op}}) \leq \exp(Cd).$$
-
-(74)
+$$\mathbb{E} \operatorname{vol}_m B(0, \|A\|_{\text{op}}) \leq \exp(Cd). \quad (74)$$
 
 *Proof.* Choose 1/4-nets of the unit spheres in  $\mathbb{R}^d$  and  $\mathbb{R}^m$  with at most  $9^d$  and  $9^m$  points. Approximating both arguments in the bilinear supremum loses at most  $\|A\|_{\text{op}}/2$ , so
 
@@ -1189,6 +1187,7 @@ $$\|A\|_{\text{op}} \leq 2 \max_{u,v} |v^{\top} Au|$$
 over the net pairs. Each scalar is standard Gaussian. For such a scalar  $Z$ ,  $\mathbb{E}|Z|^m \leq (C\sqrt{m})^m$ : use  $|z|^m e^{-z^2/4} \leq (2m/e)^{m/2}$  and  $\mathbb{E}e^{Z^2/4} = \sqrt{2}$ . Bounding the maximum's  $m$ -th power by the sum gives
 
 $$\mathbb{E}\|A\|_{\text{op}}^m \leq 2^m 9^{m+d} (C\sqrt{m})^m.$$
+
 The unit  $m$ -ball volume  $v_m$  obeys  $v_m \leq (2\pi e/m)^{m/2}$ : integrate  $e^{-\|y\|^2/2}$  over the ball of radius  $\sqrt{m}$  and compare with its full Gaussian integral. Multiplication cancels  $m^{m/2}$ , proving (74) uniformly even for a short block.  $\square$ 
 
 Since  $\lambda_m(S_{z,R}) = v_m R^m \mathbb{E} \|A\|_{\text{op}}^m$ , this proves
@@ -1203,6 +1202,7 @@ $$\mathbb{E}|Z|^m \leq \sqrt{2}(2m/e)^{m/2},$$
 because  $|t|^m e^{-t^2/4} \leq (2m/e)^{m/2}$  and  $\mathbb{E}e^{Z^2/4} = \sqrt{2}$ . Bounding the maximum's  $m$ th power by the sum therefore gives
 
 $$\mathbb{E}\|A\|_{\text{op}}^m \leq 4^m 5^{d+m} \sqrt{2} (2m/e)^{m/2}. \quad (76)$$
+
 Again multiplying by  $v_m R^m$  proves (75), with a possibly larger absolute constant. This calculation retains the 1/2-net factor 4.
 
 <span id="page-31-1"></span>
@@ -1356,15 +1356,15 @@ $$\int \operatorname{dist}(s, L)^{-p} d\mu(s) \leq \left(1 + 3^j 2^{d/2} \frac{p
 
 **Joint  $L^1$  convergence.** At  $\beta = n/2$ , Proposition A.4 applies for every actual row count  $1 \leq m \leq p$  since  $\mu_w \ll \sigma_d$  and  $m < d$ . With the polar terminal coefficient, either support estimate and the common recurrence give
 
-for an absolute CL1. Neither the quarter-net proof nor a particular polar denominator interval is required for this density passage.
+$$\Pr_\sigma\{\mathrm{angle}(\widehat{S}, S) \leq \epsilon\} \leq C_0^d \epsilon^{n/2} \left[ C_{\mathrm{L1}}^d \left((p+2)2^M\right)^{1/p} \right]^b \quad (90)$$
+
+for an absolute  $C_{\mathrm{L1}}$ . Neither the quarter-net proof nor a particular polar denominator interval is required for this density passage.
 
 **Factored accuracy.** Writing  $H = D\epsilon^{n-\beta}$  moves the fixed accuracy factor outside (85); the recurrence simply multiplies  $D$  by  $C^d N^{1/p}$ . For example, at  $\beta = n/2, m = p$ , the specified pointwise density of Proposition A.5 satisfies
 
 <span id="page-35-2"></span>
+$$\int (F_w^\sharp)^p \, d\lambda_p \leq (D\epsilon^{n/2} R^{n/2})^p (C_3^d R^{-p})^{p-1}. \quad (91)$$
 
-| Pr σ {angle(S, b S ) ≤ ϵ} ≤ C 0 d ϵ n/2 h C L1 d (p + 2)2M1/pib | (90) |
-|-------------------------------------------------------------------|------|
-| Z (F w) ♯ p dλp ≤  Dϵn/2R n/2 p C 3R d −p p−1                 | (91) |
 
 This follows by substituting  $H = D\epsilon^{n/2}$  in (66). The corresponding inverse-distance bound is  $C_3^d D\epsilon^{n/2} R^{n/2-p}$ , with margin at least  $d/4$ . Either net volume or the ellipsoid volume cancels the
 
@@ -1398,10 +1398,12 @@ $$\mathbb{E}\langle \hat{S}, S \rangle \geq \frac{2}{3} \cos(1/10) - \frac{1}{3}
 Together with (31) this proves
 
 $$T > d/16.$$
+
 For chordal success,  $T \leq d/8$  and  $b_0 = 3/4$  in (30) give
 
 <span id="page-36-4"></span><span id="page-36-3"></span>
 $$T > d/16. \quad (93)$$
+
 and  $b_0 = 3/4$  in (30) give
 
 $$\Pr\{\|\widehat{S} - S\| \leq \epsilon\} \leq \frac{7}{12} \quad (\epsilon \leq 1/10). \quad (94)$$

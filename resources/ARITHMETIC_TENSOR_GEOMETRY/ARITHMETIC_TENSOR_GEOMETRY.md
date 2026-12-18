@@ -34,11 +34,11 @@ Linear maps acting separately at the points cannot increase the sum of these hal
 
 <!-- page 2 -->
 
-follows from the planar case of the results on the asymptotic spectrum of tensors [32, Theorems 1.1 and 5.3]. Let S be a nonempty finite set of points in the plane. A tensor has one finite-dimensional vector space at each point, with specified bases. A tensor restriction applies a separate linear map at each point. All the factors at one point are grouped together, so the map there can act on them jointly. Use the same grouping for tensor products. In a direct sum use disjoint blocks at every point.
+follows from the planar case of the results on the asymptotic spectrum of tensors [32, Theorems 1.1 and 5.3]. Let $S$ be a nonempty finite set of points in the plane. A tensor has one finite-dimensional vector space at each point, with specified bases. A tensor restriction applies a separate linear map at each point. All the factors at one point are grouped together, so the map there can act on them jointly. Use the same grouping for tensor products. In a direct sum use disjoint blocks at every point.
 
 For  $\emptyset \neq I \subseteq S$ , let  $\Delta(I)$  be half the perimeter of its convex hull, using length for a segment and zero for a point. Write  $D_I(d) = \sum_{j=1}^d \otimes_{x \in I} e_j$  for the diagonal in standard bases, with unit factors elsewhere. It records one shared index. We call it a *wire* when  $|I| = 2$ . For independent indices put
 
-Y = O DIν (dν), w(Y ) = X ∆(Iν) log dν.
+$$Y = \bigotimes_\nu D_{I_\nu}(d_\nu), \qquad w(Y) = \sum_\nu \Delta(I_\nu) \log d_\nu.$$
 
 We use binary logarithms unless otherwise specified. Thus a wire contributes its length times the logarithm of its dimension. The weighted wire length of a product of wires is the sum of these contributions.
 
@@ -50,11 +50,11 @@ In the matrix multiplication form  $\sum_{i,j,k} a_{ij}b_{jk}c_{ki}$ , each of t
 
 **1.2. Two simultaneous errors.** To bound a sum of tensor restrictions of wire products, we use ordinary complex *spectral functionals*. These logarithmic measures of tensor size are evaluated at a fixed placement and cannot increase under tensor restriction. We use compatible systems on the whole plane in which a binary wire has value equal to its length. Every such system gives  $w(Y)$  on a product  $Y$  of diagonals, as recalled in the first part of the theorem from [32, Theorems 1.1 and 5.3]. We call a system homogeneous of degree one under positive dilations of the placement a *geometric tensor functional*. In the stability estimate (1.1) we take the supremum at the given placement over all the compatible systems just described. We assume neither homogeneity nor agreement on the approximation  $Z$ . A functional takes value zero on nonzero tensors at a single point and  $-\infty$  on a zero tensor.
 
-<span id="page-1-0"></span>Theorem 1.1 (Planar spectral functionals and the two-error bound). There exist compatible ordinary spectral functionals H on complex tensors at nonempty finite sets S of points in the Euclidean plane, with
+<span id="page-1-0"></span>Theorem 1.1 (Planar spectral functionals and the two-error bound). There exist compatible ordinary spectral functionals $H$ on complex tensors at nonempty finite sets $S$ of points in the Euclidean plane, with
 
 $$H(D_I(d)) = \Delta(I) \log d \quad (\emptyset \neq I \subseteq S).$$
 
-For ∆(S) > 0, the functional on S has the form ∆(S) log φS. The nonnegative function φS equals one on nonzero simple tensors and zero on the zero tensor. It is monotone under tensor restrictions and multiplicative under tensor products. It is additive on direct sums in which each
+For $\Delta(S) > 0$, the functional on $S$ has the form $\Delta(S) \log \varphi_S$. The nonnegative function $\varphi_S$ equals one on nonzero simple tensors and zero on the zero tensor. It is monotone under tensor restrictions and multiplicative under tensor products. It is additive on direct sums in which each
 
 <!-- page 3 -->
 
@@ -127,7 +127,7 @@ A cut partitions the points into two nonempty sets S1, S2. Grouping all indices 
 
 Let  $Y = \bigotimes_{\nu} D_{I_{\nu}}(d_{\nu})$  be a product of shared indices. For a cut  $S_1, S_2$ , put
 
-## $$\nu: L_\nu \cap S_1 \neq \emptyset, L_\nu \cap S_2 \neq \emptyset \quad d_\nu.$$
+$$r = \prod_{\nu:\, I_\nu \cap S_1 \neq \emptyset,\ I_\nu \cap S_2 \neq \emptyset} d_\nu.$$
 
 Order the rows by the values of the indices internal to S1 and then by the values of the crossing indices. Order the columns in the same way using S2. Delete the rows or columns whose repeated copies of an index already disagree on one side. For each pair of internal assignments the remaining block is Ir, since a row and a column give a nonzero entry precisely when their crossing values agree. All these blocks have disjoint entries. The flattening is thus an all-ones matrix tensored with Ir, after deleting zero rows and columns, and its rank is r. See also Zhou [45, Lemma 2.26].
 
@@ -159,7 +159,7 @@ Comparing the two bounds gives  $R \geq s(q - \log_2(1 + \epsilon\sqrt{r/s})) / 
 $$w(Y) = \sum \Delta(I_\nu) \log_2 d_\nu, \quad \Delta(I) = \sqrt{2\pi} \mathbf{E} \max_{x \in I} g \cdot x.$$
 This is the integral of the sum of the crossing-index contributions. For two points the Gaussian projection of their difference has standard deviation equal to their distance. Since the onedimensional Gaussian absolute moment is p 2/π, the width of two points is their distance. For three points the range of three projected numbers is half the sum of their three pairwise absolute differences, so their width is half the perimeter. The same formula holds for a convex polygon. Going around its boundary, the projected coordinate increases from its minimum to its maximum on one arc and decreases on the other. Thus the sum of the absolute projected edge lengths is twice the range. Taking expectations gives half the perimeter as the width.
 
-For the representation of this width by cut diversities, see Bryant and Tupper [9, Propositions 7 and 9]. For the Gaussian cut formula for products of shared indices, see [45, §4.3, p. 78]. Theorem 2.1 bounds each cut rank from below. Under its hypotheses Z ̸= 0, since otherwise the error on each unit entry of the target has modulus at least one. We can thus take the maximum of the bound and one before taking the logarithm.
+For the representation of this width by cut diversities, see Bryant and Tupper [9, Propositions 7 and 9]. For the Gaussian cut formula for products of shared indices, see [45, §4.3, p. 78]. Theorem 2.1 bounds each cut rank from below. Under its hypotheses  $Z \neq 0$ , since otherwise the error on each unit entry of the target has modulus at least one. We can thus take the maximum of the bound and one before taking the logarithm.
 
 **Why the integral does not suffice for a trace.** At each cut, the rank of a sum is at most the sum of the ranks. If both summands and their sum are nonzero, this bounds the log rank by one plus the larger log rank. But which summand is larger can vary with the cut. Integrating the pointwise maximum therefore need not give the maximum of the two integrals. Since the log ranks are nonnegative, we get a bound by  $\Delta(S)$  plus the *sum* of the two integrals. In the trace we need a bound by  $\Delta(S)$  plus their *maximum*.
 
@@ -175,9 +175,7 @@ For example, take points at 0, 1, 2 on a line. For a related example on a square
 
 point. Up to mutual restriction these operations give a commutative semiring. Write  $X^n = X^{\otimes n}$  and  $lX$  for a direct sum of  $l$  copies of  $X$ . For  $\emptyset \neq S \subseteq I$ , the shared label
 
-## DS(q) = ∆S(q) = X ej
-
-## $C \otimes 1 \in$
+$$D_S(q) = \Delta_S(q) = \sum_{j=1}^{q} \bigotimes_{s \in S} e_j$$
 
 has factor 1 in a one-dimensional space at each remaining point for  $q \geq 1$ . Take  $D_I(0) = 0$  and  $R_F(0) = 0$ . Thus  $lX = D_I(l) \otimes X$ .
 
@@ -250,26 +248,24 @@ $$(4.2) \quad H(T) \geq \delta(A)h(p) + \sum_{j:p_j>0} p_j H(T_j), \quad h(p) = 
 
 Proof. Expose the label in a separate basis register at each point of A by a local embedding with left inverse. Apply [32, Proposition 5.2] successively to the new points, telescoping the increments. For the two-reader trilinear case over C see [29, Lemma 3.3] and [30, Proposition 3.1 and Corollary 3.2]. Houxi Lü [26, Proposition 2.1] gives an interpolation argument for this trilinear case in arbitrary characteristic over fields with sufficiently many elements. The tworeader trilinear case of (4.2) is [33, Section 9.2, (9.1)].
 
-To prove (4.2), we want to separate many blocks that become identical after permuting factors. For rational  $p$  take  $n$  clearing its denominators. In  $T^n$  project at one reader onto words with  $np_j$  occurrences of  $j$ . There are  $L = n!/ \prod_j (np_j)!$  such words. Readability means that the same word occurs at every point of  $A$ . Copy it to all points in the support  $S$  of the placement, increasing  $H$  by at most  $(\delta(S) - \delta(A)) \log L$ . Now each point can use the word to permute the factors into standard order and retain the word index, producing  $D_S(L) \otimes \otimes_{p_j > 0} T_j^{np_j}$ . The output word contributes  $\delta(S) \log L$ . Subtracting the upper bound for copying it gives  $nH(T) \geq \delta(A) \log L + \sum_{p_j > 0} np_j H(T_j)$ . Divide by  $n$  and let  $n$  tend to infinity through multiples of the common denominator. Then  $n^{-1} \log L \rightarrow \mathbf{h}(p)$  by Stirling's formula. Continuity gives the result for all  $p$ .  $\square$ 
+To prove (4.2), we want to separate many blocks that become identical after permuting factors. For rational  $p$  take  $n$  clearing its denominators. In  $T^n$  project at one reader onto words with  $np_j$  occurrences of  $j$ . There are  $L = n!/ \prod_j (np_j)!$  such words. Readability means that the same word occurs at every point of  $A$ . Copy it to all points in the support  $S$  of the placement, increasing  $H$  by at most  $(\delta(S) - \delta(A)) \log L$ . Now each point can use the word to permute the factors into standard order and retain the word index, producing  $D_S(L) \otimes \bigotimes_{p_j > 0} T_j^{np_j}$ . The output word contributes  $\delta(S) \log L$ . Subtracting the upper bound for copying it gives  $nH(T) \geq \delta(A) \log L + \sum_{p_j > 0} np_j H(T_j)$ . Divide by  $n$  and let  $n$  tend to infinity through multiples of the common denominator. Then  $n^{-1} \log L \rightarrow \mathsf{h}(p)$  by Stirling's formula. Continuity gives the result for all  $p$ .  $\square$ 
 
 **Translations and dilations on a flat.** As in [32, Lemma 5.1], joint convexity makes the value of a fixed nonzero tensor constant under translations. Indeed, along any translation line the value is bounded above by the weighted wire length for moving all indices to the first one. This bound is independent of the translation, and a convex function bounded above on the whole line is constant. Likewise  $H(T; tx)/t$  is nondecreasing in  $t > 0$  by convexity from the collapsed placement and bounded by transport. The limit as  $t \rightarrow \infty$  gives a homogeneous system dominating the original one. The normalized points remain spectral by compactness, since the rescaled diagonal values stay between diameters and spanning-tree lengths. All comparisons respected at every placement persist in the limit.
 
 Fix a homogeneous system on a flat. Let the points of a nonzero tensor  $T$  move from the origin with velocities  $u_i$ . At time  $t > 0$  we have  $H(T; tu) = tH(T; u)$ . Thus the geometric tensor functional  $H$  gives the rate of growth along this ray. For fixed  $T \neq 0$ , convexity and positive homogeneity make  $u \mapsto H(T; u)$  a support function. We do not assume that the original system is homogeneous. On products of diagonals all systems on the flat agree. The formula for convex regions is proved in [31, proof of Lemma 2.2, pp. 8–9]. We include the argument.
 
-<span id="page-9-1"></span>Theorem 4.2 (Flat diagonal law). If a convex subset of RD embeds isometrically in a spectral space, then on every nonempty finite subset V of this region,
-
-(4.3)
+<span id="page-9-1"></span>Theorem 4.2 (Flat diagonal law). *If a convex subset of $\mathbf{R}^D$ embeds isometrically in a spectral space, then on every nonempty finite subset $V$ of this region,*
 
 <span id="page-9-0"></span>
-$$\delta(V) = \Delta(V) = W(V) = \sqrt{2\pi} \mathbf{E} \max_{v \in V} G \cdot v, \quad G \sim N(0, I_D).$$
+$$\delta(V) = \Delta(V) = W(V) = \sqrt{2\pi} \mathbf{E} \max_{v \in V} G \cdot v, \quad G \sim N(0, I_D). \quad (4.3)$$
 
-Here W is the normalized mean width, the mean-width diversity of Bryant and Tupper [9, Example 10 and (3)]. As reported in [45, §3.2, after (16)], Bryant and Tupper pointed out that this diversity gives the value of the binary diagonal on a Euclidean flat.
+Here $W$ is the normalized mean width, the mean-width diversity of Bryant and Tupper [9, Example 10 and (3)]. As reported in [45, §3.2, after (16)], Bryant and Tupper pointed out that this diversity gives the value of the binary diagonal on a Euclidean flat.
 
 *Proof.* Singletons have value zero. Suppose that  $V$  has at least two points. Adjoining a point of the convex hull to  $V$  leaves  $\delta(V)$  unchanged. Indeed, with the original legs fixed, the value of the diagonal with one additional leg is convex in the latter's position and equals  $\delta(V)$  at the old points by copying at a single point. Contracting the extra leg against the all-ones covector recovers the original diagonal and gives the reverse bound. Work in the affine span of  $V$  and choose the origin in the relative interior of its hull.
 
 The first variation at a point. At every relative interior point y of the hull, and for any nonempty finite set E of vectors in this span,
 
-$$\lim_{h \rightarrow 0} \delta(y + hE)/h = W(E).$$
+$$\lim_{h \downarrow 0} \delta(y + hE)/h = W(E).$$
 
 <!-- page 11 -->
 
@@ -335,7 +331,7 @@ A modular spectral point is a spectral point over Q that is also monotone for �
 
 <span id="page-12-0"></span>Lemma 5.3 (Spectral comparison). For rational tensors X, Y on the same set of at least two points,
 
-## $$X \preceq_M Y \iff \varphi(X) \leq \varphi(Y) \text{ for every modular spectral point } \varphi.$$
+$$X \preceq_M Y \iff \varphi(X) \leq \varphi(Y) \text{ for every modular spectral point } \varphi.$$
 
 *Proof.* Monotonicity gives necessity. Lemma 5.2 gives the hypotheses for the preordered-semiring form of Strassen's asymptotic spectrum theorem [44, Definitions 2.4, 3.1 and Theorem 3.22]. We apply it to the nonzero tensor classes. Projection gives  $X \preceq_{\mathrm{M}} X \oplus Y$ . The natural numbers embedded as sums of units have their usual order by flattening rank. Every nonzero tensor is at least the unit and at most a finite sum of units by exact restriction. The theorem therefore gives integers  $K_j = 2^{o(j)}$  with  $X^j \preceq_{\mathrm{M}} K_j Y^j$ .
 
@@ -434,7 +430,7 @@ Counting discarded digit planes would retain a dependence on the heights of the 
 
 We first consider errors with arbitrarily many bits of accuracy per label bit. We shall obtain this accuracy later at the boundary of a large box assembled from tensors with fixed errors. An upper bound on  $\mathcal{P}_k(A)$  bounds the value of  $A$  in every ordinary system on the whole flat. In order to apply Proposition 3.1 to the approximating tensor, we must test every ordinary spectral point  $f$  on the terminals. The distances defined by  $f$  may be quite different from the Euclidean distances. To measure the resulting distortion, for a fixed finite  $S \subset \mathbf{R}^k$  of at least two points put
 
-## tf = max log2 f(DP (2)) ∆(P)
+$$t_f = \max_{P \subseteq S,\ |P| \geq 2} \frac{\log_2 f(D_P(2))}{\Delta(P)}.$$
 
 The term  $P = S$  is  $1/\Delta(S) > 0$ , since  $D_S(2)$  is a direct sum of two units. The pair terms show that mapping each terminal to its point in the spectral space of  $\log_2 f$  is  $t_f$ -Lipschitz. In the value of the geometric functional on a product of shared labels on a Euclidean flat, each bit contributes  $\Delta(P)$  if it is shared on  $P$ . We call  $c$  a *spectral bound on the terminals* for  $A$  if  $\log_2 f(A) \leq t_f c$  at every such  $f$ . Products add bounds, tensor restrictions preserve them, and adding  $L$  tensors with legs on  $P$  increases the largest bound by at most  $\Delta(P) \log_2 L$ . Indeed a selector of size  $L$  on  $P$  has log value at most  $t_f \Delta(P) \log_2 L$ . The maps at the output points then identify the summands' blocks.
 
@@ -562,7 +558,7 @@ For each product branch choose joint endpoints minimizing the bound. The minimum
 
 **Copying on consistent inputs.** For the second operation assume that the ideal tensor has an  $r$ -bit label readable at every point of a nonempty set  $A$ . At each nonzero entry, this means that a point's own index determines the label. Extend each reading by zero to basis indices absent from the support. One may copy it to  $y$  with an increase in the adjusted bound of at most  $(\Delta(A \cup \{y\}) - \Delta(A))r + \epsilon N$ . A wire suffices if  $|A| = 1$ , and a local copy suffices if  $y \in A$ . Otherwise write  $|A| = s$ , use padded  $h$ -bit blocks of the label, and number the points of  $A$ . The output should copy the block value  $i$  at  $y$  and return equal auxiliary values at all points of  $A$ . Introduce fresh indices  $g$  at  $y$  and  $v_1, \dots, v_s$  at  $A$ , all ranging over  $0, \dots, 2^h - 1$ , and first impose
 
-$$g = i + \sum_{i=2}^s v_j - (s - 1)v_1.$$
+$$g = i + \sum_{j=2}^s v_j - (s - 1)v_1.$$
 For a sum  $t$  of local integer quantities with  $|t| \leq B$ , its zero indicator is a sum of  $2B + 1$  products of local functions. Indeed it equals  $\sum_{\nu} a_{\nu} r_{\nu}^t$  using  $2B + 1$  distinct positive numbers  $r_{\nu}$  and Vandermonde interpolation. Thus this test uses a diagonal of dimension  $O_s(2^h)$  on  $A \cup \{y\}$ 
 
 <!-- page 25 -->
@@ -601,13 +597,11 @@ To check divisibility, compare each implementation on the approximate input with
 
 Let  $S$  be a nonempty finite subset of  $\mathbb{R}^k$ . Take a list  $P_1, \dots, P_h$  of subsets of  $S$ , allowing repetitions. For now let  $|P_\nu| \geq 2$  and let each alphabet size  $q_\nu$  be an integer at least two. Write
 
-## Y = O X ν O e i (ν,x) , w(Y ) = X ∆(Pν) log2 qν.
-
-## $$x \in P_\nu$$
+$$Y = \bigotimes_{\nu=1}^h \sum_{i=1}^{q_\nu} \bigotimes_{x \in P_\nu} e_i^{(\nu,x)}, \qquad w(Y) = \sum_\nu \Delta(P_\nu) \log_2 q_\nu.$$
 
 Factors at the same point are grouped, and  $S$  can be taken to be the union of the  $P_\nu$ .
 
-Use Shannon entropy in bits  $h(p) = -\sum_i p_i \log_2 p_i$  with  $0 \log_2 0 = 0$ . The coefficient of each error in the next inequality measures the fraction of copies that may have to be corrected. The entropy term bounds the logarithm of the number of ways to place the corrections, normalized by the number of copies.
+Use Shannon entropy in bits  $\mathsf{h}(p) = -\sum_i p_i \log_2 p_i$  with  $0 \log_2 0 = 0$ . The coefficient of each error in the next inequality measures the fraction of copies that may have to be corrected. The entropy term bounds the logarithm of the number of ways to place the corrections, normalized by the number of copies.
 
 <!-- page 27 -->
 
@@ -651,7 +645,7 @@ $$H(A) + H(P) \leq w + w(P) + k_A + \delta, \quad (k_Z, k_L, k_G) = (-d, K_L, K_
 
 Zero summands can be omitted. At a general nonexpansive image, the length of a tree spanning the images of  $S$  could exceed  $\Delta(S)$ . Test the value of the selector itself to avoid this loss. Choose a second probe family  $P_0$  for the binary selector  $J$  shared on  $S$ , so  $H(J) + H(P_0) \leq \Delta(S) + w(P_0) + \delta$ . Enlarge  $Y$  by the wires  $P \otimes P_0^{\otimes 2}$ . The enlarged product has value  $w_* = w + w(P) + 2w(P_0)$ .
 
-Include these new labels in the list (Pν, qν) for constructing the box and computing the boundary flux. We call one copy of the enlarged tensor a tile. Each probe raises the required boundary flux by its full Euclidean length. We add the same length to the bound for the approximation, where the probes control the loss from changing distances. The tile expansion uses Y = Z + L + G with the probes unchanged.
+Include these new labels in the list $(P_\nu, q_\nu)$ for constructing the box and computing the boundary flux. We call one copy of the enlarged tensor a tile. Each probe raises the required boundary flux by its full Euclidean length. We add the same length to the bound for the approximation, where the probes control the loss from changing distances. The tile expansion uses $Y = Z + L + G$ with the probes unchanged.
 
 *Determination from incoming boundary indices.* The point receiving a label must be allowed to vary with direction. A sum modulo  $q_\nu$  lets us solve for any one symbol. Let  $r$  count the distinct points after adjoining the probes. Use an abstract integer lattice  $\mathbb{Z}^r$  with one basis vector  $e_x$  for each distinct point  $x$  of the enlarged tile, and a linear placement  $\pi(e_x) = x$ . This avoids any integrality requirement on the physical positions. Write  $[R] = \{1, \dots, R\}$ . Put one tile at each  $o \in [R]^r$ , placing its leg, or *port*,  $(\nu, x)$  at  $\pi(o + e_x)$ .
 
@@ -660,6 +654,7 @@ For each label  $\nu$  and each lattice point  $y$  reached by at least one such
 To identify the determining boundary indices, take a direction  $g$  separating the points of every label. For label  $\nu$ , let  $x_\nu$  maximize  $g \cdot x$  on  $P_\nu$ . Orient the port  $x_\nu$  of each label into its tile and all other ports out of the tile. The parity check takes all but the maximizing port as input and determines that port. The incoming external legs are the unconnected nonmaximizing ports of the checks. The circuit so oriented has no directed cycle. Process tile centers in decreasing order of  $g \cdot \pi(o)$ , and process each check at  $y$  immediately before the level of its maximizing-port tile  $y - e_{x_\nu}$ , including levels outside the box. Indeed, for  $x \neq x_\nu$ ,
 
 $$g \cdot \pi(y - e_x) > g \cdot \pi(y - e_{x_\nu}).$$
+
 Thus every assignment to the incoming external legs extends uniquely.
 
 This remains true if every leg of every tile and check is independently relabeled by a signed permutation. Its underlying permutation relabels the symbols bijectively, and the solution acquires a sign. In particular, after fixing such transformations the ideal boundary tensor has coefficients  $0, \pm 1$ . Its support projects bijectively onto the incoming boundary legs  $I_g$  in every chamber. Figure 1 shows a check for a three-point label.
@@ -670,19 +665,17 @@ This remains true if every leg of every tile and check is independently relabele
 
 <span id="page-28-0"></span>
 
-| y − eb : u y − ec : v | heck | z = −u {z − v } −−→ z   o = {z y − ea } −→  o o + + eb ec : : z z copy tile |
-|-----------------------|------|------------------------------------------------------------------------------|
-|-----------------------|------|------------------------------------------------------------------------------|
+$$\left.\begin{array}{l} y - e_b : u \\ y - e_c : v \end{array}\right\} \longrightarrow \underbrace{z = -u - v}_{\text{check } y} \xrightarrow{z} \underbrace{o = y - e_a}_{\text{copy tile}} \longrightarrow \left\{\begin{array}{l} o + e_b : z \\ o + e_c : z \end{array}\right.$$
 
 **FIGURE 1.** An interior check before relabeling and division by  $R$ , for one label with values modulo  $q$ , shared on  $\{a, b, c\}$ , with  $g \cdot a > g \cdot b > g \cdot c$ . Tiles are ordered by decreasing projection onto  $g$ . The two earlier tiles centered at  $\pi(o) + a - b$  and  $\pi(o) + a - c$  supply the values at  $\pi(o) + a$ . The congruence there determines  $z$  modulo  $q$ . Tile  $o$  copies  $z$  to  $\pi(o) + b$  and  $\pi(o) + c$ .
 
 thickness. If  $M_\nu$  is the number of checks for label  $\nu$  in a single box, then the incoming capacity is
 
-$$A = t \sum (|P_\nu| - 1)(M_\nu - R^r) \log_2 q_\nu.$$
+$$A = t \sum_\nu (|P_\nu| - 1)(M_\nu - R^r) \log_2 q_\nu.$$
 
 Indeed every check has  $|P_\nu| - 1$  incoming ports and each present tile supplies exactly that many of them. In particular  $A$  is independent of the chamber, and the logarithm of the support size is exactly  $A$ . Here and in Lemma 7.1, the bit count is the logarithm of the alphabet size. The block constructions used there can pad each grouped tensor factor to a power of two using fewer than one extra bit per group.
 
-*Computing the flux.* Before moving the terminals to a fixed mesh, we compute the flux by starting with all incoming ports of all checks and then removing the interior ones. The sum over all incoming ports of the checks is linear in  $g$ , since the number at each check is independent of  $g$  and the ports are at the same point. Subtract the ports supplied by the included tiles. For each tile and label these are exactly the points  $o + e_x$  with  $x \neq \nu_p$ . All terms linear in  $g$  integrate to zero. More explicitly, the subtraction for a single tile and label adds
+*Computing the flux.* Before moving the terminals to a fixed mesh, we compute the flux by starting with all incoming ports of all checks and then removing the interior ones. The sum over all incoming ports of the checks is linear in  $g$ , since the number at each check is independent of  $g$  and the ports are at the same point. Subtract the ports supplied by the included tiles. For each tile and label these are exactly the points  $o + e_x$  with  $x \neq x_\nu$ . All terms linear in  $g$  integrate to zero. More explicitly, the subtraction for a single tile and label adds
 
 $$\frac{\log_2 q_\nu}{R} \left( \max_{x \in P_\nu} x \cdot g - \sum_{x \in P_\nu} x \cdot g - (|P_\nu| - 1) \pi(o) \cdot g \right).$$
 
@@ -690,7 +683,7 @@ The last two terms are linear in  $g$  and integrate to zero. The maximum contri
 
 *Removing terms with too many small errors.* Take cutoffs  $l > \alpha$ ,  $u > \beta$  with  $l + u < 1$ . There are  $n = tR^r = RN$  tiles. First expand in  $L$  and  $Y - L$ , keeping  $Z + G = Y - L$  together to use its norm bound. Use one fixed generic sweep to find relabelings for which terms with more than  $\ln$  occurrences of  $L$  have small sum. The Frobenius norm is independent of the grouping of boundary legs, so only the ideal support needs to admit every sweep. Draw an independent uniform signed permutation on each leg of each tile and check, independently even at the two ends of an internal edge. Use the same chosen maps on a tile's legs for every summand of its expansion. If  $V$  is any one tile or check viewed as a matrix from its incoming to its outgoing labels, let  $d_{\text{in}}$  be the number of its input words. The transformed matrix satisfies
 
-E Ve ∗Ve = ∥V ∥ d 2 F I.
+$$\mathbb{E}\, \widetilde{V}^* \widetilde{V} = \frac{\|V\|_F^2}{d_{\text{in}}} I.$$
 
 Independent input signs kill the off-diagonal entries and independent input permutations act transitively on the joint input basis. For an ideal tile and each check there is exactly one completion per input, so this ratio is one. For  $Y - L$  or  $L$ , including all probes, it is at most  $(1 + \epsilon)^2$  or  $\epsilon^2$ , respectively. Start with the identity on the  $2^A$  possible incoming words. Conditional on the preceding steps of the sweep, the next randomized tensor is independent of their output. Apply the displayed Gram identity to that output, tensoring with the identity on
 
@@ -765,13 +758,13 @@ $$H(Z_i) \leq bH(X_i) + \Delta(S_i) (b \log_2(\gamma_i^{-2}) + O(1)).$$
 
 Applying the correlation theorem directly to a product of the  $X_i$  would multiply every logarithmic cosine term by the width of the union. The estimates for the  $Z_i$  already use the individual widths, and for fixed multiplicities the remaining cosine term is bounded independently of  $b$ .  $\square$ 
 
-For nonnegative integers  $p_i$  of positive sum, the cosine between  $\otimes_i Z_i^{\otimes p_i}$  and its product target is at least  $(\sqrt{3}/2) \sum_i p_i$ . Its endpoint set lies in the fixed union of the  $S_i$ . Apply Theorem 8.3 to this product, divide by  $b$ , and let  $b \rightarrow \infty$ . We obtain
+For nonnegative integers  $p_i$  of positive sum, the cosine between  $\otimes_i Z_i^{\otimes p_i}$  and its product target is at least  $(\sqrt{3}/2)^{\sum_i p_i}$ . Its endpoint set lies in the fixed union of the  $S_i$ . Apply Theorem 8.3 to this product, divide by  $b$ , and let  $b \rightarrow \infty$ . We obtain
 
 $$\sup_H \sum_i p_i(H(X_i) - w_i + \Delta(S_i) \log_2(\gamma_i^{-2})) \geq 0.$$
 
 Homogeneity in the multiplicities and continuity extend this to all nonnegative real weights, since the values of each fixed tensor are bounded.
 
-The systems of spectral functionals on the flat, with the pointwise topology, form a compact Hausdorff space by taking the diagonal embedding of Rk in pointed ultralimits as in Lemma 8.2. If the convex hull of their displayed test vectors missed the nonnegative orthant, strict separation of this compact convex hull would give nonnegative weights violating the last inequality. Thus a finitely supported probability measure meets these finitely many tests. The probability measures on the compact spectral space are weak-∗ compact, and each test is a closed condition. The finite intersection property gives the stated measure. □
+The systems of spectral functionals on the flat, with the pointwise topology, form a compact Hausdorff space by taking the diagonal embedding of $\mathbf{R}^k$ in pointed ultralimits as in Lemma 8.2. If the convex hull of their displayed test vectors missed the nonnegative orthant, strict separation of this compact convex hull would give nonnegative weights violating the last inequality. Thus a finitely supported probability measure meets these finitely many tests. The probability measures on the compact spectral space are weak-∗ compact, and each test is a closed condition. The finite intersection property gives the stated measure. □
 
 The same correlation inequalities hold if some supports are singletons or some alphabets have size one. Each such factor of Y is a product of local vectors. Contract those legs of X against the corresponding unit vectors. This preserves the absolute inner product with the normalized target and cannot increase the norm of X, so the cosine can only increase. Every H(X) can only decrease, w(Y ) stays fixed and the remaining point set has no larger width. Thus the reduced tests imply the original ones, also for the same measure in Corollary 8.4. If no factors remain, the desired lower bound is zero.
 
@@ -783,12 +776,10 @@ $$K_A \leq \chi \leq \text{diam}(S) \log_2 D_Y \quad (A = L, G).$$
 
 Since the entropy of a distribution on three points is at most  $\log_2 3$ , Theorem 8.1 at radix 2 gives, whenever  $1 - \alpha - \beta > 0$ , the estimate
 
-(8.1)
-
 <span id="page-32-1"></span>
-$$(1 - \alpha - \beta)(w(Y) - \mathcal{P}_k(Z)) \leq (\alpha + \beta) \text{diam}(S) \log_2 D_Y + \Delta(S) \log_2 3.$$
+$$(1 - \alpha - \beta)(w(Y) - \mathcal{P}_k(Z)) \leq (\alpha + \beta) \text{diam}(S) \log_2 D_Y + \Delta(S) \log_2 3. \quad (8.1)$$
 
-For k = 2 and F = C this is precisely (1.1), subject only to the existence of a modular plane.
+For $k = 2$ and $F = \mathbf{C}$ this is precisely (1.1), subject only to the existence of a modular plane.
 
 Part III proves Theorem 5.8 and so completes the proof of Theorem 1.1.
 
@@ -802,7 +793,7 @@ $$\mathcal{P}_k(Z) \geq 2E - O_k(1 + \log_2(1 + B/E)).$$
 
 *In particular, if  $B \leq E^{1+o(1)}$ , the difference  $2E - \mathcal{P}_k(Z)$  cannot be as large as  $E^{1-o(1)}$  as  $E \rightarrow \infty$ .*
 
-*Proof.* Apply Theorem 8.1 with  $D = 2$  and  $Q = 4E$ . The origin lies on every segment, so  $\chi = 0$ . There are  $2^{2E}$  entries of  $W$ , of which  $2^E$  are nonzero. The fixed placement gives  $\Delta(S) = O_k(1)$ , and the entry count gives  $\epsilon \leq 2^E 2^{-4E}/2^{E/2}$ . Consequently  $\alpha = O(2^{-7E/2})$  and  $\theta = (1 + o(1))/(1 + B/(4E))$ . In  $h(\theta, \alpha, \beta)/\theta$  the first term is  $\log_2(1/\theta)$ , the second is  $o(1)$ , and the third is at most  $(1 - \beta)/(\theta \ln 2) = O(1)$ .  $\square$ 
+*Proof.* Apply Theorem 8.1 with  $D = 2$  and  $Q = 4E$ . The origin lies on every segment, so  $\chi = 0$ . There are  $2^{2E}$  entries of  $W$ , of which  $2^E$  are nonzero. The fixed placement gives  $\Delta(S) = O_k(1)$ , and the entry count gives  $\epsilon \leq 2^E 2^{-4E}/2^{E/2}$ . Consequently  $\alpha = O(2^{-7E/2})$  and  $\theta = (1 + o(1))/(1 + B/(4E))$ . In  $\mathsf{h}(\theta, \alpha, \beta)/\theta$  the first term is  $\log_2(1/\theta)$ , the second is  $o(1)$ , and the third is at most  $(1 - \beta)/(\theta \ln 2) = O(1)$ .  $\square$ 
 
 <!-- page 34 -->
 
@@ -938,19 +929,22 @@ $$X_0 = C_S S, \quad X_* = 2^{-N} X_0, \quad 1 \leq N \leq a \log h, \quad h \le
 
 with  $N, z$  integral and  $c_z$  fixed. Allow an exterior setting  $\eta$  of  $V^{o(1)}$  bits with an integer exponent  $|j(\eta)| \leq V^4$ , and a linear map  $\mathcal{L}_\eta$  in which each output entry is a sum of at most  $2^{o(X_*)}$  input entries with signs. Replace
 
-η X 2 j(η)Lη O i Ni  by X ηξ(τi)i 2 j ′ Lη O i N i ′  .
+$$\sum_\eta 2^{j(\eta)} \mathcal{L}_\eta\Big(\bigotimes_i N_i\Big) \quad \text{by} \quad \sum_{\eta, \xi, (\tau_i)_i} 2^{j'} \mathcal{L}_\eta\Big(\bigotimes_i N_i'\Big).$$
 
-The second sum ranges over valid settings. Validity means that the global and local checks in (3) pass. Individual tasks may still reject. For each setting, N′ i is a network of tasks with the same open bits as Ni.
+The second sum ranges over valid settings. Validity means that the global and local checks in (3) pass. Individual tasks may still reject. For each setting, $N_i'$ is a network of tasks with the same open bits as Ni.
 
 1. (1) *In every entry the difference is an integer multiple of  $2^z$  plus a number of magnitude at most  $2^{-z}$ . In the new expression the total number of surviving signed paths per output entry, over all settings and with powers of two ignored, is at most  $2^{X_*+o(X_*)}$ . Also  $|j'| \leq Sh$ .*
 2. (2) *The internal messages in graph block  $i$  have total length  $W_i$ , counting each message once, where*
 
-$$\sum W_i \leq X_* + Sh^{-.01}, \quad W_i \leq S_i h^{O(1)}.$$
-All open intervals from one base vertex with the same interval number go intact to the same task. Work is at most HhO(1) per task and Sih O(1) per graph block. If the base description specifies one common table for all replicas of each vertex, work per graph block is at most
+$$\sum_i W_i \leq X_* + Sh^{-.01}, \quad W_i \leq S_i h^{O(1)}.$$
+
+All open intervals from one base vertex with the same interval number go intact to the same task. Work is at most $Hh^{O(1)}$ per task and $S_i h^{O(1)}$ per graph block. If the base description specifies one common table for all replicas of each vertex, work per graph block is at most
 
 $$(F_i + W_i + S_i h^{-.04}) \text{ polylog } h.$$
 
-The displayed powers h O(1), the header sizes and the numbers of ports per task are basic. (3) Given j(η), a global string ξ determines j ′ , the Wi, and their validity checks, using V o(1) bits and work. Graph block i uses at most sih O(1) bits of fixed data and work, with basic power, for its description, string τi, local checks, and production of all task plans. A plan specifies headers, full message lengths and connections, index interval assignments and orders, and work caps. The bounds apply whenever the global check and that graph block’s local checks pass, including when some tasks will reject. One procedure works on all graph blocks, with uniform task code and at most V o(1) common advice depending only on parameters and sizes, including the dictionary.
+The displayed powers $h^{O(1)}$, the header sizes and the numbers of ports per task are basic.
+
+3. (3) Given $j(\eta)$, a global string $\xi$ determines $j'$, the $W_i$, and their validity checks, using $V^{o(1)}$ bits and work. Graph block $i$ uses at most $s_i h^{O(1)}$ bits of fixed data and work, with basic power, for its description, string $\tau_i$, local checks, and production of all task plans. A plan specifies headers, full message lengths and connections, index interval assignments and orders, and work caps. The bounds apply whenever the global check and that graph block’s local checks pass, including when some tasks will reject. One procedure works on all graph blocks, with uniform task code and at most $V^{o(1)}$ common advice depending only on parameters and sizes, including the dictionary.
 
 **Proof of Lemma 10.1.** We first bound the total length of the internal messages, then describe the computations that check them. Regard a string of bits on an internal edge as a *field*. Give a field of width  $b$  and mass  $p > 0$  the energy  $b^2/p$ . By Cauchy–Schwarz,  $(\sum b)^2 \leq (\sum p)(\sum b^2/p)$ . Thus for masses summing to one the square root of total energy bounds total width. In the six-point construction of [32, Sections 12–13] we obtain an energy bound with leading term close to  $31/16$  times the old energy and place the wires so as to absorb at least half locally. The resulting factor  $31/32$  leaves room for a loss. As in that construction, we must control the energy when raising and then restoring the degree of the network. Here we must also include the energy of coding high and low corrections. Even a few corrections can offset the entire decrease if they concentrate on long wires. We shall regroup the replicas to bound this energy and show how to make the regrouping decisions from short reports.
 
@@ -985,10 +979,8 @@ word into the indicated consecutive fields and multiply the chosen local entries
 
 **Squared-width bound.** At one occurrence write  $f$  for the sum of the two weighted correction counts and  $w^{\text{sup}}$  for the vector of full supply widths. Then
 
-(10.2)
-
 <span id="page-40-0"></span>
-$$f \leq m + \|b\|_p, \quad \|w^{\sup}\|_q^2 \leq J' \|b\|_p^2 + C(m^2 + f^2).$$
+$$f \leq m + \|b\|_p, \quad \|w^{\sup}\|_q^2 \leq J' \|b\|_p^2 + C(m^2 + f^2). \quad (10.2)$$
 
 Indeed  $mu_b \leq \|b\|_p + m$ , and the supply norm is at most  $\lambda'mu_b + C\|1\|_qf$ . On squaring, the slack  $(\lambda')^2 < J'$  absorbs the cross term. All argument and selector fields at this occurrence therefore have length  $O(m + \|b\|_p)$ , with a structural constant. If the widths are polynomial in  $h$ , a histogram uses  $O(\log h)$  bits since the number of fine term types is fixed. Its constant may depend on the template scale and accuracy. Squared rational comparisons suffice for the grid rounding and the ceiling in  $u_b$ . Checking counts and computing lengths and the exponent take  $(\log h)^{O(1)}$  bit operations.
 
@@ -1000,9 +992,7 @@ Take a directed multigraph with  $d$  numbered incoming and  $d$  numbered outgo
 
 $$Y^2 = nd \sum_e w_e^2, \quad \ell(x) = m + \sum_{e \ni x} w_e.$$
 
-∋x
-
-Open legs and previously cut fields remain arguments of the tables and are excluded from Y and ℓ. Write M1 for the maximum, over bases, of the mean load on its lanes, and M2 for the root mean square of the loads over all positions.
+Open legs and previously cut fields remain arguments of the tables and are excluded from $Y$ and $\ell$. Write $M_1$ for the maximum, over bases, of the mean load on its lanes, and $M_2$ for the root mean square of the loads over all positions.
 
 **The six-point substitution.** Use the following two groups of supply edges on six points  $A, B, C, D, M, N$ ,
 
@@ -1016,19 +1006,17 @@ We use precisely the slot assignment of [32, Lemma 13.2 and Section 13.3], indep
 
 After the histograms have fixed the supply widths, choose one placement for all occurrences. Compare the two candidate energies after summing each over all graph blocks. The slot assignment divides the old positions into thick and thin positions. Thick positions stay at their packed points. Each thin position plays  $C$  in a unique bundle and moves to that bundle's  $A$  in placement 1 or its  $B$  in placement 2. Use this image in every occurrence of the position. Thus the image  $D^*$  of  $D$  may be determined by a different bundle in which  $D$  plays  $C$ . The identifications in each motif are as follows (cf. [32, Figure 6]).
 
-|   |           |   | B       | D∗   | Edges summed locally |
-|---|-----------|---|---------|------|----------------------|
-|   | 1 A, C, M |   | B       | D, N | AC, AM, CM, DN       |
-| 2 |           | A | B, C, N | D, M | BC, BN, CN, DM       |
+|   | $A$ | $B$ | $D^*$ | Edges summed locally |
+|---|-----|-----|-------|----------------------|
+| 1 | $A, C, M$ | $B$ | $D, N$ | $AC, AM, CM, DN$ |
+| 2 | $A$ | $B, C, N$ | $D, M$ | $BC, BN, CN, DM$ |
 
 Within each row, the three groups of roles occupy distinct bases. The two lists of local edges in the table partition the supply edges. Thus the retained energies in the two placements add up to the full supply energy. Choose the smaller total, breaking ties deterministically. This retains at most half the energy because both placements use the same expansion before any points are identified. The local sums include selector bits.
 
 As in the cited slot assignment, each role  $A, B, D^*$  occurs  $d(3K_d/4)$  times per new position. At any sufficiently large power-of-two output degree  $d'$  split each remaining type of relative mass  $q_e$  into  $\lfloor pq_e/p' \rfloor$  parallel slots of mass  $p' = 1/(n'd')$ . Orient types by role, so the number used in each direction is at most  $d(3K_d/4) \frac{4p}{3p'} = d'$ . Pad the common deficit by zero-width arcs as there. Taking  $d'$  large keeps at least a fraction  $1 - \delta_0$  of each mass, where we choose  $\delta_0 > 0$  so that  $\rho = J_s'/(2(1 - \delta_0)) < 1$ . Again split evenly. By (10.2), scaling energies by  $1/p$  over  $O(n)$  occurrences, the new energy is at most
 
-(10.3)
-
 <span id="page-41-0"></span>
-$$\rho Y^2 + O\left(n^2 m^2 + n \sum f^2\right).$$
+$$\rho Y^2 + O\left(n^2 m^2 + n \sum f^2\right). \quad (10.3)$$
 
 All constants here are structural, including the one in the rounding term.
 
@@ -1040,7 +1028,7 @@ $$\frac{1}{D_0^2} \sum_{u,v} d(u,v)^2 \leq \frac{\gamma_H}{D_0 d_H} \sum_{(u,v) 
 
 Here the sum at left counts all ordered pairs.
 
-Apply the construction in the proof of [32, Proposition 11.2, Section 11.1] to the complete geodesic modular spaces. We justify this change of class since the proposition is stated for ordinary spectral spaces over a finite field. The class here is CAT(0) and uniformly excludes the  $(k+1)$ -cube at every scale by rescaling and Proposition 5.7. In the Grassmannian argument of [32, Lemma 11.3] the binary field only indexes the subspaces. The inequality for the means  $B_i$  of squared distances at Grassmann distance  $i$  (the codimension of the intersection in either plane) and the equality case use just quadrilateral comparison in CAT(0) spaces. In particular for a power of two  $b > k+1$ , on  $b$ -planes in  $\mathbb{F}_2^{2b}$  one has  $B_i \leq iB_1$ , with  $B_1 = 1$ ,  $B_b = b$  forcing the cube. If the uniform gap failed, normalize  $B_1 = 1$  and pass to a subsequence with convergent finite distance arrays. They are bounded by the mean inequalities. A pointed metric ultralimi,
+Apply the construction in the proof of [32, Proposition 11.2, Section 11.1] to the complete geodesic modular spaces. We justify this change of class since the proposition is stated for ordinary spectral spaces over a finite field. The class here is CAT(0) and uniformly excludes the  $(k+1)$ -cube at every scale by rescaling and Proposition 5.7. In the Grassmannian argument of [32, Lemma 11.3] the binary field only indexes the subspaces. The inequality for the means  $B_i$  of squared distances at Grassmann distance  $i$  (the codimension of the intersection in either plane) and the equality case use just quadrilateral comparison in CAT(0) spaces. In particular for a power of two  $b > k+1$ , on  $b$ -planes in  $\mathbb{F}_2^{2b}$  one has  $B_i \leq iB_1$ , with  $B_1 = 1$ ,  $B_b = b$  forcing the cube. If the uniform gap failed, normalize  $B_1 = 1$  and pass to a subsequence with convergent finite distance arrays. They are bounded by the mean inequalities. A pointed metric ultralimit
 
 <!-- page 43 -->
 
@@ -1069,26 +1057,21 @@ multiplicity control the sum of squares, and the position count changes by a bou
 
 At degree  $d_0$  assume for reference load  $X$  and a fixed constant  $D \geq 1$  to be chosen that
 
-(10.5)
-
 <span id="page-43-1"></span>
-$$\sum \ell \leq X, \quad M_1, M_2 \leq Dx, \quad x = X/n.$$
+$$\sum \ell \leq X, \quad M_1, M_2 \leq Dx, \quad x = X/n. \quad (10.5)$$
 
 Here  $x \geq m$  since every position contributes at least  $m$ . Lane indices at every base have a high part with  $H_{\text{hi}}$  possible values and a low part. Both sizes are powers of two. A fixed high index and all its low indices form a coset. We may translate the low indices as a group but consume only high bits. Choose a fixed power of two  $R \geq \max(2, D^2)$  and assume  $H_{\text{hi}} \geq R$ .
 
 Write  $\mu_v$  and  $a_v$  for the lane averages of  $\ell$  and  $\ell^2$  at base  $v$ . The grouping size should decrease as the mean load increases, with only a bounded change across an arc. For this purpose smooth the means by distance in the base graph and choose the power-of-two grouping factor
 
-$$\nu_v = \max\{x, \max(\tilde{4}d_0)^{-\text{dist}(v,u)} \mu_u\}, \quad t_v = 2^{\lceil \log(Rx/\nu_v) \rceil}$$
+$$\nu_v = \max\Big\{x, \max_u (4d_0)^{-\mathrm{dist}(v,u)} \mu_u\Big\}, \quad t_v = 2^{\lfloor \log(Rx/\nu_v) \rfloor}$$
 
 using distance in the undirected base graph. The inner maximum ranges over the component of  $v$ . Thus  $1 \leq t_v \leq R$  and adjacent grouping factors differ by a factor at most  $8d_0$ . The inequality  $t_v \mu_v \leq Rx$  bounds the mean amount of work in a group even at a base with large mean load. In new binary coordinates we group the  $t_v$  lanes that vary in the first  $\log t_v$  high bits and agree on the others. The remaining bits of the first  $\log R$  high coordinates become part of the new base address. The group count lies between  $n/R$  and  $6n/R$ . Indeed the number of bases at distance  $j$  from any one base is at most  $(2d_0)^j$ , so  $\sum_v \nu_v \leq x \#\{v\} + 2 \sum_v \mu_v \leq 3x \#\{v\}$ . All bases have the same number of lanes and  $1/t_v \leq 2\nu_v/(Rx)$ .
 
 **Choosing the same coordinates in all graph blocks.** We need a single change of coordinates, shared by all graph blocks, for which few bases have a large slice mean and the group load sums have a controlled second moment. For new coordinates  $(g, l)$  use old high coordinate  $Ag + B$  in the binary field of order  $H_{\text{hi}}$ ,  $A \neq 0$ , and old low coordinate  $l + Mg$  for a binary linear map  $M$ . It suffices to take  $M$  from a list of  $O_R(\log H)$  maps such that
 
-(10.6)
-
 <span id="page-43-0"></span>
-
-## $$\left| \operatorname{avg}_M \chi(Mg') \right| \leq R^{-1} \quad (g' \neq 0, \chi \text{ a nontrivial low character}).$$
+$$\left| \operatorname{avg}_M \chi(Mg') \right| \leq R^{-1} \quad (g' \neq 0, \chi \text{ a nontrivial low character}). \quad (10.6)$$
 
 Independent random binary linear maps have unbiased signs in each of these tests. The exponential bound for sums of independent signs and a union bound over at most  $H$  tests give such a list. Here a low character is a function  $l \mapsto (-1)^{u \cdot l}$  on the low coordinates. The shear by  $Mg$  lets us average correlations between different high indices while transporting each low coset by a single translation.
 
@@ -1110,10 +1093,7 @@ The trivial character contributes the product of the row means. For every other 
 We have kept the tensor unchanged. To estimate the new loads, use a bar for the resulting layout. There is a constant  $C_0$  depending only on  $d_0$  such that
 
 <span id="page-45-0"></span>
-
-| (10.7)                       | n/R ≤ n¯ ≤ C0n/R, ¯ℓmax ≤ 2Rℓmax, | \$\bar { M } _ 1 , \bar { M } _ 2 \leq C _ 0 X / \bar { n } ,\$ ≤ 0X Y¯ C, |
-|------------------------------|-----------------------------------|----------------------------------------------------------------------------|
-| X( ¯ℓ − C0Rx) 2 + ≤ C0nD2x 2 |                                   |                                                                            |
+$$\begin{aligned} n/R \leq \bar{n} \leq C_0 n/R, \qquad & \bar{M}_1, \bar{M}_2 \leq C_0 X/\bar{n}, \\ \bar{\ell}_{\max} \leq 2R\ell_{\max}, \qquad & \bar{Y} \leq C_0 X, \\ \sum (\bar{\ell} - C_0 R x)_+^2 \leq C_0 n D^2 x^2. \qquad & \quad (10.7) \end{aligned}$$
 
 The position-count bounds follow because each group base has a bounded number of auxiliary bases. For the load bounds, each position arising from a group has load at most  $2S_G$  because its internal fields all arise from the incidences of that group. For a nonexceptional base, averaging  $S_G$  over the lanes of any one new base gives at most  $t_v(\mu_v + x) \leq 2Rx$  by the slice bounds. All active widths vanish at the exceptional bases. This proves the estimate on  $\bar{M}_1$ . The square estimate for  $S_G - t_v\mu_v$ , with  $t_v\mu_v \leq Rx$ , bounds the positive-part tail in (10.7). It yields  $\bar{M}_2 = O(Rx)$  since  $R \geq D^2$  and  $\bar{n} \geq n/R$ . Finally  $\bar{Y} \leq \sqrt{d_0}\bar{n}\bar{M}_2$  and  $Rx = O(X/\bar{n})$ .
 
@@ -1127,7 +1107,7 @@ Indeed  $f^2 \leq 2uf + (f - u)_+^2$  with  $u = A_r C_0 R x$ , and  $\bar{n} = 
 
 $$\sum \ell' \leq 2^{1-r} C_0 X + O_r(X/R + \sqrt{XF} + DX/\sqrt{R}).$$
 
-We used  $mn \leq X$  and  $n' \leq \bar{n}$ . Choose  $r$  so that the first term is at most  $X/4$ , then  $D \geq 2A_r C_0$  then  $R$  sufficiently large, also making  $\bar{n} \leq n$ . Finally choose  $\delta > 0$  small enough, since  $F = O_r(\delta X)$ . The new loads sum to at most  $X/2$  and  $M'_1, M'_2 \leq A_r C_0 X / \bar{n} \leq D(X/2) / n'$ . This proves (10.5) with reference load  $X/2$ .
+We used  $mn \leq X$  and  $n' \leq \bar{n}$ . Choose  $r$  so that the first term is at most  $X/4$ , then  $D \geq 2A_r C_0$, then  $R$  sufficiently large, also making  $\bar{n} \leq n$ . Finally choose  $\delta > 0$  small enough, since  $F = O_r(\delta X)$ . The new loads sum to at most  $X/2$  and  $M'_1, M'_2 \leq A_r C_0 X / \bar{n} \leq D(X/2) / n'$ . This proves (10.5) with reference load  $X/2$ .
 
 **Starting the induction and bounding the number of rounds.** To start the load induction, subdivide base self-loops by identity tables and pad to degree  $d_0$  as above. Carry the open fields as table arguments at every step. Let  $\kappa_0 = .25$  and  $w = 2^{\lfloor \kappa_0 \log h \rfloor}$ . Bundle the replicas at a base in groups varying over the bottom  $\log w$  bits. Their within-group XOR displacements are just permutations of the arguments of the group table. Each such group gives one position. Its initial internal load is at most  $O(w)$  once  $h$  is large compared with the fixed  $m$ . Taking  $C_S$  sufficiently large makes (10.5) hold.
 
@@ -1137,22 +1117,20 @@ $$H_{\text{hi}} \geq h^{\beta-\gamma}, \quad \#\{\text{bases in graph block } i\
 
 <!-- page 47 -->
 
-In particular all required high bits exist. There are  $O(S/w)$  positions, and the expression for a table at one position has at most  $h^\gamma$  nodes when expanded back to initial positions. A node here stores a local contraction or field operation, without expansion into its bit assignments. For the cut fields use the fixed padding length  $[h^{\kappa_0+\gamma}]$ . Only  $O(1/H_{\text{hi}})$  of the bases are exceptional per round. Their degrees are bounded, hence the total length of all such fields through the  $N$  rounds is at most
+In particular all required high bits exist. There are  $O(S/w)$  positions, and the expression for a table at one position has at most  $h^\gamma$  nodes when expanded back to initial positions. A node here stores a local contraction or field operation, without expansion into its bit assignments. For the cut fields use the fixed padding length  $\lceil h^{\kappa_0+\gamma} \rceil$ . Only  $O(1/H_{\text{hi}})$  of the bases are exceptional per round. Their degrees are bounded, hence the total length of all such fields through the  $N$  rounds is at most
 
 <span id="page-46-0"></span>
-$$O(N(S/w)h^{-\beta+\gamma}h^{\kappa_0+\gamma}) \leq Sh^{-.03}.$$
-
-(10.8)
+$$O(N(S/w)h^{-\beta+\gamma}h^{\kappa_0+\gamma}) \leq Sh^{-.03}. \quad (10.8)$$
 
 **Keeping both precisions in the full contraction.** Repacking preserves ternary entries. It only takes products and introduces routing tables. At a substitution fix the histograms, select the placement and perform the local sums. Each involves boundedly many fields of length  $O(h^{\kappa_0+\gamma})$  and ternary maps, giving integers of magnitude at most  $2^{O(h^{\kappa_0+\gamma})}$ . A table  $T$  with these integer entries has the exact expansion
 
-## T = X 2 dTd, Td(v) = sgn(T(v)) bitd(|T(v)|).
+$$T = \sum_{d \geq 0} 2^d T_d, \qquad T_d(v) = \operatorname{sgn}(T(v)) \operatorname{bit}_d(|T(v)|).$$
 
-The entry bound makes  $[h^3]$  levels sufficient. Expanding the surrounding contraction uses one level for the entire table in each summand and transfers that level to the outer exponent. This restores ternary tables at every position, including after the final substitution.
+The entry bound makes  $\lceil h^{.3} \rceil$  levels sufficient. Expanding the surrounding contraction uses one level for the entire table in each summand and transfers that level to the outer exponent. This restores ternary tables at every position, including after the final substitution.
 
 For the error calculation apply Lemma 9.2 at the current reference load  $X$ , with requested exponent  $2z$ . We need to bound the multiplicities in that lemma and the size of the full integer contraction in which the substitutions occur. At every substep, the total internal width, the total width of the demands opened at both ends, and the total template scale are all  $O(X)$ . This uses bounded incidence throughout the fixed sequence of blocks and the initial bound  $mn \leq X$  for additive overheads. A cut wire contributes only its padded width to the logarithmic path count, which is  $o(X_*)$  in aggregate by (10.8) and  $a < .001$ . External signed sums also add  $o(X_*)$  per output entry. Including the earlier substitutions, each path uses  $V^{o(1)}$  exterior bits and  $O(S/w)$  histograms or levels of  $O(\log h)$  bits at each of  $O(\log h)$  substeps. The settings thus require  $o(X_*)$  bits per path. Given such choices all placements, cuts and reports are determined. After opening the demands, the sum of the absolute integer path weights per output entry is therefore  $2^{O(X)}$  uniformly. Choose a common constant  $b \geq 2c_z$  for this bound and for the sum of block multiplicities in Lemma 9.2. The constant  $b$  is independent of the accuracy and  $m$ , which we choose next. The threshold for  $h$  may depend on both. A corrected template has multiplicity  $m/\mathfrak{d}$ . Use the weighted cutoff of Lemma 9.2 with weight  $\mathfrak{d}$  per copy. Each corrected template thus counts as  $m$ , with a limit of  $\delta X$  for each class of corrections. Then choose the required accuracies and, last, a sufficiently large common multiple  $m$  in Lemma 5.10. Estimating errors in the full expression at each substep avoids any further multiplication of errors from earlier rounds.
 
-The absolute errors sum to  $O(\log h)2^{-2z} \leq 2^{-z}$  since  $z \geq h$ , and the divisible errors sum to a multiple of  $2^z$ . Each updated exponent after substitution and before digit expansion is  $O(S)$  by Lemma 9.2, and the digit choices can then add at most  $O((S/w)h^3)$ , giving  $|j'| \leq Sh$ . Finally the active fields have total width at most  $X_*$ . Together with cut fields, histories and exterior sums this leaves at most  $2^{X_*+o(X_*)}$  summation paths. We now turn this expansion into tasks with bounded communication. The records must determine the contractions without introducing extra witnesses for any surviving term.
+The absolute errors sum to  $O(\log h)2^{-2z} \leq 2^{-z}$  since  $z \geq h$ , and the divisible errors sum to a multiple of  $2^z$ . Each updated exponent after substitution and before digit expansion is  $O(S)$  by Lemma 9.2, and the digit choices can then add at most  $O((S/w)h^{.3})$ , giving  $|j'| \leq Sh$ . Finally the active fields have total width at most  $X_*$ . Together with cut fields, histories and exterior sums this leaves at most  $2^{X_*+o(X_*)}$  summation paths. We now turn this expansion into tasks with bounded communication. The records must determine the contractions without introducing extra witnesses for any surviving term.
 
 10.6. Dividing the computation into bounded tasks. Following [32, Lemma 13.3], use ordered lists to verify the contraction. We must also check two correction counts and digit levels. The task connections and message lengths must be set before any task reads the lanes. For example, a choice between the two placements depends on the energies summed over all
 
@@ -1172,7 +1150,7 @@ Use tasks on low cosets, combined into base tasks as necessary. In a bounded num
 
 For mixing, scan once per transform using indexed access and a polynomial basis for binary field arithmetic. This adds  $O(h^{2\beta} \text{ polylog } h)$  work per lane. For  $L$  lanes at  $v$ , verify
 
-## L X (SG − tvµv) 2 = L X S 2 G − tv X ℓx 2
+$$L \sum_G (S_G - t_v \mu_v)^2 = L \sum_G S_G^2 - t_v \Big(\sum_x \ell_x\Big)^2$$
 
 by using  $L/t_v$  groups with  $\sum_G S_G = L\mu_v$ . Multiplication by the common lane count  $L$  clears the denominator from the mean before the public procedure adds the reports. Such local calculations fit in  $O(\log h)$ -bit words since  $L \leq H = h^K$  and loads are polynomially bounded. Leave comparisons with  $X/n$  and other global  $O(h)$ -bit tests to the public procedure.
 
@@ -1303,13 +1281,7 @@ We adapt the geometric part of the argument of [32, Sections 9.1–9.5]. Its exa
 
 <span id="page-53-0"></span>
 
-## M
-
-2M
-
-$$-Me_j$$
-
-columns
+*[Diagram: four vertical columns, each with a center point at height 0 and end points at heights $+Me_j$ and $-Me_j$ (a bracket labeled $2M$ spans the total height), solid links joining each center to both ends; a dashed horizontal link joins the centers of the first two columns, and a dashed horizontal link joins the top ends of the last two columns; the columns are labeled "columns".]*
 
 Figure 2. One coordinate direction, with selected links shown. Each solid column joins opposite ends through its center. A tile joins the same two columns in every layer. A probe joins two centers. The dashed links have scale t, length one and a padding term. Their ends may be separated in a local test. To bound a discarded term in Section 13.2, we place each layer at one point, so these wires have value zero. Fixed joins of length zero are omitted.
 
@@ -1465,11 +1437,10 @@ Here too we can cap the number of reductions and installations. Even without a b
 
 Pad by null operations to a fixed number  $D_0$  of replacement steps. The reserve per column is  $O(w)$ , so  $N_c = O(R)$  per parent. In unnormalized units the wire lengths times widths, plus the padding term  $t^{p_0}w$  for each installed link of scale  $t$ , total at most
 
-(13.2)
+<span id="page-60-1"></span>
+$$10R + 2MN_c + \text{weighted length of extra codes.} \quad (13.2)$$
 
-<span id="page-60-1"></span> $10R + 2MN_c + \text{weighted length of extra codes.}$ 
-
-Each parent has O(n) links of bounded incidence, each of width O(w). These constants and the number of steps were fixed before the numerical accuracy. Increasing the block sizes afterwards preserves the uniform margins for sufficiently large g.
+Each parent has $O(n)$ links of bounded incidence, each of width $O(w)$. These constants and the number of steps were fixed before the numerical accuracy. Increasing the block sizes afterwards preserves the uniform margins for sufficiently large g.
 
 <span id="page-60-0"></span>**13.2. Truncating the sum and classifying the terms.** To control both numerical errors and the bound for the sum, we group the terms in each cell by their histograms of substitution choices. At every substitution, guess the histogram, include prescribed padding for unused fields, and verify the result. For fixed accuracy and menu the list of counts is fixed. Each count is  $O(w)$ , so each histogram takes  $O_c(\log g)$  bits. The addresses and all these histograms determine the subsequent substitutions and routes, the exponents, the corrected widths and the widths on each link. The sum over actual words realizing a histogram stays inside its network. The length estimate for a route already includes the wires needed to communicate these words.
 
@@ -1477,7 +1448,7 @@ Each parent has O(n) links of bounded incidence, each of width O(w). These const
 
 Exact length counters use unnormalized rational units on a fixed denominator. Multipliers in their sums are fixed constants or  $O_c(\log g)$ -bit integers. The per-parent counters fit in  $O(g)$  bits. An addressed marker array verifies that the original tags form a permutation.
 
-For given control settings the local network needs  $O_c(w$  polylog  $g$ ) trivalent gates per point. It guesses the words and the bits on the contracted indices, checks codes, histograms and padding and applies the chosen signed tables. Inside a point, prefix sums and shifts or a sorting network on  $O_c(w)$  bit records implement the assignments to bundles. Each record needs only  $O_c(\log g)$  bits of local address. The inputs to these deterministic operations can be held in fixed buffers of  $O(w)$  freely guessed bits per point, with constant independent of the precision. Indeed the outstanding, routed and catalyst bits have structural width bounds at each of the finitely many steps, and each corrected or ordinary block needs only  $O(b)$  wire and code bits with a structural constant. Invalid settings or offsets are rejected and unused bits are set to zero. The larger gate count for decoding a precision-dependent finite table adds no nondeterministic choices.
+For given control settings the local network needs  $O_c(w \text{ polylog } g)$  trivalent gates per point. It guesses the words and the bits on the contracted indices, checks codes, histograms and padding and applies the chosen signed tables. Inside a point, prefix sums and shifts or a sorting network on  $O_c(w)$  bit records implement the assignments to bundles. Each record needs only  $O_c(\log g)$  bits of local address. The inputs to these deterministic operations can be held in fixed buffers of  $O(w)$  freely guessed bits per point, with constant independent of the precision. Indeed the outstanding, routed and catalyst bits have structural width bounds at each of the finitely many steps, and each corrected or ordinary block needs only  $O(b)$  wire and code bits with a structural constant. Invalid settings or offsets are rejected and unused bits are set to zero. The larger gate count for decoding a precision-dependent finite table adds no nondeterministic choices.
 
 **Truncation over the whole product.** Sum first over all address assignments, pinning each external tag to its chosen value. In *each* of the  $D_0$  steps perform the substitution simultaneously at all cells and parents. Regard earlier tag and histogram choices as the settings of Lemma 9.2,
 
@@ -1565,15 +1536,17 @@ checking and replication are deterministic. An out-of-range offset causes reject
 
 $$(Yh^{-a} + e)h^{4\kappa}.$$
 
-The number of elementary factors per block is multiplied by a power of two at most 2 O((log h) 2 ) . For each fixing of the nonrail pins, the difference between the two stages has two parts.
+The number of elementary factors per block is multiplied by a power of two at most $2^{O((\log h)^2)}$. For each fixing of the nonrail pins, the difference between the two stages has two parts.
 
-(1) The first is a sum of at most 2 V o() dyadic tensors, each of value at most 2E −δE on the unit terminal frame at every ordinary real k-flat spectral functional, with denominators at most 2 ehO(1) (2) The second is the sum of a tensor of entrywise integer multiples of 2 1800E and a tensor of entrywise absolute value at most 2 −1800E
+(1) The first is a sum of at most $2^{V^{o(1)}}$ dyadic tensors, each of value at most $2E - \delta E$ on the unit terminal frame at every ordinary real $k$-flat spectral functional, with denominators at most $2^{eh^{O(1)}}$.
+
+(2) The second is the sum of a tensor of entrywise integer multiples of $2^{1800E}$ and a tensor of entrywise absolute value at most $2^{-1800E}$.
 
 Here  $\delta > 0$  is independent of  $h$ , the stage and the fixed pins.
 
-*Proof. Heights and volume bounds.* The number of calls may grow as the addresses shorten. We allow a factor  $2^{13}$  in the volume bound at each height and choose  $t$  small enough that the product of these factors is  $O(h^\kappa)$ . Set  $D = Yh^{-a} + e$ . Lemma 11.1 gives a tagged stage of size  $O(Dh^\kappa \log \log h)$ , with calls at  $g_0 = h - (A + 10) \log h$ . Choose the constants of Lemma 13.1 with  $13/ \log(1/t) < \kappa$  and set
+*Proof. Heights and volume bounds.* The number of calls may grow as the addresses shorten. We allow a factor  $2^{13}$  in the volume bound at each height and choose  $t$  small enough that the product of these factors is  $O(h^\kappa)$ . Set  $D = Yh^{-a} + e$ . Lemma 11.1 gives a tagged stage of size  $O(Dh^\kappa \text{ polylog } h)$ , with calls at  $g_0 = h - (A + 10) \log h$ . Choose the constants of Lemma 13.1 with  $13/ \log(1/t) < \kappa$  and set
 
-$$g_{i+1} = \lfloor tg_i \rfloor - b_0, \quad J = \min\{i : g_i < (\log h)^2\}, \quad R_i = 2^{g_i} w(g_i), \quad W_i = 2^{13i} \lceil D h^{2\kappa} \rceil.$$
+$$g_{i+1} = \lfloor tg_i \rfloor - b_0, \quad J = \min\{i : g_i < (\log h)^2\}, \quad R_i = 2^{g_i} w(g_i), \quad \mathcal{W}_i = 2^{13i} \lceil D h^{2\kappa} \rceil.$$
 
 At  $i < J$  delay verification to the first later  $g_j$ ,  $j \leq J$ , at most  $g_i^{1-d}$ , or to  $\lfloor g_i^{1-d} \rfloor$  if none exists. In the latter case the threshold is below  $g_J$ , so the delayed call is below the exact-evaluation cutoff as well. These choices are admissible since  $g_{i+1}/g_i \rightarrow t$  uniformly. Reserve heights below  $(\log h)^2$  for exact evaluation. We have  $J \leq 1 + \log h / \log(1/t)$ , so  $e \leq \mathcal{W}_i = O(Dh^{3\kappa})$ . Also  $TR_i = o(e)$  since  $2^{g_0} = P/h^{10}$ .
 
@@ -1633,33 +1606,34 @@ gives the two numerical bounds in the statement. Indeed, all high errors are div
 *Proof of Theorem 9.1.* First take  $0 < \kappa < \min(a/10, \epsilon/8)$  and then choose  $K$  as in Lemma 11.1. The exact product of  $T$  elementary factors starts with one elementary factor per block, exponent zero and size at most  $TV = eh^A$ . At a descent by Lemma 14.1 the size bound changes by
 
 $$Y \mapsto h^{-(a-4\kappa)}Y + eh^{4\kappa}.$$
-After j descents the size divided by e is at most
 
-h A−j(a−4κ) + 1 − h−(a−4κ) h κ .
+After $j$ descents the size divided by $e$ is at most
+
+$$h^{A-j(a-4\kappa)} + \frac{h^{4\kappa}}{1 - h^{-(a-4\kappa)}}.$$
 
 For fixed  $j > A/(a - 4\kappa)$  this is  $o(h^{\epsilon/2})$ , since  $4\kappa < \epsilon/2$ . If the starting size already fits the  $eh^{\epsilon/2}$  bound, no descent is needed. Otherwise one may stop as soon as the bound is reached, so the input size cap at every descent stays between  $e$  and  $TV$ . Also the number of bits indexing an elementary factor inside a block remains  $O((\log h)^2)$ . Each term set aside for its small spectral value has denominator dividing a common  $2^{eh^{O(1)}}$ . For each ordinary functional the value of their sum is at most the largest summand value plus  $\Delta_k V^{o(1)} = o(E)$ . It therefore falls short of the target value by a fixed positive fraction. Summing the numerical errors of the finitely many descents gives the asserted bounds of  $2^{1000E}$  and  $2^{-1000E}$ .
 
-**One network for all permutations of the factors.** The descents permit the assignment of elementary factors to blocks to vary with the descriptor. The theorem requires fixed connections at the external pins, so we must realize all these permutations inside one SIMD network. Group the identical final blocks into replicas of size  $H$ , which divides the number of blocks. In the numbering of the internal elementary factor slots let the replica occupy the low  $\log H$  bits, and bundle equally indexed pins, including configuration pins. Use the same convention for the exterior elementary factor numbering. For each descriptor insert a permutation network taking exterior elementary factor labels to their required internal slots. Its layers pair addresses differing in one specified bit. Indeed, in the first and last layers choose the same bit and route through two half-sized subnetworks. Use the entering pairs as vertices on one side and the exiting pairs on the other. Each elementary factor gives an edge from its entering pair to its exiting pair, so this bipartite multigraph is 2-regular. Alternating colors along its cycles send one edge at each pair to each subnetwork. Recursing proves that  $O(\log T)$  layers suffice and gives the switch settings deterministically in  $T^{O(1)} = V^{o(1)}$  Boolean work. This is the binary Beně network. For rearrangeability with prescribed switch sizes see [7, Section IV, Theorem 1]. The coloring gives the settings for our order of the address bits. Compare [33, Section 17.2].
+**One network for all permutations of the factors.** The descents permit the assignment of elementary factors to blocks to vary with the descriptor. The theorem requires fixed connections at the external pins, so we must realize all these permutations inside one SIMD network. Group the identical final blocks into replicas of size  $H$ , which divides the number of blocks. In the numbering of the internal elementary factor slots let the replica occupy the low  $\log H$  bits, and bundle equally indexed pins, including configuration pins. Use the same convention for the exterior elementary factor numbering. For each descriptor insert a permutation network taking exterior elementary factor labels to their required internal slots. Its layers pair addresses differing in one specified bit. Indeed, in the first and last layers choose the same bit and route through two half-sized subnetworks. Use the entering pairs as vertices on one side and the exiting pairs on the other. Each elementary factor gives an edge from its entering pair to its exiting pair, so this bipartite multigraph is 2-regular. Alternating colors along its cycles send one edge at each pair to each subnetwork. Recursing proves that  $O(\log T)$  layers suffice and gives the switch settings deterministically in  $T^{O(1)} = V^{o(1)}$  Boolean work. This is the binary Beneš network. For rearrangeability with prescribed switch sizes see [7, Section IV, Theorem 1]. The coloring gives the settings for our order of the address bits. Compare [33, Section 17.2].
 
 Each switch copies and selects a lane of  $P$  bits, with one fixed setting for the lane. If the switched address bit is a replica bit its partner is reached by the corresponding XOR displacement. For a base-address bit the two endpoints have the same replica index at different base vertices. The layer logic is identical in all replicas, with variable settings supplied at pins. The extra size is  $O(TP \log T) = O(e \log T)$ , so the total is at most  $eh^\epsilon$  for large  $h$ . All
 
 <!-- page 69 -->
 
-configurations, including the settings of these switches, still have both bit length and Boolean circuit size bounded by V o(1) . □
+configurations, including the settings of these switches, still have both bit length and Boolean circuit size bounded by $V^{o(1)}$. □
 
 ## 15. Recovering the identity on the original rails
 
-<span id="page-68-0"></span>The acceleration theorem writes the difference between the original and shortened tensors as a tensor of value below 2E on the rails together with two controlled errors. We now choose the elementary factors and their settings so that the difference of the resulting contractions approximates the rail identity. Still assuming that a modular k-flat exists and a modular (k + 1)-flat does not, we use the diagonal argument of [32, Section 16]. A deterministic program u, the controller, will prescribe a contraction Z(u) of the elementary factors leaving the E rails open. Substituting the accelerated network gives Z(u), and the difference, up to two errors, has spectral value strictly below that of I. To run this new calculation on the original factors, we compress it once more to F(u), incurring only numerical errors. Both comparisons hold for every u. Only at the end do we choose u so the original contraction adds the identity I to F(u), as in Figure 4.
+<span id="page-68-0"></span>The acceleration theorem writes the difference between the original and shortened tensors as a tensor of value below $2E$ on the rails together with two controlled errors. We now choose the elementary factors and their settings so that the difference of the resulting contractions approximates the rail identity. Still assuming that a modular $k$-flat exists and a modular $(k + 1)$-flat does not, we use the diagonal argument of [32, Section 16]. A deterministic program $u$, the controller, will prescribe a contraction $Z(u)$ of the elementary factors leaving the $E$ rails open. Substituting the accelerated network gives $\widehat{Z}(u)$, and the difference, up to two errors, has spectral value strictly below that of $I$. To run this new calculation on the original factors, we compress it once more to $F(u)$, incurring only numerical errors. Both comparisons hold for every $u$. Only at the end do we choose $u$ so the original contraction adds the identity $I$ to $F(u)$, as in Figure 4.
 
-Z(u) −−−−−−−−−−−−−−→ replace elementary factors −−−−−−−−−−→ F(u) compress plan −−−− dd I −−− Zb(u) F(u) Z(u) ←−−−−−−−−−−− for the chosen u execute plan and a
+$$\begin{array}{ccccc} Z(u) & \xrightarrow{\text{replace elementary factors}} & \widehat{Z}(u) & \xrightarrow{\text{compress plan}} & F(u) \\ Z(u) & \xleftarrow{\text{execute plan and add } I} & F(u) & \text{for the chosen } u & \end{array}$$
 
-<span id="page-68-1"></span>**FIGURE 4.** For every controller program  $u$ ,  $Z(u) - \hat{Z}(u)$  is a sum of a tensor of spectral value below  $2E$  and two controlled errors, and  $\hat{Z}(u) - F(u)$  contributes only controlled errors. For the program chosen in the proof,  $Z(u) = I + F(u)$ .
+<span id="page-68-1"></span>**FIGURE 4.** For every controller program  $u$ ,  $Z(u) - \widehat{Z}(u)$  is a sum of a tensor of spectral value below  $2E$  and two controlled errors, and  $\widehat{Z}(u) - F(u)$  contributes only controlled errors. For the program chosen in the proof,  $Z(u) = I + F(u)$ .
 
 Adding the two differences gives the decomposition of I.
 
-**15.1. The controller and its input.** Use the parameters of Theorem 9.1 and Lemma 10.1, in particular  $T$  factors of  $P = V/h^A$  pins each,  $e = TP$ ,  $E = kpT$ ,  $H = h^K$  and  $U_0 = 2^{\lfloor 0.05 \log h \rfloor}$  intervals of  $Q = H/U_0$  bits per bundle. Choose  $0 < \epsilon < a/10$  and an integer  $c$  dominating the basic overhead exponents below, then  $K > 100c$  large enough for both results, then  $A > 10c$  large. All basic powers of  $h$  below have exponents independent of  $K, A$  and the fixed precision and capacity ratios.
+**15.1. The controller and its input.** Use the parameters of Theorem 9.1 and Lemma 10.1, in particular  $T$  factors of  $P = V/h^A$  pins each,  $e = TP$ ,  $E = kpT$ ,  $H = h^K$  and  $U_0 = 2^{\lfloor .05 \log h \rfloor}$  intervals of  $Q = H/U_0$  bits per bundle. Choose  $0 < \epsilon < a/10$  and an integer  $c$  dominating the basic overhead exponents below, then  $K > 100c$  large enough for both results, then  $A > 10c$  large. All basic powers of  $h$  below have exponents independent of  $K, A$  and the fixed precision and capacity ratios.
 
-Use a universal signed RAM computation as elementary factor, with  $h^2$  program bits among its pins,  $128h$ -bit words and step cap  $L_{\text{fac}} = \lceil V/h^{c_0} \rceil$  for a sufficiently large absolute  $c_0 < c$ . Its signed accepting count has trivalent size at most  $V$  by the memory-trace verification with bitonic sorting, with a basic factor per step including interpretation, initial data and checks. Use separate zero-initialized memories for subcomputations, indexed by tries if needed, and shared read-only tables. The bounds below use fewer than  $V^4$  words.
+Use a universal signed RAM computation as elementary factor, with  $h^2$  program bits among its pins,  $128h$ -bit words and step cap  $L_{\text{fac}} = \lfloor V/h^{c_0} \rfloor$  for a sufficiently large absolute  $c_0 < c$ . Its signed accepting count has trivalent size at most  $V$  by the memory-trace verification with bitonic sorting, with a basic factor per step including interpretation, initial data and checks. Use separate zero-initialized memories for subcomputations, indexed by tries if needed, and shared read-only tables. The bounds below use fewer than  $V^4$  words.
 
 Fix the accelerator with gap  $d_* E$  between the value of the identity and the spectral bound.
 
@@ -1671,9 +1645,9 @@ The advice describes the network once. The auxiliary pins carry instructions to 
 
 $$D = eh^{-K+c}, \quad B = eh^{-K+10c}, \quad m = eh^{-K+20c}.$$
 
-All required divisibilities by H hold for large h.
+All required divisibilities by $H$ hold for large $h$.
 
-The same network must perform two different operations. One choice of its pins will test equality along every rail. The other choices will evaluate the terms of F(u). To state the
+The same network must perform two different operations. One choice of its pins will test equality along every rail. The other choices will evaluate the terms of $F(u)$. To state the
 
 <!-- page 70 -->
 
@@ -1702,19 +1676,15 @@ bundles at every position to send the selections into the desired half. The abso
 
 One control pin per interval suffices per switch, with remaining positions zero. Broadcast within intervals by repeated doubling using XOR displacements and OR. Within bundles switch by XOR on interval numbers, using identical settings for both rail ends. Finally for each group of  $H$  factors transpose their  $H$  rows of  $H$  bits at each bundle position, giving one bundle per pin. Exchange one row and column address bit at a time by copying and selecting between XOR partners, in  $O(\log H)$  layers. The trivalent size is  $n$  polylog  $h$  with  $(n/Q)$  polylog  $h$  controls since the overhead per split is  $O((1 + \log U_0) \log H)$ . Planning and graph description require  $(n/H)h^{O(1)}$  work with basic exponent since planning reads only interval records.
 
-**15.3. Compressing the accelerated contraction.** We separate the computation of  $\tilde{Z}(u)$  into a fixed network and a sum over settings. We shall compress the network with Lemma 10.1, treating the sum as an exterior linear map for each fixed scalar exponent. The choice of which sums to leave outside matters. The string  $w$  can have  $\lambda$  bits, more than the final load bound  $X_*$  below. Its two copies let us sum over it inside the graph by local equalities. For each exponent the remaining choices  $d, \theta$  have a short joint description.
+**15.3. Compressing the accelerated contraction.** We separate the computation of  $\widehat{Z}(u)$  into a fixed network and a sum over settings. We shall compress the network with Lemma 10.1, treating the sum as an exterior linear map for each fixed scalar exponent. The choice of which sums to leave outside matters. The string  $w$  can have  $\lambda$  bits, more than the final load bound  $X_*$  below. Its two copies let us sum over it inside the graph by local equalities. For each exponent the remaining choices  $d, \theta$  have a short joint description.
 
 Form one main graph from the routers and the accelerator. Give corresponding open rail ends a common base with four-leg tables  $\delta_{a,x}\delta_{b,y}$  coupling the two exterior bits  $a, b$  separately to their continuations  $x, y$ . Expose activity controls by interval on the first  $\lambda$  shared bits. Sum a free bit at active positions and pin others to zero. Copy to the next  $\lambda$  positions and zero-fill the rest. This sums over  $w$  internally. Expose auxiliary and setting pins and router controls, fixing unused pins to zero. Transpose masks depend only on replica address. Thus the graph meets the SIMD requirements with total and base sizes bounded by  $S = H\lceil eh^{2\epsilon}/H \rceil$  and  $s = S/H$  by the accelerator and router bounds.
 
 A side computation checks the selector  $d$  and accelerator descriptor  $\theta$ , including controller acceptance, computes the prescribed nonrail pins  $b_{u,d,\theta}$  of the graph and checks  $j_d + j(\theta) = j_0$  at a given integer  $|j_0| \leq V^4$ . On the main graph tensor  $A_0$  at exterior rail bits  $r$  it gives
 
-(Lu,j0A0)(r) = X A0(r, bu,d,θ).
+$$(\mathcal{L}_{u,j_0} A_0)(r) = \sum_{\substack{d,\theta \text{ valid} \\ j_d + j(\theta) = j_0}} A_0(r, b_{u,d,\theta}).$$
 
- $d, \theta$  valid
-
-$$j_d + j(\theta) = j_0$$
-
-For fixed  $j_0$  we count valid pairs  $(d, \theta)$  even when several pairs give the same pins. The main tasks receive the pin values, and a separate trace records the pair. There are at most  $2^{m+1+V^{o(1)}}$  summands by canonical encoding. Summing in  $j_0$  with weights  $2^{j_0}$  gives  $\hat{Z}(u)$ .
+For fixed  $j_0$  we count valid pairs  $(d, \theta)$  even when several pairs give the same pins. The main tasks receive the pin values, and a separate trace records the pair. There are at most  $2^{m+1+V^{o(1)}}$  summands by canonical encoding. Summing in  $j_0$  with weights  $2^{j_0}$  gives  $\widehat{Z}(u)$ .
 
 Choose  $Y$  to contain the main base graph, router advice, control locations, auxiliary and setting bundle orders, the descriptor checking and output circuits and the compressor dictionary and advice. This takes  $sh^{O(1)} + V^{o(1)} \leq D$  bits independently of  $u$ . The side computation on  $(Y, u, j_0)$  uses  $mh^{O(1)}$  steps with a fixed interpreter, including bucket count checks, setting computation and bundle ordering. In control bundles output just the designated bits.
 
@@ -1728,16 +1698,14 @@ The size conditions  $s \geq V^{.9}$ ,  $S \leq V^{1.2}$  follow from  $e = V^{1
 
  $2^{-21E}$  by the unsigned path-count bound in the lemma. Thus the remaining expression  $F(u)$  satisfies entrywise
 
-(15.2)
-
 <span id="page-71-0"></span>
-$$F(u) - \widehat{Z}(u) \in 2^{20E} \mathbb{Z} + [-2^{-19E}, 2^{-19E}].$$
+$$F(u) - \widehat{Z}(u) \in 2^{20E} \mathbb{Z} + [-2^{-19E}, 2^{-19E}]. \quad (15.2)$$
 
 **Distributing the side computation.** The main tasks now have short plans. We also need small tasks verifying the side computation, with one trace per accepted  $(d, \theta)$ . Use a power-of-two length RAM trace of  $mh^{O(1)}$  rows on  $O(h)$ -bit words, one access per row. Prescribe separate intervals for initialization from  $Y, u, j_0$  and parameters, computation with canonical guesses of  $d, \theta$ , and trailing output reads one bit per row. Check successive states and sort accesses by address and time with bitonic sorting [5]. Check consecutive sorted records for read/write consistency, starting with zero on first access. Require acceptance, positive sign and unique padding of idle rows, inactive guesses and unused fields.
 
 A single side trace can exceed one factor’s work limit. We split it so that the exchanges needed by the sorting network have prescribed endpoints.
 
-Tile into aligned intervals of  $t = 2^{\lfloor \cdot 4h \rfloor}$  rows, padding as needed. Each tile task guesses its records and checks the transitions, using messages between adjacent tiles for boundary checks, including final sorted-list checks. A sort layer crossing tiles pairs whole tiles by XOR. Each sends its records in order, checks the outgoing fields and verifies its own outputs using both inputs. The  $O(h^2)$  layers therefore require  $th^{O(1)}$  work and incident bits per tile. The task uses  $O(h)$ -bit words, while main tasks use  $O(\log h)$ -bit words. Layer partners and limits are computable from the tile index with basic work. Initial constants and instructions for them total  $Dh^{O(1)}$  bits.
+Tile into aligned intervals of  $t = 2^{\lfloor .4h \rfloor}$  rows, padding as needed. Each tile task guesses its records and checks the transitions, using messages between adjacent tiles for boundary checks, including final sorted-list checks. A sort layer crossing tiles pairs whole tiles by XOR. Each sends its records in order, checks the outgoing fields and verifies its own outputs using both inputs. The  $O(h^2)$  layers therefore require  $th^{O(1)}$  work and incident bits per tile. The task uses  $O(h)$ -bit words, while main tasks use  $O(\log h)$ -bit words. Layer partners and limits are computable from the tile index with basic work. Initial constants and instructions for them total  $Dh^{O(1)}$  bits.
 
 Deliver each trailing read once to the main tasks and check it at the sender. Send individual control bits with other positions locally forced to zero. Send dense outputs in bundle order by intervals split at tile boundaries. A cut between successive pieces is either a tile boundary or an interval boundary, so the number of pieces is at most the sum of the two original counts. Rail intervals remain open, both ends going to the same task by Lemma 10.1.
 
@@ -1812,9 +1780,8 @@ An approximation to  $b$  bits has error of norm at most  $2^{-b}$ . Over  $\mat
 
 A shared index of size  $d$  on  $I$  is a direct sum of  $d$  simple tensors on those points. Its value is unchanged by adjoining trivial factors at other points. Additivity of  $H$  under tensor products then gives the value of a product of shared labels, including overlaps and repeated supports. At a fixed placement every flat spectral functional takes the same value on this product. This is also the value of the geometric tensor functional, since dilation scales every diagonal contribution linearly. Number the shared indices by  $j$ , with support  $R_j$  and size  $d_j$ . Then
 
-(16.1)
-
-<span id="page-74-3"></span>P O DRj (dj )  = X ∆(Rj ) log dj .
+<span id="page-74-3"></span>
+$$\mathcal{P}\Big(\bigotimes_j D_{R_j}(d_j)\Big) = \sum_j \Delta(R_j) \log d_j. \quad (16.1)$$
 
 <!-- page 76 -->
 
@@ -1848,18 +1815,16 @@ For a network built from wires and tensor restrictions, use the entries of the l
 
 resulting tensor is bounded by the weighted wire length  $\sum_e \ell_e \log d_e$ , where wire  $e$  has length  $\ell_e$  and dimension  $d_e$ . For a certificate we also check the bounds on degrees, coefficient norms and assigned entries.
 
-The format bound in (1.1) still allows a loss of O(1) when the errors are negligible. If the certificate bound for one factor is below the value of the geometric functional on the target by g, adding the bounds for the tensor power gives a gap of tg. We will choose t large enough that this gap exceeds the additional terms for the sums used to recover Z.
+The format bound in (1.1) still allows a loss of $O(1)$ when the errors are negligible. If the certificate bound for one factor is below the value of the geometric functional on the target by g, adding the bounds for the tensor power gives a gap of tg. We will choose t large enough that this gap exceeds the additional terms for the sums used to recover $Z$.
 
 <span id="page-76-1"></span>**Lemma 16.2** (Modular obstruction). *Suppose  $1/\text{poly} \leq g = o(1)$ . Put  $q = \lfloor P^{1/10} \rfloor$  and, for each positive integer  $B$ , put  $t = \lceil J^B \rceil$ . Consider decompositions of the following form, with the polynomial bounds and implied exponents uniform in  $B$ . They cannot exist for every fixed  $B$  and all sufficiently large  $J$  depending on  $B$ . We require*
 
-(16.3)
-
 <span id="page-76-0"></span>
-$$X^{\otimes t} = Z + G + L, \quad G \in 2^q \mathbf{Z} \text{ entrywise,} \quad \|L\|_F = J^{-\omega(1)}.$$
+$$X^{\otimes t} = Z + G + L, \quad G \in 2^q \mathbf{Z} \text{ entrywise,} \quad \|L\|_F = J^{-\omega(1)}. \quad (16.3)$$
 
-Here J −ω(1) denotes an upper bound smaller than every inverse power of J. The required form of Z is
+Here $J^{-\omega(1)}$ denotes an upper bound smaller than every inverse power of J. The required form of $Z$ is
 
-$$Z = \sum_{i=1}^m c_j \bigotimes_{i=1}^t V_{ji}, \quad \log m \leq tg/100 + \text{poly} + O(\log t).$$
+$$Z = \sum_{j=1}^m c_j \bigotimes_{i=1}^t V_{ji}, \quad \log m \leq tg/100 + \text{poly} + O(\log t).$$
 
 *Each  $V_{ji}$  has the format of  $X$  and a certificate with bound  $u_{ji}$ , with  $\sum_i u_{ji} \leq t(w - g/2)$  for every  $j$ . The bounds on the positive logarithms of the moduli of the  $c_j$  and of the certificate parameters may be  $(1 + t)^{O(1)} 2^{\text{poly}}$ .*
 
@@ -1867,9 +1832,9 @@ $$Z = \sum_{i=1}^m c_j \bigotimes_{i=1}^t V_{ji}, \quad \log m \leq tg/100 + \te
 
 *Round the parameters and preserve real coefficients.* Take real parts in (16.3). This at most doubles the number of terms representing  $\operatorname{Re} Z$ , using the same integer polynomials with conjugate parameters and including the factor  $1/2$  in the scalars. Treat each halved scalar as a variable in its own right. This keeps the polynomials integral. The resulting entries have degree at most  $d$  and coefficient  $\ell^1$  norm at most  $2^h$ , with  $d, h$  polynomially bounded in  $J, t$ . This follows by adding the degrees and logarithmic norms of the  $t$  factors and allowing  $\log(2m)$  extra bits for the sum.
 
-Let  $s = \lceil 2^{JC} \rceil$  with  $C$  a sufficiently large fixed integer independent of  $B$ . Round real and imaginary parts to  $s$  binary places, preserving conjugate pairs. If the parameter moduli are at most  $2^M$  with  $M \geq 1$ , telescoping each monomial bounds the error per entry by  $2^{h+1-s} d 2^{d(M+1)}$ . We may take  $C$  so that  $s$  dominates  $d(M+1) + h$  by a superpolynomial factor for every fixed  $B$ . The Frobenius error is then  $J^{-\omega(1)}$ , since  $\log D_{X^{\otimes t}} \leq t \text{ poly}$ .
+Let  $s = \lceil 2^{J^C} \rceil$  with  $C$  a sufficiently large fixed integer independent of  $B$ . Round real and imaginary parts to  $s$  binary places, preserving conjugate pairs. If the parameter moduli are at most  $2^M$  with  $M \geq 1$ , telescoping each monomial bounds the error per entry by  $2^{h+1-s} d 2^{d(M+1)}$ . We may take  $C$  so that  $s$  dominates  $d(M+1) + h$  by a superpolynomial factor for every fixed  $B$ . The Frobenius error is then  $J^{-\omega(1)}$ , since  $\log D_{X^{\otimes t}} \leq t \text{ poly}$ .
 
-*Truncate the Laurent polynomial.* Replace the radix 2 in every rounded signed binary expansion by one common variable  $z$ , using conjugate digits for conjugate pairs. The resulting Laurent tensor  $W(z)$  gives the rounded approximation to  $\operatorname{Re} Z$  at  $z = 2$ . Its exponents lie in  $[-ds, ds]$  since  $M + 1 < s$  for large  $J$ . Its coefficient tensors are integral, as the digits are Gaussian integers and the sum is invariant under coefficientwise conjugation. Their Frobenius norms are at most  $D_X^{\frac{1}{2}} 2^h (O(s))^d$  by the digit  $\ell^1$  bounds. Thus their positive logarithms are polynomially bounded in  $J, t$ .
+*Truncate the Laurent polynomial.* Replace the radix 2 in every rounded signed binary expansion by one common variable  $z$ , using conjugate digits for conjugate pairs. The resulting Laurent tensor  $W(z)$  gives the rounded approximation to  $\operatorname{Re} Z$  at  $z = 2$ . Its exponents lie in  $[-ds, ds]$  since  $M + 1 < s$  for large  $J$ . Its coefficient tensors are integral, as the digits are Gaussian integers and the sum is invariant under coefficientwise conjugation. Their Frobenius norms are at most  $D_{X^{\otimes t}}^{1/2} 2^h (O(s))^d$  by the digit  $\ell^1$  bounds. Thus their positive logarithms are polynomially bounded in  $J, t$ .
 
 <!-- page 78 -->
 
@@ -1956,9 +1921,9 @@ $$t(w - g) + 2k(1+g) \leq t(w - g/2).$$
 
 The number of signed products is at most  $2^{2k}(\sum_{j=0}^k \binom{t}{j})^2$ . Its logarithm is  $O(tg^2 \log(1/g)) = o(tg)$  by the binomial entropy bound, also when  $k = 0$ .
 
-*Choose the multiplier and take the trace.* Write  $e_t = [K_t : \mathbf{R}] \in \{1, 2\}$  for the local degree at the special place. A complex place contributes both conjugates to the trace, hence twice the real part. Since  $Y$  is real we want the scalar at the special place to be close to  $1/e_t$ .
+*Choose the multiplier and take the trace.* Write  $e_\iota = [K_\iota : \mathbf{R}] \in \{1, 2\}$  for the local degree at the special place. A complex place contributes both conjugates to the trace, hence twice the real part. Since  $Y$  is real we want the scalar at the special place to be close to  $1/e_\iota$ .
 
-Apply Lemma 16.3 to choose  $\xi \in K$ . At finite places require  $\xi$  to belong to  $2^q$  times the joint denominator ideal of  $U$ . At each selected place allow  $|\xi|_v \leq 2^{g^2tQ/3}$ . At the other archimedean places use radius  $2^{-4tH}$  about zero, except at the special place, where we use the same radius about  $1/e_t$ . The weighted sum of log radii is at least
+Apply Lemma 16.3 to choose  $\xi \in K$ . At finite places require  $\xi$  to belong to  $2^q$  times the joint denominator ideal of  $U$ . At each selected place allow  $|\xi|_v \leq 2^{g^2tQ/3}$ . At the other archimedean places use radius  $2^{-4tH}$  about zero, except at the special place, where we use the same radius about  $1/e_\iota$ . The weighted sum of log radii is at least
 
 $$-q - tH - 4tH + \rho g^2tQ/3 \geq -q - 5tH + tH/(3g^2).$$
 
@@ -1992,12 +1957,10 @@ We will expand the powered family in monomials, keeping the coefficient tensors 
 
 evaluation at  $\theta$  is injective on the coordinate ring. After restriction to a dense open set we may use a chart
 
-(16.8)
-
 <span id="page-81-2"></span>
-$$F(a, b) = 0, \quad d(a) \neq 0,$$
+$$F(a, b) = 0, \quad d(a) \neq 0, \quad (16.8)$$
 
-where  $a$  is a tuple of independent coordinates,  $d$  is a nonzero polynomial in them,  $b$  is algebraic over them,  $F$  is monic in  $b$ , and its discriminant in  $b$  is invertible on  $d \neq 0$ . Indeed, choose a transcendence basis  $a$  among the coordinates. A generic  $K_0$ -linear combination  $b_0$  of the coordinates is a primitive element of the remaining finite separable extension. If  $f$  is its monic minimal polynomial and  $D(a)$  clears the denominators of  $f$ , take  $b = D(a)b_0$  and  $F(a, T) = D(a)^{\deg f}(T/D(a))$ . The discriminant fixes where interpolation in  $b$  can use distinct roots. Invert it and the denominators in the expressions of the original coordinates in the power basis of  $b$ . Thus the original coordinates are fixed polynomials in  $a, b, 1/d(a)$ . We may include any fixed finite list of regular functions among them.
+where  $a$  is a tuple of independent coordinates,  $d$  is a nonzero polynomial in them,  $b$  is algebraic over them,  $F$  is monic in  $b$ , and its discriminant in  $b$  is invertible on  $d \neq 0$ . Indeed, choose a transcendence basis  $a$  among the coordinates. A generic  $K_0$ -linear combination  $b_0$  of the coordinates is a primitive element of the remaining finite separable extension. If  $f$  is its monic minimal polynomial and  $D(a)$  clears the denominators of  $f$ , take  $b = D(a)b_0$  and  $F(a, T) = D(a)^{\deg f} f(T/D(a))$ . The discriminant fixes where interpolation in  $b$  can use distinct roots. Invert it and the denominators in the expressions of the original coordinates in the power basis of  $b$ . Thus the original coordinates are fixed polynomials in  $a, b, 1/d(a)$ . We may include any fixed finite list of regular functions among them.
 
 For each complex embedding of  $K_0$  fix a closed polydisc in the  $a$ -space with positive radii on which  $d$  does not vanish. Use normalized Lebesgue measure on it. The sheets over  $a$  are the  $\deg_b F$  distinct roots  $b$  of  $F(a, b)$  in the conjugate chart. In dimension zero the base consists of one point of mass one.
 
@@ -2005,10 +1968,8 @@ The set of complex points where the smaller certificate bound holds may depend o
 
 <span id="page-81-3"></span>**Lemma 16.6** (Interpolation on a set of positive measure). *Let  $E$  be a measurable subset of relative measure  $\lambda > 0$  in a fixed closed polydisc in  $\mathbf{C}^n$  with positive radii. For each integer  $D_1 \geq 0$  one can choose at most  $(D_1 + 1)^n$  points of  $E$  so that every coefficient of a polynomial of degree at most  $D_1$  is a linear combination of its values at these points. The positive logarithms of the moduli of the multipliers are bounded by*
 
-(16.9)
-
 <span id="page-81-1"></span>
-$$O((D_1 + 1) \log((D_1 + 2)/\lambda)).$$
+$$O((D_1 + 1) \log((D_1 + 2)/\lambda)). \quad (16.9)$$
 
 *Proof.* In one variable choose  $D_1 + 1$  points separated by at least  $c\lambda/(D_1 + 1)$  for a small fixed  $c > 0$ . The discs removed at each choice together have area less than that of the subset. Lagrange interpolation gives (16.9) by bounding the products of the inverse separations and the coefficient norms of the numerator polynomials.
 
@@ -2026,36 +1987,37 @@ There is no sequence of tensors T over K in the format of X with the following p
 
 <!-- page 83 -->
 
+(ii) *There is a set  $\Sigma$  of places of  $K$  over the chosen  $p$ -adic place of  $K_0$  of total weight at least  $1/\mathrm{poly}$ . For each  $v \in \Sigma$  take a realization  $\theta_v$  of the fixed point in  $K_v$  by a compatible local embedding. We have  $h_v(T) \leq H$  and*
+
 $$\|T - F_v(\theta_v)\|_v \leq 2^{-Q}$$
 
-(ii) *There is a set  $\Sigma$  of places of  $K$  over the chosen  $p$ -adic place of  $K_0$  of total weight at least  $1/p$ . For each  $v \in \Sigma$  take a realization  $\theta_v$  of the fixed point in  $K_v$  by a compatible local embedding. We have  $h_v(T) \leq H$  and*
-
-for a polynomial tensor  $F_v$  over  $K$  in the original coordinates, of degree at most  $P$  and joint coefficient size at most  $Q$  poly.
+for a polynomial tensor  $F_v$  over  $K$  in the original coordinates, of degree at most  $P$  and joint coefficient size at most  $Q\,\mathrm{poly}$.
 
 (iii) For arbitrarily large fixed  $C$  and all sufficiently large  $J$  depending on  $C$ , the following holds for each  $v \in \Sigma$  and each embedding  $\sigma : K \hookrightarrow \mathbf{C}$ . There is a measurable subset of at least half the base measure in the corresponding polydisc such that, on every sheet over this subset,  $\sigma(F_v)$  can be approximated to  $QJ^C$  bits by a tensor with certificate bound  $w - g$ . The subset may depend on  $C$ , while the polynomials  $F_v$ , the gap  $g$  and all certificate bounds are independent of  $C$ .
 
 Proof. We first isolate the distinguished tensor in the trace. Next we restore divisibility by lifting the finite-place approximants. Finally we use complex evaluations to approximate the correction tensors by sums of products with the required certificate bounds.
 
-*Choose a multiplier for the distinguished contribution.* The finite approximation permits a large multiplier at places of  $\Sigma$ . At every other finite place the multiplier preserves divisibility from the outset. Fix a positive integer  $B$  and put  $t = \lceil J^B\rceil$ ,  $q = \lfloor P^{1/10} \rfloor$ ,  $m = 2^q$ , and  $U = T^{\otimes t}$ . As in Theorem 16.4, let  $e_t = [K_t : \mathbf{R}]$ . We choose  $\xi \in K$  by Lemma 16.3. At all archimedean places use the radius  $2^{-4tH}$  and target zero, except that the special target is  $1/e_t$ . At finite places outside  $\Sigma$  require  $\xi$  to lie in  $m$  times the joint denominator ideal of  $U$ . At each  $v \in \Sigma$  allow  $|\xi|_v \leq 2^{Q/3}$ , rounding down to the value group at a loss of at most  $\log p$  bits. The allowed contribution from  $\Sigma$  dominates  $5tH + q$  and the covering threshold since  $Q/H$  is superpolynomial. As in the proof of Theorem 16.4, this gives
-
-(16.10)
+*Choose a multiplier for the distinguished contribution.* The finite approximation permits a large multiplier at places of  $\Sigma$ . At every other finite place the multiplier preserves divisibility from the outset. Fix a positive integer  $B$  and put  $t = \lceil J^B\rceil$ ,  $q = \lfloor P^{1/10} \rfloor$ ,  $m = 2^q$ , and  $U = T^{\otimes t}$ . As in Theorem 16.4, let  $e_\iota = [K_\iota : \mathbf{R}]$ . We choose  $\xi \in K$  by Lemma 16.3. At all archimedean places use the radius  $2^{-4tH}$  and target zero, except that the special target is  $1/e_\iota$ . At finite places outside  $\Sigma$  require  $\xi$  to lie in  $m$  times the joint denominator ideal of  $U$ . At each  $v \in \Sigma$  allow  $|\xi|_v \leq 2^{Q/3}$ , rounding down to the value group at a loss of at most  $\log p$  bits. The allowed contribution from  $\Sigma$  dominates  $5tH + q$  and the covering threshold since  $Q/H$  is superpolynomial. As in the proof of Theorem 16.4, this gives
 
 <span id="page-82-2"></span>
-$$X^{\otimes t} = \text{Tr}_{K/\mathbf{Q}}(\xi U) + L, \quad \|L\|_F = J^{-\omega(1)}.$$
+$$X^{\otimes t} = \text{Tr}_{K/\mathbf{Q}}(\xi U) + L, \quad \|L\|_F = J^{-\omega(1)}. \quad (16.10)$$
 
 The rational trace may have a power of p in its denominator.
 
 *Construct local corrections.* For each  $v \in \Sigma$  we will construct a tensor  $M_v$  over  $K$  congruent to  $\xi U$  modulo  $mO_{K_v}$  at  $v$  and congruent to zero modulo  $m$  at every other finite place. The local inequality
 
 $$\|\xi U - \xi F_v(\theta_v)^{\otimes t}\|_v \leq 2^{Q/3-Q+(t-1)H} \leq 2^{-q} \leq |m|_v$$
-follows by telescoping, since both unpowered tensors have norm at most 2 H there. The ultrametric inequality takes the maximum of the t bounds, so there is no factor of t. In particular the argument includes p = 2.
 
-To construct  $M_v$ , first write the powered family in a fixed monomial basis. For fixed  $v$ , clear denominators on (16.8) and reduce powers of  $b$  modulo  $F$ . With  $\mu$  ranging over the remaining monomials and  $c_\mu$  the corresponding coefficient tensors, the identity in the coordinate ring is (16.11) 
-$$d(a)^D F_v^{\otimes t} = \sum c_\mu \mu(a, b).$$
+follows by telescoping, since both unpowered tensors have norm at most $2^H$ there. The ultrametric inequality takes the maximum of the $t$ bounds, so there is no factor of $t$. In particular the argument includes $p = 2$.
+
+To construct  $M_v$ , first write the powered family in a fixed monomial basis. For fixed  $v$ , clear denominators on (16.8) and reduce powers of  $b$  modulo  $F$ . With  $\mu$  ranging over the remaining monomials and  $c_\mu$  the corresponding coefficient tensors, the identity in the coordinate ring is
+
+$$d(a)^D F_v^{\otimes t} = \sum_\mu c_\mu \, \mu(a, b). \quad (16.11)$$
 
 <span id="page-82-1"></span>Here  $D = O(Pt)$  and the  $\mu$  are monomials of degree  $O(Pt)$  with  $b$ -degree below  $\deg_b F$ . Their number is  $(Pt)^{O(1)}$ . The coefficient tensors  $c_\mu$  over  $K$  have joint size at most
 
-$$(16.12) \quad Q \cdot \text{poly} \cdot (1 + t)^{O(1)}.$$
+$$Q \cdot \mathrm{poly} \cdot (1 + t)^{O(1)}. \quad (16.12)$$
+
 <span id="page-82-0"></span>Indeed, the product has coefficient size at most  $t$  times the input coefficient size plus  $O(t \log(P+1))$  bits for term counts in a fixed number of variables. Substituting the fixed expressions for the coordinates and clearing the denominator add  $O(Pt)$  more bits. Reduction uses powers through  $O(Pt)$  of the fixed polynomial matrix representing multiplication by  $b$  in the basis
 
 <!-- page 84 -->
@@ -2119,22 +2081,18 @@ We compare the circuit tensor with a tensor  $X$  that copies preassigned output
 
 <!-- page 86 -->
 
-string of possible output values. Use a wire for h and, for each output, a label shared by its point and the two endpoints. The slices of their product X are
+string of possible output values. Use a wire for h and, for each output, a label shared by its point and the two endpoints. The slices of their product $X$ are
 
-(17.1)
+$$X_{\mathbf{y}} e_{h,\mathbf{x}} = \mathbf{1}_{\mathbf{x}=\mathbf{y}} e_{h,\mathbf{x}}. \quad (17.1)$$
 
-$$X_y e_{h,x} = \mathbf{1}_{x=y} e_{h,x}.$$
-
-The endpoint label h may have just one value.
+The endpoint label $h$ may have just one value.
 
 Let  $N \geq 1$  be the size in bits of the whole memory, including all auxiliary coordinate factors. Set  $s = J^\varepsilon$  for a fixed  $\varepsilon > 0$ . The size in bits of each endpoint index is in  $[N - s^{-60}, N]$ . There are at most  $s^5$  outputs. They occur in two successive phases A and B, either of which may be empty. Write  $b_A, b_B$  for the sums of the output sizes in bits in the respective phases. Thus the size of an endpoint is  $b_A + b_B$  plus the logarithm of the number of choices of  $h$ . In particular  $b_A + b_B \leq N$ .
 
 Place the endpoints at  $O = (0, 0)$  and  $T = (1, 0)$ . Place the outputs in time order, with increasing abscissas, on the line
 
-(17.2)
-
 <span id="page-85-0"></span>
-$$y = \eta(1 - x), \quad \eta^2 = s^{-50}/N.$$
+$$y = \eta(1 - x), \quad \eta^2 = s^{-50}/N. \quad (17.2)$$
 
 The abscissas in each phase lie in an interval of length  $s^{-3}$  starting at  $a = 1/3$  for A and  $b = 2/3$  for B. Within each interval leave gaps of at least  $s^{-9}$  between outputs and at the ends. There is room since  $(s^5 + 1)s^{-9} < s^{-3}$  for large  $J$ . The point width lies between 1 and 3 by the endpoint distance and the length of the path visiting the outputs. Write  $w = \mathcal{P}(X)$  for the value of the geometric functional on the target.
 
@@ -2152,26 +2110,28 @@ Write  $n_C, n_D, n_E, n_F, n_{\text{aux}}$  for the sizes in bits and  $m$  for
 
 A *read* preserves the four label values in  $C, D, E, F$ . For each tuple of these labels it acts by a matrix on the auxiliary factor, subject to the following rules.
 
-- • In A the read preserves  $k$ . On the block at  $k$  the matrix may depend only on  $k$ ,  $E + \mu(k, C)$ ,  $F + \nu(k, C, D)$ .
+- • In A the read preserves  $k$ . On the block at  $k$  the matrix may depend only on
+
+$$k, \qquad E + \mu(k, C), \qquad F + \nu(k, C, D).$$
 
 The masks  $\mu, \nu$  are arbitrary functions into the respective products of cyclic groups, fixed throughout  $A$ .
 
 • In B the matrix may depend only on C, E. It may mix the slots.
 
-These matrices may vary from step to step. A correction to a read can act on the full memory. Its relative rank is its rank divided by 2 N , before projection.
+These matrices may vary from step to step. A correction to a read can act on the full memory. Its relative rank is its rank divided by $2^N$, before projection.
 
 <!-- page 87 -->
 
 <span id="page-86-2"></span>**Lemma 17.1** (Spectral bound for a two-phase circuit). *Use the whole-plane supremum  $\mathcal{P}$  of Theorem 1.1. Fix  $M \geq 1$ . There is a constant  $c > 0$  depending only on  $M$  with the following property. In the circuit format above suppose that*
 
 <span id="page-86-1"></span><span id="page-86-0"></span>
-$$(17.3) \quad n_{\text{aux}} \leq N/s^2, \quad n_D \geq N/s, \quad n_F \leq Mn_D, \quad (1+m) \log J = o(n_D),$$
-$$(17.4) \quad b_A \geq n_E + n_F - cn_D, \quad b_A + b_B \geq N - cn_D.$$
+$$\begin{aligned} n_{\text{aux}} \leq N/s^2, \quad n_D \geq N/s, \quad n_F \leq Mn_D, \quad (1+m) \log J = o(n_D), \quad & (17.3) \\ b_A \geq n_E + n_F - cn_D, \quad b_A + b_B \geq N - cn_D. \quad & (17.4) \end{aligned}$$
 
 Suppose all prime divisors of the two controller cardinalities and of the follower group orders are polynomially bounded in  $J$ . Suppose in one such presentation each  $M_j$  in the slice formula is the sum of a read and a correction of relative rank at most  $s^{-3000}$ , with the norm bounds above in that presentation. Then the circuit tensor has a certificate with bound
 
 $$w - g, \quad g = s^{-52}$$
-for all sufficiently large J. In the case of phase B alone with no followers, the reads depend only on C, and any fixed 0 < c < 1 is admissible.
+
+for all sufficiently large $J$. In the case of phase B alone with no followers, the reads depend only on $C$, and any fixed $0 < c < 1$ is admissible.
 
 The output in A can fall short of the size of the followers by at most  $cn_D$  bits. By (17.4) the same bound applies to the shortfall of all the outputs together from  $N$ . Yet the reads in B cannot distinguish  $D$  or  $F$ . We first compute how much this limited access saves in the excess over the unit chord when half of each label travels directly between the endpoints. A read might need the whole label, including the missing half. To supply it we encode the missing digits in differences between successive values of the digits visiting the read.
 
@@ -2183,27 +2143,24 @@ The point  $R$  lies on  $OP_B$  and its abscissa is between the two clusters. I
 
 For each of the four labels, allocate two factors. Send one along the chord  $OT$  and the other along a path through the points at which it is needed. Each factor carries half the bits of its label, allowing a total absolute discrepancy of  $o(n_D)$  bits from these halves. Send the entire auxiliary factor along its detour. With the endpoints omitted, the detours in Figure 5 are
 
-E −→ A, then B F −→ A, then R C −→ Rthen B D −→ R
-
-## Auxiliary factor −→ A, then R, then B.
+$$\begin{array}{llll} E & \longrightarrow \text{A, then B} & \qquad F & \longrightarrow \text{A, then } R \\ C & \longrightarrow R\text{, then B} & \qquad D & \longrightarrow R \\ \text{Auxiliary factor} & \longrightarrow \text{A, then } R\text{, then B.} & & \end{array}$$
 
 At  $R$ , removing  $\nu$  from  $F + \nu(k, C, D)$  uses both controller values and the slot. At  $P_B$ , removing  $\mu$  from  $E + \mu(k, C)$  uses  $C$  and the slot. The detouring part of  $D$  is last used at  $R$  and goes directly from there to  $T$ .
 
 <!-- page 88 -->
 
-chord
+*[Diagram: Figure 5. Points O (left) and T (right) joined by a dashed horizontal chord labelled "chord". P_A lies high above the left part of the chord and P_B slightly above it to the right; R lies on segment O-P_B. Solid segments: O to P_A (bold) labelled E,F; P_A to P_B (thin) labelled E; P_A to R (bold) labelled F; R to P_B (bold) labelled C; P_B to T (bold) labelled C,E; O to R (thin) labelled C,D; R to T (thin) labelled D,F.]*
 
 <span id="page-87-0"></span>FIGURE 5. Routes from  $O$  to  $T$ . The bold route carries the auxiliary coordinate factor. A label on a solid segment indicates which detour bits use that segment. The other bits follow the dashed chord. The clusters are represented by their first points  $P_A, P_B$ . Vertical distances and the horizontal separation from  $R$  to  $P_B$  are exaggerated.
 
 **The excess over the chord.** Let  $L = \sum_e \ell_e \log d_e$  be the weighted wire length on these routes, where wire  $e$  has length  $\ell_e$  and dimension  $d_e$ . To compare  $L$  with  $w$ , we use the length of the path through  $(x, \eta(1-x))$  from  $O$  to  $T$ . This length is
 
 $$\sqrt{x^2 + \eta^2(1-x)^2} + (1-x)\sqrt{1 + \eta^2} = 1 + 2\eta^2 h(x) + O(\eta^4), \quad h(x) = \frac{1-x}{4x},$$
+
 uniformly for  $x$  in the clusters. Put  $h_A = h(a) = 1/2$  and  $h_B = h(b) = 1/8$ . A bit shared by the endpoints and the point at abscissa  $x$  contributes half the sum of this path length and the unit chord to  $w$ . Its excess over one is therefore  $\eta^2 h(x) + O(\eta^4)$ , just as if half the bits took the detour and half took the chord. By the shared-label value formula (16.1),
 
-(17.5)
-
 <span id="page-87-1"></span>
-$$w = N + \eta^2(h_A b_A + h_B b_B) + o(\eta^2 n_D).$$
+$$w = N + \eta^2(h_A b_A + h_B b_B) + o(\eta^2 n_D). \quad (17.5)$$
 
 Indeed the errors from the endpoint dimension, cluster widths and Taylor expansion total  $O(s^{-60} + \eta^2 N s^{-3} + N \eta^4)$ , which is  $o(\eta^2 n_D)$  by (17.3).
 
@@ -2211,19 +2168,13 @@ For an exact half split, the detour of  $E$  therefore adds  $\eta^2 h_A + O(\et
 
 For  $F$ , inserting  $R$  between the last point of A and  $T$  displaces a point on that segment vertically by  $-3\eta\delta/2$ . As a function of this displacement, the sum of the two lengths has derivative zero at zero and uniformly bounded second derivative, since both horizontal spans are bounded below. This adds  $O(\eta^2\delta^2)$  to the length per bit. For  $D$ , with  $x = b - \delta$ , the half excess is
 
-$$\frac{\sqrt{x^2 + (\eta x/2)^2} + \sqrt{(1-x)^2 + (\eta x/2)^2} - 1}{2} = \eta^2 \frac{x}{16(1-x)} + O(\eta^4)$$
-
-$$= \eta^2 \left( h_B - \frac{9\delta}{16} + O(\delta^2) \right) + O(\eta^4).$$
+$$\begin{aligned}\frac{\sqrt{x^2 + (\eta x/2)^2} + \sqrt{(1-x)^2 + (\eta x/2)^2} - 1}{2} &= \eta^2 \frac{x}{16(1-x)} + O(\eta^4) \\ &= \eta^2 \left( h_B - \frac{9\delta}{16} + O(\delta^2) \right) + O(\eta^4).\end{aligned}$$
 
 Thus the reduction in length for  $D$  is linear in  $\delta$ , while the increase for  $F$  is quadratic. The auxiliary route has excess  $O_\delta(\eta^2)$  per bit. The discrepancy in the splits of the labels contributes  $o(\eta^2 n_D)$  since it affects only the excess.
 
 Subtracting the weighted wire length L from (17.5) gives
 
-$$\frac{w-L}{n^2} \geq (h_A - h_B)(b_A - n_E - n_F) + h_B(b_A + b_B - N)$$
-
-F ) +
-
-$$+ \frac{9\delta}{16}n_D - O(\delta^2(n_D + n_F)) - O_\delta(n_{\text{aux}}) + o(n_D).$$
+$$\begin{aligned}\frac{w-L}{\eta^2} \geq{} & (h_A - h_B)(b_A - n_E - n_F) + h_B(b_A + b_B - N) \\ & + \frac{9\delta}{16}n_D - O\big(\delta^2(n_D + n_F)\big) - O_\delta(n_{\text{aux}}) + o(n_D).\end{aligned}$$
 
 <!-- page 89 -->
 
@@ -2234,8 +2185,9 @@ $$(17.6) \quad w - L \gg \eta^2 n_D \geq s^{-51}.$$
 
 **Phase B alone.** With no followers and only B, send all of  $D$  on the chord, split  $C$  as before and take the auxiliary factor through B. The resets are unnecessary, and
 
-$$\frac{w-L}{n^2} = h_B(b_B - n_C - 2n_{\text{aux}}) + o(n_D) \geq h_B((1-c)n_D - n_{\text{aux}}) + o(n_D).$$
-This proves (17.6) for any fixed 0 < c < 1 in this case.
+$$\frac{w-L}{\eta^2} = h_B(b_B - n_C - 2n_{\text{aux}}) + o(n_D) \geq h_B((1-c)n_D - n_{\text{aux}}) + o(n_D).$$
+
+This proves (17.6) for any fixed $0 < c < 1$ in this case.
 
 **Local sum before contraction.** Suppose each read and reset acts just on factors visiting its point, plus a correction of relative rank at most  $s^{-2000}$  on the whole memory. Adding corrections after contracting the circuit would apply the sum rule on a set containing  $O$  and  $T$ , of width at least one. We can make that width small by adding each correction close to its step, keeping the output projections exact.
 
@@ -2263,7 +2215,7 @@ $$S_\ell e_{u,v} = t^{-\gamma_\ell(z,v)} e_{z,v}, \quad z = u + \ell v, \quad \g
 
 Encoding subtracts the incoming  $\gamma_\ell$  from the exponent and decoding adds the outgoing  $\gamma_{\ell+1}$ .
 
-Thus in  $\bar{S}_{\ell+1}^{-1} A_t S_\ell$  the exponent is
+Thus in  $S_{\ell+1}^{-1} A_t S_\ell$  the exponent is
 
 $$j^2 + \gamma_{\ell+1}(w', v) - \gamma_{\ell}(z, v) = j^2 - 2v(w' - z) + v^2 = (j - v)^2.$$
 
@@ -2367,7 +2319,7 @@ $$H(T_C^{\{0,v\}}(x)) = H_C(x) + \|v\| \log |C|.$$
 
 *Finding a long wire.* We will recover a wire carrying a whole codeword over distance  $n\|v\|$  and  $n - 1$  copies of the original code, with an increase in  $H$  bounded independently of  $n$ . Chain  $n$  tensors of value  $E$  translated by  $iv$ ,  $0 \leq i < n$ , with independent codewords  $c_i$ . At each interior layer  $x_j + iv$  map the two basis symbols locally to their difference, coordinate  $j$  of  $d_i = c_i - c_{i-1}$ . Gather the end words at  $0, nv$  along wires of weighted length at most  $2 \sum_j \|x_j\| \log |A_j|$ , using separate registers wherever points coincide. Project the ends onto the span of the word basis indexed by  $C$ , reversible by inclusion on this tensor. The change of variables  $(c_0, \dots, c_{n-1}) \mapsto (c_0, d_1, \dots, d_{n-1})$  is a bijection of  $C^n$ . The differences therefore vary independently, but the last word is  $c_0 + \sum_{i=1}^{n-1} d_i$ . With the  $d_i \in C$  fixed, the initial word is free and the end matrix is  $P_{\sum_i d_i}$ , where
 
-## Pa = X ec+ae c T .
+$$P_a = \sum_{c \in C} e_{c+a} e_c^{\mathsf{T}}.$$
 
 We need a common diagonal label at the two ends. In positive characteristic the translation matrices need not be diagonalizable. Simultaneous triangularization suffices. Extend to an algebraic closure preserving the spectral values on the finite point set by Proposition 3.1. The  $P_a$  commute and are invertible, hence are simultaneously upper triangular in a suitable basis. In that basis conjugate by  $\text{diag}(t^{m-1}, \dots, 1)$ . These are linear maps at the ends, multiplying entry  $(i, j)$  by  $t^{j-i}$ . At  $t = 0$  we retain just the diagonal with no increase in  $H$ . Indeed the interpolation argument of Section 16.1 applies over this infinite field to the chosen functional, with overhead  $\delta(S) \log(bk + 1)/k$  per copy for a polynomial of degree  $b$  on points  $S$  at power  $k$ . Since  $P_a P_b = P_{a+b}$ , each diagonal entry is a character  $\chi_\ell(a)$ , that is, a homomorphism from  $C$  into the multiplicative group. There are  $m$  indices even when some characters coincide.
 
@@ -2421,9 +2373,7 @@ Writing  $h_Q(g) = \max_{q \in Q} \langle g, q \rangle$  and  $[s]_+ = \max(s, 0
 $$[t(\langle g, v \rangle - h_Z(g)) + \langle g, v - p \rangle + h_Q(g)]_+.$$
 On  $\Gamma_v$  the first term vanishes. On any other open chamber it tends to  $-\infty$ . Figure 6 depicts this difference of support functions. The positive part is bounded by  $\|g\| \max_{q\in Q} \|v - p + q\|$ , independently of  $t$ . The chamber walls have Gaussian measure zero, so dominated convergence gives
 
-## (A.5)
-
-$$\lim_{t \rightarrow \infty} D_{v,t}(p, Q) = \sqrt{2\pi} \mathbb{E} \mathbf{1}_{\Gamma_v}(g) [h_Z(g) - \langle g, p \rangle + h_Q(g)]_+.$$
+$$(A.5) \quad \lim_{t \rightarrow \infty} D_{v,t}(p, Q) = \sqrt{2\pi} \mathbb{E} \mathbf{1}_{\Gamma_v}(g) [h_Z(g) - \langle g, p \rangle + h_Q(g)]_+.$$
 
 A copy to  $v$  therefore contributes only on  $\Gamma_v$  in the limit. For a digit with  $m$  possible values we multiply this width increase by  $\log m$ .  $\square$ 
 
@@ -2450,10 +2400,8 @@ X aj (g)uj = f(J) min j uj + Z maxj uj minj uj f(St) dt.
 
 These are two expressions for the Lovász extension of  $f$  at  $u$  [2, Definition 3.1, (3.1)–(3.3)]. Indeed the sum of the digit lengths above any threshold is  $f(S_t)$ . Apply this identity also to  $-g$ , changing the threshold from  $t$  to  $-t$ . The new cut is  $J \setminus S_t$  except when  $t$  equals a projected coordinate. The two minimum terms sum to  $-f(J)(\max_j u_j - \min_j u_j)$ . Add the identities and use Gaussian symmetry. By Proposition A.5, Equation (A.4) becomes
 
-## (A.6)
-
 <span id="page-95-1"></span>
-$$H_C(x) = \frac{\sqrt{2\pi}}{2} \mathbb{E}_g \int_{\mathbb{P}} [f(S_t) + f(J \setminus S_t) - f(J)] dt.$$
+$$(A.6) \quad H_C(x) = \frac{\sqrt{2\pi}}{2} \mathbb{E}_g \int_{\mathbb{R}} [f(S_t) + f(J \setminus S_t) - f(J)] dt.$$
 
 Tied projections cause no ambiguity since their entire group crosses the threshold at a single value of t.
 
@@ -2483,7 +2431,7 @@ in lexicographic order  $(i, j)$ , with value zero unless  $\sum_i |S_i| = rn$ .
 
 Let  $T_n(\mathbf{k})$  be the restriction to  $|S_i| = k_i$  at every input. We call this tensor a *degree sector*. Grouping the columns by color shows that the determinant is nonzero precisely when  $(v_i)_{i:j \in S_i}$  is an indexed basis of  $V$  for every  $j$ . Thus the possible degrees  $\mathbf{k}$  are sums of  $n$  basis-incidence vectors. The tensor retains the sign of the permutation that groups the columns. Place input  $i$  at  $x_i$  and give each unit of its degree a score  $t_i \in \mathbf{R}$ . Define
 
-## Mn = max k:Tn(k)̸=0 Px(Tn(k)) + X tiki ! .
+$$M_n = \max_{\mathbf{k}: T_n(\mathbf{k}) \neq 0} \left( P_x(T_n(\mathbf{k})) + \sum_i t_i k_i \right).$$
 
 This is the construction of [31, (8.1)] with one-dimensional inputs. That work studies homogeneous spectral functionals on a Hadamard cone over an algebraically closed field. In rank one its threshold ranks and logistic law give expected maxima for pairs of points [31, Sections 9.1, 9.3 and 10.1–10.2]. On a whole Euclidean flat we obtain one random linear functional for all the points. We compute the limiting maximum over every field and bound the error at each length.
 
@@ -2492,7 +2440,7 @@ This is the construction of [31, (8.1)] with one-dimensional inputs. That work s
 <span id="page-96-1"></span>
 $$(B.1) \quad F = \lim_{n \rightarrow \infty} \frac{M_n}{n} = \mathbb{E} \max_{B \text{ a column basis}} \sum_{i \in B} (t_i + x_i \cdot Z).$$
 
-## For every $n \geq 1$ ,
+For every $n \geq 1$ ,
 
 <span id="page-96-2"></span>
 $$(B.2) \quad 0 \leq nF - M_n \leq s\Delta_x \ln(n + 1).$$
@@ -2558,12 +2506,13 @@ This value is monotone and subadditive for simultaneous Minkowski addition. Inde
 
 <!-- page 100 -->
 
-value with all columns on the unit cube [−1, 1]d+1. This extends the value continuously to nonempty compact convex sets.
+value with all columns on the unit cube $[-1, 1]^{d+1}$. This extends the value continuously to nonempty compact convex sets.
 
 <span id="page-99-0"></span>**Lemma B.4** (Adding the same segment to every column). *Let  $S \subset \mathbf{R}^{d+1}$  be a segment. Then*
 
 $$\Phi(K_1 + S, \dots, K_s + S) = \Phi(\mathbf{K}) + r\Phi_1(S).$$
-The identity holds also for a zonotope or a Euclidean ball in place of S.
+
+*The identity holds also for a zonotope or a Euclidean ball in place of $S$.*
 
 *Proof.* By translation take  $S = [0, w]$ , first for polytopes  $K_i$ . Supplying all columns on  $S$  reduces to supplying a basis there, with value  $r\Phi_1(S)$ . This gives the upper bound by subadditivity. Insert the translates  $\mathbf{K} + jw$  for  $j = 0, \dots, m$  in succession. By (B.3), adding  $\mathbf{K} + jw$  to all preceding translates increases the value by at most the increase from adding it to  $\mathbf{K} + (j - 1)w$  alone, which spans. Label copies separately, with the preceding translate as common inputs. Translation cancels in the difference. Taking hulls gives
 
@@ -2571,22 +2520,21 @@ $$\Phi(\mathbf{K} + S) - \Phi(\mathbf{K}) \geq \frac{\Phi(\mathbf{K} + mS) - \Ph
 
 by homogeneity and continuity. Approximation extends the identity to compact convex sets and iteration gives zonotopes, including in rank one. A ball is a limit of translated zonotopes since  $\|u\|$  is proportional to the spherical average over  $v$  of  $|u \cdot v|$ , the support of  $[-v, v]$ . Finite positive sums approximate this average uniformly on the sphere.  $\square$ 
 
-B.4. The logistic law in rank one. In rank one all nonzero columns are equivalent by rescaling. We first determine the value for two allowed pairs, then recover it for an arbitrary convex hull by a supporting measure.
+B.4. **The logistic law in rank one.** In rank one all nonzero columns are equivalent by rescaling. We first determine the value for two allowed pairs, then recover it for an arbitrary convex hull by a supporting measure.
 
 <span id="page-99-1"></span>**Lemma B.5** (The scalar formula). *For every nonempty compact convex  $K_0 \subset \mathbf{R}^{d+1}$ , with support function  $h_{K_0}$ ,*
 
 $$\Phi_1(K_0) = \mathbb{E} h_{K_0}(Z, 1),$$
-where Z has the law in Theorem B.1.
+
+*where $Z$ has the law in Theorem B.1.*
 
 *Proof.* For  $d = 0$  the value is the largest score. Otherwise take a unit vector  $v \in \mathbf{R}^d$  and  $z \in \mathbf{R}$ . On  $S = [(0, 0), (v, -z)]$  the sector in which the second input has degree  $a$  pairs complementary subsets by a signed permutation, of rank  $\binom{n}{a}$  in every characteristic (cf. [31, Section 10.2]). Maximizing  $\ln \binom{n}{a} - az$  differs by at most  $\ln(n + 1)$  from the logarithm of the sum of  $\binom{n}{a} e^{-az}$  over  $a$ , giving
 
-## (B.4)
-
-$$\Phi_1(S) = \ln(1 + e^{-z}).$$
+$$(B.4) \quad \Phi_1(S) = \ln(1 + e^{-z}).$$
 
 *Finding a measure.* An arbitrary convex body need not be a limit of sums of segments. To use the two-point calculation for  $K_0$ , we seek a measure representing its value and exact on every segment. For sublinear semidiversities Bryant and Tupper [10, Theorems 5 and 7] obtain a supporting measure exact on a prescribed finite set. Here a singleton  $(x, t)$  has value  $t$ , and we work on the upper hemisphere. We first arrange exactness on  $K_0$  and on the unit ball, whose support is proportional to a spherical average of segment supports. Write  $D$  for the unit ball and  $\mathbb{S}_+$  for the closed upper unit hemisphere in  $\mathbf{R}^{d+1}$ . If  $h_K \leq h_L$  there,  $K$  lies in  $L$  plus the downward vertical ray, since any separating normal must have nonnegative last coordinate. Thus  $\Phi_1(K) \leq \Phi_1(L)$  by lifting vertices vertically into  $L$  for polytopes inside  $K$ , then approximating  $K$  from within. On  $C(\mathbb{S}_+)$  set
 
-## $$J(f) = \inf_{h_L > f} \Phi_1(L)$$
+$$J(f) = \inf_{h_L \geq f} \Phi_1(L)$$
 
 over nonempty compact convex sets. This is sublinear by Minkowski subadditivity and homogeneity, and agrees with  $\Phi_1$  on supports. Its absolute value is bounded by  $\|f\|_\infty \Phi_1(D)$ . Indeed
 
@@ -2618,15 +2566,17 @@ B.5. Recovering the maximum over bases. At higher rank the largest weights may o
 
 <!-- page 102 -->
 
-<span id="page-101-0"></span>Proposition B.6 (Lifting the scalar formula). For a homogeneous system and a spanning list, Φ(L) = E max B a column basis iB X bi · (Z, 1).
+<span id="page-101-0"></span>Proposition B.6 (Lifting the scalar formula). For a homogeneous system and a spanning list,
 
-Proof. Realizing the thresholds by polytopes. Write J = {1, . . . , s}. Use the common zonotope
+$$\Phi(L) = \mathbb{E} \max_{B \text{ a column basis}} \sum_{i \in B} b_i \cdot (Z, 1).$$
+
+Proof. Realizing the thresholds by polytopes. Write $J = \{1, \ldots, s\}$. Use the common zonotope
 
 $$Q = \sum_{i < j} [b_i, b_j], \quad h_i = h_Q + \langle b_i, \cdot \rangle,$$
 
 with  $Q = \{0\}$  for  $s = 1$ . Thus  $h_i$  is the support of  $Q + b_i$ . For every nonempty  $S \subseteq J$   $\ell_S = \min_{i \in S} h_i$  is the support function of a polytope  $D_S$ . Indeed, for a given normal  $u$  sort the values of  $b_i \cdot u$ ,  $i \in S$ , as  $y_1 \leq \cdots \leq y_l$ . If  $l \geq 2$ , the sum of the pairwise maxima in  $S$ , plus  $y_1$ , is their weighted sum with nondecreasing weights
 
-1, 1, 2, . . . , l − 1.
+$$1,\ 1,\ 2,\ \ldots,\ l-1.$$
 
 By rearrangement this is the maximum over permutations of finitely many linear functions of  $u$ . The other pairs already contribute support functions. For  $l = 1$  there is just  $h_i$ . In particular  $D_T \subseteq D_S$  whenever  $T \supseteq S$ .
 
@@ -2638,9 +2588,9 @@ In each comparison extend a basis of  $L_S$  to a basis of  $V$ . Only the first
 
 $$\dim L_S \mathbb{E} (\ell_S - g)_+(Z, 1).$$
 
-Write  $g_1 = \max_{T \subsetneq S} \ell_T$  for the first choice and let  $g_2$  also include earlier incomparable subsets  $T$  in the maximum. Fix a normal with  $\ell_S > g_1$ . Then  $\min(\ell_S, \ell_T) = \ell_{S \cup T} \leq g_1$ , since  $S \cup T$  is a strict superset of  $S$ . Hence  $\ell_T \leq g_1$  and  $g_2 = g_1$  at this normal. Where  $\ell_S \leq g_1$  both positive parts vanish. Thus the two comparisons give the same increment pointwise, determining the actual one.
+Write  $g_1 = \max_{T \supsetneq S} \ell_T$  for the first choice and let  $g_2$  also include earlier incomparable subsets  $T$  in the maximum. Fix a normal with  $\ell_S > g_1$ . Then  $\min(\ell_S, \ell_T) = \ell_{S \cup T} \leq g_1$ , since  $S \cup T$  is a strict superset of  $S$ . Hence  $\ell_T \leq g_1$  and  $g_2 = g_1$  at this normal. Where  $\ell_S \leq g_1$  both positive parts vanish. Thus the two comparisons give the same increment pointwise, determining the actual one.
 
-*Summing the increments.* At each normal  $u$ , the positive part just computed is the length of the set of levels  $z > h_*(u)$  with  $\{i : h_i(u) \geq z\} = S$ . Indeed  $z$  must be at most  $\ell_S(u)$  and exceed every  $\ell_T(u)$  for  $T \supseteq S$ . Including the starting value on  $D_J$ , the integrand of the final value is
+*Summing the increments.* At each normal  $u$ , the positive part just computed is the length of the set of levels  $z > h_*(u)$  with  $\{i : h_i(u) \geq z\} = S$ . Indeed  $z$  must be at most  $\ell_S(u)$  and exceed every  $\ell_T(u)$  for  $T \supsetneq S$ . Including the starting value on  $D_J$ , the integrand of the final value is
 
 $$r h_*(u) + \int_{h_*(u)}^{\max_i h_i(u)} \dim \text{span} \{v_i : h_i(u) \geq z\} dz.$$
 

@@ -12,9 +12,7 @@ September 26, 2026
 
 For every fixed  $\varepsilon > 0$ , we give a sampling algorithm using at most  $C_\varepsilon d^\varepsilon$  exact first-order queries on every execution for  $C^2$  potentials on  $\mathbb{R}^d$  with a known minimizer and Hessian between  $I_d$  and  $2I_d$ . The output has total-variation distance at most  $1/10$  from the target Gibbs law. Computation between queries is unrestricted. We also prove an  $\Omega(\log d)$  query lower bound for arbitrary randomized adaptive algorithms, determining the optimal dimension exponent to be zero.
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 How many evaluations of a potential and its gradient are needed to sample its Gibbs distribution? Even when the potential is uniformly strongly convex and smooth, familiar discretizations incur an error that grows with dimension. The question is particularly sharp when conditioning and accuracy are held fixed: is a positive power of the dimension intrinsically necessary, or is it a feature of the sampling algorithms used?
 
@@ -296,7 +294,7 @@ This is the direct covariance estimate. It concerns arbitrary coefficient tensor
 
 To pass from covariance to cumulants while preserving a specified split, consider the two-variable generating function
 
-G(θ, ω) = E exp((θ + ω) · S) E exp(θ · S) E exp(ω · S) .
+$$\mathcal{G}(\theta, \omega) = \frac{\mathbb{E} \exp((\theta + \omega) \cdot S)}{\mathbb{E} \exp(\theta \cdot S) \, \mathbb{E} \exp(\omega \cdot S)}.$$
 
 <!-- page 10 -->
 
@@ -403,9 +401,9 @@ The next identities express material derivatives using this operation and contra
 
 <span id="page-11-4"></span>Lemma 4.1. The mean and its jets satisfy
 
-| DM = ∇∗U1, (∇ | \$( \mathcal { D } U _ q ) _ { i , I } = ( \nabla ^ * U _ { q + 1 } ) _ { i , I } + 2 r \rho \sum _ { a \in S \in I } ( U _ { [ S ] } ) _ { k , S } ( U _ { q - [ S + 1 } ) _ { i , k , T ] } , \quad q \geq 1 .\$ | (4.1) |
-|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
-|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
+$$\mathcal{D}M = \nabla^* U_1, \quad (4.1)$$
+
+$$(\mathcal{D}U_q)_{i,I} = (\nabla^* U_{q+1})_{i,I} + 2r\rho \sum_{\emptyset \neq S \subseteq I} (U_{|S|})_{k,S} (U_{q-|S|+1})_{i,k,I \setminus S}, \quad q \geq 1. \quad (4.2)$$
 
 In the second identity I is a labeled list of q derivative slots; subsets refer to positions in that list and the index k is summed. For any smooth tensor field V ,
 
@@ -448,10 +446,10 @@ We can now specify exactly which tensor formulas will be estimated. This also re
 
 <span id="page-13-0"></span>Definition 4.3 (Tensor expressions and their weights). A tensor expression is a finite formula built by the following rules.
 
-1. 1. For each integer  $q \geq 1$ ,  $U_q/L$  is an expression with  $q + 1$  free slots and weight  $q - 1$ .
-2. 2. A permutation of the free slots preserves the weight.
-3. 3. Two expressions may be contracted on one chosen slot each, provided each factor retains at least one free slot. The resulting weight is the sum of their weights.
-4. 4. An adjoint divergence on a chosen free slot is allowed when at least two free slots remain. It increases the weight by one.
+1. For each integer  $q \geq 1$ ,  $U_q/L$  is an expression with  $q + 1$  free slots and weight  $q - 1$ .
+2. A permutation of the free slots preserves the weight.
+3. Two expressions may be contracted on one chosen slot each, provided each factor retains at least one free slot. The resulting weight is the sum of their weights.
+4. An adjoint divergence on a chosen free slot is allowed when at least two free slots remain. It increases the weight by one.
 
 The formula specifies its leaves, their orders, and the slots used at each operation. This finite syntactic data is independent of  $d, \rho, x, r$  and of the potential. Repeated occurrences are treated as separate factors, even when their values agree.
 
@@ -492,9 +490,7 @@ $$\partial_i(\nabla^* W) = \nabla^*(\partial_i W) + (\partial_i \partial_k H_\rh
 
 The first term leaves that adjoint to be processed later. The second consumes it and creates a Hessian factor joining the two divergence indices. A later derivative may also hit a previously created Hessian factor. After all adjoints have been removed, a typical term has primary factors  $\nabla^{j+e_i} V$ ,  $1 \leq i \leq 2s$ , and  $n_H$  factors  $\nabla^{h_v} \nabla^2 H_\rho$ . The bookkeeping identity is
 
-<span id="page-14-0"></span>i=1 2s X ei + v=1 XnH hv + 2nH = 2s.
-
-(4.5)
+<span id="page-14-0"></span>$$\sum_{i=1}^{2s} e_i + \sum_{v=1}^{n_H} h_v + 2n_H = 2s. \quad (4.5)$$
 
 Indeed, a removed adjoint either adds one derivative or pairs with another adjoint to create a Hessian. Each step has at most  $Cs$  possible target factors and at most two commutator terms, so there are at most  $(Cs)^{Cs}$  resulting terms.
 
@@ -506,9 +502,7 @@ Every tensor has both an input and an output in this ordering. An interior prima
 
 <!-- page 16 -->
 
-output
-
-## s closing trace: cost d b
+*[Diagram: boxes $P_1, P_2, P_3, P_4$ in a row, joined left to right by thick arrows, with an "input" arrow entering $P_1$ and an "output" arrow leaving $P_4$. A circle $\mathcal{H}$ above the row, labeled "order $P_1, P_2, \mathcal{H}, P_3, P_4$", receives a thin arrow from $P_1$ and sends a thin arrow to $P_3$. Two thin curved arrows run from $P_2$ to $P_4$. A dashed line joins the output back to the input, labeled "the sole closing trace: cost $d^b$".]*
 
 <span id="page-15-1"></span>Figure 1: A schematic term with four primary tensors  $P_i = \nabla^{j+e_i}V$  after removing the adjoint divergences. Thick arrows are the surviving trace-chain bundles; thin arrows are new contracted indices. Here  $\mathcal{H} = \nabla^2 H_\rho$  is the Hessian factor, inserted between its first and last primary neighbors. The arrows specify matrix inputs and outputs, so every factor acts across a nontrivial split. The dashed closure is the one trace in (4.6); its cost  $d^b$  becomes bounded after taking a sufficiently high moment root.
 
@@ -653,14 +647,16 @@ Here the path estimates apply because inverse transport sends  $y \sim \xi_*$  t
 
 For a matrix field  $K$ , define its row-wise adjoint divergence by
 
-$$(\nabla_{\xi_*}^* K)_i = \sum_i \{-\partial_j K_{ij} + (\partial_j H_*) K_{ij}\}.$$
-Thus  $\nabla_{\xi}^* K = h$  means  $\mathbb{E}_{\xi^*}[h_i \phi] = \mathbb{E}_{\xi^*} \sum_j K_{ij} \partial_j \phi$  for smooth compactly supported scalar tests  $\phi$ .
+$$(\nabla_{\xi_*}^* K)_i = \sum_j \{-\partial_j K_{ij} + (\partial_j H_*) K_{ij}\}.$$
+Thus  $\nabla_{\xi_*}^* K = h$  means  $\mathbb{E}_{\xi_*}[h_i \phi] = \mathbb{E}_{\xi_*} \sum_j K_{ij} \partial_j \phi$  for smooth compactly supported scalar tests  $\phi$ .
 
 We seek this identity with  $h = M_* - u$ .
 
-This is a Stein-type integration-by-parts identity. A classical coordinate Stein kernel for a law  $\zeta$  represents the observable  $y - \mathbb{E}_\zeta y$  instead. Courtade, Fathi and Pananjady construct such kernels from spectral-gap assumptions [14, arXiv version 2, Definition 2.1 and Theorem 2.4]. Our observable is  $M_* - u$ ; its mean is zero by conditional expectation. The transport formula below supplies its particular adjoint-divergence representation together with pointwise derivative bounds. Those bounds are needed for quadrature and do not follow from the cited existence statement. We do not require  $K$  to be symmetric or positive.
+This is a Stein-type integration-by-parts identity. A classical coordinate Stein kernel for a law  $\xi$  represents the observable  $y - \mathbb{E}_\xi y$  instead. Courtade, Fathi and Pananjady construct such kernels from spectral-gap assumptions [14, arXiv version 2, Definition 2.1 and Theorem 2.4]. Our observable is  $M_* - u$ ; its mean is zero by conditional expectation. The transport formula below supplies its particular adjoint-divergence representation together with pointwise derivative bounds. Those bounds are needed for quadrature and do not follow from the cited existence statement. We do not require  $K$  to be symmetric or positive.
 
-Define K(y) T = Z b∗ 0 Bρ(y)U1(ρ, Yρ(y)) dρ = r 1 Z b∗ 0 B ′ ρ (y) dρ ρ . (5.2)
+Define
+
+$$K(y)^T = \int_0^{b_*} B_\rho(y) U_1(\rho, Y_\rho(y)) \, d\rho = \frac{1}{r} \int_0^{b_*} B'_\rho(y) \frac{d\rho}{\rho}. \quad (5.2)$$
 
 The first integral defines the integrand at zero in the second formula:  $B'_\rho/(r\rho) = B_\rho U_1(\rho, Y_\rho)$  extends smoothly there. The transpose is essential: the adjoint divergence will act on the rows of  $K$ , while the position velocity will use  $K^T$ .
 
@@ -704,7 +700,7 @@ $$sG_0 + \int_0^1 M_*(Y_t) dt \stackrel{\text{law}}{=} u + sG, \quad G \sim N(0,
 
 <!-- page 22 -->
 
-gives a complete smooth flow Φt , with inverse Φ−t . We only need local Lipschitz continuity here; the factor G does not in general give a globally Lipschitz joint vector field.
+gives a complete smooth flow $\Phi_t$, with inverse $\Phi_{-t}$. We only need local Lipschitz continuity here; the factor G does not in general give a globally Lipschitz joint vector field.
 
 Write the product density as
 
@@ -712,22 +708,22 @@ $$p(y, g) = (2\pi)^{-d/2} \exp(-H_*(y) - |g|^2/2).$$
 
 Differentiating in the position and momentum variables separately, with the row convention of the kernel lemma, gives
 
-$$\operatorname{div}_y(pv_Y) = \frac{p}{s} \sum_i g_i(\nabla_{\xi^*} K)_i = \frac{p}{s} g \cdot (M_* - u), \quad \operatorname{div}_g(pv_G) = -\frac{p}{s} g \cdot (M_* - u).$$
+$$\operatorname{div}_y(pv_Y) = \frac{p}{s} \sum_i g_i(\nabla^*_{\xi_*} K)_i = \frac{p}{s} g \cdot (M_* - u), \quad \operatorname{div}_g(pv_G) = -\frac{p}{s} g \cdot (M_* - u).$$
 
-Thus div(pv) = 0. The Jacobian formula for the complete flow now yields, pointwise,
+Thus $\operatorname{div}(pv) = 0$. The Jacobian formula for the complete flow now yields, pointwise,
 
 $$\frac{d}{dt} \{p(\Phi_t(z)) \det D\Phi_t(z)\} = \operatorname{div}(pv)(\Phi_t(z)) \det D\Phi_t(z) = 0.$$
 
-The determinant starts at one and stays positive. Change of variables therefore proves that Φt preserves the probability density p.
+The determinant starts at one and stays positive. Change of variables therefore proves that $\Phi_t$ preserves the probability density p.
 
 For later differentiation it is useful to record the same cancellation as an operator identity. Relative to the product law, the Lie derivative is
 
 <span id="page-21-0"></span>
 $$\mathcal{L} = \nabla^* A \nabla, \quad A = \begin{pmatrix} 0 & K^T/s \\ -K/s & 0 \end{pmatrix}. \quad (5.5)$$
 
-Indeed the second-order part vanishes by skew symmetry. The first-order coefficients are  $-K^T g/s$  in position and  $\nabla_{\xi^*}^* K/s = (M_* - u)/s$  in momentum, exactly as in (5.3).
+Indeed the second-order part vanishes by skew symmetry. The first-order coefficients are  $-K^T g/s$  in position and  $\nabla^*_{\xi_*} K/s = (M_* - u)/s$  in momentum, exactly as in (5.3).
 
-Finally, integrating the momentum equation over [0, 1] gives the pathwise identity
+Finally, integrating the momentum equation over $[0, 1]$ gives the pathwise identity
 
 $$sG_0 + \int_0^1 M_*(Y_t) dt = u + sG_1.$$
 
@@ -832,7 +828,7 @@ A zero-length interval requires no operations. On each cell interpolate at  $m \
 Let  $w_{ij}$  be these partial-integral weights from the starting time  $\rho_{\text{in}}$  to node  $\rho_i$ , with signed weights for backward integration. Duplicate shared endpoints as labeled nodes if convenient. Given a starting position  $y_{\text{in}}$ , use simultaneous updates
 
 <span id="page-24-2"></span>
-$$y_i^{[0]} = y_{\text{in}}, \quad y_i^{[k+1]} = y_{\text{in}} - r \sum_{\hat{i}} w_{ij} M_{\rho_j}(y_j^{[k]}). \quad (6.3)$$
+$$y_i^{[0]} = y_{\text{in}}, \quad y_i^{[k+1]} = y_{\text{in}} - r \sum_{j} w_{ij} M_{\rho_j}(y_j^{[k]}). \quad (6.3)$$
 
 This iteration integrates over the whole interval at every layer; it does not advance successively from cell to cell.
 
@@ -883,9 +879,7 @@ $$w_{ij}^{\sin} = \int_0^{z_i} \sin(z_i - v) \ell_j(v) dv.$$
 
 Use the simultaneous Picard updates
 
-| W i [0] = cos(zi) bYρ + sin(zi)G, |                                                       |       |
-|-----------------------------------|-------------------------------------------------------|-------|
-| W i [k+1]                         | = cos(zi) bYρ + sin(zi)G − rρX w ij sin Mρ(W j [k] ). | (6.7) |
+$$\begin{aligned} W_i^{[0]} &= \cos(z_i)\widehat{Y}_\rho + \sin(z_i)G, \\ W_i^{[k+1]} &= \cos(z_i)\widehat{Y}_\rho + \sin(z_i)G - r\rho \sum_j w_{ij}^{\sin} M_\rho(W_j^{[k]}). \end{aligned} \quad (6.7)$$
 
 At angle zero there is no integral. The free sine and cosine terms are retained exactly.
 
@@ -1017,11 +1011,11 @@ Proof. First compare the exact flow to polynomial integration of its exact veloc
 
 $$C_m \sqrt{d} \left( (L/s) R^{-2} \right)^{m+1}.$$
 
-The approximation error of  $\hat{w}$  at every exact trajectory node is bounded by Proposition 6.4, by stationarity. Previous state errors propagate with its global Lipschitz constant and the absolute row sums. The true centering velocity need not be globally Lipschitz in the joint variables; it is the approximate velocity's bound that is used in this recurrence.
+The approximation error of  $\hat{v}$  at every exact trajectory node is bounded by Proposition 6.4, by stationarity. Previous state errors propagate with its global Lipschitz constant and the absolute row sums. The true centering velocity need not be globally Lipschitz in the joint variables; it is the approximate velocity's bound that is used in this recurrence.
 
 By (6.1),  $b \geq 1/2$  and  $w < t$  give  $b - 4t - w > 1/3$ . For sufficiently large  $d$ , fixed constants and polylogarithms in (6.15) can therefore be absorbed so that the recurrence contracts by at most  $\delta^{1/3}$ . Its initial error is at most  $C(L/s)\sqrt{d}$  by (5.8). Choose the quadrature and velocity error orders sufficiently high, and then  $O(J + 1)$  Picard layers yield the state error claimed in the statement.
 
-For the output, apply Lemma 5.4 to  $M_*$  with  $a_0 = L$ . Its path quadrature error is at most  $C_m L \sqrt{d} ((L/s) R^{-2})^m$ , which can be made at most polylog(d)  $\sigma \delta^j D$ . The additional error from evaluating on the approximate positions is bounded by their RMS error times  $C_m L$ , using the  $CL$ -Lipschitz bound for  $M_*$ . Since  $L/\sigma$  is small, this is within the same budget.  $\square$ 
+For the output, apply Lemma 5.4 to  $M_*$  with  $a_0 = L$ . Its path quadrature error is at most  $C_m L \sqrt{d} ((L/s) R^{-2})^m$ , which can be made at most polylog(d)  $\sigma \delta^J D$ . The additional error from evaluating on the approximate positions is bounded by their RMS error times  $C_m L$ , using the  $CL$ -Lipschitz bound for  $M_*$ . Since  $L/\sigma$  is small, this is within the same budget.  $\square$ 
 
 We first collect the accuracy and depth estimates. We will then expand the actual formulas to obtain the coefficient and scale bounds required by the recursive implementation.
 
@@ -1032,9 +1026,10 @@ $$N = \lceil 10(J + 2) \rceil$$
 <span id="page-29-1"></span>*Picard layers.* After any fixed  $w \in (0, t)$  is chosen, a common fixed interpolation order satisfying
 
 $$w(m - 3) > J + 10, \quad t(m - 3) > J + 10, \quad m > 4(J + 10) \quad (6.17)$$
-suffices for the following conclusions, for all sufficiently large d. Probability transport from its exact starting marginal has endpoint RMS error at most polylog(d)δ JD; the same holds after division by an endpoint parameter bounded away from zero. The mean circuit with ideal anchors has RMS error at most polylog(d)σδJD relative to (5.4).
 
-The number of layers of exact mean dependencies within either circuit is O((N + 1)2 ), independently of m, w, and the number of mesh cells. All mesh nodes, interpolation weights, scalar parameters, and iteration counts are deterministic functions of the prescribed parameters and dimension.
+suffices for the following conclusions, for all sufficiently large d. Probability transport from its exact starting marginal has endpoint RMS error at most $\operatorname{polylog}(d)\delta^J D$; the same holds after division by an endpoint parameter bounded away from zero. The mean circuit with ideal anchors has RMS error at most $\operatorname{polylog}(d)\sigma\delta^J D$ relative to (5.4).
+
+The number of layers of exact mean dependencies within either circuit is $O((N + 1)^2)$, independently of m, w, and the number of mesh cells. All mesh nodes, interpolation weights, scalar parameters, and iteration counts are deterministic functions of the prescribed parameters and dimension.
 
 <!-- page 31 -->
 
@@ -1073,8 +1068,8 @@ A *mean dependency path* follows a mean node to a mean value used in its center 
 
 (i) Deterministic scalar formulas. *Their exact mean nodes can be ordered as  $M_1, \dots, M_Q$ , where*
 
-$$M_i = u_{E_i, r_i}, \quad E_i = b_i + \sum_{i < j} a_{ij} M_j, \quad E_f = b_f + \sum_i a_{fj} M_j. \quad (6.20)$$
-<span id="page-31-2"></span>All aij and af j are deterministic scalars. The whole node list, its scales, and these coefficients can be formed without knowing a mean value or making an oracle query.
+$$M_i = u_{E_i, r_i}, \quad E_i = b_i + \sum_{j < i} a_{ij} M_j, \quad E_f = b_f + \sum_j a_{fj} M_j. \quad (6.20)$$
+<span id="page-31-2"></span>All $a_{ij}$ and $a_{fj}$ are deterministic scalars. The whole node list, its scales, and these coefficients can be formed without knowing a mean value or making an oracle query.
 
 (ii) Direct terms and scales. *Each node has  $r_i = r\tau_i$  and*
 
@@ -1086,9 +1081,7 @@ For  $\mathcal{C}_S$ , the  $G$  term is absent,  $\rho_i \leq \rho_e$ , and  $(
 
 <span id="page-31-1"></span>
 
-| AM = C1(1 + log d) C1 - (r/σ)δ −4t−c1w + r 2  , AS = C1r 2 , Af,M = C1, | (6.21) |
-|--------------------------------------------------------------------------|--------|
-|--------------------------------------------------------------------------|--------|
+$$\begin{aligned} A_M &= C_1(1 + \log d)^{C_1} \left[ (r/\sigma)\delta^{-4t - c_1 w} + r^2 \right], & A_S &= C_1 r^2, \\ A_{f,M} &= C_1, & A_{f,S} &= C_1 r, \quad c_1 = 10. \end{aligned} \quad (6.21)$$
 
 Here  $C_1 \geq 1$  depends only on the fixed parameters and orders. Every direct expression has at most  $B_d \delta^{-c_1 w}$  terms. Every mean dependency path has length at most  $D_0 = 3N^2 + 1$ ; using a larger absolute multiple of  $(N + 1)^2$  is harmless. This depth bound is independent of  $w$ ,  $m$ , and the number of mesh cells.
 
@@ -1149,23 +1142,21 @@ We first prove that identity. We then give the full finite recursive constructio
 
 ## 7.1 Why Gaussian center noise helps
 
-A seeded mean routine at scale  $r > 0$  is a measurable deterministic map  $\mathbf{Q}(x; z_1, \dots, z_m) \in \mathbb{R}^d$  whose input is a center  $x \in \mathbb{R}^d$  and  $m$  seed slots  $z_j \in \mathbb{R}^d$ . It may query a fixed oracle. A vector  $v = (v_1, \dots, v_m) \in \mathbb{R}^m$  gives a *query-preserving translation* if, for every center, displacement and fixed seed list,
+A seeded mean routine at scale  $r > 0$  is a measurable deterministic map  $\mathsf{Q}(x; z_1, \dots, z_m) \in \mathbb{R}^d$  whose input is a center  $x \in \mathbb{R}^d$  and  $m$  seed slots  $z_j \in \mathbb{R}^d$ . It may query a fixed oracle. A vector  $v = (v_1, \dots, v_m) \in \mathbb{R}^m$  gives a *query-preserving translation* if, for every center, displacement and fixed seed list,
 
 <span id="page-33-1"></span>
-$$\mathbf{Q}(x + \Delta; z + v \otimes \Delta/r) = \mathbf{Q}(x; z),$$
-
-(7.1)
+$$\mathsf{Q}(x + \Delta; z + v \otimes \Delta/r) = \mathsf{Q}(x; z), \quad (7.1)$$
 
 and the two computations ask exactly the same physical oracle queries. Here  $(v \otimes a)_j = v_j a$ . This is a deterministic identity; it does not require independent or Gaussian seeds.
 
-<span id="page-33-2"></span>**Lemma 7.1** (Absorbing a Gaussian center displacement). *Let  $D_s > 0$ , and let  $\mathbf{Q}$  satisfy (7.1), with  $\|v\|_2 \leq D_s$ . Put*
+<span id="page-33-2"></span>**Lemma 7.1** (Absorbing a Gaussian center displacement). *Let  $D_s > 0$ , and let  $\mathsf{Q}$  satisfy (7.1), with  $\|v\|_2 \leq D_s$ . Put*
 
 $$n = \frac{r}{2D_s}, \quad P = \left( I_m - \frac{vv^T}{4D_s^2} \right)^{1/2}.$$
-For a deterministic  $x \in \mathbb{R}^d$ , let  $Z, G_1, \dots, G_m$  be independent standard Gaussian vectors in  $\mathbb{R}^d$ . Then the output of  $\mathbf{Q}(x + nZ; (P \otimes I_d)G)$  has exactly the law of  $\mathbf{Q}(x; G)$ .
+For a deterministic  $x \in \mathbb{R}^d$ , let  $Z, G_1, \dots, G_m$  be independent standard Gaussian vectors in  $\mathbb{R}^d$ . Then the output of  $\mathsf{Q}(x + nZ; (P \otimes I_d)G)$  has exactly the law of  $\mathsf{Q}(x; G)$ .
 
 *Proof.* The eigenvalues of  $P$  lie in  $[\sqrt{3}/2, 1]$ . The translation identity rewrites the first output as
 
-$$\mathbf{Q} \left( x; PG - \frac{v \otimes Z}{2D_s} \right).$$
+$$\mathsf{Q} \left( x; PG - \frac{v \otimes Z}{2D_s} \right).$$
 
 <!-- page 35 -->
 

@@ -14,9 +14,7 @@ The minimum number of binary linear gates for a finite abelian Fourier transform
 
 <span id="page-0-1"></span>
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 Each coefficient of a discrete Fourier transform is a weighted sum of all the input samples. Computing the sums separately takes quadratic work. The fast Fourier transform shares partial sums among frequencies and, at power-of-two lengths, computes all  $N$  outputs in  $O(N \log N)$  operations [19]. How much of that logarithmic work per sample is intrinsic? A linear circuit may choose arbitrary scalar coefficients and reuse any intermediate result.
 
@@ -104,9 +102,7 @@ I A joint test of rank and support 6 2 The spectral price of a character table 6
 
 <span id="page-5-1"></span>
 
-## 2
-
-## The spectral price of a character table
+## 2 The spectral price of a character table
 
 The lower bound needs a test that sees rank and sparsity at the same time. To build it, give a matrix two copies of its row index and two copies of its column index. For a nonzero N-by-N matrix M over the algebraic closure k of the coefficient field, this is the tensor of the diagonal operator
 
@@ -114,18 +110,16 @@ $$C_M(e_x \otimes e_y) = M_{xy} e_x \otimes e_y.$$
 
 Put the input legs at  $A, B$  and the output legs at  $A', B'$ . Bringing  $A$  to  $A'$  and  $B$  to  $B'$  exposes  $M$  across the two remaining sites. Bringing  $A$  to  $B$  and  $A'$  to  $B'$  exposes a diagonal matrix with the entries of  $M$  on its diagonal. The two resulting ranks are rank  $M$  and  $|\text{supp } M|$ . Between these placements, the planar price from the companion paper [37] gives a continuous test of the same four-legged tensor. A character table attains the largest possible price at every rectangle (Theorem 2.2).
 
-## 2.1
-
-## Prices of placed tensors
+## 2.1 Prices of placed tensors
 
 A price gives a lower bound on the cost of supplying a tensor by wires between sites, allowing linear operations at each site. A *restriction* is one such operation applied at every site, after grouping all indices there. On a fixed set of sites, tensor products group the corresponding factors and direct sums separate the summands at every site. In Strassen's asymptotic spectrum a *spectral point* is a restriction-monotone semiring homomorphism from these tensors to  $\mathbb{R}_{\geq 0}$  that preserves zero and one [46]. We use logarithms to base two.
 
 <span id="page-5-3"></span><span id="page-5-2"></span>Theorem 2.1 (Spectral plane and copying). Over an algebraically closed field k of any characteristic there is an assignment of a real price H(T; x) to each nonzero tensor T with legs at any finite list of positions x in the Euclidean plane. This assignment has the following properties.
 
-1. 1. A tensor at one site costs zero. For a finite set  $S$  of positive diameter we have  $H(T; \mathbf{x}) = \delta(S) \log \Phi_S(T)$ , where  $\Phi_S$  is a spectral point and  $\delta(S)$  is half the perimeter of the convex hull of  $S$ . For a segment its perimeter is twice its length. The prices  $H$  agree upon insertion of trivial legs.
-2. 2. A common label of  $q$  values on all sites of a nonempty  $S$ , represented by the diagonal tensor  $\sum_{a=1}^q \otimes_{x \in S} e_a$ , costs  $\delta(S) \log q$ . In particular a wire of dimension  $q$  between  $X, Y$  costs  $|X - Y| \log q$ . Contracting tensor indices placed at a common site is a local linear map.
-3. 3. The price of a fixed tensor is jointly convex and positively homogeneous in its positions and invariant under simultaneous translation. At a fixed placement, its sublevel sets, with the zero tensor adjoined, are Zariski closed in every finite tensor format.
-4. 4. Suppose a basis label of width  $q$  has the same value on legs at  $X$  and  $Y$  throughout the support of  $T$ . An additional copy of that label at  $Z$  increases the price by at most 
+1. A tensor at one site costs zero. For a finite set  $S$  of positive diameter we have  $H(T; \mathbf{x}) = \delta(S) \log \Phi_S(T)$ , where  $\Phi_S$  is a spectral point and  $\delta(S)$  is half the perimeter of the convex hull of  $S$ . For a segment its perimeter is twice its length. The prices  $H$  agree upon insertion of trivial legs.
+2. A common label of  $q$  values on all sites of a nonempty  $S$ , represented by the diagonal tensor  $\sum_{a=1}^q \otimes_{x \in S} e_a$ , costs  $\delta(S) \log q$ . In particular a wire of dimension  $q$  between  $X, Y$  costs  $|X - Y| \log q$ . Contracting tensor indices placed at a common site is a local linear map.
+3. The price of a fixed tensor is jointly convex and positively homogeneous in its positions and invariant under simultaneous translation. At a fixed placement, its sublevel sets, with the zero tensor adjoined, are Zariski closed in every finite tensor format.
+4. Suppose a basis label of width  $q$  has the same value on legs at  $X$  and  $Y$  throughout the support of  $T$ . An additional copy of that label at  $Z$  increases the price by at most 
    $$\frac{1}{2}(|X - Z| + |Y - Z| - |X - Y|) \log q. \quad (2.1)$$
 
 <!-- page 7 -->
@@ -136,9 +130,7 @@ We write  $P_M(A, B, A', B') = H(C_M; A, B, A', B')$  for  $M \neq 0$ . To move 
 
 <span id="page-6-2"></span>
 
-| ΦS X j Tj  ≤ j X ΦS(Tj ). | (2.2) |
-|-----------------------------|-------|
-|-----------------------------|-------|
+$$\Phi_S \Big( \sum_j T_j \Big) \leq \sum_j \Phi_S(T_j). \quad (2.2)$$
 
 Indeed an ordinary sum is a restriction of the direct sum. Multiplicativity of the spectral point makes the price of a grouped product the sum of the prices of its factors.
 
@@ -151,10 +143,7 @@ Between two sites, row and column operations turn a tensor of flattening rank  $
 $$P_M(0, W) = W \log \text{rank } M, \quad P_M(L, 0) = L \log |\text{supp } M|. \quad (2.3)$$
 <span id="page-6-0"></span>At the full rectangle the two different labels may both be copied to its center O, as in Figure 1.
 
-| L = 0  | LW > 0 | W = 0  |
-|--------|--------|--------|
-|        |        | (x, y) |
-| (x, y) |        |        |
+*[Diagram: three panels. Left, labeled $L = 0$: a horizontal segment from a point $x$ to a point $y$, labeled $M$. Middle, labeled $L, W > 0$: a rectangle with corners $A$, $B$ on top and $A'$, $B'$ below, with the center $O$; the left triangle $A A' O$ is shaded and labeled $x$, the right triangle $B B' O$ is shaded and labeled $y$. Right, labeled $W = 0$: a vertical segment with both endpoints labeled $(x, y)$.]*
 
 **Figure 1.** At height zero the two-site matrix is  $M$  in its row and column labels. At width zero it is diagonal in the pair  $(x, y)$ . In the middle, a common row label and a common column label supply the two shaded triangles. Each triangle has semiperimeter  $(L + D)/2$ , and a functional at  $O$  multiplies their coefficient by  $M_{xy}$ .
 
@@ -394,17 +383,17 @@ These endpoints are computable by integer arithmetic. Hoeffding’s inequality [
 
 $$\Pr_{\beta}[c \notin [u, v]] \leq 2 \exp\left(-\frac{2B^2}{m(\ell-1)^2}\right) \leq \frac{1}{2m^3}.$$
 
-The predictor will have degree at most the width D = v − u. We use integral interpolation so that its coefficients also make sense in positive characteristic.
+The predictor will have degree at most the width $D = v - u$. We use integral interpolation so that its coefficients also make sense in positive characteristic.
 
 **Lemma 4.2** (Integral interpolation on the count). *For each shift  $\beta$  there is a polynomial  $P_\beta$  over  $R_\ell$ , of degree at most  $D = v - u$  in the variables representing the query powers  $Q_j^a$ ,  $1 \leq a < \ell$ . At each frequency with  $c \in [u, v]$  this polynomial equals the multiplier of  $F$ .*
 
 *Proof.* The indicator for the event  $b_j = b$  is affine-linear in the query powers,
 
-Ij,b = ℓ 1 ℓ−1 a=0 X ζ a(βj−b) q j a .
+$$I_{j,b} = \frac{1}{\ell} \sum_{a=0}^{\ell-1} \zeta^{a(\beta_j - b)} q_j^a.$$
 
 For  $h > 0$ , the coefficient of  $T^h$  in  $(1 + T)^{b_j}$  is thus represented by  $\sum_{b=0}^{\ell-1} \binom{b}{h} I_{j,b}$ . Use 1 for the constant coefficient. In the formal expansion
 
-$$L_h = [T^h](1 + T)^{-u} \prod_{i=1}^m (1 + T)^{b_j}$$
+$$L_h = [T^h](1 + T)^{-u} \prod_{j=1}^m (1 + T)^{b_j}$$
 
 each term uses a positive power of  $T$  from at most  $h$  query factors. It follows that  $L_h$  has a representation of degree at most  $h$  in the query powers. The fixed series  $(1 + T)^{-u}$  has integer coefficients.
 
@@ -412,7 +401,7 @@ each term uses a positive power of  $T$  from at most  $h$  query factors. It fo
 
 ## Now take
 
-Pβ = ζ u− P j βj X D (ζ − 1)hLh.
+$$P_\beta = \zeta^{u - \sum_j \beta_j} \sum_{h=0}^{D} (\zeta - 1)^h L_h.$$
 
 On the window,  $0 \leq c - u \leq D$ . The truncated sum therefore evaluates the whole polynomial  $(1 + T)^{c-u}$  at  $T = \zeta - 1$  and returns  $\zeta^{c-\sum_j \beta_j} = z$  after scaling.  $\square$ 
 
@@ -430,11 +419,11 @@ $$S_i e_r = \lambda_{ir} e_{r+1 \bmod b}, \quad Z e_r = \xi^r e_r.$$
 
 Then  $S_i^b = (\prod_r \lambda_{ir})I$  and  $ZS_i = \xi S_i Z$ . On the tensor product of the  $h$  modules take
 
-L = i=1 X h Z ⊗(i−1) ⊗ Si ⊗ I ⊗(h−i) .
+$$L = \sum_{i=1}^h Z^{\otimes(i-1)} \otimes S_i \otimes I^{\otimes(h-i)}.$$
 
 Each summand  $V$  satisfies  $VU = \xi UV$  for  $U$  the sum of the preceding summands. Potter's identity [41] gives  $(U + V)^b = U^b + V^b$  over the complex numbers. To see why it survives specialization, order the factors in the expansion of  $(U + V)^b$  using  $VU = \xi UV$ . The coefficient of  $U^{b-r}V^r$  is the Gaussian binomial polynomial
 
-" r b # X = j=1 Yr 1 − Xb−j+1 1 − Xj
+$$\begin{bmatrix} b \\ r \end{bmatrix}_X = \prod_{j=1}^r \frac{1 - X^{b-j+1}}{1 - X^j}$$
 
 evaluated at  $X = \xi$ , by the recurrence obtained on multiplying the ordered expansion by  $U + V$ . For  $0 < r < b$  the denominators are nonzero at a complex primitive  $b$ -th root, while the numerator contains  $1 - X^b$ . Thus  $\Phi_b(X)$  divides the Gaussian binomial in  $\mathbb{Z}[X]$ . Every mixed coefficient vanishes over  $R_\ell[\xi]$  and under any specialization. The  $b$ -th power of  $L$  is therefore the sum of the  $b$ -th powers of its summands, which is  $pI$ .  $\square$ 
 
@@ -570,19 +559,17 @@ The first partial transform sums along  $H$  in each input at fixed  $x_C, y_C$ 
 
 <!-- page 23 -->
 
-Sum source arrays over I in common coordinates, then copy to J.
+Sum source arrays over $I$ in common coordinates, then copy to $J$.
 
 <span id="page-22-0"></span>
 
-| Source v ∈ I                      | Reindex, scale and mix rows by B1a | Destination w ∈ J                          |
-|-----------------------------------|------------------------------------|--------------------------------------------|
-| Partial Fourier transform along H | Reindex, scale and mix rows by Bma | Complete the transform along the dual axes |
+*[Diagram: a box "Source $v \in I$, partial Fourier transform along $H$" on the left with arrows to two middle boxes "Reindex, scale and mix rows by $B_{1a}$" and "Reindex, scale and mix rows by $B_{ma}$" (vertical dots between them), each with an arrow to a box "Destination $w \in J$, complete the transform along the dual axes" on the right.]*
 
-At each destination, sum the m contributions before its Fourier transform.
+At each destination, sum the $m$ contributions before its Fourier transform.
 
 **Figure 5.** Fourier calls for one free rectangle  $I \times J$  and one power  $a$ . A source takes its partial transform once for all  $m$  queries. Between the endpoints the common coordinates are  $(x_C, y_C, s_1, t'_1)$  in each column. The transposed destination transform acts along  $H^\perp$ . Both endpoint transforms use only auxiliary axes.
 
-## uses a basis and its dual for the full nondegenerate pairing, and also applies when the restricted form on H is degenerate.
+uses a basis and its dual for the full nondegenerate pairing, and also applies when the restricted form on H is degenerate.
 
 To share the first transform over  $j$ , express it in the coordinates of a source  $v \in I$ . Since  $H \subseteq d_v^\perp$ , a coset of  $H$  can be represented using the distinguished coordinate and a complement to  $H$  inside  $d_v^\perp$ . Summation along  $H$  then uses only auxiliary axes. Switching to the common representative from  $C$  permutes the cosets and scales the Fourier coefficients. For example, replacing a representative of  $x + H$  by that representative plus  $h \in H$  scales the coefficient at  $t'_1$  by  $\zeta^{-h \cdot t'_1/a}$ . This remains true with the initial diagonal phase included in the input. That phase factors into an auxiliary phase and a distinguished phase, since the two directions are orthogonal. The distinguished phase is constant on each coset and can be applied after the transform. What remains at the source is one auxiliary transform independent of  $j$ .
 
@@ -608,9 +595,7 @@ Here  $A = 2(m + D - 1)$ . We may now fix  $m \equiv 1 \pmod{\ell}$  large enoug
 The coefficients of the finite repair may lie in a fixed finite free extension of  $R_\ell$ . Expand each row in a basis of the extension. A pointwise multiplication becomes a fixed matrix over  $R_\ell$ . Every axis call acts separately on basis components. The target transform has base coefficients and the program accepts arbitrary extension-valued input. Hence each basis component carries an independent array over  $R_\ell$  and receives its own transform. Expanding the scalars multiplies both the call count and the number of input arrays by the extension rank. If  $W$  is the expanded number of rows and  $\sigma$  the expanded number of calls, we have proved
 
 <span id="page-23-0"></span>
-$$\sigma/W < A^\theta.$$
-
-(5.3)
+$$\sigma/W < A^\theta. \quad (5.3)$$
 
 For every  $f \geq 1$ , a batch contains  $W$  input and  $W$  output rows of  $\ell^{Af}$  entries each. Each call acts on a single work row of  $\ell^{Af}$  entries, applying  $D_\ell^{\otimes f}$  along one axis for all  $\ell^{(A-1)f}$  fibers. An arbitrary common set of spectator coordinates multiplies all these volumes equally. Outside calls there are a fixed number of work rows and of linear passes.
 
@@ -631,8 +616,8 @@ layout. The same template also computes the normalized Walsh–Hadamard transfor
 
 <span id="page-24-0"></span>**Proposition 5.2** (Binary implementations). *Fix  $\theta > 1/2$  and the arity  $A$ , batch size  $W$  and call count  $\sigma$  of Equation (5.3) at  $\ell = 2$ .*
 
-1. 1. An unnormalized batch on  $A$  bits uses, outside its recursive calls, pointwise linear maps on a fixed number of row entries, row rewirings, and invertible  $\mathbb{F}_2$ -linear reindexings of the  $A$  bits within each column. Its coefficients are drawn from a fixed finite list of dyadic rationals and from signed powers of two with exponent of magnitude  $O(f + 1)$ . Each call transforms a single  $f$ -bit axis independently at every setting of the other bits. The  $A$  axes may occupy contiguous slots consisting of  $f$  blocks of  $K$  bits each. For any fixed  $0 \leq \rho < K$ , the template can use just bit  $\rho$  of each block. All other bits retain their addresses.
-2. 2. For even  $k$ , the normalized transform  $2^{-k/2} D_2^{\otimes k}$  has a uniform dyadic linear circuit of size  $O_\theta(2^k(1 + k)^\theta)$  with coefficients in a fixed finite list outside the recursive calls. There are constants  $B, C, c > 0$  depending only on the template with the following property. If each gate value is multiplied by  $1 + \delta_g$ , where  $|\delta_g| \leq u \leq c(1 + k)^{-B}$ , the perturbed and exact maps differ in Euclidean operator norm by at most  $Cu(1 + k)^B$ .
+1. An unnormalized batch on  $A$  bits uses, outside its recursive calls, pointwise linear maps on a fixed number of row entries, row rewirings, and invertible  $\mathbb{F}_2$ -linear reindexings of the  $A$  bits within each column. Its coefficients are drawn from a fixed finite list of dyadic rationals and from signed powers of two with exponent of magnitude  $O(f + 1)$ . Each call transforms a single  $f$ -bit axis independently at every setting of the other bits. The  $A$  axes may occupy contiguous slots consisting of  $f$  blocks of  $K$  bits each. For any fixed  $0 \leq \rho < K$ , the template can use just bit  $\rho$  of each block. All other bits retain their addresses.
+2. For even  $k$ , the normalized transform  $2^{-k/2} D_2^{\otimes k}$  has a uniform dyadic linear circuit of size  $O_\theta(2^k(1 + k)^\theta)$  with coefficients in a fixed finite list outside the recursive calls. There are constants  $B, C, c > 0$  depending only on the template with the following property. If each gate value is multiplied by  $1 + \delta_g$ , where  $|\delta_g| \leq u \leq c(1 + k)^{-B}$ , the perturbed and exact maps differ in Euclidean operator norm by at most  $Cu(1 + k)^B$ .
 
 *Proof.* The coefficient ring  $R_2 = \mathbb{Z}[1/2]$  makes the fixed row operations dyadic after descent. Table lookups use sums modulo two of fixed column functions, and the phases are signs. The remaining coefficients are powers of two from the axis normalizations and from recovering the unnormalized target from the product  $F$ .
 
@@ -759,7 +744,7 @@ Process all sets in parallel and the  $O_C(1)$  fibers per set in sequence. Repe
 
 Multiplying two polynomials of degree less than n amounts to computing the convolution of their two coefficient lists. If the field contains suitable roots of unity, one can evaluate both polynomials, multiply their values pointwise and interpolate. We will obtain the same logarithmic exponent over fields that may lack those roots.
 
-<span id="page-29-0"></span>Theorem 7.1 (Formal polynomial multiplication). For every α > 1/2, a division-free circuit over K computes the 2n − 1 coefficients of the product of two length-n polynomials in Oα(n(1 + log n) α) binary additions, subtractions and multiplications. The count includes multiplication by prescribed scalars and the implied constant is uniform over all fields K.
+<span id="page-29-0"></span>Theorem 7.1 (Formal polynomial multiplication). For every $\alpha > 1/2$, a division-free circuit over $K$ computes the $2n - 1$ coefficients of the product of two length-$n$ polynomials in $O_\alpha(n(1 + \log n)^\alpha)$ binary additions, subtractions and multiplications. The count includes multiplication by prescribed scalars and the implied constant is uniform over all fields $K$.
 
 Each scalar in a root extension of degree e occupies e base-field coordinates. We use each coordinate to hold input coefficients or their products. The computation is a convolution on N cyclic addresses, carrying r extension scalars per address as the coefficients of a truncated polynomial. Its total dimension erN is comparable to the original length n. Multiplying at one address reduces to ordinary convolution over K at a length O(er) whose logarithm is much smaller than log n.
 
@@ -769,7 +754,7 @@ The choice of  $N$  supplies a grid of small prime axes. In positive characteris
 
 Suppose  $E = K(\xi)$  has degree  $e$ , and choose positive integers  $r, N$  with  $8n \leq erN \leq 9n$ . Write  $J_h = E[z]/(z^h)$  for truncated polynomials of length  $h$  (jets). In  $J_r[X]/(X^N - 1)$  the monomials  $\xi^a z^b X^j$ ,  $0 \leq a < e$ ,  $0 \leq b < r$ ,  $0 \leq j < N$ , form a  $K$ -basis. To pack the inputs, reserve half of the room on each axis for the growth in exponents when two monomials are multiplied. Take radices
 
-$$E_0 = \lfloor e/2 \rfloor, \quad R = \lfloor r/2 \rfloor, \quad U = \lfloor N/2 \rfloor.$$
+$$E_0 = \lceil e/2 \rceil, \quad R = \lceil r/2 \rceil, \quad U = \lceil N/2 \rceil.$$
 
 Since  $E_0RU \geq erN/8 \geq n$ , each input fits in the lower part of this array. With  $0 \leq a < E_0$ ,  $0 \leq b < R$  and  $0 \leq j < U$ , place its coefficients by the rule
 

@@ -34,7 +34,7 @@ The observation model is noiseless Gaussian regression. The unknown signal is a 
 
 Our first information theorem concerns a prior for which the localization cost can be seen directly. Put n = d − 1, take Z uniformly in the cube
 
-## $$[-1/(2\sqrt{n}), 1/(2\sqrt{n})]^n, \quad S = \phi(Z) = (Z, \sqrt{1 - \|Z\|^2}),$$
+$$[-1/(2\sqrt{n}), 1/(2\sqrt{n})]^n, \quad S = \phi(Z) = (Z, \sqrt{1 - \|Z\|^2}),$$
 
 and group observations into blocks of  $k = \lfloor n/16 \rfloor$  rows. A message from a block may depend on all its rows and labels and on preceding messages. If each message has at most  $\exp(Ad^2)$  possible values, with  $A$  fixed, then the first  $t$  messages contain at most  $C_Adt$  nats of mutual information about  $Z$ . Theorem 3.2 proves a stronger statement: the same bound holds after each message is supplemented with a nested dyadic cell containing  $Z$  that restores the required spread condition. The constant depends on  $A$ , and the theorem gives the exact alphabet condition. The prior is the image of uniform cube volume, rather than uniform area on the spherical patch. This theorem serves as a complete first example; each later route establishes its own information estimate from its stated assumptions.
 
@@ -113,7 +113,7 @@ We specify the observation model once, before applying the different localizatio
 
 $$x_j \sim N(0, I_d), \quad y_j = \langle x_j, s \rangle,$$
 
-with independent rows xj . It cannot choose a row or revisit an earlier observation. Its persistent state at each index lies in a finite set of cardinality at most 2M. Given that state and the entire current pair (xj , yj ), a transition may use unrestricted computation and fresh randomness. All information retained for later indices must be represented by the new state.
+with independent rows $x_j$. It cannot choose a row or revisit an earlier observation. Its persistent state at each index lies in a finite set of cardinality at most $2^M$. Given that state and the entire current pair $(x_j, y_j)$, a transition may use unrestricted computation and fresh randomness. All information retained for later indices must be represented by the new state.
 
 The learner stops by a prescribed deterministic horizon  $T < \infty$ , possibly before taking a sample. Its unit-vector output uses only the terminal state, the stopping index, and fresh randomness. The rules and output laws may also depend on data-independent shared randomness chosen before sampling, as well as on  $d$ , the prescribed accuracy, and the index; they cannot depend on the unknown signal. The shared rule randomness and the initial finite state are jointly independent of the signal and all sample rows. The initial state may depend on the shared randomness, but conditional on that randomness it carries no signal or sample information. In particular, the last observation affects the output only through the terminal state. This is a bit-state model, not a model with persistent real registers.
 
@@ -127,7 +127,7 @@ $$\lambda(dx, dy) = \gamma_d(dx) dy,$$
 
 where  $\gamma_d$  is standard Gaussian probability on  $\mathbb{R}^d$ . The terminal output laws are Borel probability measures on the sphere. The next lemma explains why reference experiments may nevertheless evaluate state rules at every matrix and label.
 
-<span id="page-5-1"></span>Lemma 2.1 (Borel rules under an absolutely continuous prior). Let P be a probability measure on S d−1 such that, for independent S ∼ P and x ∼ γd, the pair (x,⟨x, S⟩) has law absolutely continuous with respect to λ. Fix a realization of the shared rule randomness and a finite horizon. Every completed-measurable finite-state learner has everywhere-defined Borel transition and stopping kernels with the same state sets and output laws and the same P-prior joint law of the signal, state path, stopping index, and output.
+<span id="page-5-1"></span>Lemma 2.1 (Borel rules under an absolutely continuous prior). Let $P$ be a probability measure on $S^{d-1}$ such that, for independent $S \sim P$ and $x \sim \gamma_d$, the pair $(x, \langle x, S\rangle)$ has law absolutely continuous with respect to $\lambda$. Fix a realization of the shared rule randomness and a finite horizon. Every completed-measurable finite-state learner has everywhere-defined Borel transition and stopping kernels with the same state sets and output laws and the same $P$-prior joint law of the signal, state path, stopping index, and output.
 
 <!-- page 7 -->
 
@@ -149,7 +149,7 @@ Alternatively, when the same numerical success bound is proved at each fixed sha
 
 <!-- page 8 -->
 
-Blocks and the stopping index. Starting from a known state, composition of the everywhere Borel kernels gives a Borel probability kernel on the complete data of a block. A block of b rows can report its continuing state, or its terminal state and a stopping offset in {0, . . . , b}, or a dummy value if it was already inactive. Thus
+Blocks and the stopping index. Starting from a known state, composition of the everywhere Borel kernels gives a Borel probability kernel on the complete data of a block. A block of $b$ rows can report its continuing state, or its terminal state and a stopping offset in $\{0, \dots, b\}$, or a dummy value if it was already inactive. Thus
 
 $$N_b \leq (b + 2)2^M + 1$$
 
@@ -157,26 +157,24 @@ is a valid local alphabet bound. A proof may retain a larger displayed bound fro
 
 **Information conventions.** All logarithms are natural unless a dyadic scale is explicitly written with  $\log_2$ . For probabilities  $P \ll Q$  on a standard Borel space,
 
-## D(P∥Q) = Z log(dP/dQ) dP,
+$$D(P\|Q) = \int \log(dP/dQ)\, dP,$$
 
 with value  $+\infty$  without absolute continuity. For a discrete variable  $W$ ,  $H(W) = -\sum_w P(W = w) \log P(W = w)$ , where  $0 \log 0 = 0$ . Mutual information is  $I(U; W) = D(P_{U,W} \| P_U \otimes P_W)$ ; conditional quantities average the corresponding conditional relative entropies. We use the chain rule and data processing on standard Borel spaces in the conditional-relative-entropy formulation of [1, Lemma 3.6 and Sections 3.3–3.4].
 
-Two elementary consequences will be used repeatedly. If an event has probability b under P and b0 under Q, then
+Two elementary consequences will be used repeatedly. If an event has probability $b$ under $P$ and $b_0$ under $Q$, then
 
 <span id="page-7-3"></span><span id="page-7-2"></span>
-$$D(P||Q) \geq b \log(1/b_0) - \log 2.$$
+$$D(P\|Q) \geq b \log(1/b_0) - \log 2. \quad (1)$$
 
 Indeed data processing gives binary relative entropy, and the sum of  $b \log b + (1 - b) \log(1 - b)$  is at least  $-\log 2$ , while the remaining term  $-(1 - b) \log(1 - b_0)$  is nonnegative. If  $P \ll Q$ ,  $a > 0$ , and  $F > 0$ , then
 
-|                               | (1) |
-|-------------------------------|-----|
-| EP log F ≤ D(P∥Q) + log EQF a | (2) |
+$$\mathbb{E}_P \log F \leq \frac{D(P\|Q) + \log \mathbb{E}_Q F^a}{a}. \quad (2)$$
 
-whenever the left side is defined and the right side is finite. For a bounded logarithm, normalize F aQ and use nonnegativity of relative entropy. Apply this argument to clipped logarithms and use monotone truncation of the positive part and integrability of the negative part for the displayed form. This is the entropy variational inequality; the bounded-measurable probability version is recorded in [5, Equations (1.1)–(1.2)].
+whenever the left side is defined and the right side is finite. For a bounded logarithm, normalize $F^a Q$ and use nonnegativity of relative entropy. Apply this argument to clipped logarithms and use monotone truncation of the positive part and integrability of the negative part for the displayed form. This is the entropy variational inequality; the bounded-measurable probability version is recorded in [5, Equations (1.1)–(1.2)].
 
 Relative entropy to a finite nonzero measure  $\eta$  means  $\int \log(dP/d\eta) dP$ . If  $c = \eta(\Omega)$ , it equals  $D(P\|\eta/c) - \log c$ . Therefore it contracts under a measurable map: normalization adds the same constant before and after the map. This observation is used only where the comparison measure and all relevant logarithmic integrals are specified.
 
-<span id="page-7-1"></span>Lemma 2.3 (Spherical caps and a full-data endpoint). Write n = d − 1. Uniform spherical probability satisfies
+<span id="page-7-1"></span>Lemma 2.3 (Spherical caps and a full-data endpoint). Write $n = d - 1$. Uniform spherical probability satisfies
 
 $$\sigma(B(u, r)) \leq r^n \quad (u \in S^{d-1}, r > 0), \quad \sigma(B(z, r)) \leq (2r)^n \quad (z \in \mathbb{R}^d, r > 0).$$
 
@@ -571,7 +569,7 @@ Summing over  $j$  proves  $\mathbb{E}a' \leq H(J)$ . Comparison of the law of  
 
 $$\log(1/p) = \log(1/\pi(B)) + a' \leq \beta j \log 2 + a'.$$
 
-## Averaging proves (22).
+Averaging proves (22).
 
 The refinement has two costs: the entropy of its label and the slack in the selected posterior. The lemma bounds both in terms of the expected depth increase. It remains to control the information in a fresh block under (20). The next estimate retains the mass of a restricted event, so that it can subsequently be applied to sets where a message creates a large posterior density.
 
@@ -629,7 +627,7 @@ $$\int v_{F,h}^\ell d\gamma_{k,d} db \leq f[C_3^k r^{-k} K^{1/3} f^{2/3}]^{\ell-
 
 <!-- page 20 -->
 
-## uniformly for h > 0.
+uniformly for $h > 0$.
 
 For every continuous compactly supported test function on the matrix and label space, integrals against these ball averages converge as  $h \downarrow 0$  to its integral against the exact joint image measure. This follows by averaging translations of the test function over a shrinking ball and then using bounded convergence. Hölder's inequality bounds the limiting functional on  $L^{\ell/(\ell-1)}(\gamma_{k,d}(dA) db)$  by the  $\ell$ th root of the last display. Continuous compactly supported tests are dense for this locally finite reference measure. Extension and  $L^p$  duality therefore give a jointly measurable representing density with (24); equality on these tests identifies it with the exact image measure and makes it nonnegative. Finally, testing the joint identity on a countable algebra of rational label boxes and arbitrary measurable matrix sets identifies the conditional density for almost every  $A$ . The averaging operation has only proved a statement about exact labels; it is absent from the observation rule.  $\square$ 
 
@@ -787,30 +785,28 @@ $$P(E) \leq 2 2^{-\alpha nh}.$$
 
 <span id="page-23-3"></span>**Lemma 5.2** (Finite expected regularization). *Suppose  $P \ll \mu_C$  and  $K_0 = D(P\|\mu_C) < \infty$ . For all sufficiently large  $n$ , a countable label determined by  $W \sim P$  specifies a descendant  $C'$  and a conditional law  $P'$  regular on  $C'$ . The label is the whole terminating history in the construction below, including every complement decision;  $P'$  is conditioned on this label and need not be  $P(\cdot \mid C')$ .*
 
-Let H be the increase in cell depth and A∗ the number of attempts. Then
+Let $H$ be the increase in cell depth and $A_*$ the number of attempts. Then
 
 $$\mathbb{E}H < \infty, \quad \mathbb{E}A_* \leq 2(1 + \mathbb{E}H) < \infty,$$
 
 and, with  $b = (1 - \alpha)(\log 2)/2$ ,
 
 <span id="page-23-1"></span>
-$$\mathbb{E}D(P' \| \mu_{C'}) + bn \mathbb{E}H \leq K_0 + 2/e.$$
+$$\mathbb{E}D(P' \| \mu_{C'}) + bn \mathbb{E}H \leq K_0 + 2/e. \quad (34)$$
 
-(34)
-
-The hypothesis imposes no boundedness on dP/dµC.
+The hypothesis imposes no boundedness on $dP/d\mu_C$.
 
 *Proof.* At an attempt, consider the current conditional law in its current cell. A strict descendant  $E$  of relative depth  $h \geq 1$  is heavy if its current mass  $m_E$  exceeds  $2^{-\alpha nh}$ . Select the heavy descendants with no heavy strict ancestor of positive relative depth. Every heavy cell has such a first heavy ancestor, because its chain of ancestors back to the current cell is finite. The selected cells are a countable disjoint family.
 
 If  $W$  is in one of these cells, reveal which cell, condition on it, replace the current cell by it, and begin another attempt. Otherwise reveal that  $W$  is in the complement, whose current probability is  $q$ , condition on that complement, and keep the current cell. Stop if  $q \geq 1/2$ ; if  $0 < q < 1/2$ , begin another attempt. Zero-probability branches are omitted. These operations are Borel and the label records their finite sequence if the procedure stops.
 
-At a stop, a descendant that was heavy immediately before the last complement decision lies in a selected cell, so it has zero posterior mass. Every other descendant of depth h had mass at most 2 −αnh, and conditioning on a complement of probability at least 1/2 increases this by at most two. The resulting law is therefore regular.
+At a stop, a descendant that was heavy immediately before the last complement decision lies in a selected cell, so it has zero posterior mass. Every other descendant of depth $h$ had mass at most $2^{-\alpha nh}$, and conditioning on a complement of probability at least 1/2 increases this by at most two. The resulting law is therefore regular.
 
-It remains to prove that a stop occurs and that its cost satisfies (34). Let f be the density of the current law relative to the uniform probability on the current cell. On a heavy transition of depth h, its value at the sampled point changes to
+It remains to prove that a stop occurs and that its cost satisfies (34). Let $f$ be the density of the current law relative to the uniform probability on the current cell. On a heavy transition of depth $h$, its value at the sampled point changes to
 
-## f(W) 2 mE −nh .
+$$f(W) \frac{2^{-nh}}{m_E}.$$
 
-Its logarithm therefore decreases by at least (1 −α)nh log 2. On a complement transition it increases by log(1/q). These are exact density updates on every positive-probability branch, with all previous complement exclusions retained in the conditional law.
+Its logarithm therefore decreases by at least $(1 - \alpha)nh \log 2$. On a complement transition it increases by $\log(1/q)$. These are exact density updates on every positive-probability branch, with all previous complement exclusions retained in the conditional law.
 
 Truncate after  $N \geq 1$  attempts, freezing a path once it has stopped. Let  $H_N$  be accumulated heavy depth,  $J_N$  the sum of complement logarithmic increases, and  $A_N$  the number of attempts actually made. If  $f_N$  is the resulting conditional density, the pathwise updates give
 
@@ -902,7 +898,7 @@ $$(2\pi)^{-k(p-1)/2} \det(D^T D)^{-k/2} \leq \prod_{i=2}^p \text{dist}(s_i, \tex
 
 <!-- page 27 -->
 
-## The determinant factorization is Gram–Schmidt.
+The determinant factorization is Gram–Schmidt.
 
 Expand  $g_\eta^p$ , shift the label integration variable by  $As_1$ , and integrate over the Gaussian difference images. Bounding their density by the displayed supremum leaves a product of  $p$  probability kernels. Its integral over the  $p - 1$  difference variables and then the shifted label variable is one. Tonelli's theorem and successive integration of  $s_p, \dots, s_2$ , using (41), therefore give
 
@@ -997,34 +993,32 @@ $$m_d = (k+2)2^M + 1, \quad \log m_d = o(d^2). \quad (45)$$
 
 The block number is already known, so no factor depending on T is needed. The messages determine the terminal state, global stopping index, and fixed output.
 
-Retain the messages in an analysis history. Immediately after each message, append the entire regularization label from Lemma 5.2. Initially the law is µ, which is regular. On every positiveprobability history the current law is regular on its indicated cell. That history uses only W, past rows, and the fixed rules; future independent rows remain independent of it and of W. Given the entering state, the next message is a channel of the fresh block data. Hence Lemma 5.5 applies conditionally; a dummy message has zero information.
+Retain the messages in an analysis history. Immediately after each message, append the entire regularization label from Lemma 5.2. Initially the law is $\mu$, which is regular. On every positiveprobability history the current law is regular on its indicated cell. That history uses only $W$, past rows, and the fixed rules; future independent rows remain independent of it and of $W$. Given the entering state, the next message is a channel of the fresh block data. Hence Lemma 5.5 applies conditionally; a dummy message has zero information.
 
 Let  $K_i$  be the expected conditional divergence to the uniform law on the current cell after  $i$  messages and regularizations, and let  $j_i$  be the expected current depth. Both start at zero. Conditioning a current density  $f$  on a message  $u$  multiplies it by  $\ell_u/p_u$ , where  $0 \leq \ell_u \leq 1$  and  $p_u > 0$  on that branch. Taking logarithms and averaging shows that the expected divergence to the old cell grows by exactly the conditional mutual information of the message. Finite entropy is preserved on each branch: its positive log part grows by at most  $\log(1/p_u)$ , and its expectation under the new law is finite because that law has density at most  $1/p_u$  relative to the old one. Its negative part has the universal integrable bound used above. The average increase is at most  $2d$  by the block lemma. Applying the regularization budget conditionally then gives
 
-$$K_{i+1} + bnj_{i+1} \leq K_i + bnj_i + 2d + 2/e.$$
-
-(46)
+$$K_{i+1} + bnj_{i+1} \leq K_i + bnj_i + 2d + 2/e. \quad (46)$$
 
 This also proves inductively that the next finite-entropy hypothesis holds.
 
-Let H be the full history, including every complement decision. The bound just proved ensures finite expected divergence and depth. Histories are countable, so averaging (33) for their conditional laws and using the defining Radon–Nikodym identity for mutual information gives
+Let $\mathcal{H}$ be the full history, including every complement decision. The bound just proved ensures finite expected divergence and depth. Histories are countable, so averaging (33) for their conditional laws and using the defining Radon–Nikodym identity for mutual information gives
 
 $$\begin{aligned} I(W; \mathcal{H}) &= K_{L_*} + n(\log 2)j_{L_*} \\ &\leq \max\{1, \log 2/b\}(2d + 2/e)L_* \leq C_4 dL_* \end{aligned} \quad (47)$$
 
-<span id="page-28-1"></span>for an absolute C4. This calculation includes the information in all auxiliary labels; it does not assume a bound on their individual Shannon entropies.
+<span id="page-28-1"></span>for an absolute $C_4$. This calculation includes the information in all auxiliary labels; it does not assume a bound on their individual Shannon entropies.
 
 The deterministic output is known from  $\mathcal{H}$ . Lemma 3.1 bounds the angular success probability of any fixed output by  $(\sqrt{2\pi e} \epsilon)^n$ . Under the product law of  $W$  and  $\mathcal{H}$ , the same bound holds; under the joint law success is at least  $3/5$ . Equation (1) gives the exact endpoint
 
 <span id="page-28-0"></span>
 $$I(W; \mathcal{H}) \geq \frac{3}{5}n \log \frac{1}{\sqrt{2\pi e} \epsilon} - \log 2. \quad (48)$$
 
-$$L - \log \sqrt{2\pi e} \geq \left(1 - \frac{\log \sqrt{2\pi e}}{\log 10}\right) L,$$
-
 For  $L = \log(1/\epsilon) \geq \log 10$ ,
+
+$$L - \log \sqrt{2\pi e} \geq \left(1 - \frac{\log \sqrt{2\pi e}}{\log 10}\right) L,$$
 
 <!-- page 30 -->
 
-with a positive absolute coefficient. Thus, for sufficiently large  $d$ , (48) is at least  $cdL$ , uniformly in the accuracy. Combining it with (47) gives  $[T/k] \geq c'L$ . When  $L \geq 2/c'$ ,  $T \geq k(c'L - 1) \geq c''dL$ , because  $k \geq c_*d/2$  eventually. When  $T = 0$ , the zero upper bound and positive lower bound already contradict success.
+with a positive absolute coefficient. Thus, for sufficiently large  $d$ , (48) is at least  $cdL$ , uniformly in the accuracy. Combining it with (47) gives  $\lceil T/k \rceil \geq c'L$ . When  $L \geq 2/c'$ ,  $T \geq k(c'L - 1) \geq c''dL$ , because  $k \geq c_*d/2$  eventually. When  $T = 0$ , the zero upper bound and positive lower bound already contradict success.
 
 For the bounded remaining range of  $L$ , the original learner satisfies  $T > d/100$ . Take a uniform full-sphere signal  $S$  and grant the learner all  $T \leq d/100$  pregenerated rows. Let  $V$  be their span and  $p_V = P_V S$ . Conditional on the rows and  $p_V$ , the residual is uniform on the sphere of radius  $\sqrt{1 - \|p_V\|^2}$  in  $V^\perp$ . This follows by writing  $S$  as a normalized Gaussian: the direction of its orthogonal Gaussian component is independent of both component lengths and of the component in  $V$ , hence also of the row-space projection after normalization. Isotropy gives
 
@@ -1032,9 +1026,7 @@ $$\mathbb{E}\|p_V\|^2 \leq T/d, \quad \Pr\{\|p_V\| > 1/2\} \leq 4T/d.$$
 
 Conditional also on the learner's independent randomness, its unit output is fixed. The inner product of that output with the residual has mean zero and variance at most  $1/(d - T)$ . On  $\|p_V\| \leq 1/2$ , angular success requires this inner product to be at least 0.4, since  $\cos(\epsilon) \geq 0.9$ . Chebyshev's inequality therefore bounds success by
 
-$$\frac{4T}{d} + \frac{1}{0.4^2(d - T)} < \frac{2}{3}$$
-
-(49)
+$$\frac{4T}{d} + \frac{1}{0.4^2(d - T)} < \frac{2}{3} \quad (49)$$
 
 for sufficiently large  $d$ , a contradiction. Hence the bounded range also has  $T = \Omega(dL)$ . All lower-bound constants are absolute; the eventual dimension threshold may depend on the rate  $M(d)/d^2 \rightarrow 0$ .
 
@@ -1044,7 +1036,7 @@ for sufficiently large  $d$ , a contradiction. Hence the bounded range also has 
 
 We partition a bounded-density posterior into finitely many components, each supported in a dyadic cell and satisfying a bound on mass at every smaller scale. Revealing the component has an entropy cost. An exact change of reference from the parent cell to the selected cell compares this cost with the information supplied by the cell’s depth. We first construct the partition, then prove the block estimate, and finally combine them into a finite-block information bound and a learner lower bound.
 
-Put n = d − 1, and use the closed cube
+Put $n = d - 1$, and use the closed cube
 
 $$Q = [-1/(2\sqrt{n}), 1/(2\sqrt{n})]^n, \quad s(z) = (z, \sqrt{1 - \|z\|^2}).$$
 
@@ -1096,7 +1088,7 @@ The entropy identity credits  $n(\log 2) \mathbb{E}_i j_i$  for the change of ce
 
 ## 6.2 A centered exact projection density
 
-Squaring a state likelihood introduces two independent k-row matrices at the same signal. We will therefore need a density estimate for their J = 2k stacked rows. The p independent signal draws in the proof below serve a different purpose: they expand the pth moment of that density.
+Squaring a state likelihood introduces two independent $k$-row matrices at the same signal. We will therefore need a density estimate for their $J = 2k$ stacked rows. The $p$ independent signal draws in the proof below serve a different purpose: they expand the $p$th moment of that density.
 
 Consider any probability  $\mu$  on a depth- $h$  cell  $A$  that satisfies (50) with  $q \in (0, 1]$ . Put  $Q_* = \log(1/q)$ ,  $R = 2^{-h}$ , and let  $s_0$  be the graph image of the cell center. The cell has radius  $R/2$ , so  $\|s(z) - s_0\| \leq R$ . The following estimates use only this dyadic mass hypothesis; the bounded-density premise was used to construct the finite split.
 
@@ -1104,11 +1096,9 @@ Consider any probability  $\mu$  on a depth- $h$  cell  $A$  that satisfies (50)
 
 <span id="page-31-5"></span>
 
-| ∥1Ωf /hR∥Lp(dPX′hR(b) db) ≤ C J e C(J/n)Q∗ , | (53) |
-|----------------------------------------------|------|
-|----------------------------------------------|------|
+$$\|\mathbf{1}_\Omega f / h_R\|_{L^p(dP_{X'} h_R(b)\, db)} \leq C^J e^{C(J/n)Q_*}, \quad (53)$$
 
-## where 1Ωf /hR is extended by zero outside Ω.
+where $\mathbf{1}_\Omega f / h_R$ is extended by zero outside $\Omega$.
 
 Proof. We first use the dyadic mass bound to control inverse Gram determinants of independent centered signal vectors. These determinants bound the moment of a smoothed projection density. We then remove the smoothing and compare the exact density with the Gaussian reference.
 
@@ -1116,24 +1106,20 @@ For every  $y \in \mathbb{R}^d$  and  $0 < r \leq 1$ ,
 
 <span id="page-31-1"></span>
 
-| Pr {∥s(z) − y∥ ≤ rR} ≤ C n e Q∗ r n/2 | (54) |
-|---------------------------------------|------|
-|---------------------------------------|------|
+$$\Pr_\mu \{\|s(z) - y\| \leq rR\} \leq C^n e^{Q_*} r^{n/2}. \quad (54)$$
 
 Indeed, choose  $\ell \geq 0$  with  $2^{-\ell-1} < r \leq 2^{-\ell}$ . A relative-depth- $\ell$  cell meeting the projection of this ball onto the first  $n$  coordinates lies in the concentric ball of radius  $2 2^{-\ell} R$ . Its side is  $2^{-\ell} R / \sqrt{n}$ . The unit-ball volume estimate in Lemma 3.1 therefore bounds the number of such disjoint cells by  $C^n$ . Multiply by their mass bound  $e^{Q_*} 2^{-n\ell/2}$  and use  $2^{-\ell} < 2r$ .
 
 If  $U \subseteq \mathbb{R}^d$  is a linear subspace of dimension  $m \leq n/8$ , a maximal  $rR$ -separated set in its radius- $R$  ball has at most  $(1 + 2/r)^m$  points. Its radius- $rR$  balls cover that ball, by maximality. Because  $\|s - s_0\| \leq R$ , ambient balls of radius  $2rR$  about the translated centers cover the event  $\text{dist}(s - s_0, U) \leq rR$ . Using (54), and the trivial mass bound for  $r > 1/2$ , gives
 
 <span id="page-31-2"></span>
-$$\frac{\Pr\{\text{dist}(s - s_0, U) \leq rR\}}{u} \leq C^n e^{Q*} r^{n/2-m} \quad (0 < r \leq 1). \quad (55)$$
+$$\Pr_\mu \{\text{dist}(s - s_0, U) \leq rR\} \leq C^n e^{Q_*} r^{n/2-m} \qquad (0 < r \leq 1). \quad (55)$$
 
-For  $m \leq p-1$ , put  $a = n/2 - m \geq 3n/8$  and  $D_U = R^{-1} \operatorname{dist}(s - s_0, U)$ . Then  $0 < D_U \leq 1$  almost surely. Let  $\mathcal{A} = C^n e^{Q^*} \geq 1$ . Since  $J \leq a/2$ , layer-cake integration of  $\Pr(D_U < r) \leq \min\{1, \mathcal{A}r^a\}$ , split at  $\mathcal{A}^{-1/a}$ , gives
+For  $m \leq p-1$ , put  $a = n/2 - m \geq 3n/8$  and  $D_U = R^{-1} \operatorname{dist}(s - s_0, U)$ . Then  $0 < D_U \leq 1$  almost surely. Let  $\mathcal{A} = C^n e^{Q_*} \geq 1$ . Since  $J \leq a/2$ , layer-cake integration of  $\Pr(D_U < r) \leq \min\{1, \mathcal{A}r^a\}$ , split at  $\mathcal{A}^{-1/a}$ , gives
 
 <span id="page-31-4"></span>
 
-| \$\mathbb { E } _ \mu D _ { U } ^ { - J } = 1 + J \int _ 0 ^ 1 r ^ { - J - 1 } \text { P r } ( D _ U < r ) d r\$ |      |
-|------------------------------------------------------------------------------------------------------------------|------|
-| ≤ a A J/a ≤ 2A J/a ≤ (CeCQ∗/n) J                                                                                 | (56) |
+$$\begin{aligned} \mathbb{E}_\mu D_U^{-J} &= 1 + J \int_0^1 r^{-J-1} \Pr(D_U < r)\, dr \\ &\leq \frac{a}{a-J} \mathcal{A}^{J/a} \leq 2\mathcal{A}^{J/a} \leq (C e^{C Q_*/n})^J. \end{aligned} \quad (56)$$
 
 <span id="page-31-3"></span>For independent  $z_1, \dots, z_p \sim \mu$ , put  $s_i = s(z_i)$  and let  $G$  be the Gram matrix of  $e_i = s_i - s_0$ . Conditional on its predecessors, each  $e_i$  has positive distance from their span almost surely by (55). Gram–Schmidt and successive conditioning in (56) yield
 
@@ -1265,11 +1251,9 @@ $$I(z; \mathcal{H}) \leq 4C'nB. \quad (64)$$
 Use the finite-state model of Section 2, with  $M(d) = o(d^2)$ , integer horizon  $T$ , and every-signal angular success at least  $2/3$  at  $0 < \epsilon \leq 1/10$ . We will prove  $T \geq cd \log(1/\epsilon)$ , with an absolute constant and a dimension threshold that may depend on the memory sequence. First record the route's separate sample bound for the original randomized learner:
 
 <span id="page-35-1"></span>
-$$T \geq d/16.$$
+$$T \geq d/16. \quad (65)$$
 
-(65)
-
-Take a uniform full-sphere signal and pregenerate all T rows, including unused rows. Let V be their span. Conditional on the rows and PV S, the residual has mean zero; this remains true after conditioning on the learner’s independent random tape. All labels and the output are functions of the conditioned variables. Consequently
+Take a uniform full-sphere signal and pregenerate all $T$ rows, including unused rows. Let $V$ be their span. Conditional on the rows and $P_V S$, the residual has mean zero; this remains true after conditioning on the learner’s independent random tape. All labels and the output are functions of the conditioned variables. Consequently
 
 $$\mathbb{E} \langle S, \hat{S} \rangle \leq \mathbb{E} \|P_V S\| \leq \sqrt{\mathbb{E} \|P_V S\|^2} \leq \sqrt{T/d}.$$
 
@@ -1277,7 +1261,7 @@ The last inequality uses isotropy and independence of the rows and signal. Succe
 
 $$\mathbb{E} \langle S, \hat{S} \rangle \geq (2/3) \cos(1/10) - 1/3 > 1/4,$$
 
-## which proves (65).
+which proves (65).
 
 Put  $L = \log(1/\epsilon)$ . In the cube experiment, first fix shared rule randomness with success greater than  $1/2$ . The graph derivative has full rank, so Lemmas 2.2 and 2.1 give Borel representatives for that fixed choice. Then fix the remaining transition and output randomness, together with the initial state, by averaging. Conditional on the shared seed these choices are independent of the signal and rows, by the joint independence in Section 2. This gives a deterministic program of cube success at least  $1/2$ . Its terminal state and stopping index determine its output, giving at most  $(T + 1)2^M$  possible outputs. Lemma 3.1 bounds the cube success mass of each fixed output by  $(5\epsilon)^n$ . Hence
 
@@ -1286,13 +1270,13 @@ We may restrict to  $T < dL$ , since the complementary case already has the requ
 
 $$(a_0 n - 1)L \leq M \log 2 + C + \log d,$$
 
-so L = o(d). Pad the deterministic program after an early stop, retaining its terminal state and stopping index and ignoring later samples. The width
+so $L = o(d)$. Pad the deterministic program after an early stop, retaining its terminal state and stopping index and ignoring later samples. The width
 
 $$W = (T + 2)2^M \quad (67)$$
 
 is enough for this padded program. Since  $T < dL$ ,  $L = o(d)$ , and  $M = o(d^2)$ , it satisfies  $\log W = o(n^2)$ , hence  $\log W \leq n^2$  eventually. Use  $B = \lceil T/k \rceil$  blocks, adding ignored fresh rows to complete the last block.
 
-The fixed initial state, independent blocks, and Borel transition rules now satisfy Proposition 6.4. Let H be its augmented history. The padded state retains the terminal state and stopping index, so the output is a function of H.
+The fixed initial state, independent blocks, and Borel transition rules now satisfy Proposition 6.4. Let $\mathcal{H}$ be its augmented history. The padded state retains the terminal state and stopping index, so the output is a function of $\mathcal{H}$.
 
 Under the joint law, the output's first  $n$  coordinates are within  $\epsilon$  of  $z$  with probability at least  $1/2$ ; under the product law the probability is at most  $(5\epsilon)^n$  by the coordinate-ball volume calculation in Lemma 3.1. Equation (1) yields
 
@@ -1377,7 +1361,9 @@ We need a projection estimate that retains the probability of a restricted param
 
 <span id="page-38-1"></span><span id="page-38-0"></span>
 
-## $$P\{z : s(z) \in B(x, u)\} \leq C_0(u/R) , \quad (13)$$ $$P\{z : \text{dist}(s(z) \cdot H) \leq u\} \leq (C_1 u/R)^Q \quad (74)$$
+$$P\{z : s(z) \in B(x, u)\} \leq C_0^d (u/R)^\lambda, \quad (73)$$
+
+$$P\{z : \text{dist}(s(z), H) \leq u\} \leq (C_1 u/R)^Q. \quad (74)$$
 
 For a Borel set  $E \subseteq C$  of mass  $\rho = P(E) > 0$ ,
 
@@ -1395,7 +1381,7 @@ $$\int J_\eta^k d\beta \leq (C_2^d R^{-n})^{k-1} \rho^{1+(k-1)(1-\alpha)}. \quad
 
 $$\mathbb{P}_{z \sim P, A \sim \gamma_{n,d}} \{z \in E, (A, As(z)) \in B\} \leq \beta(B)^{1-1/k} (C_2^d R^{-n})^{1-1/k} \rho^{1-\alpha}. \quad (77)$$
 
-## *The same assertions involving $E$ are trivial when $\rho = 0$ .*
+*The same assertions involving $E$ are trivial when $\rho = 0$ .*
 
 *Proof.* For  $0 < u < R$ , choose an integer  $j \geq 1$  with  $R2^{-j} \leq u < 2R2^{-j}$ , and write  $\delta = R2^{-j}$ . Project  $B(x, u)$  onto the first  $p$  coordinates. Each relative-depth  $j$  cell meeting the projected ball has diameter  $\delta$ , so the union of those cells lies in a ball of radius  $u + \delta < 3\delta$ . The cells have disjoint interiors and volume  $(\delta/\sqrt{p})^p$ . The unit-ball estimate used in (70) bounds their number by
 
@@ -1445,7 +1431,7 @@ Since  $\rho \leq 1$ , this implies the weaker power of  $\rho$  in (77). For an
 
 We now apply the exact-set estimate to the signals for which one state’s likelihood exceeds a multiple of its marginal probability. The proof restricts labels to a ball about the projected cell center. The resulting sets of observations producing different states are disjoint, and their total reference volume will control the sum over states.
 
-<span id="page-40-2"></span>Lemma 7.4 (A regular-cell likelihood cutoff). There are absolute a, c1 > 0 and a dimension threshold such that the following holds. Let P be regular in a cell C, let A ∼ γn,d be independent of z ∼ P, and let
+<span id="page-40-2"></span>Lemma 7.4 (A regular-cell likelihood cutoff). There are absolute $a, c_1 > 0$ and a dimension threshold such that the following holds. Let $P$ be regular in a cell $C$, let $A \sim \gamma_{n,d}$ be independent of $z \sim P$, and let
 
 $$W = f(A, As(z))$$
 for a Borel map  $f$  with at most  $N$  values. Suppose  $N^{1/k} \leq 2^d$ , and set
@@ -1461,18 +1447,18 @@ $$\mathbb{P}\{q_W(z) > 2^{ad}b_W\} \leq 2^{-c_1d}. \quad (79)$$
 Retain the lift  $s_0$  of the center of  $C$  used in the preceding proof. Conditional on  $z$ , the vector  $A(s(z) - s_0)$  is distributed as  $\|s(z) - s_0\| Z$  for a standard Gaussian  $Z \in \mathbb{R}^n$ . Because  $\|s(z) - s_0\| \leq 2R$ ,
 
 $$\mathbb{P}\{\|As(z) - As_0\| > 4R\sqrt{n}\} \leq \mathbb{P}\{\|Z\|^2 > 4n\} \leq 2^{n/2}e^{-n}. \quad (80)$$
-<span id="page-40-0"></span>The last inequality uses  $\mathbb{E}e^{|Z|^2/4} = 2^{n/2}$ . Since  $n \geq d/64$  for large  $d$ , the right side is exponentially small in  $d$ .
+<span id="page-40-0"></span>The last inequality uses  $\mathbb{E}e^{\|Z\|^2/4} = 2^{n/2}$ . Since  $n \geq d/64$  for large  $d$ , the right side is exponentially small in  $d$ .
 
 Define the joint domain
 
 $$\mathcal{D} = \{(A, y) : \|y - As_0\| \leq 4R\sqrt{n}\}$$
 and let  $B_w = \mathcal{D} \cap f^{-1}(\{w\})$ . These Borel sets are disjoint, and the volume bound gives
 
-$$\sum \beta(B_w) \leq \beta(\mathcal{D}) = V_n(4R\sqrt{n})^n \leq (20R)^n.$$
+$$\sum_w \beta(B_w) \leq \beta(\mathcal{D}) = V_n(4R\sqrt{n})^n \leq (20R)^n.$$
 Apply (77) to  $E_w$  and  $B_w$ , and sum over  $w$ . Hölder's inequality on the finite state set yields
 
 $$\begin{aligned} \sum_w \mathbb{P}\{z \in E_w, (A, As(z)) \in B_w\} &\leq (C_2^d R^{-n})^{1-1/k} 2^{-ad(1-\alpha)} N^{1/k} \left( \sum_w \beta(B_w) \right)^{1-1/k} \\ &\leq C_4^d N^{1/k} 2^{-ad(1-\alpha)} \end{aligned} \quad (81)$$
-for an absolute  $C_4 \geq 1$ . The powers of  $R$  cancel exactly. Since  $1 - \alpha \geq 3/4$  and  $N^{1/k} \leq 2^d$ , choose  $d$  so that  $3\alpha/4 \geq \log_2 C_4 + 3$ . The last display is then at most  $2^{-2d}$ . Adding (80) and reducing an absolute  $c_1 > 0$  if necessary proves (79) for large  $d$ .  $\square$ 
+for an absolute  $C_4 \geq 1$ . The powers of  $R$  cancel exactly. Since  $1 - \alpha \geq 3/4$  and  $N^{1/k} \leq 2^d$ , choose  $a$  so that  $3a/4 \geq \log_2 C_4 + 3$ . The last display is then at most  $2^{-2d}$ . Adding (80) and reducing an absolute  $c_1 > 0$  if necessary proves (79) for large  $d$ .  $\square$ 
 
 *Remark 7.5.* The projection estimate also verifies the cube-prior absolute continuity used in Lemma 7.2. At the root,  $\mu(V) = 2^{-pj}$  for a depth- $j$  cell, so  $\mu$  is regular. Taking  $P = \mu$  and  $E = Q_*$  in (77) shows that the exact joint block law is absolutely continuous with respect to  $\beta$ . For the one-pair reference measure  $\lambda_d(dx, dy) = \gamma_d(dx) dy$  from Section 2, the inverse image of a  $\lambda_d$ -null set under one-row projection is  $\beta$ -null by the product structure and  $\sigma$ -finiteness. The one-pair marginal is therefore absolutely continuous as well.
 
@@ -1525,13 +1511,11 @@ $$2^{\lambda j} P'(U_j(z)) \leq 2^{ad+1} K 2^{-(p-\lambda)j} \leq 2^{ad+1+Ddt-(p
 
 <!-- page 43 -->
 
-This upper bound tends to zero. Thus the maximum is attained, and every selected depth is at most Jt , since a selected score is at least one. The least-maximizer rule is unambiguous. It is Borel: there are finitely many possible depths, the cell at each depth is a Borel function of z, and each score is a fixed number on that cell.
+This upper bound tends to zero. Thus the maximum is attained, and every selected depth is at most $J_t$, since a selected score is at least one. The least-maximizer rule is unambiguous. It is Borel: there are finitely many possible depths, the cell at each depth is a Borel function of z, and each score is a fixed number on that cell.
 
 For each possible selected cell U, define the actual selection event
 
-$$F_U = \{z : \text{the rule in (85) selects } U\} \subseteq U.$$
-
-(86)
+$$F_U = \{z : \text{the rule in (85) selects } U\} \subseteq U. \quad (86)$$
 
 These Borel events form a finite partition of  $C$ . Discard those for which  $P'(F_U) < 2^{-d}P'(U)$ . At a fixed depth the cells partition  $C$ , so their  $P'$ -masses sum to one. Summing over the at most  $\lfloor J_t \rfloor + 1$  depths bounds this deletion by the second term of (83). Events of zero mass need no conditional law.
 
@@ -1555,7 +1539,7 @@ which is (82) at the new time and total depth. The normalization throughout is b
 <span id="page-42-1"></span>**Proposition 7.7** (The finite-horizon cube success bound). *For sufficiently large  $d$ , consider a deterministic Borel computation padded to  $m \geq 0$  blocks of  $n$  rows as above. Suppose its boundary alphabet has size at most  $N$ , where  $N^{1/k} \leq 2^d$ , and its final boundary state fixes its unit output. Its average success under (69) is at most*
 
 <span id="page-42-0"></span>
-$$\Delta_m + 2^{2Dm}(5\epsilon)^p, \quad \Delta_m = 3m2^{-c_1d} + 2^{-d} \sum_{t=0}^{m-1} (\lfloor J_t \rfloor + 1). \quad (88)$$
+$$\Delta_m + 2^{2Ddm}(5\epsilon)^p, \quad \Delta_m = 3m2^{-c_1d} + 2^{-d} \sum_{t=0}^{m-1} (\lfloor J_t \rfloor + 1). \quad (88)$$
 
 *The sum is empty when  $m = 0$ . In particular,  $\Delta_m = o(1)$  for any sequence  $m = o(d)$ .*
 
@@ -1869,7 +1853,7 @@ It follows that  $F(G) \geq (1 - \bar{q}/(d - 1))I(S; G)$ , with a positive coef
 
 <span id="page-50-0"></span>
 
-## Application to precision and bounded stopping.
+**Application to precision and bounded stopping.**
 
 **Corollary 8.4** (Precision under the uniform spherical prior). *Let  $M(d) = o(d^2)$  and  $0 < \epsilon(d) \leq 1/10$ . For learners in the finite-state model of Section 2, uniform-sphere average angular success at least  $2/3$  requires*
 
@@ -1932,9 +1916,7 @@ Draw  $S \sim \nu$  and an independent standard Gaussian  $k$ -by-d matrix  $A$ 
 
 <span id="page-52-4"></span>
 
-| I(S;Z) ≤ C(d + log K) + log p w | (121) |
-|---------------------------------|-------|
-|---------------------------------|-------|
+$$I(S; Z) \leq C(d + \log K) + \frac{\log w}{p}. \quad (121)$$
 
 Proof. We first control the volume of the simplex spanned by independent points from ν. The use of Gaussian replicas and Gram–Schmidt factors is related to the projection argument of Sharan, Sidford, and Valiant [12, Section 7, Lemma 12]. The geometric moment and the exact-message information estimate needed here are proved below.
 
@@ -1951,7 +1933,7 @@ Indeed the tail integral is bounded by  $1 + KC^d a/(\alpha - m - a)$ . The tube
 Draw  $(S_1, \dots, S_p) \sim \nu^{\otimes p}$ . Let  $F$  be the matrix with columns  $S_i - S_1$ ,  $2 \leq i \leq p$ , and set  $v = \sqrt{\det(F^T F)}$ . Gram–Schmidt writes  $v$  as the product of the distances from  $S_i$  to  $\text{aff}(S_1, \dots, S_{i-1})$ . The preceding zero-mass statement shows successively that these distances are positive almost surely. Integrating the last point first and repeating (123) proves
 
 <span id="page-52-3"></span>
-$$\mathbb{E}_{\nu \otimes p} (R^q / v)^a \leq (K C^d)^q. \quad (124)$$
+$$\mathbb{E}_{\nu^{\otimes p}} (R^q / v)^a \leq (K C^d)^q. \quad (124)$$
 
 We use this moment in a normalized comparison of posterior replicas. Temporarily add an independent  $N(0, \sigma^2 I_k)$  vector  $\eta$  to the labels, where  $0 < \sigma \leq R$ , and set  $b = AS + \eta$ . Apply the
 
@@ -2271,9 +2253,7 @@ $$P_0 = n \log C_v - n \mathbb{E} \log R_X(S) = O(d).$$
 
 <span id="page-61-3"></span>Lemma 10.1 (Information controlled by the sliced potential). For the preceding K, r and a fresh block,
 
-| I(YB; K   XB) ≤ d k − 1 I(S; K) + Cd, | h(YB XB) ≥ −Cd, X | \$- h ( Y _ B \mid X _ B , K ) \leq C ( P + d \Lambda + d ) . \quad ( 1 5 5 )\$ | (154) |
-|---------------------------------------|-------------------|---------------------------------------------------------------------------------|-------|
-|---------------------------------------|-------------------|---------------------------------------------------------------------------------|-------|
+$$\begin{aligned} I(Y_B; K \mid X_B) &\leq \frac{k}{d-1} I(S; K) + Cd, & h(Y_B \mid X_B) &\geq -Cd, \quad (154) \\ I(S; K) &\leq C(P + d\Lambda + d), & -h(Y_B \mid X_B, K) &\leq C(P + d\Lambda + d). \quad (155) \end{aligned}$$
 
 *Proof.* The subset averaging below is the entropy-cover mechanism used in the Product Theorem of Chung, Graham, Frankl, and Shearer [2, Section V, Equation (22), pp. 33–34]. We give the conditional differential-entropy form required here. Let  $Q$  be an independent Haar orthogonal frame and set  $Z_i = \langle Q_i, S \rangle$ . Put  $N = d - 1$ . For a  $k$ -subset  $E \subset \{1, \dots, N\}$ , the entropy chain rule and conditioning give
 
@@ -2322,7 +2302,7 @@ Let  $A = (X_A, Y_A)$  be the actual next block, fresh relative to  $K$ . Let  $
 
 For a tuple  $\mathbf{s} = (s_1, \dots, s_\ell)$ , define
 
-$$D_{\mathbf{s}} = [s_2 - s_1, \dots, s_\ell - s_1], \quad \mathbf{V}(\mathbf{s}) = \sqrt{\det(D_{\mathbf{s}}^T D_{\mathbf{s}})}.$$
+$$D_{\mathbf{s}} = [s_2 - s_1, \dots, s_\ell - s_1], \quad \mathbf{V}(\mathbf{s}) = \sqrt{\det(D_{\mathbf{s}}^{\top} D_{\mathbf{s}})}.$$
 
 This is  $q!$  times the simplex volume and is symmetric in its points. Gram–Schmidt expresses it as the product of successive distances to predecessor affine spans.
 
@@ -2413,22 +2393,20 @@ $$\ell I(S; W \mid K, C_*) \leq b + \mathcal{E}. \tag{164}$$
 
 *Proof.* We first identify a common measure for the two singular laws. Let  $\mathcal{R}$  be the open region in the ambient tuple–matrix space where  $D_s$  has rank  $q$ ,  $X$  has rank  $k$ , and  $j_X(s_i) > 0$  for every  $i$ . On the incidence constraint  $XD_s = 0$ , let  $\gamma_s$  be the Gaussian matrix law conditioned on that constraint. The ambient Gaussian density of  $XD_s$  at zero is
 
-$$\phi_s = (2\pi)^{-kq/2} V(s)^{-k}.$$
+$$\phi_{\mathbf{s}} = (2\pi)^{-kq/2} V(\mathbf{s})^{-k}.$$
 
-Indeed each row has covariance  $D_{\mathbf{s}}^T D_{\mathbf{s}}$ . Write  $p_X$  for ambient Gaussian matrix density. On the regular incidence set the locally finite measure
+Indeed each row has covariance  $D_{\mathbf{s}}^{\top} D_{\mathbf{s}}$ . Write  $p_X$  for ambient Gaussian matrix density. On the regular incidence set the locally finite measure
 
 <span id="page-65-0"></span>
 
-| σ ⊗ℓ (ds) ϕs γs(dX) | (165) |
-|---------------------|-------|
-|---------------------|-------|
+$$\sigma^{\otimes \ell}(d\mathbf{s})\, \phi_{\mathbf{s}}\, \gamma_{\mathbf{s}}(dX). \quad (165)$$
 
 also has the integration description
 
 <span id="page-65-1"></span>
 $$p_X(X) dX \sigma(ds_1) \prod_{i=2}^{\ell} \frac{\sigma_{X,X s_1}(ds_i)}{j_X(s_i)}. \quad (166)$$
 
-To verify this equality, take a continuous test  $G(\mathbf{s}, X)$  compactly supported in  $\mathcal{R}$ . In its integral under  $\sigma^{\otimes \ell}(d\mathbf{s})p_X(X)dX$ , insert the normalized indicator of a radius- $\varepsilon$  ball in  $\mathbb{R}^{kq}$ , evaluated at  $XD_{\mathbf{s}}$ . Fixing the tuple first, the conditional law given  $XD_{\mathbf{s}} = Z$  is  $\gamma_{\mathbf{s}}$  translated by  $Z(D_{\mathbf{s}}^T D_{\mathbf{s}})^{-1}D_{\mathbf{s}}^T$ . This translation and the Gaussian image density vary continuously at  $Z = 0$ . On the tuple projection of the compact support, the smallest singular value of  $D_{\mathbf{s}}$  is bounded away from zero, so the image densities are uniformly bounded. Dominated convergence gives (165).
+To verify this equality, take a continuous test  $G(\mathbf{s}, X)$  compactly supported in  $\mathcal{R}$ . In its integral under  $\sigma^{\otimes \ell}(d\mathbf{s})p_X(X)dX$ , insert the normalized indicator of a radius- $\varepsilon$  ball in  $\mathbb{R}^{kq}$ , evaluated at  $XD_{\mathbf{s}}$ . Fixing the tuple first, the conditional law given  $XD_{\mathbf{s}} = Z$  is  $\gamma_{\mathbf{s}}$  translated by  $Z(D_{\mathbf{s}}^{\top} D_{\mathbf{s}})^{-1}D_{\mathbf{s}}^{\top}$ . This translation and the Gaussian image density vary continuously at  $Z = 0$ . On the tuple projection of the compact support, the smallest singular value of  $D_{\mathbf{s}}$  is bounded away from zero, so the image densities are uniformly bounded. Dominated convergence gives (165).
 
 In the other order, fix  $X, s_1$  and apply the area identity (150) separately to  $s_2, \dots, s_\ell$ , using labels  $X(s_i - s_1)$ . The affine fibers near the zero label are continuous translations and scalings of unit spheres. On the compact regular support their radii and  $j_X(s_i)$  are bounded away from zero, so the fiber integrals of  $G$  are continuous at zero and uniformly bounded. Dominated convergence in the label vector gives (166). Equality on all continuous compactly supported tests identifies the locally finite Borel measures on the regular set. Thus it also holds for nonnegative measurable integration there. This is a regular-region identity; no global finite mass for the unweighted incidence measure has been assumed.
 
@@ -2436,7 +2414,7 @@ Both probability laws in the comparison give this region full mass. For the refe
 
 Condition now on  $(K, C_*)$ . Jointly measurable density versions can be obtained by taking Radon-Nikodym derivatives of the joint laws with their conditioning variables and then disintegrating; absolute continuity follows from the finite-entropy conditioning above and from the coupling bound. Let  $p_c$  be the full-sphere marginal density,  $p_{1,X}$  the density of the true  $(S_1, X_A)$  law relative to  $\sigma \otimes dX$ , and  $p_{\text{sl}}( \cdot \mid A)$  the conditional slice density. Let  $t(\mathbf{s} \mid A)$  be the coupling density relative to the product of these slice marginals. The reference density relative to (165) is
 
-Qℓ i=1 pc(si) ϕs
+$$\frac{\prod_{i=1}^{\ell} p_c(s_i)}{\phi_{\mathbf{s}}}.$$
 
 <!-- page 67 -->
 
@@ -2940,7 +2918,7 @@ $$J_\nu(s) = \int \|u - s\|^{-p} d\nu(u), \quad B(\nu) = \int \log J_\nu(s) d\nu
 
 The sphere has diameter two, so  $J_\nu \geq 2^{-p}$ . The centered ball bound of Lemma 2.3, summed on dyadic annuli, bounds  $J_\nu$  above uniformly in  $s$  because  $p < n$ . Thus every term in (185) is finite.
 
-<span id="page-79-3"></span>Lemma 12.1 (Convexity and coercivity). The functional Φ is convex under finite mixtures of bounded-density probability measures and
+<span id="page-79-3"></span>Lemma 12.1 (Convexity and coercivity). The functional $\Phi$ is convex under finite mixtures of bounded-density probability measures and
 
 $$\Phi(\nu) \geq \frac{1}{2}D(\nu\|\sigma) - Cd, \quad \Phi(\sigma) \leq p \log 2$$
 
@@ -2966,13 +2944,13 @@ $$p_{\nu,a}(g, y) = (2a)^{-\ell} \nu\{u : \|gu - y\|_{\infty} \leq a\}, \quad a 
 
 and zero elsewhere is a jointly Borel density version  $p_\nu(g, y)$ . Under the independent law of  $G$  and  $S \sim \nu$ ,  $\log p_\nu(G, GS)$  is integrable.
 
-If instead G and S ∼ σ are marginally independent and W is finite with any joint law with them, the actual conditional law of GS given (G, W) has a Lebesgue density. Its logarithm and log pνW (G, GS), where νw = PS|W=w, are integrable under the actual law. The same assertion holds after first conditioning on a finite entering variable V , provided the fresh G is jointly independent of (S, V ). Equivalently, conditional on each positive-probability value of V , the joint law of (G, S) must be the product of the original Gaussian row law and the conditional law of S.
+If instead $G$ and $S \sim \sigma$ are marginally independent and $W$ is finite with any joint law with them, the actual conditional law of $GS$ given $(G, W)$ has a Lebesgue density. Its logarithm and $\log p_{\nu_W}(G, GS)$, where $\nu_w = P_{S|W=w}$, are integrable under the actual law. The same assertion holds after first conditioning on a finite entering variable $V$, provided the fresh $G$ is jointly independent of $(S, V)$. Equivalently, conditional on each positive-probability value of $V$, the joint law of $(G, S)$ must be the product of the original Gaussian row law and the conditional law of $S$.
 
 <!-- page 81 -->
 
-*Proof.* Writing  $H_g = (gg^T)^{1/2}$ , an orthogonal change of coordinates and a nonsingular change of label coordinates give
+*Proof.* Writing  $H_g = (gg^{\top})^{1/2}$ , an orthogonal change of coordinates and a nonsingular change of label coordinates give
 
-pσ(g, y) = cd,ℓ det(ggT) 1/2  1 − ∥H−1 g y∥ 2 (d−ℓ−2)/2 1{∥H g y∥<1} −1 .
+$$p_\sigma(g, y) = \frac{c_{d,\ell}}{\det(gg^{\top})^{1/2}} \left(1 - \|H_g^{-1} y\|^2\right)^{(d-\ell-2)/2} \mathbf{1}_{\{\|H_g^{-1} y\| < 1\}}.$$
 
 The spherical coordinate formula follows by splitting a normalized standard Gaussian into its  $\ell$  row-space coordinates and the remaining coordinates: the squared projected length is  $\text{Beta}(\ell/2, (d-\ell)/2)$ . Domination proves absolute continuity for  $\nu$ . Lebesgue differentiation proves the claim about cube limits, and their defining integrals are jointly Borel.
 
@@ -2990,14 +2968,14 @@ $$h(XS \mid X) \leq -B(\nu) + Cd + 2 \log(b_H + 2).$$
 
 *Proof.* For  $r_i = 2^{1-i}$ , let  $m_i(s) = \nu(B(s, r_i))$ . Dyadic shells give
 
-$$J_\nu(s) \leq 2^p \sum_{i>0} r_i^{-p} m_i(s).$$
+$$J_\nu(s) \leq 2^p \sum_{i\geq 0} r_i^{-p} m_i(s).$$
 Since  $m_i(s) \leq H(2r_i)^n$  and  $n - p \geq 1$ , choosing  $C_0$  large makes the sum over  $i > b_H$  at most  $2^{-p}$ . The term  $i = 0$  is itself  $2^{-p}$ . Choose the first maximizer  $j = j(s) \leq b_H$ . This is measurable and satisfies
 
 $$\log(r_j^{-p} m_j(s)) \geq \log J_\nu(s) - Cd - \log(b_H + 2).$$
 
 For fixed X, compare the actual projected density to
 
-QX(y) = 1 bH + 1 i=0 bH X Z γri (y − Xu) dν(u),
+$$Q_X(y) = \frac{1}{b_H + 1} \sum_{i=0}^{b_H} \int \gamma_{r_i}(y - Xu)\, d\nu(u),$$
 
 <!-- page 82 -->
 
@@ -3226,11 +3204,11 @@ Given the first  $i - 1$  draws, let  $e_j$ ,  $j < i$ , be their translated vec
 
 In a group of dimension  $a_h$ , cover the ball of radius  $2^{-h}$  by a net of radius  $2^{-\ell_i}2^{-(\ell_i-h)}$ . Euclidean ball packing bounds its cardinality by  $(3 \cdot 2^{2(\ell_i-h)})^{a_h}$ . The distinct group indices are integers  $h \leq \ell_i$ , so their squared net errors sum to at most
 
-$$2^{-2\ell_i} \sum_{h < \ell_i} 2^{-2(\ell_i - h)} = \frac{4}{3} 2^{-2\ell_i}.$$
+$$2^{-2\ell_i} \sum_{h \leq \ell_i} 2^{-2(\ell_i - h)} = \frac{4}{3} 2^{-2\ell_i}.$$
 
-Including the orthogonal residual, all allowed points  $z_i$  therefore lie in at most  $3^{i-1}2^2 \sum_{j<i} (\ell_i - \ell_j)$  ambient balls of radius  $2 \cdot 2^{-\ell_i}$ . These necessary constraints involve only the preceding draws and the fixed bins. The local ball bound gives their conditional probability at most
+Including the orthogonal residual, all allowed points  $z_i$  therefore lie in at most  $3^{i-1}2^{2\sum_{j<i}(\ell_i-\ell_j)}$  ambient balls of radius  $2 \cdot 2^{-\ell_i}$ . These necessary constraints involve only the preceding draws and the fixed bins. The local ball bound gives their conditional probability at most
 
-$$3^{i-1} 2^{\alpha} 2^2 \sum_{j < i} (\ell_i - \ell_j) - \alpha \ell_i.$$
+$$3^{i-1} 2^{\alpha}\, 2^{2\sum_{j<i}(\ell_i-\ell_j)-\alpha\ell_i}.$$
 
 We may multiply these bounds sequentially, imposing only the necessary constraints just described and never conditioning preceding draws on future greedy choices. Use the local estimate when  $\ell_i \geq 0$  and probability one otherwise. Put
 
@@ -3242,7 +3220,7 @@ $$\sum_{i: \ell_i \geq 0} \sum_{j < i} (\ell_i - \ell_j) \leq \sum_{i: \ell_i \g
 
 Indeed, each inner sum is  $(i-1)\ell_i - \sum_{j<i} \ell_j$ . Its first term is at most  $k\ell_i$ , subtracting nonnegative  $\ell_j$  can only decrease it, and each negative index contributes at most  $k$  times. The probability of the greedy and length conditions is consequently at most
 
-## exp(Cdk) 2−(α−2k)P +2kN .
+$$\exp(Cdk)\, 2^{-(\alpha-2k)P+2kN}.$$
 
 On these bins,  $S^{-n} \leq 2^{nk} 2^{n(P-N)}$ . When negative bins dominate, the large distances already make this inverse volume small; otherwise the local probability bound supplies the needed decay. For  $N \leq 2P$ , combining the two bounds gives the exponent
 
@@ -3281,6 +3259,8 @@ At fixed full rank  $A$ , let  $g_{0,A}$  be the projected density from  $\sigma
 
 <!-- page 90 -->
 
+For a restricted density $f\mathbf{1}_E$ relative to $\sigma$, a projected density version is
+
 $$g_{0,A}(b) \int f \mathbf{1}_E d\lambda_{A,b}$$
 
 where  $g_{0,A} > 0$ , and zero outside. We use this version for conditional probability formulas. It agrees with the differentiation version almost everywhere for Lebesgue  $b$  at almost every  $A$ . The versions also agree when needed in the actual variables: the law of  $(A, b)$  is absolutely continuous with respect to Gaussian  $A$  times Lebesgue measure, and there are finitely many history choices and countably many sets used here.
@@ -3311,13 +3291,13 @@ $$f_v \mathbf{1}_D g_{0,A}(b)/g_{v,D,A}(b),$$
 
 since the message given V, A, b no longer depends on U. Compare on this fiber with the subprobability density
 
-t X ′ qDt′ qD fw1D, t′ g0,A(b)/gw,D,t′ ,A(b)
+$$\sum_{t'} \frac{q_{Dt'}}{q_D}\, f_w \mathbf{1}_{D,\,t'}\, g_{0,A}(b)/g_{w,D,t',A}(b)$$
 
-where zero-denominator terms are omitted, and the indicator restricts to the specified bin of mµw as well as to D. Each included fiber density before its mixing weight has integral one. Omitting bins can only reduce the total mass, so the displayed mixture is a subprobability.
+where zero-denominator terms are omitted, and the indicator restricts to the specified bin of $m_{\mu_w}$ as well as to $D$. Each included fiber density before its mixing weight has integral one. Omitting bins can only reduce the total mass, so the displayed mixture is a subprobability.
 
-On the actual draw, the term of its bin has positive denominator almost surely. Indeed, a zero denominator with  $g_{0,A}(b) > 0$  makes  $f_w \mathbf{1}_D$ ,  $v$  zero  $\lambda_{A,b}$ -almost everywhere. The actual conditional law is absolutely continuous on the fiber, and  $f_w(U) > 0$  almost surely. The log ratio of the true density to the comparison density is therefore
+On the actual draw, the term of its bin has positive denominator almost surely. Indeed, a zero denominator with  $g_{0,A}(b) > 0$  makes  $f_w \mathbf{1}_{D,\,t'}$  zero  $\lambda_{A,b}$ -almost everywhere. The actual conditional law is absolutely continuous on the fiber, and  $f_w(U) > 0$  almost surely. The log ratio of the true density to the comparison density is therefore
 
-log fv(U) fw(U) + log gw,D,t,A(b) gvDA(b) − log qDt qD .
+$$\log \frac{f_v(U)}{f_w(U)} + \log \frac{g_{w,D,t,A}(b)}{g_{v,D,A}(b)} - \log \frac{q_{Dt}}{q_D}.$$
 
 The last term averages to H(t | W, D). Once integrability is verified, the nonnegative expectation of this log ratio gives (198), by Jensen on each fiber against the subprobability.
 
@@ -3338,9 +3318,10 @@ We have compared the two fiber laws. The remaining step is to charge the correla
 To upper bound the target projection term, change the joint law  $Q$  of  $U, W, A$  to a reference  $R$  that keeps the joint  $U, W$  but makes  $A$  independent Gaussian. The relative entropy cost satisfies
 
 $$D_{\text{KL}}(Q\|R) = I(A; U, W) = I(A; Z \mid U, V) \leq M \log 2 + O(\log d),$$
+
 by freshness and the message alphabet. Under  $R$ , condition on  $U, W$  to fix all indices. Apply (195) to the indicated restriction of  $\mu_w$ , using (193) with  $m_0 = 2^{t+1} \leq 2m_{\mu_w}(U)$  and mass  $q_{Dt} \leq q_D$ . Thus the variable
 
-X = q gw,D,t,A(AU) 1−β m(U) β
+$$X = \frac{g_{w,D,t,A}(AU)}{q_D^{1-\beta} m_{\mu_w}(U)^{\beta}}$$
 
 has  $\mathbb{E}_R X^k \leq \exp(Cdk)$ . Here one can use the differentiation version in (195), which suffices also by version agreement under  $Q$ ;  $\log X$  is integrable under  $Q$  by the bounds above (also  $H(D \mid W) \leq H(D \mid V)$ ). The entropy bound  $k\mathbb{E}_Q \log X \leq D_{\text{KL}}(Q \| R) + \log \mathbb{E}_R X^k$  follows from Jensen's inequality with the likelihood ratio. This is the locally justified entropy variational inequality (2); its unbounded logarithm is integrable by the preceding fiber calculation. Since  $k$  is proportional to  $d$  and  $M \leq d^2$ , we have proved
 

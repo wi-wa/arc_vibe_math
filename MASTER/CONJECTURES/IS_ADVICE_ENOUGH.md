@@ -4,7 +4,7 @@
 
 # MOTIVATION
 
-This asks for [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC’s train-and-explain guarantee]] for every admissible architecture under the weakest criterion here that improves the logarithmic exponent of sampling. A positive answer would suggest training is the only place where a bias can be hidden from an estimator, addressing [[motivation|M6]].
+This asks for [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.md|ARC’s train-and-explain guarantee]] for every admissible architecture under the weakest criterion here that improves the logarithmic exponent of sampling. A positive answer would suggest training is the only place where a bias can be hidden from an estimator, addressing [[motivation|M6]].
 
 By [[RELATIONS|Theorem 17]] a negative answer implies [[THE_ERROR_SUM_IS_UNBOUNDED_IN_THE_COMPUTATIONAL_SETTING|Conjecture 6]] and [[NO_UNIVERSAL_ESTIMATOR_IMPROVES_ON_THE_LOGARITHM_OF_SAMPLING|Conjecture 7]]. A positive answer is compatible with [[THE_ERROR_SUM_IS_UNBOUNDED_IN_THE_COMPUTATIONAL_SETTING|Conjecture 6]]. For a single output bit [[A_SUBLOGARITHMIC_ERROR_SUM_IS_A_NEXT-DIGIT_PROBLEM|Theorem 20]] gives an equivalent problem of predicting a comparison with the next binary digit of the mean.
 

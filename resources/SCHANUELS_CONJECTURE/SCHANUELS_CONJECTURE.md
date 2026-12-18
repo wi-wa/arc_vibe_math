@@ -42,11 +42,11 @@ ambient variety to the space of scalings and translations, as we explain in the 
 
 Now use the five arguments
 
-1, iπ, π, log π, e log π.
+$$1, \ i\pi, \ \pi, \ \log \pi, \ e \log \pi.$$
 
 The imaginary part separates  $i\pi$ , and the four real entries are distinct monomials in the algebraically independent numbers  $e, \pi, \log \pi$ . Thus the five arguments are rationally independent. Their exponentials are  $e, -1, e^\pi, \pi, \pi^e$ . Together the arguments and exponentials generate the field of the five constants after adjoining  $i$ . Theorem 1.1 gives transcendence degree at least five, unchanged by adjoining  $i$ .  $\square$ 
 
-The arguments  $i\pi, \log 2, \pi \log 2$  are linearly independent over  $\mathbb{Q}$ : taking imaginary parts removes  $i\pi$ , and dividing a relation among the other two by  $\log 2$  gives a relation between 1 and the irrational number  $\pi$ . Theorem 1.1 therefore gives algebraic independence of  $\pi, \log 2, 2^\pi$  over  $\mathbb{Q}$ . Applying it to 1,  $e$  gives algebraic independence of  $e, e^e$  over  $\mathbb{Q}$ .
+The arguments  $i\pi, \log 2, \pi \log 2$  are linearly independent over  $\mathbb{Q}$ : taking imaginary parts removes  $i\pi$ , and dividing a relation among the other two by  $\log 2$  gives a relation between 1 and the irrational number  $\pi$ . Theorem 1.1 therefore gives algebraic independence of  $\pi, \log 2, 2^\pi$  over  $\mathbb{Q}$ . Applying it to  $1, e$  gives algebraic independence of  $e, e^e$  over  $\mathbb{Q}$ .
 
 *Logarithms of algebraic numbers and four exponentials.* If all the exponentials are algebraic, the entire transcendence degree must come from their logarithms. This gives the algebraic independence conjecture for logarithms [23, Conjecture 3.3]. It also settles the four exponentials conjecture, attributed by Waldschmidt [23, Conjecture 3.7 and preceding sentence] to Schneider, Lang and Ramachandra. Given two pairs of complex numbers  $x_1, x_2$  and  $y_1, y_2$ , form the matrix  $(x_i y_j)_{1 \leq i, j \leq 2}$ . It has determinant zero. If all four  $e^{x_i y_j}$  are algebraic, its entries are logarithms of algebraic numbers. We shall see why this forces a rational dependence in one of the two pairs. For this rank-one formulation of the ordinary conjecture see Roy [22, p. 58, after Conjecture 2.6]. The same argument gives the strong four exponentials conjecture, a formulation suggested by Roy's work on matrices of logarithms according to Waldschmidt [23, Conjecture 3.4 and preceding discussion].
 
@@ -263,10 +263,8 @@ Use  $A_d$  at the given endpoints, with  $\ell = z$ . Lemma 3.1 gives  $H = M$ 
 
 <span id="page-11-0"></span>We return to the moving endpoint  $y_1$  of Proposition 2.1. For  $p$  close to  $x$  put  $\Phi_p(w) = \Phi(p)^{-1}\Phi(w)$  and  $Y_p = \Phi_p(W, p)$ , the image germ at 1. We approximate  $x$  by points on analytic branches of algebraic varieties mapping to  $W$ . The arithmetic monodromy group  $H$  of Lemma 3.1 is determined by the multiplicative relations up to torsion on the variety carrying the branch. For a suitable branch  $S$  and  $p \in S$  we seek
 
-## (4.1)
-
 <span id="page-11-2"></span>
-$$\Phi_p(S, p) \subseteq (H_{\mathbb{C}}, 1) \subseteq Y_p, \quad d(y_1|_S)_p \neq 0.$$
+$$\Phi_p(S, p) \subseteq (H_{\mathbb{C}}, 1) \subseteq Y_p, \quad d(y_1|_S)_p \neq 0. \quad (4.1)$$
 
 Since  $d(\Phi_p)_p = \omega_p$ , the first inclusion and the nonvanishing condition supply a tangent vector whose image lies in  $\text{Lie } H$  and along which  $y_1$  varies. To prove the first inclusion we will turn the linear equations of  $H$  into identities on  $S$ . The second inclusion concerns the whole ambient variety  $W$  and will require an estimate for orders of vanishing. Both  $p$  and  $H$  may vary as the branches approach  $x$ .
 
@@ -472,10 +470,7 @@ Two different precisions enter here. Using the paths within the simply connected
 
 For  $Q = Q_d$ , Figure 1 shows how to measure  $e_i$  in packet zero on any such block of length  $l \leq m$ . Transport the vector across the top and evaluate at 1 on the right. The result is  $e_0\rho(g_i) = e_i$  applied to the original vector. Transports within a packet fix the rows to this precision. For the comparison on a range of  $O(\log k)$  consecutive digits we use the block procedure of [19, proof of Proposition 7.1]: split the range into boundedly many blocks of length at most  $m$ , taking the chain first on the full range. Evaluation has small entries by the small lifts and kills the first step by Lemma 5.2.
 
-| LQ/2 lLQ ρ(gi) | −−−−−−−→ L mod 2l | Q/2 lLQ |
-|----------------|-------------------|---------|
-|   ye0        |                   |         |
-| /2 y lZ Z      | −−−−−→ identity   | /2 lZ Z |
+$$\begin{array}{ccc} L_Q/2^l L_Q & \xrightarrow{\rho(g_i) \bmod 2^l} & L_Q/2^l L_Q \\ {\scriptstyle e_i}\big\downarrow & & \big\downarrow{\scriptstyle e_0} \\ \mathbb{Z}/2^l\mathbb{Z} & \xrightarrow{\text{identity}} & \mathbb{Z}/2^l\mathbb{Z} \end{array}$$
 
 <span id="page-19-1"></span>FIGURE 1. Transport from packet zero (left) to packet  $i$  (right) on the quotient modulo  $2^l$ , with  $l \leq m$ . Here  $L_Q$  is the quotient lattice of  $Q_d$ . The square specializes the proof of Proposition 7.1 of [19] and applies to each real coordinate of a complex entry. The vanishing condition at the receiving point is on  $e_0$ , not on its translate  $e_i$  at the source.
 

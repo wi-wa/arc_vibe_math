@@ -24,9 +24,7 @@ Let  $\text{IMM}_{n,n}$  be the  $(1,1)$  entry of a product of  $n$  independen
 
 We study how many gates are needed to compute iterated matrix multiplication with five homogeneous arithmetic layers. For integers  $w, d \geq 1$ , let  $X^{(1)}, \dots, X^{(d)}$  be  $w \times w$  matrices whose entries are distinct commuting variables. Define
 
-| IMMw,d =  X(1) · · · X(d)  1,1 = ii X x (1) 1,i1 x i1,i2 (2) · · · x id−1,1 (d) | (1) |
-|-----------------------------------------------------------------------------------|-----|
-|-----------------------------------------------------------------------------------|-----|
+$$\mathrm{IMM}_{w,d} = (X^{(1)} \cdots X^{(d)})_{1,1} = \sum_{i_1,\dots,i_{d-1} \in [w]} x^{(1)}_{1,i_1} x^{(2)}_{i_1,i_2} \cdots x^{(d)}_{i_{d-1},1}. \quad (1)$$
 
 For  $d = 1$ , the expression means  $x_{1,1}^{(1)}$ . The first index denotes matrix width and the second denotes degree. We retain all  $dw^2$  matrix-entry variables as ambient variables, including entries absent from the polynomial. Our target is  $\text{IMM}_{n,n}$ , of degree  $n$  in  $n^3$  ambient variables.
 
@@ -36,17 +34,17 @@ For  $d = 1$ , the expression means  $x_{1,1}^{(1)}$ . The first index denotes m
 
 An arithmetic circuit over a field K is a finite directed acyclic graph. Its leaves are variables or elements of K. A sum gate computes a K-linear combination of its inputs, and a product gate computes their product. Fan-in and fan-out are arbitrary and finite. Gates may be shared, and a gate may occur repeatedly among another gate’s inputs; repeated occurrences at a product gate are counted with their multiplicities. Scalar coefficients on sum inputs are part of the circuit and do not require additional gates.
 
-A ΣΠΣΠΣ circuit has five computational layers, listed from output to leaves, with respective gate types +, ×, +, ×, + and a single output gate. Edges between computational gates join consecutive layers, and the bottom sums read leaves. Unary gates are allowed. In particular, no bound is placed on the number of variables in a bottom linear form.
+A $\Sigma\Pi\Sigma\Pi\Sigma$ circuit has five computational layers, listed from output to leaves, with respective gate types $+, \times, +, \times, +$ and a single output gate. Edges between computational gates join consecutive layers, and the bottom sums read leaves. Unary gates are allowed. In particular, no bound is placed on the number of variables in a bottom linear form.
 
 The circuit is syntactically homogeneous if it has the following formal-degree assignment: variables have degree 1, constants have degree 0, product gates add their input degrees with multiplicity, and all inputs of a sum gate have the same degree, which is assigned to that gate. Empty sums and products, if present, compute 0 and 1 and have formal degree 0. Thus a zero polynomial at a gate still carries its assigned formal degree; cancellation does not reset that degree. All computations and equalities below concern formal polynomials.
 
 We define size to be the number of vertices, including leaves. The number of computational gates excludes leaves, whereas wire size counts input occurrences. These quantities are not identified: our lower bound is on gates, and the circuit analysis also bounds the number of computational gates alone.
 
-<span id="page-1-2"></span>**Theorem 1.1.** *There exist absolute constants  $c > 0$  and  $n_0$  such that, for every integer  $n \geq n_0$ , every syntactically homogeneous  $\Sigma \Pi \Sigma \Pi \Pi \Sigma$  circuit over  $\mathbb{C}$  computing  $\text{IMM}_{n,n}$  has size at least*
+<span id="page-1-2"></span>**Theorem 1.1.** *There exist absolute constants  $c > 0$  and  $n_0$  such that, for every integer  $n \geq n_0$ , every syntactically homogeneous  $\Sigma \Pi \Sigma \Pi \Sigma$  circuit over  $\mathbb{C}$  computing  $\text{IMM}_{n,n}$  has size at least*
 
 $$n^{c\sqrt{n}}.$$
 
-One may take c = 1/400.
+One may take $c = 1/400$.
 
 The model permits unrestricted bottom fan-in and support, constants, and shared subcircuits. Corollary 6.1 extends the  $n^{\sqrt{n}/400}$  lower bound to every field of characteristic zero, with the same absolute threshold. Proposition 6.2 gives an elementary block construction of size at most  $n^{\sqrt{n}+4}$  over every field for  $n \geq 2$ . It is homogeneous of depth four; inserting unary bottom sums makes it depth five, so the lower bound has the matching scale. Iterated matrix multiplication nevertheless has polynomial-size circuits when depth is unrestricted.
 
@@ -155,7 +153,7 @@ The small excess  $m - k = s$  makes the slope  $\lambda$  slightly less than  $
 
 $$\begin{aligned} \frac{\sqrt{n}}{2} \leq s \leq \sqrt{n}, \quad \lambda \geq \frac{3}{8}, \quad 0 < \rho < 1, \quad v, u = \Theta(n^3), \quad a, b = \Theta(n^{5/2}), \\ a \geq k, \quad 2n \leq \frac{1}{2} \min(a, b), \quad n^{-1/2} \leq \alpha = n^{-1/2} \exp(O(1/a)), \quad \alpha^{-1} \leq \sqrt{n}, \\ \alpha^\rho \leq \beta \leq \alpha^\rho \exp(C/b), \quad \beta \leq \frac{2}{\sqrt{n}}, \\ q = n^{-1/2} \exp(O(s \log n/n + 1/a)), \quad n^{-1/2} \leq q \leq \frac{2}{\sqrt{n}} \leq n^{-2/5}, \quad q \leq \frac{1}{2}, \end{aligned}$$
 
-## where C is an absolute constant.
+where $C$ is an absolute constant.
 
 *Proof.* The parity choice gives  $\sqrt{n} - 2 < s \leq \sqrt{n}$ , and hence the claims about  $s, k, m, \lambda, \rho, v, u$ . Write  $a_0 = v/(\sqrt{n} - 1)$ , so that  $a_0 \leq a < a_0 + 1$  and  $a_0/(a_0 + v) = n^{-1/2}$ . The function  $x/(x + v)$  is increasing, and the derivative of its logarithm is  $v/(x(x + v)) \leq 1/x$ . The mean value theorem therefore gives
 
@@ -173,7 +171,7 @@ $$0 \leq \log(\beta/\alpha^\rho) \leq 1/b_0 \leq C/b.$$
 
 This proves the assertions about  $b, \beta$ , including  $\beta \leq 2/\sqrt{n}$  eventually. The growth of  $a, b$  also gives  $a \geq k$  and  $2n \leq \min(a, b)/2$ .
 
-## Finally,
+Finally,
 
 $$\log q = -\frac{1+\rho}{4} \log n + O(1/a) = -\frac{1}{2} \log n + O(s \log n/n + 1/a).$$
 
@@ -199,7 +197,7 @@ All thresholds in this section are absorbed into a single absolute n0, independe
 
 For a positive integer e, define
 
-He = i=0 Xe q |i−λe| .
+$$H_e = \sum_{i=0}^{e} q^{|i-\lambda e|}.$$
 
 These quantities account for all choices of bidegree in a product.
 
@@ -352,15 +350,13 @@ for an absolute  $C$ . Multiplication by a nonzero scalar leaves rank unchanged,
 
 <span id="page-10-2"></span>
 
-| Uℓ1 V Uℓ2 | \$V U ^ { \ell _ 1 } V U ' ^ 2 \dots V U ^ { \ell _ 2 } , \quad \ell _ i = 1 + \left [ \frac { i s } { k } \right ] - \left [ \frac { ( i - 1 ) s } { k } \right ] . \quad ( 1 2 )\$ |
-|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+$$V U^{\ell_1} V U^{\ell_2} \cdots V U^{\ell_k}, \qquad \ell_i = 1 + \left\lfloor \frac{is}{k} \right\rfloor - \left\lfloor \frac{(i-1)s}{k} \right\rfloor. \quad (12)$$
 
 For sufficiently large  $n$  we have  $0 < s/k < 1$ , so each  $\ell_i$  is either one or two. Their sum is  $k + s = m$ . Thus this word has exactly  $k$  layers in  $V$  and  $m$  in  $U$ , and no two  $V$  layers are adjacent. Every layer contributes all its  $n^2$  variables to its group, including the variables of the first and last matrices that do not occur in the  $(1, 1)$  entry.
 
 Put  $f = \text{IMM}_{n,n}$  and  $L = n - 1$ . A path  $P$  is a sequence  $(p_0, \dots, p_n)$  with  $p_0 = p_n = 1$  and  $p_1, \dots, p_{n-1} \in [n]$ . Its coordinate in layer  $t$  is
 
-## Et(P) = x (t) pt−1,pt .
+$$E_t(P) = x^{(t)}_{p_{t-1},p_t}.$$
 
 There are  $n^L$  paths, and  $f$  is the sum of the products of their layer coordinates. In particular,  $f$  has bidegree  $(k, m)$ , so its finite map  $F_f$  is the restriction of the full operator  $T_f = f(\partial_V, U)$  to  $\mathcal{H}_V(a) \otimes \mathcal{H}_U(b)$ .
 
@@ -459,7 +455,11 @@ The derivative is zero when  $M_i = 0$ ; its displayed expression is used only w
 
 Index a domain basis vector by the combined exponent vector  $M$  on  $V \cup U$ , with totals  $a$  and  $b$  in the two groups. The summand of  $F_f$  corresponding to a path  $P$  shifts this vector by
 
-with coefficient ϵ P = − t: V X eEt(P) + t: U X eEt(P) cP (M) = Y t: V MEt(P) t Y (MEt(P) + 1)!1/2 . (19) : U
+$$\epsilon_P = -\sum_{t:\, V} \mathbf{e}_{E_t(P)} + \sum_{t:\, U} \mathbf{e}_{E_t(P)}$$
+
+with coefficient
+
+$$c_P(M) = \left( \prod_{t:\, V} M_{E_t(P)} \prod_{t:\, U} (M_{E_t(P)} + 1) \right)^{1/2}. \quad (19)$$
 
 A shift requiring a negative occupation contributes zero. We extend the coefficient notation by zero to invalid input indices as well. Different layers have disjoint coordinates, so a path never repeats a coordinate. Moreover, the shifts  $\epsilon_P$  are distinct: a shift specifies the coordinate in every layer and hence every vertex of  $P$ .
 
@@ -509,9 +509,7 @@ All other table entries are products of  $(z)_1$  and  $(z)_1 + 1$  on distinct 
 
 <!-- page 15 -->
 
-| Same neighboring types (N , N ) R S | Different neighboring types (N , D) |
-|-------------------------------------|-------------------------------------|
-| Two independent labels n 2 choices  | All four labels equal n choices     |
+*[Diagram: two panels. Left, same neighboring types (N, N): path labels P, Q, R, S with solid edges joining P-Q and R-S; caption "Two independent labels, n^2 choices". Right, different neighboring types (N, D): same solid edges P-Q and R-S plus dashed edges P-R and Q-S; caption "All four labels equal, n choices".]*
 
 <span id="page-14-2"></span>Figure 1: Equality constraints on the four path labels at one internal vertex after the  $\mathcal{D}$  inequalities are relaxed. Type  $\mathcal{N}$  pairs  $P, Q$  and  $R, S$  (solid edges); type  $\mathcal{D}$  pairs  $P, R$  and  $Q, S$  (dashed edges). Equal neighboring types leave two free labels. A change of type identifies all four, contributing a factor  $n^{-1}$  to the count. The same two-label count holds for neighboring types  $\mathcal{D}, \mathcal{D}$ .
 
@@ -519,9 +517,7 @@ For a geometric variable  $Z$  of mean  $G$ ,  $\mathbb{E}Z^2 = 2G^2 + G$  and  
 
 <span id="page-14-1"></span>
 
-|                          | N |   | D      |      |
-|--------------------------|---|---|--------|------|
-| V U 1 1 + + α β1 −11{i=j |   | } | β α −1 | (23) |
+$$\begin{array}{c|cc} & \mathcal{N} & \mathcal{D} \\ \hline V & 1+\alpha^{-1}\mathbf{1}_{\{i=j\}} & \alpha^{-1} \\ U & 1+\beta\mathbf{1}_{\{i=j\}} & \beta. \end{array} \quad (23)$$
 
 Here  $(A+1)/A = \alpha^{-1}$  and  $B/(B+1) = \beta$ . For example, the repeated-coordinate  $V$  entry is  $(2A^2 + A)/A^2 = 1 + \alpha^{-1}$ , so the repeated factorial contribution has been retained. The product of the normalizing factors over all layers is  $\mu^2$ .
 
@@ -543,7 +539,7 @@ For a layer  $t$  of type  $\mathcal{N}$ , let  $h_t$  be the number of its end 
 
 The end-vertex sets of different V layers are disjoint, because no two V layers are adjacent in (12). Under the uniform distribution on the Cartesian product of relaxed vertex assignments, the equality events just described are therefore independent for the N layers in V . Their average weight is
 
-Y (1 + α −1n −ht ). t: τt=N , t in V
+$$\prod_{t:\, \tau_t=\mathcal{N},\ t \text{ in } V} (1+\alpha^{-1} n^{-h_t}).$$
 
 For each  $\mathcal{N}$  layer in  $U$  we instead bound its weight pointwise by  $1 + \beta$ , so no independence assertion for these layers is needed.
 
@@ -551,9 +547,7 @@ Write  $d_V(\tau)$  and  $d_U(\tau)$  for the numbers of  $\mathcal{D}$  layers 
 
 <span id="page-15-1"></span>
 
-| Dn2Lµ2 T2 ≤ (1 + β) m τ∈{N X ,D}n n −w(τ)α −dV (τ)β d() τ | Y τ) (1 + α −1n −ht ). t∈ NV ( U | (24) |
-|-----------------------------------------------------------|----------------------------------|------|
-|-----------------------------------------------------------|----------------------------------|------|
+$$\frac{T_2}{D n^{2L}\mu^2} \leq (1+\beta)^m \sum_{\tau \in \{\mathcal{N},\mathcal{D}\}^n} n^{-w(\tau)} \alpha^{-d_V(\tau)} \beta^{d_U(\tau)} \prod_{t \in N_V(\tau)} (1+\alpha^{-1} n^{-h_t}). \quad (24)$$
 
 Since  $\beta \leq 2/\sqrt{n}$ , the factor  $(1 + \beta)^m$  is  $\exp(O(\sqrt{n}))$ . It remains to prove the same bound for the word sum in (24). Lemma 5.1 establishes this using the spacing of the  $V$  layers and the balanced schedule.
 
@@ -566,7 +560,7 @@ We now bound the sum in (24). The coincidence factor at an interior V layer can 
 <span id="page-15-2"></span>**Lemma 5.1.** *For all sufficiently large  $n$ , use the layer schedule (12) and the parameters  $\alpha, \beta, \rho$  of (3). For a word  $\tau \in \{\mathcal{N}, \mathcal{D}\}^n$ , let  $w(\tau)$  be its number of switches, let  $d_V(\tau), d_U(\tau)$  count its  $\mathcal{D}$  positions in the respective variable groups, and let  $N_V(\tau)$  be its set of  $\mathcal{N}$  positions in group  $V$ . For  $t \in N_V(\tau)$ , let  $h_t$  be the number of internal vertices adjacent to layer  $t$  whose two incident layers both have type  $\mathcal{N}$ . There is an absolute constant  $C$  such that*
 
 <span id="page-15-3"></span>
-$$\sum_{\tau \in \{\mathcal{N}, \mathcal{D}\}^n} n^{-w(\tau)} \alpha^{-dV(\tau)} \beta^{dU(\tau)} \prod_{t \in N_V(\tau)} (1 + \alpha^{-1} n^{-h_t}) \leq \exp(C\sqrt{n}). \quad (25)$$
+$$\sum_{\tau \in \{\mathcal{N}, \mathcal{D}\}^n} n^{-w(\tau)} \alpha^{-d_V(\tau)} \beta^{d_U(\tau)} \prod_{t \in N_V(\tau)} (1 + \alpha^{-1} n^{-h_t}) \leq \exp(C\sqrt{n}). \quad (25)$$
 
 *Proof.* Denote the summand on the left of (25) by  $W(\tau)$ . Call a position isolated if it is an interior  $V$  layer with type  $\mathcal{N}$  and both its neighbors have type  $\mathcal{D}$ . Change every isolated position to type  $\mathcal{D}$ , obtaining a word  $F(\tau)$ . No two  $V$  layers are adjacent, so none of their neighbors is changed. It follows that  $F(\tau)$  has no isolated position, and the values of  $h_t$  at its remaining  $\mathcal{N}_V$  positions are unchanged.
 
@@ -580,7 +574,7 @@ The preimages can be counted exactly. For a word y with no isolated position, le
 
 remain unchanged, and the operation creates precisely the isolated positions that are changed back by F. Consequently
 
-## $$\sum_{\tau: F(\tau)=u} W(\tau) = W(y) \left(1 + \frac{1+\alpha}{n^2}\right)^{|E(y)|} \leq W(y) (1 + 2/n^2)^k,$$
+$$\sum_{\tau: F(\tau)=y} W(\tau) = W(y) \left(1 + \frac{1+\alpha}{n^2}\right)^{|E(y)|} \leq W(y) (1 + 2/n^2)^k,$$
 
 where  $0 < \alpha < 1$  and  $|E(y)| \leq k$  were used.
 

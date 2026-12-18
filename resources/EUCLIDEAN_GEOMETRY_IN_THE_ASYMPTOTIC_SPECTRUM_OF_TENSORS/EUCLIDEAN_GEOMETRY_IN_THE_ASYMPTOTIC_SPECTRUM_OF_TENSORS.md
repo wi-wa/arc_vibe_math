@@ -14,9 +14,7 @@ Over any field, we assign costs to tensors with indices placed in a real Hilbert
 
 <span id="page-0-0"></span>
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 Place the two indices of the tensor  $e_0 \otimes e_0 + e_1 \otimes e_1$  at sites  $x$  and  $y$ . The indices carry the same binary label. This tensor acts as a *wire* because contracting its first index with a two-dimensional index of another tensor moves that index from  $x$  to  $y$ . Can an invariant of placed tensors assign the wire itself its Euclidean length? We ask for one assignment that works simultaneously for all pairs of sites and respects local linear maps on all tensors.
 
@@ -32,9 +30,9 @@ $$\max_{s \in S}$$
 
 <span id="page-1-1"></span>**Theorem 1.1** (Euclidean prices). *Let  $k$  be any field and  $K$  any real Hilbert space. There is a compatible assignment  $H(T; x)$  to every tensor over  $k$  and every placement  $x = (x_1, \dots, x_r)$  of its indices in  $K$  with the following properties.*
 
-1. 1. A binary wire between  $u$  and  $v$  costs  $\|u - v\|$ . More generally,  $H(\Delta_S(q)) = W(S) \log_2 q$  for every nonempty finite  $S \subset K$  and every integer  $q \geq 1$ .
-2. 2. For each finite set  $S \subset K$  of positive diameter there is a spectral point  $F_S$  such that  $H(T; x) = W(S) \log_2 F_S(T)$  for every tensor placed in  $S$ . In evaluating  $F_S$ , group the indices at each site and adjoin a one-dimensional factor at each unused site. Compatibility means that enlarging  $S$  leaves  $H(T; x)$  unchanged.
-3. 3. For each nonzero  $T$ , the price depends on  $x$  only through the labeled distances  $\|x_i - x_j\|$ , and  $H(T; tx) = tH(T; x)$  for  $t \geq 0$ .
+1. A binary wire between  $u$  and  $v$  costs  $\|u - v\|$ . More generally,  $H(\Delta_S(q)) = W(S) \log_2 q$  for every nonempty finite  $S \subset K$  and every integer  $q \geq 1$ .
+2. For each finite set  $S \subset K$  of positive diameter there is a spectral point  $F_S$  such that  $H(T; x) = W(S) \log_2 F_S(T)$  for every tensor placed in  $S$ . In evaluating  $F_S$ , group the indices at each site and adjoin a one-dimensional factor at each unused site. Compatibility means that enlarging  $S$  leaves  $H(T; x)$  unchanged.
+3. For each nonzero  $T$ , the price depends on  $x$  only through the labeled distances  $\|x_i - x_j\|$ , and  $H(T; tx) = tH(T; x)$  for  $t \geq 0$ .
 
 i One common bit Three independent bits
 
@@ -248,15 +246,11 @@ Taking  $n$ th roots and letting  $n \rightarrow \infty$  gives  $F(X)^m \leq CF
 
 <span id="page-10-1"></span>
 
-## 3
-
-## Geodesic extension
+## 3 Geodesic extension
 
 Can one insert a point between two existing sites while preserving the prices of all tensors on the old sites? The next theorem gives such an extension for every division of the distance between the sites. Its second assertion adds a site at the center of a star and identifies the least possible weighted sum of the new wire lengths. We then use an exterior-algebra identity to control tensor prices as one or more indices move between sites.
 
-## 3.1
-
-## Extending a spectral point by one party
+## 3.1 Extending a spectral point by one party
 
 For an additional party  $p$ , let  $\iota$  embed old tensors by the trivial leg at  $p$ . We say  $F'$  *extends*  $F$  if  $F'(\iota T) = F(T)$  for every old tensor. This condition fixes the old spectrum values, including those of tensors with many nontrivial legs.
 
@@ -264,10 +258,13 @@ For an additional party  $p$ , let  $\iota$  embed old tensors by the trivial le
 
 1. For  $a \neq b$  in  $J$  and any nonnegative  $\lambda_a, \lambda_b$  with  $\lambda_a + \lambda_b = d_F(a, b)$  there is an extension by  $p$  such that  $d_{F'}(a, p) = \lambda_a$  and  $d_{F'}(p, b) = \lambda_b$ .
 
-| 2. For integers \$w _ { i } \geq 0\$ on J, put |        |                                                            |       |
-|------------------------------------------------|--------|------------------------------------------------------------|-------|
-|                                                | gF (w) | ≥1, su 0 log2 h F(T) , T ∈ iJ O k 2 hwi , h ∈ Z. = h p T̸= |       |
-| Then                                           |        | gF (w) = F′ extends min F i∈J X widF′(p, i).               | (3.1) |
+2. For integers $w_i \geq 0$ on $J$, put
+
+$$g_F(w)=\sup_{h\geq 1,\ T\neq 0}\frac{\log_2 F(T)}{h},\qquad T\in\bigotimes_{i\in J}k^{2^{hw_i}},\quad h\in\mathbb{Z}.$$
+
+Then
+
+$$g_F(w)=\min_{F'\text{ extends }F}\ \sum_{i\in J}w_i\,d_{F'}(p,i).\quad (3.1)$$
 
 For each width profile w the minimum is attained by an extension whose center p may depend on w. Taking w to be the indicator of a subset gives the equal-dimension star.
 
@@ -331,11 +328,11 @@ For  $s > 0$  use  $b = \lfloor Q^{1-s} \rfloor$  for sufficiently large  $Q$ , 
 
 *Proof.* Put  $t = d(A, B)$ . The index-moving estimate handles  $t = 0$  and  $u \in \{0, 1\}$ . A one-dimensional index is trivial, so assume  $q \geq 2$  and  $0 < u < 1$ . In the  $n$ th power the marked index has dimension  $Q = q^n$ . Using the matrices in Equation (3.2), replace the marked index  $j$  by a fresh index  $i$  of the same dimension, with row and column indices  $\beta, \alpha$  on  $\wedge^b k^Q$  at  $B, A$ . The two arrays have entries
 
-$$\sum_i (D_j L_i) \beta \alpha(T^n) \dots j \dots \quad \text{and} \quad \sum_i (L_i D_j) \beta \alpha(T^n) \dots j \dots.$$
+$$\sum_j (D_j L_i)_{\beta\alpha}(T^n)_{\dots j\dots} \quad \text{and} \quad \sum_j (L_i D_j)_{\beta\alpha}(T^n)_{\dots j\dots}.$$
 
 Their sum, with  $i$  at  $C$ , is  $T_C^n E_{AB}(R)$ . The two arrays have local implementations with the following wire dimensions. In both rows  $\alpha$  starts at  $A$ ,  $\beta$  ends at  $B$ , and the new index  $i$  is at  $C$ .
 
-A B α −−→ Li R R+ −−−→ Dj Dj R− −−−→ Li −−→ β R
+$$\begin{array}{ccccc} A & & C & & B \\ \alpha & \xrightarrow{R} & L_i & \xrightarrow{R_+} & D_j \\ D_j & \xrightarrow{R_-} & L_i & \xrightarrow{R} & \beta \end{array}$$
 
 Contraction by  $D_j$  uses the old index of  $T_B^n$  in the first row and that of  $T_A^n$  in the second. Both implementations are local restrictions even when sites coincide. Subadditivity,  $d(A, C) = ut$  and  $d(C, B) = (1 - u)t$  give
 
@@ -410,9 +407,9 @@ The two terminal pairs  $(X_+, X_-)$  and  $(Y_+, Y_-)$  carry the original wire
 
 <!-- page 17 -->
 
-## X
+<span id="page-16-0"></span>*[Diagram: two graphs T_+ (left) and T_- (right), each with four outer points X_+, Y_+, X_-, Y_- joined by line segments to two small squares (the local tensors), which are joined to each other by one thick wire. In T_+ the wire is horizontal and labelled r_+, with X_+ and Y_+ attached to the left square and Y_- and X_- to the right square. In T_- the wire is vertical and labelled r_-, with X_+ and Y_- attached to the top square and Y_+ and X_- to the bottom square.]*
 
-<span id="page-16-0"></span>**Figure 3.** The two factorizations of Theorem 4.1. In each summand the two squares are local tensors. The wire joining them has dimension equal to the flattening rank  $r_+$  or  $r_-$  across the corresponding cut. The dimensions on the four outer wires agree in both summands.
+**Figure 3.** The two factorizations of Theorem 4.1. In each summand the two squares are local tensors. The wire joining them has dimension equal to the flattening rank  $r_+$  or  $r_-$  across the corresponding cut. The dimensions on the four outer wires agree in both summands.
 
 Proof of Theorem 4.1. The construction has three steps. We identify an integral pairing of operators, factor it through states with two different energy bounds, and count the states allowed by each bound.
 
@@ -628,7 +625,7 @@ Here  $\sigma_D$  is the rotation-invariant measure with this normalization. The
 
 <span id="page-24-0"></span>**Theorem 5.3** (Mean width of a shared label). *Suppose  $\mathbb{R}^D$  embeds isometrically in a spectral space. For every nonempty finite set  $V \subseteq \mathbb{R}^D$ , the price of its binary diagonal is  $\delta(V) = W(V)$ . Consequently the price of a common  $q$ -valued label on  $V$  is  $(\log q)W(V)$ .*
 
-Proof. For fixed V , the price of the diagonal with one additional leg is a convex function of that leg’s position. At each site of V the new leg can be copied locally, so all these values equal δ(V ). Throughout their convex hull the price is therefore at most δ(V ), and discarding the added leg gives the reverse inequality. We may thus write δ(K) for the price of any finite set with convex hull K.
+Proof. For fixed $V$, the price of the diagonal with one additional leg is a convex function of that leg’s position. At each site of $V$ the new leg can be copied locally, so all these values equal $\delta(V)$. Throughout their convex hull the price is therefore at most $\delta(V)$, and discarding the added leg gives the reverse inequality. We may thus write $\delta(K)$ for the price of any finite set with convex hull $K$.
 
 *Minkowski sums.* First assume  $\delta(tK) = t\delta(K)$  for  $t > 0$ . The translation argument in Lemma 5.1 applies to the diagonal. To see subadditivity for Minkowski addition, list the vertices  $(x_i)$  of  $K$  and  $(y_j)$  of  $L$ . Take a diagonal with one leg for each pair  $(i, j)$ . Placing this leg at  $x_i$  gives price  $\delta(K)$ , and placing it at  $y_j$  gives price  $\delta(L)$ . At the midpoint placement the convex hull is  $\frac{1}{2}(K + L)$ . Joint convexity and homogeneity give  $\delta(K + L) \leq \delta(K) + \delta(L)$ . In particular,  $\delta$  is Lipschitz in Hausdorff distance. Polytopes within distance  $\varepsilon$  of each other are each contained in the sum of the other with  $\varepsilon$  times a fixed cube containing the unit ball.
 
@@ -818,8 +815,8 @@ $$A > 1, \quad p > 1, \quad T_0 = 2^{-W} \text{ for a positive integer } W.$$
 
 Write  $n = 2^h$ . For all sufficiently large integers  $h$  and every integer  $h \leq w \leq h^A$ , the protocol has the following properties, uniformly in  $h, w$  and the permutation. All constant bounds and finite menus may depend on the fixed parameters and on  $F, k$ .
 
-1. 1. Give each of  $O(n)$  sites a fixed layer coordinate. The available layers are 0 and  $\pm Me_j$  for  $1 \leq j \leq k$ , with  $M > 1$  a fixed integer. The payload ports encode two lists of  $n$  records of width  $w$  in layer zero. Each of  $N_c = O(nw)$  catalyst bits is paired from  $-Me_j$  to  $+Me_j$  for an assigned direction  $j$ . Each site has  $O(w)$  external bits. These assignments are independent of the tags and all selectors. For any valid permutation tags, the tensor of the prescribed payload matching times these catalyst identities equals an ordinary sum over  $F$  of the terms below.
-2. 2. A deterministic control reads the tags and the selector. The selector has  $O(nh \text{ polylog } h)$  bits. The control rejects invalid selectors and describes one term per accepted selector. It is an advised RAM with  $O(h)$ -bit words,  $O(n \text{ polylog } h)$  word steps, and the same bound on the numbers of input, output, memory, and advice words. Each step acts on a bounded number of registers and accessed words, including its address computation and next control state, by a Boolean circuit of size  $O(h \text{ polylog } h)$  apart from memory selection (a fixed circuit for each time step, regardless of transcript).
+1. Give each of  $O(n)$  sites a fixed layer coordinate. The available layers are 0 and  $\pm Me_j$  for  $1 \leq j \leq k$ , with  $M > 1$  a fixed integer. The payload ports encode two lists of  $n$  records of width  $w$  in layer zero. Each of  $N_c = O(nw)$  catalyst bits is paired from  $-Me_j$  to  $+Me_j$  for an assigned direction  $j$ . Each site has  $O(w)$  external bits. These assignments are independent of the tags and all selectors. For any valid permutation tags, the tensor of the prescribed payload matching times these catalyst identities equals an ordinary sum over  $F$  of the terms below.
+2. A deterministic control reads the tags and the selector. The selector has  $O(nh \text{ polylog } h)$  bits. The control rejects invalid selectors and describes one term per accepted selector. It is an advised RAM with  $O(h)$ -bit words,  $O(n \text{ polylog } h)$  word steps, and the same bound on the numbers of input, output, memory, and advice words. Each step acts on a bounded number of registers and accessed words, including its address computation and next control state, by a Boolean circuit of size  $O(h \text{ polylog } h)$  apart from memory selection (a fixed circuit for each time step, regardless of transcript).
 
 <!-- page 33 -->
 
@@ -828,9 +825,7 @@ Write  $n = 2^h$ . For all sufficiently large integers  $h$  and every integer  
 ## 4. Every accepted term obeys
 
 <span id="page-32-1"></span>
-$$\sum_{\text{links}} (\lambda y + t^p) \leq 10n + \frac{2MN_c}{w}.$$
-
-(9.1)
+$$\sum_{\text{links}} (\lambda y + t^p) \leq 10n + \frac{2MN_c}{w}.\quad (9.1)$$
 
 <span id="page-32-0"></span>Theorem 9.2 (Routing under a maximal flat dimension). Let F be a finite field whose largest spectral flat has dimension k. For every real A > 1, every rational p > 1, and all sufficiently large integers W with pW integral, there is a multidirectional routing protocol as in Definition 9.1.
 
@@ -988,15 +983,15 @@ Use a separate column for each position occurrence, including an external positi
 
 <!-- page 41 -->
 
-1. 1. A tile from column  $b$  to column  $c$  has one horizontal link  $b \rightarrow c$  at each layer, of scale  $t$  and length 1. A fixed identification between lists has one horizontal link at each layer of scale and length zero.
-2. 2. For each group  $G$ , choose a bounded-degree bipartite graph on its output and input positions, called the *sampler*. It must have an edge between any two subsets on the respective sides of cardinality at least  $\delta l_G$ . Here  $\delta > 0$  will be fixed after  $W$ . To construct it, take a union of  $D_0$  independent uniform matchings. The probability for a single matching to miss fixed sets of the specified sizes is at most  $\exp(-\delta^2 l_G)$ . A union bound over at most  $4^{l_G}$  pairs works for a fixed  $D_0 > (\ln 4 + 1)/\delta^2$ . Fix suitable matchings for each group. Every edge gives a core *join* between the corresponding columns at each layer, of scale and length zero. The adjacency lists have  $O_{W, \delta}(n)$  words.
-3. 3. One activation can buy a matching of links from input to output positions within groups in layer zero. Every such probe has scale  $t$  and length 1. Use separate slots per activation. For tiles and probes, the slot groups are indexed by stage, group and layer. Private groups of bounded size implement scale-zero links. Thus all scale- $t$  groups have size  $2^{th+O_W(1)}$  up to fixed multiplicative constants.
+1. A tile from column  $b$  to column  $c$  has one horizontal link  $b \rightarrow c$  at each layer, of scale  $t$  and length 1. A fixed identification between lists has one horizontal link at each layer of scale and length zero.
+2. For each group  $G$ , choose a bounded-degree bipartite graph on its output and input positions, called the *sampler*. It must have an edge between any two subsets on the respective sides of cardinality at least  $\delta l_G$ . Here  $\delta > 0$  will be fixed after  $W$ . To construct it, take a union of  $D_0$  independent uniform matchings. The probability for a single matching to miss fixed sets of the specified sizes is at most  $\exp(-\delta^2 l_G)$ . A union bound over at most  $4^{l_G}$  pairs works for a fixed  $D_0 > (\ln 4 + 1)/\delta^2$ . Fix suitable matchings for each group. Every edge gives a core *join* between the corresponding columns at each layer, of scale and length zero. The adjacency lists have  $O_{W, \delta}(n)$  words.
+3. One activation can buy a matching of links from input to output positions within groups in layer zero. Every such probe has scale  $t$  and length 1. Use separate slots per activation. For tiles and probes, the slot groups are indexed by stage, group and layer. Private groups of bounded size implement scale-zero links. Thus all scale- $t$  groups have size  $2^{th+O_W(1)}$  up to fixed multiplicative constants.
 
 Only the tile links incur a positive core capacity charge. For W sufficiently large we have
 
 $$P_{\text{core}} = (1 + 2k)Nt^p \leq 1,$$
 
-## because N = O(1/t) and p > 1.
+because N = O(1/t) and p > 1.
 
 Include one commodity for each external payload pair. Its route has length  $a_i = N$ . For a tile  $b \rightarrow c$  install  $2k$  further commodity indices, one for each  $\alpha \in \{\pm e_1, \dots, \pm e_k\}$ , on the pair consisting of the center of  $b$  and the  $M\alpha$  end of  $c$ . We call these commodities *altimeters*. A horizontal tile link and a vertical link give a route of length  $a_i = M + 1$  (Figure 4). The core-ball radius is chosen large enough that the ball at the start of any payload route contains its entire route and all sites of its columns. We also require this for any chain of  $H$  distinct tiles in one group, with successive tiles connected by a join. These paths have bounded hop length, independent of  $M$ . Their endpoints are in the ball even if a probe has been purchased between them.
 
@@ -1393,7 +1388,9 @@ $$\mathbb{E} d(x_a, x_b)^2 \leq (1 + \varepsilon) \gamma \mathcal{E}_{G_{UV}}(x)
 
 The first term uses independent uniform vertices in a single fiber. For the second,  $b$  is uniform on  $\Omega$ , so the mean squared distance from  $x_{\pi^{-1}(b)}$  to  $x_b$  is the permutation-edge energy.
 
-Average the two weighted matrices over all ordered adjacencies and normalize their sum to be stochastic. The Grassmannian estimate bounds V by the energy of this matrix times (m − η)  (1 + ε)γ + 1 + 1/ε = αγ + (m − η)(1 + 1/ε).
+Average the two weighted matrices over all ordered adjacencies and normalize their sum to be stochastic. The Grassmannian estimate bounds $\mathcal{V}$ by the energy of this matrix times
+
+$$(m-\eta)\big((1+\varepsilon)\gamma+1+1/\varepsilon\big)=\alpha\gamma+(m-\eta)(1+1/\varepsilon).$$
 
 Since  $\alpha > 1$ , iteration gives the bound  $C'\alpha^j$ . There are only a fixed number of ordered adjacencies, depending on  $m$ , so each step increases the support per row by at most a fixed multiple of the old support plus a constant. At step  $j$  the support is at most  $C_j D$ .
 
@@ -1559,16 +1556,14 @@ Write  $a_u$  for the string of incident half-wire indices at position  $u$ , an
 
 <span id="page-62-1"></span>
 
-| W((au)u) = X X Y Kv,ι (au)πι(u)=v , z v  | (13.1) |
-|--------------------------------------------|--------|
-|--------------------------------------------|--------|
+$$W((a_u)_u)=\sum_{\iota}\sum_{z}\prod_{v}K_{v,\iota}\big((a_u)_{\pi_\iota(u)=v},\,z|_v\big).\quad (13.1)$$
 
 Here  $\iota$  is a list of admitted motif terms. The new topology, widths, placement  $\pi_t$  of old positions, and kernels are determined by this list. The variable  $z$  chooses one string per new actual arc, used at both ends. A kernel consists of local ties, sums over local indices, and entries of the maps in Theorem 12.1. After multiplying by arbitrary old vertex factors and summing the  $a_u$ , every whole old factor belongs to the new vertex  $\pi_t(u)$ . In this sum the two old half-wire indices can be chosen separately, as their former equality has been expanded. Any uncontracted indices of an old factor move with it. All identities below hold in every commutative unital ring satisfying the fixed equations on the map entries.
 
 <span id="page-62-0"></span>**Theorem 13.1** (Iterated compression). *Suppose there are ports over  $\mathbb{F}$  in the sense of Definition 11.1. Use the family of connected loop-free symmetric regular graphs of fixed degree and arbitrarily large power-of-two orders from Section 11. Its squared-distance Poincaré bound holds with one constant for every spectral wire pseudometric over  $\mathbb{F}$ . There exist a power-of-two degree  $d_0$ , a positive integer  $b_0$ , a constant  $C_2 \geq 2$  and finitely many motif templates, all fixed, with the following property. Let a network of the stated form have  $P_0$  positions of degree  $d_0$ , maximum width  $W_0$ , and at least  $Tb_0$  lane coordinates, for  $T \geq 1$ . It has an exact expansion by  $T$  blocks of local identities (13.1), ending at degree  $d_0$ . The same finite system of parameter equations, satisfiable in  $\mathbb{F}$ , suffices for every network and  $T$ . For every sequence of admitted terms,*
 
 <span id="page-62-3"></span>
-$$\sum_{e \text{ finite}} b_e \leq \sqrt{\mathcal{L}_T} \leq 2^{-T} (\sqrt{\mathcal{L}_0} + O(P_0)). \quad (13.2)$$
+$$\sum_{e \text{ final}} b_e \leq \sqrt{\mathcal{L}_T} \leq 2^{-T} (\sqrt{\mathcal{L}_0} + O(P_0)). \quad (13.2)$$
 
 *All intermediate wire and kernel fields have length at most  $C_2^T(W_0 + 1)$ . At each final position, the recursive expansion of its vertex tensor uses at most  $C_2^T$  occurrences of vertices, map entries and fields. This counts each initial factor and each map entry as an unevaluated operation in the local contraction, with one occurrence shared by all values of its hidden indices. For fixed arguments, a nonzero map entry contributes a monomial of parameter degree at most  $C_2^T(W_0 + 1)$ .*
 
@@ -1580,9 +1575,9 @@ The lane coordinates let us replicate each base arc in four endpoint configurati
 
 <!-- page 64 -->
 
-1. 1. Packing the thick positions produces  $P/K$  new positions. Each thick-thick bundle contains  $K/4$  wires. Every other wire is assigned as a CD demand to the bundle of its thin  $C$  endpoint, with  $Q$  per bundle.
-2. 2. In either layout the packed endpoints  $A, B$  and the image  $D^* = \pi(D)$  of the other endpoint have distinct bases in each motif. Each of these three roles occurs exactly  $dQ$  times per new position.
-3. 3. Translation of the remaining lane preserves the assignments, placements and unweighted slots. Slot numbering, including the padding to any admissible output degree, can be determined by bounded-size lists per new position after a greedy scan of the base.
+1. Packing the thick positions produces  $P/K$  new positions. Each thick-thick bundle contains  $K/4$  wires. Every other wire is assigned as a CD demand to the bundle of its thin  $C$  endpoint, with  $Q$  per bundle.
+2. In either layout the packed endpoints  $A, B$  and the image  $D^* = \pi(D)$  of the other endpoint have distinct bases in each motif. Each of these three roles occurs exactly  $dQ$  times per new position.
+3. Translation of the remaining lane preserves the assignments, placements and unweighted slots. Slot numbering, including the padding to any admissible output degree, can be determined by bounded-size lists per new position after a greedy scan of the base.
 
 *Proof.* Color the base greedily with  $2d + 1$  colors. Split the lane as  $(U, h, j, g)$ , where  $U$  supplies one bit per color,  $h$  indexes the  $d$  outgoing slots,  $j$  is a tag in a binary vector space of order  $J$ , and  $g$  is the remaining lane. We determine  $J$  below. Call a position thick if its base-color bit is 1, and thin otherwise. Put  $K = 2^{2d+1}d$ , the number of pairs  $(U, h)$ . Along a base arc the endpoint colors are distinct. With  $j, g$  fixed at one end, the two tests use distinct free bits of  $U$  up to translations. They are independent fair tests, also independently of  $h$  at either end. Consequently each of the four endpoint types occurs  $K/4$  times.
 
@@ -1622,9 +1617,7 @@ With current degree  $d$ , the step works for every sufficiently large power of 
 
 <span id="page-64-1"></span>
 
-| Lnew ≤ ρL + Od,d′(P 2 ). | (13.3) |
-|--------------------------|--------|
-|--------------------------|--------|
+$$\mathcal{L}_{\text{new}} \leq \rho\mathcal{L} + O_{d,d'}(P^2).\quad (13.3)$$
 
 The fixed field and motif data may enter all implicit constants.
 
@@ -1644,9 +1637,7 @@ In layout 1 put the fresh  $M$  at  $A$  and the fresh  $N$  at  $D^*$ . All edg
 
 **Regularizing the degree.** Lemma 13.2 arranges that  $A, B, D^*$  have distinct bases in each motif and that each of these three roles occurs exactly  $dQ$  times at every new position, in either layout. The new arc mass is  $p' = 1/(P'd') = pKd/d'$ . For every surviving type  $e$  use  $m_e = \lfloor pq_e/p' \rfloor$  parallel arcs per occurrence, oriented by its two roles in a fixed order. Take  $d'$  large enough that  $m_e > 0$  and  $m_ep' \geq (1 - \delta_0)pq_e$  for all types. Since each role occurs  $dQ$  times, both the in-count and the out-count at every position are
 
-| dQ | e surviving y | X t | me ≤ dQp(1 + r)/p′ = d ′ . pe |
-|----|---------------|-----|-------------------------------|
-|----|---------------|-----|-------------------------------|
+$$dQ\sum_{e\ \text{surviving type}} m_e \leq dQ\,p(1+r)/p' = d'.$$
 
 Fill the common deficit with zero-width arcs as in Lemma 13.2. The slots commute with translations of the remaining lane, so the new graph again has fixed displacements on its base arcs. This symmetry concerns only the unweighted slots. Widths and map entries may differ on every lane.
 
@@ -1681,7 +1672,7 @@ $$\mathcal{L}_{\text{new}} \leq C_* \mathcal{L} + O_D(P^2), \quad C_* = d_0 + 2H
 
 <!-- page 68 -->
 
-## In particular $C_*$ is independent of $D$ .
+In particular $C_*$ is independent of $D$ .
 
 The internal identities and the external wires produce the kernel in Equation (13.1). Before the internal replacements, summing an external wire with its segment ties restores the old wire equalities. Each port now has  $1 + d_H$  arcs in each direction. Pad the deficit with zero-width arcs from each port to the next in cyclic order. The external arcs have distinct old base endpoints. Internal and padding arcs have distinct port endpoints. All slots commute with translations of the remaining lane. One old position stays at each new position, the number of local maps and fields there is bounded in terms of  $D$ , and their lengths are  $O_D(W + 1)$  when the incoming maximum width is  $W$ .
 
@@ -1729,7 +1720,7 @@ To implement the slots and placements of Lemma 13.2, a shrinking substep uses th
 
 integer widths of polynomial magnitude. The numerators and denominators therefore use  $O(\log n)$  bits after clearing a fixed denominator. The grid, payload and rounding tests for an index likewise use fixed rational tables and integer comparisons.
 
-1. 3. Store the chosen layout once for the level. Scan old positions, appending each position exactly once to the preimage list at its selected destination. For a thin position this takes the recorded endpoint of its one assigned bundle, even when the position carries roles in several motifs. Record each role incidence separately at this same destination. Generate the surviving slots for each motif together with endpoints, role edge and subdivision number. Include zero-width slots and generate the prescribed dummy slots. At each position order the outgoing and incoming slots separately by origin, using the motif's identity relative to that position's lane, its role edge and subdivision number, or the dummy slot's identity. These keys use only the combinatorial placement in the chosen layout. In particular they are independent of payload widths. Give each generated actual arc its own record indexed by its absolute motif ID, role edge and subdivision number (or its dummy ID). Both endpoint lists carry that address. After each bounded list is sorted, write its local slot number back to the corresponding endpoint field in the arc record. A scan of the outgoing slots at lane zero can now read the destination slot and xor displacement directly. Since translation preserves the relative keys, these are the base records for every lane. The individual widths and term indices stay in the actual records. Split surviving widths as prescribed. Record the argument slices for the maps, the internal identifications of absorbed supplies and the slices occupying the new incident arcs.
+3. Store the chosen layout once for the level. Scan old positions, appending each position exactly once to the preimage list at its selected destination. For a thin position this takes the recorded endpoint of its one assigned bundle, even when the position carries roles in several motifs. Record each role incidence separately at this same destination. Generate the surviving slots for each motif together with endpoints, role edge and subdivision number. Include zero-width slots and generate the prescribed dummy slots. At each position order the outgoing and incoming slots separately by origin, using the motif's identity relative to that position's lane, its role edge and subdivision number, or the dummy slot's identity. These keys use only the combinatorial placement in the chosen layout. In particular they are independent of payload widths. Give each generated actual arc its own record indexed by its absolute motif ID, role edge and subdivision number (or its dummy ID). Both endpoint lists carry that address. After each bounded list is sorted, write its local slot number back to the corresponding endpoint field in the arc record. A scan of the outgoing slots at lane zero can now read the destination slot and xor displacement directly. Since translation preserves the relative keys, these are the base records for every lane. The individual widths and term indices stay in the actual records. Split surviving widths as prescribed. Record the argument slices for the maps, the internal identifications of absorbed supplies and the slices occupying the new incident arcs.
 
 For a degree refresh the port blocks have fixed size  $D$ . For each old base arc and source block, list its  $D$  actual arcs in source-port order, using the known translated port at the other end. This describes both ends of the concatenated external arc. In each block guess one internal motif term as above and record its demand, supply and map arguments. The new incoming and outgoing lists each have one external slot. Reserve the other slots for the indicated internal and dummy arcs. These direct correspondences specify the slices and ties at every port.
 
@@ -1971,15 +1962,13 @@ To run this evaluator on the exact grid, we must split its work among ticks. Bot
 
 $$\sum_h \sum_{t \in \{0,1\}^{L(h)}} \prod_j f_{h,j}(u|_{J_{h,j}}, t).$$
 
-## (h
-
 Here h ranges over admitted compression histories of s blocks, t lists the bits on the final wires, and j ranges over final compressor positions. For each h, the sets Jh,j partition the input-advice positions, keeping each pair in one set.
 
 For all sufficiently large  $w$ , each history has at most  $V^{0.6}$  factors. A canonical history and its numerical descriptors use at most  $V^{0.6}$  bits. Checking the history and constructing the descriptors takes deterministic time at most  $V^{0.6}$ , independently of the values of the input bits and shared bits. The descriptors specify the input pairs as lists of intervals and the shared string length  $L(h) \leq 2^{-s}Uw^{O(1)}$ .
 
 Each Jh,j has size at most V 0.6 . A weighted subroutine evaluates fh,j from the bits at these positions, with indexed access to t and the descriptors. Its running time on each path is at most Wj , where the descriptors give integer charges satisfying
 
-## $$\sum_j W_j \leq U w^{c2}, \quad \max_j W_j \leq V^{0.6}.$$
+$$\sum_j W_j \leq U w^{c_2}, \quad \max_j W_j \leq V^{0.6}.$$
 
 The work exponent c2 depends only on the trace simulation and the fixed compressor over F. It is fixed before choosing the exponent A in Theorem 15.1.
 

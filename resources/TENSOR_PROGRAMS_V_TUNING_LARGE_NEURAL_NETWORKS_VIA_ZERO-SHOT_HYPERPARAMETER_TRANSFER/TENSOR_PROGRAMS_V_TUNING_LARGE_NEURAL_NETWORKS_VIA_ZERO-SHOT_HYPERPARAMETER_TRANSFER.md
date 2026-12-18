@@ -63,22 +63,11 @@ standard parametrization (SP) ensures activations are of unit order at initializ
 
 learning rate (also see Fig. 5). We leverage µP to zero-shot transfer HPs from small models to large models in this work – that is, we obtain near optimal HPs on a large model without directly tuning it at all! While practitioners have always guessed HPs of large models from those of small models, the results are hit-or-miss at best because of incorrect parametrization. For example, as shown in Fig. 1, in a Transformer, the optimal learning rate is stable with width in µP (right) but far from so in standard parametrization (left). In addition to width, we empirically verify that, with a few caveats, HPs can also be transferred across depth (in Section 6.1) as well as batch size, language model sequence length, and training time (in Appendix G.2.1). This reduces the tuning problem of an (arbitrarily) large model to that of a (fixed-sized) small model. Our overall procedure, which we call µTransfer, is summarized in Algorithm 1 and Fig. 2, and the HPs we cover are summarized in Tables 1 and 2.
 
-<span id="page-1-1"></span>![Technical illustration: Comparison of standard practice versus our method for mu transfer.]()There are several benefits to our approach: 1. **Better Performance:**  $\mu$ Transfer is not just about predicting how the optimal learning rate scales in SP. In general, we expect the  $\mu$ Transferred model to outperform its SP counterpart with learning rate optimally tuned. For example, this is the case in Fig. 1 with the width-8192 Transformer. We discuss the reason for this in Section 5 and Appendix C. 2. **Speedup:** It provides massive speedup to the tuning of large models. For example, we are able to outperform published numbers of (350M) BERT-large [11] purely by zero-shot HP transfer, with tuning cost approximately equal to 1 BERT-large pretraining. Likewise, we outperform the published numbers of the 6.7B GPT-3 model [7] with tuning cost being only 7% of total pretraining cost. For models on this scale, HP tuning is not feasible at all without our  
-Standard Practice  
-\$\$\$\$\$\$  
-Directly tune large model  
-Our Method  
- $\mu$   
-\$\$  
- $\mu$   
-Shrink  
-Tune  
-Transfer  
+<span id="page-1-1"></span>There are several benefits to our approach: 1. **Better Performance:**  $\mu$ Transfer is not just about predicting how the optimal learning rate scales in SP. In general, we expect the  $\mu$ Transferred model to outperform its SP counterpart with learning rate optimally tuned. For example, this is the case in Fig. 1 with the width-8192 Transformer. We discuss the reason for this in Section 5 and Appendix C. 2. **Speedup:** It provides massive speedup to the tuning of large models. For example, we are able to outperform published numbers of (350M) BERT-large [11] purely by zero-shot HP transfer, with tuning cost approximately equal to 1 BERT-large pretraining. Likewise, we outperform the published numbers of the 6.7B GPT-3 model [7] with tuning cost being only 7% of total pretraining cost. For models on this scale, HP tuning is not feasible at all without our approach. 3. **Tune Once for Whole Family:** For any fixed family of models with varying width and depth (such as the BERT family or the GPT-3 family), we only need to tune a single small model and can reuse its HPs for all models in the family.<sup>3</sup> For example, we will use this technique to tune BERT-base (110M parameters) and BERT-large (350M parameters) simultaneously by transferring from a 13M model. **4. Better Compute Utilization:** While large model training needs to be distributed across many GPUs, the small model tuning can happen on individual GPUs, greatly increasing the level of parallelism for tuning (and in the context of organizational compute clusters, better scheduling and utilization ratio). **5. Painless Transition from Exploration to Scaling Up:** Often, researchers explore new ideas on small models but, when scaling up, find their HPs optimized during exploration work poorly on large models.  $\mu$ Transfer would solve this problem.
+
+*[Diagram: two panels. Standard Practice (top): a large model is tuned directly, at high cost (six dollar signs; "Directly tune large model"). Our Method (bottom): the model is shrunk in width (Shrink), the small model is tuned at low cost (two dollar signs; Tune), and the tuned hyperparameters are copied back to the large model (Transfer), with $\mu$P marked on both.]*
+
 Figure 2: Illustration of  $\mu$ Transfer
-
-A two-panel diagram comparing standard practice and our method for mu transfer. The top panel shows direct tuning of a large model, while the bottom panel shows shrinking and tuning followed by transfer.
-
-**approach. 3. Tune Once for Whole Family:** For any fixed family of models with varying width and depth (such as the BERT family or the GPT-3 family), we only need to tune a single small model and can reuse its HPs for all models in the family.<sup>3</sup> For example, we will use this technique to tune BERT-base (110M parameters) and BERT-large (350M parameters) simultaneously by transferring from a 13M model. **4. Better Compute Utilization:** While large model training needs to be distributed across many GPUs, the small model tuning can happen on individual GPUs, greatly increasing the level of parallelism for tuning (and in the context of organizational compute clusters, better scheduling and utilization ratio). **5. Painless Transition from Exploration to Scaling Up:** Often, researchers explore new ideas on small models but, when scaling up, find their HPs optimized during exploration work poorly on large models.  $\mu$ Transfer would solve this problem.
 
 In addition to the HP stability property, we find that wider is better throughout training in µP, in contrast to SP (Section 8). This increases the reliability of model scaling in deep learning.
 
@@ -123,15 +112,13 @@ The Central Limit Theorem (CLT) says that, if  $x_1, \dots, x_n$  are iid sample
 
 <span id="page-2-2"></span>
 
-| Fn(c) def = x1,...,xn E f(c(x1 + · · · + xn)) | (1) |
-|-----------------------------------------------|-----|
-|-----------------------------------------------|-----|
+$$F_n(c) \stackrel{\text{def}}{=} \mathbb{E}_{x_1, \dots, x_n} f(c(x_1 + \cdots + x_n)) \quad (1)$$
 
 over  $c \in \mathbb{R}$ , for some bounded continuous function  $f : \mathbb{R} \rightarrow \mathbb{R}$ . If we reparametrize  $c = \alpha / \sqrt{n}$  for
 
  $\alpha \in \mathbb{R}$ , then by CLT,  $G_n(\alpha) \stackrel{\text{def}}{=} F_n(c) \rightarrow \mathbb{E} f(\mathcal{N}(0, \alpha^2))$  stabilizes into a function of  $\alpha$  as  $n \rightarrow \infty$ .
 
-Then for sufficiently large  $n$ , the optimal  $\alpha_n^* \stackrel{\text{def}}{=} \arg \min_{\alpha} G_N(\alpha)$  should be close to  $\alpha_N^*$  for any  $N > n$ , and indeed, for  $N = \infty$  — this precisely means we can *transfer* the optimal  $c_n^*$  or  $\alpha_n^*$  for a smaller problem (say  $F_N$ ) to a larger problem (say  $F_N$ ):  $G_N$  is approximately minimized by  $\alpha_n^*$  and  $F_N$  is approximately minimized by  $c_n^* \sqrt{n/N}$ . Because the transfer algorithm is simply copying  $\alpha$ , we say the parametrization  $c = \alpha/\sqrt{n}$  is the *correct parametrization* for this problem.
+Then for sufficiently large  $n$ , the optimal  $\alpha_n^* \stackrel{\text{def}}{=} \arg \min_{\alpha} G_n(\alpha)$  should be close to  $\alpha_N^*$  for any  $N > n$ , and indeed, for  $N = \infty$  — this precisely means we can *transfer* the optimal  $c_n^*$  or  $\alpha_n^*$  for a smaller problem (say  $F_n$ ) to a larger problem (say  $F_N$ ):  $G_N$  is approximately minimized by  $\alpha_n^*$  and  $F_N$  is approximately minimized by  $c_n^* \sqrt{n/N}$ . Because the transfer algorithm is simply copying  $\alpha$ , we say the parametrization  $c = \alpha/\sqrt{n}$  is the *correct parametrization* for this problem.
 
 In the scenario studied in this paper,  $x_1, \dots, x_n$  are akin to randomly initialized parameters of a width- $n$  neural network,  $c$  is akin to a HP such as learning rate, and  $f$  is the test-set performance of the network *after training*, so that  $F_n$  gives its expectation over random initializations. Just as in this example, if we parametrize the learning rate and other HPs correctly, then we can directly copy the optimal HPs for a narrower network into a wide network and expect approximately optimal
 
@@ -195,13 +182,13 @@ Figure 3: MLP width different hidden sizes trained for 20 epoch on CIFAR-10 usin
 
 <!-- page 5 -->
 
-<span id="page-4-1"></span>**Table 3:  $\mu\text{P}[\text{57}]$  and SP for General Neural Networks.** Here, we emphasize the *scaling with width* (fan\_in or fan\_out); in practice, we may insert tunable multipliers in front of fan\_in and fan\_out as in Eq. (4). The fan\_out of a bias vector is its dimension (whereas fan\_in is 1). **Purple text** highlights key differences from standard parametrization (SP); **Gray text** recalls the corresponding SP. **SGD** (resp. *Adam*) here can be replaced by variants such as SGD with momentum (resp. Adagrad, etc); see **Appendix B.3** for other optimizers. In general, the three columns here can be interpreted as linear layers that have {finite, infinite, infinite} input dimension and {infinite, finite, infinite} output dimension in an infinite-width network; this description generalizes more readily to other parameters such as those of layernorm. Transformer  $\mu\text{P}$  requires one more modification ( $1/d$  attention instead of  $1/\sqrt{d}$ ); see **Definition 4.1**. This version of  $\mu\text{P}$  gets rid of parameter multipliers; for the version similar to that in [57], see **Table 9**. Also see **Table 8** for a  $\mu\text{P}$  formulation that is easier to implement (and compatible with input/output weight sharing). Further explanation of this table can be found in **Appendix B**. Its derivation can be found in **Appendix J**.
+<span id="page-4-1"></span>**Table 3:  $\mu\text{P}[\text{57}]$  and SP for General Neural Networks.** Here, we emphasize the *scaling with width* ($\text{fan\_in}$ or $\text{fan\_out}$); in practice, we may insert tunable multipliers in front of $\text{fan\_in}$ and $\text{fan\_out}$ as in Eq. (4). The $\text{fan\_out}$ of a bias vector is its dimension (whereas $\text{fan\_in}$ is 1). **Purple text** highlights key differences from standard parametrization (SP); **Gray text** recalls the corresponding SP. **SGD** (resp. *Adam*) here can be replaced by variants such as SGD with momentum (resp. Adagrad, etc); see **Appendix B.3** for other optimizers. In general, the three columns here can be interpreted as linear layers that have {finite, infinite, infinite} input dimension and {infinite, finite, infinite} output dimension in an infinite-width network; this description generalizes more readily to other parameters such as those of layernorm. Transformer  $\mu\text{P}$  requires one more modification ( $1/d$  attention instead of  $1/\sqrt{d}$ ); see **Definition 4.1**. This version of  $\mu\text{P}$  gets rid of parameter multipliers; for the version similar to that in [57], see **Table 9**. Also see **Table 8** for a  $\mu\text{P}$  formulation that is easier to implement (and compatible with input/output weight sharing). Further explanation of this table can be found in **Appendix B**. Its derivation can be found in **Appendix J**.
 
-|            | Input weights & all biases | Output weights |             | Hidden weights |
-|------------|----------------------------|----------------|-------------|----------------|
-| Init. Var. | 1/fan_in                   | 1/fan_in2      | ( 1/fan_in) | 1/fan_in       |
-| SGD LR     | fan_out (1)                | 1/fan_in       | (1)         |                |
-| Adam LR    | 1                          | 1/fan_in       | (1)         | 1/fan_in (1)   |
+|  | Input weights & all biases | Output weights | Hidden weights |
+|---|---|---|---|
+| Init. Var. | $1/\text{fan\_in}$ | $1/\text{fan\_in}^2$ $(1/\text{fan\_in})$ | $1/\text{fan\_in}$ |
+| SGD LR | $\text{fan\_out}$ $(1)$ | $1/\text{fan\_in}$ $(1)$ | $1$ |
+| Adam LR | $1$ | $1/\text{fan\_in}$ $(1)$ | $1/\text{fan\_in}$ $(1)$ |
 
 as  $d_{model}$ , with  $d_k = d_q = d_v = d_{model}/n_{head}$  and  $d_{ffn} = 4d_{model}$ . The models are trained on wikitext-2 for 5 epochs. In [Fig. 18](#) in the appendix we also show the instability of initialization scale and other HPs.
 
@@ -213,15 +200,13 @@ We show that µP solves the problems we see in Section 3.
 
 MLP with µP For the MLP in Section 3, to switch to µP, we just need to modify Eq. (2)’s initialization of the last layer and its learning rates of the first and last layer as well as of the biases. The basic form is7
 
-initialize W∼ N (0, /din), W∼ N (0, /n), W∼ N (0, /n ), b,= 0 −1 (3)
+$$\begin{aligned} &\text{initialize} \quad W^1 \sim \mathcal{N}(0, 1/d_{in}), \ W^2 \sim \mathcal{N}(0, 1/n), \ W^3 \sim \mathcal{N}(0, 1/n^2), \ b^{\{1,2\}} = 0 \\ &\text{with SGD learning rates} \quad \eta_{W^1} = \eta_{b^1} = \eta_{b^2} = \eta n, \ \eta_{W^2} = \eta, \ \eta_{W^3} = \eta n^{-1}. \end{aligned} \quad (3)$$
 
-Here,  $\eta$  specifies the “master” learning rate, and we highlighted in purple the differences in the two parametrizations. This basic form makes clear the *scaling with width*  $n$  of the parametrization, but in practice we will often insert (possibly tune-able) multiplicative constants in front of each appearance of  $n$ . For example, this is useful when we would like to be consistent with a SP MLP at a *base width*  $n_0$ . Then we may insert constants as follows: For  $\hat{n} \stackrel{\text{def}}{=} n/n_0$ ,
+Here,  $\eta$  specifies the “master” learning rate, and we highlighted in purple the differences in the two parametrizations. This basic form makes clear the *scaling with width*  $n$  of the parametrization, but in practice we will often insert (possibly tune-able) multiplicative constants in front of each appearance of  $n$ . For example, this is useful when we would like to be consistent with a SP MLP at a *base width*  $n_0$ . Then we may insert constants as follows: For  $\tilde{n} \stackrel{\text{def}}{=} n/n_0$ ,
 
 <span id="page-4-2"></span>
 
-| initialize W∼ N (0, /din), W∼ N (0, /n), | ˜ | W3 ∼ | N (0, /n·n), | b,= ˜ −1 0 | (4) |
-|------------------------------------------|---|------|--------------|------------|-----|
-|------------------------------------------|---|------|--------------|------------|-----|
+$$\begin{aligned} &\text{initialize} \quad W^1 \sim \mathcal{N}(0, 1/d_{in}), \ W^2 \sim \mathcal{N}(0, 1/n), \ W^3 \sim \mathcal{N}(0, 1/(n \cdot \tilde{n})), \ b^{\{1,2\}} = 0 \\ &\text{with SGD learning rates} \quad \eta_{W^1} = \eta_{b^1} = \eta_{b^2} = \eta \tilde{n}, \ \eta_{W^2} = \eta, \ \eta_{W^3} = \eta \tilde{n}^{-1}. \end{aligned} \quad (4)$$
 
 Then at width  $n = n_0$ , all purple factors above are 1, and the parametrization is identical to SP (Eq. (2)) at width  $n_0$ . Of course, as  $n$  increases from  $n_0$ , then Eq. (4) quickly deviates from Eq. (2). In other words, for a particular  $n$ ,  $\mu$ P and SP can be identical up to the choice of some constants (in this case  $n_0$ ), but  $\mu$ P determines a different “set” of networks and optimization trajectory than SP as one varies  $n$ . As we will see empirically in the next section, this deviation is crucial for HP transfer. Indeed, in Fig. 3(right), we plot the CIFAR10 performances, over various learning rates and widths, of  $\mu$ P MLPs with  $n_0 = 128$ . In contrast to SP, the optimal learning rate under  $\mu$ P is stable. This means that, the best learning rate for a width-128 network is also best for a width-8192 network in  $\mu$ P — i.e. HP transfer *works* — but not for SP. In addition, we observe performance for a fixed learning rate always weakly improves with width in  $\mu$ P, but not in SP.
 
@@ -235,7 +220,7 @@ This MLP µP example can be generalized easily to general neural networks traine
 
 <span id="page-5-3"></span>Width Training Loss Depth Training Loss log2LearningRate g2 out 2.5 og2Init (a) (b) (c) (d) R Schedul (f
 
-Figure 4: Empirical validation of the stability of four representative hyperparameters on pre- LN Transformers in µP: learning rate, last layer weight multiplier αoutput, weight initialization standard deviation, and learning rate schedule. We use the following learning rate schedules: (a) linear decay; (b) StepLR @ [5k, 8k] with a decay factor of 0.1; (c) StepLR @ [4k, 7k] with a decay factor of 0.3; (d) cosine annealing; (e) constant; (f) inverse square-root decay. All models are trained on wikitext-2 for 10k steps. When not specified in the legend, the width used is 256, depth 2, batch size 20, sequence length 256, and LR schedule constant. We sweep a particular HP, corresponding to each column, while fixing all others constant. See Section 6.1 for discussion of these results.
+Figure 4: Empirical validation of the stability of four representative hyperparameters on pre- LN Transformers in µP: learning rate, last layer weight multiplier  $\alpha_{output}$ , weight initialization standard deviation, and learning rate schedule. We use the following learning rate schedules: (a) linear decay; (b) StepLR @ [5k, 8k] with a decay factor of 0.1; (c) StepLR @ [4k, 7k] with a decay factor of 0.3; (d) cosine annealing; (e) constant; (f) inverse square-root decay. All models are trained on wikitext-2 for 10k steps. When not specified in the legend, the width used is 256, depth 2, batch size 20, sequence length 256, and LR schedule constant. We sweep a particular HP, corresponding to each column, while fixing all others constant. See Section 6.1 for discussion of these results.
 
 <span id="page-5-1"></span>**Transformers with  $\mu$ P** We repeat the experiments with base width  $n_0 = 128$  for Transformers:
 
@@ -264,13 +249,11 @@ $$f(x) = (V^\top U + \theta n^{-1} U^\top U + \theta n V^\top V + \theta^2 U^\to
 
 <!-- page 7 -->
 
-<span id="page-6-0"></span>SP std(xt x0) P std(xt x0)
-
-2000 width 4000
+<span id="page-6-0"></span>*[Diagram: a 2 by 3 grid of plots of std(x_t - x_0) against width (0 to about 4000) for t = 0 to 4, with columns logits, attn logits and word embedding; the top row is SP and the bottom row is µP. In SP the logits (up to about 1.6) and attn logits (up to about 50) grow with width while the word embedding curves stay flat (about 0.0017 at most); in µP all three stay flat in width (logits up to about 0.15, attn logits about 0.12, word embedding about 0.0015).]*
 
 **Figure 5: Logits and attention logits, but not word embeddings, of a Transformer blow up with width in SP after 1 step of training.** In contrast, all three are well-behaved with width in  $\mu\text{P}$ . Here we measure how much different values change coordinatewise from initialization over 4 steps of Adam updates, as a function of width. Specifically, we plot the standard deviation of the coordinates of  $x_t - x_0$ , for  $t = 0, \dots, 4$ , and  $x \in \{\text{logits, attention logits, word embeddings}\}$ , where  $t = 0$  indicates initialization.
 
-## and one can verify this is Θ(1) and thus does not blow up with width.9
+and one can verify this is Θ(1) and thus does not blow up with width.9
 
 Some Layers Update Too Fast, Others Too Slow One can observe the same behavior in more advanced architectures like Transformers and optimizers like Adam; in fact, in SP, other hidden quantities like attention logits will also blow up with width after 1 step, but in µP still remain bounded, as shown in Fig. 5(middle).
 
@@ -346,7 +329,7 @@ We pick the HP combination that achieves the lowest validation loss15 for each t
 
 Sample Quality of Proxy Model vs Target Model The Pareto frontier in Fig. 6(right) suggests that, given a fixed number of random samples from the HP space, 1) tuning the target model directly yields slightly better results than tuning the proxy model (while taking much more compute of course), but 2) this performance gap seems to vanish as more samples are taken. This can be explained by the intuition that the narrower proxy model is a “noisy estimator” of the wide target model [57].With few samples, this noise can distort the random HP search, but with more samples, this noise is suppressed.
 
-<span id="page-8-3"></span>35. 35. 35.0 BLEU Score 34.6 34. Met
+<span id="page-8-3"></span>*[Diagram: two panels of BLEU score (about 34.4 to 35.4) for the methods Ours (blue) and Conventional (orange); the left panel plots against log2 compute (-4 to 3), where the blue curve lies above and to the left of the orange one, and the right panel plots against the number of samples (10 to 60), where the orange curve is slightly below blue at few samples and the two nearly coincide by about 20 samples.]*
 
 **Figure 6: Efficiency-performance Pareto frontier of  $\mu$ Transfer compared to conventional tuning on IWSLT Transformer, using random HP search as the base method.** We plot the *median* BLEU score over 25 trials (Left) against relative compute budget in log scale and (Right) against number of HP samples taken. While with the same number of samples,  $\mu$ Transfer slightly underperforms conventional tuning, this gap vanishes with more samples, and in terms of compute, our Pareto frontier strongly and consistently dominates that of conventional tuning. Note that, in larger models (e.g. BERT or GPT-3, not shown here), we believe our efficiency advantage will only widen as our small proxy model can stay the same size while the target model grows.
 
@@ -411,40 +394,32 @@ In order to further verify µTransfer at scale, we applied it to GPT-3 6.7B [7] 
 
 Table 7: GPT-3 6.7B Pretraining. Selected evaluation results for the GPT-3 6.7B model tuned with µTransfer (transfered from a small proxy model of 40M parameters), compared to the results published in [7] and a re-run with original HPs, as well as the 13B model in [7] for reference. Note that the perplexities in this table are based on a custom tokenization and are not comparable to the literature. The validation loss refers to the loss achieved on a random held-out part of our dataset. Zero-shot, One-Shot and Few-Shot refer to the number of additional query and answer pairs passed in the context when performing the sampling-based evaluations. See Appendix F.4 for full evaluation.
 
-| Task                | Metric        | 6.7B+µP | 6.7B re-run | 6.7B [7] |     | 13B [7] |
-|---------------------|---------------|---------|-------------|----------|-----|---------|
-| Validation loss     | cross-entropy | 1.98    | 2.03        |          |     |         |
-| PTB                 | perplexity    | 11.4    | 13.0        |          |     |         |
-| WikiText-103        | perplexity    | 8.56    | 9.13        |          |     |         |
-| One Billion Words   | perplexity    | 20.5    | 21.7        |          |     |         |
-| LAMBADA Zero-Shot   | accuracy      | 73.5    | 70.8        | 70.3     |     | 72.5    |
-| LAMBADA One-Shot    | accuracy      | 69.9    | 64.8        | 65.4     |     | 69.0    |
-| LAMBADA Few-Shot    | accuracy      | 74.7    | 77.1        | 79.1     |     | 81.3    |
-| HellaSwag Zero-Shot | accuracy      | 72.0    | 66.7        | 67.4     |     | 70.9    |
-| HellaSwag One-Shot  | accuracy      | 71.1    | 65.9        | 66.5     |     | 70.0    |
-| HellaSwag Few-Shot  | accuracy      | 72.4    | 66.4        | 67.3     |     | 71.3    |
-| 0                   |               |         |             |          | .00 |         |
+| Task | Metric | 6.7B+µP | 6.7B re-run | 6.7B [7] | 13B [7] |
+|---|---|---|---|---|---|
+| Validation loss | cross-entropy | 1.98 | 2.03 | - | - |
+| PTB | perplexity | 11.4 | 13.0 | - | - |
+| WikiText-103 | perplexity | 8.56 | 9.13 | - | - |
+| One Billion Words | perplexity | 20.5 | 21.7 | - | - |
+| LAMBADA Zero-Shot | accuracy | 73.5 | 70.8 | 70.3 | 72.5 |
+| LAMBADA One-Shot | accuracy | 69.9 | 64.8 | 65.4 | 69.0 |
+| LAMBADA Few-Shot | accuracy | 74.7 | 77.1 | 79.1 | 81.3 |
+| HellaSwag Zero-Shot | accuracy | 72.0 | 66.7 | 67.4 | 70.9 |
+| HellaSwag One-Shot | accuracy | 71.1 | 65.9 | 66.5 | 70.0 |
+| HellaSwag Few-Shot | accuracy | 72.4 | 66.4 | 67.3 | 71.3 |
 
 <span id="page-10-2"></span>
 
-| Training Loss |      |      |             |      |       |      |               |      |       |
-|---------------|------|------|-------------|------|-------|------|---------------|------|-------|
-|               | 8000 | 1000 | 4000 6000   | 8000 | 10000 | 2000 | 4000 6000     | 8000 | 10000 |
-|               |      |      | raining Ste |      |       |      | Training Step |      |       |
+*[Diagram: three panels of training loss against training step (0 to 10000) for widths 128 to 4096: µP with LR = 0.001 (Left), SP with LR = 0.00025 (Middle) and SP with LR = 0.001 (Right).]*
 
 Figure 7: Wider is always better in training loss under µP, but not in SP, given the same HP. Learning curves for µP and SP with different learning rates, aggregated over 5 seeds. (Left) Wider µP models always achieve better training loss at any time in training. (Middle) If using a small learning rate, SP models can appear to do so up to some large width, at which point the pattern fails (at width 2048 in our plot). (Right) If using a large learning rate, SP model can strictly do worse with width; here the SP model is identical to the µP model in (Left) at width 128.
 
 <span id="page-10-0"></span>
 
-## 8
-
-## Wider is Better in µP Throughout Training
+## 8 Wider is Better in µP Throughout Training
 
 In earlier plots like Figs. 1 and 3, we saw that at the end of training, wider is always better in µP but not in SP. In fact, we find this to be true throughout training, as seen in Fig. 7, modulo noise from random initialization and/or data ordering, and assuming the output layer is zero-initialized (which has no impact on performance as discussed in Appendix D.2). We then stress-tested this on a µP GPT-3 Transformer (on the GPT-3 training data) by scaling width from 256 to 32,768 using a fixed set of HPs (Fig. 8). Wider models consistently match or outperform narrower models at each point in training (except a brief period around 1e8 training tokens, likely due to noise because we ran only 1 seed due to computational cost). Our observation suggests that wider models are strictly more data-efficient if scaled appropriately. By
 
-<span id="page-10-3"></span>Validation loss
-
-0.6 0. Training tokens
+<span id="page-10-3"></span>*[Diagram: validation loss against training tokens (0 to 1.4e9) for model widths 256 to 32768; the curves for wider models lie lower.]*
 
 Figure 8: Stress-testing “wider-is-better” in µP. Here we trained a GPT-3 transformer with 4 layers and widths from 256 to 32,768. Modulo a brief period around 1e8 training tokens, wider is better throughout training.
 
@@ -532,7 +507,7 @@ Acknowledgements In alphabetical order, we thank Arthur Jacot, Arturs Backurs, C
 <!-- page 16 -->
 
 [33] Myle Ott, Sergey Edunov, Alexei Baevski, Angela Fan, Sam Gross, Nathan Ng, David Grangier, and Michael Auli. fairseq: A fast, extensible toolkit for sequence modeling, mit license. In Proceedings of NAACL-HLT 2019: Demonstrations, 2019. [34] Daniel S. Park, Jascha Sohl-Dickstein, Quoc V. Le, and Samuel L. Smith. The Effect of Network Width on Stochastic Gradient Descent and Generalization: an Empirical Study. May 2019. URL https://arxiv.org/abs/1905.03776v1. [35] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas Kopf, Edward Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy, Benoit Steiner, Lu Fang, Junjie Bai, and Soumith Chintala. Pytorch: An imperative style, high-performance deep learning library, bsd-style license. In H. Wallach, H. Larochelle, A. Beygelzimer, F. dÁlché Buc, E. Fox, and  
-R. Garnett, editors, Advances in Neural Information Processing Systems 32, pages 8024–8035. Curran Associates, Inc., 2019. URL http://papers.neurips.cc/paper/ 9015-pytorch-an-imperative-style-high-performance-deep-learning-library. pdf. [36] Valerio Perrone, Rodolphe Jenatton, Matthias W Seeger, and Cedric Archambeau. Scalable Hyperparameter Transfer Learning. NeurIPS 2018, page 11. [37] Martin Popel and Ondˇrej Bojar. Training Tips for the Transformer Model. The Prague Bulletin of Mathematical Linguistics, 110(1):43–70, April 2018. ISSN 1804-0462. doi: 10.2478/ pralin-2018-0002. URL http://content.sciendo.com/view/journals/pralin/110/ 1/article-p43.xml. [38] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. arXiv:1910.10683 [cs, stat], July 2020. URL http://arxiv.org/ abs/1910.10683. [39] Jonathan S. Rosenfeld, Amir Rosenfeld, Yonatan Belinkov, and Nir Shavit. A Constructive Prediction of the Generalization Error Across Scales. arXiv:1909.12673 [cs, stat], December  
+R. Garnett, editors, Advances in Neural Information Processing Systems 32, pages 8024–8035. Curran Associates, Inc., 2019. URL http://papers.neurips.cc/paper/ 9015-pytorch-an-imperative-style-high-performance-deep-learning-library. pdf. [36] Valerio Perrone, Rodolphe Jenatton, Matthias W Seeger, and Cedric Archambeau. Scalable Hyperparameter Transfer Learning. NeurIPS 2018, page 11. [37] Martin Popel and Ondřej Bojar. Training Tips for the Transformer Model. The Prague Bulletin of Mathematical Linguistics, 110(1):43–70, April 2018. ISSN 1804-0462. doi: 10.2478/ pralin-2018-0002. URL http://content.sciendo.com/view/journals/pralin/110/ 1/article-p43.xml. [38] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J. Liu. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. arXiv:1910.10683 [cs, stat], July 2020. URL http://arxiv.org/ abs/1910.10683. [39] Jonathan S. Rosenfeld, Amir Rosenfeld, Yonatan Belinkov, and Nir Shavit. A Constructive Prediction of the Generalization Error Across Scales. arXiv:1909.12673 [cs, stat], December  
 2019. URL http://arxiv.org/abs/1909.12673. [40] Samuel S. Schoenholz, Justin Gilmer, Surya Ganguli, and Jascha Sohl-Dickstein. Deep Information Propagation. arXiv:1611.01232 [cs, stat], November 2016. URL http://arxiv.org/ abs/1611.01232. [41] Christopher J. Shallue, Jaehoon Lee, Joseph Antognini, Jascha Sohl-Dickstein, Roy Frostig, and George E. Dahl. Measuring the Effects of Data Parallelism on Neural Network Training. arXiv:1811.03600 [cs, stat], November 2018. URL http://arxiv.org/abs/1811.03600. [42] Noam Shazeer and Mitchell Stern. Adafactor: Adaptive Learning Rates with Sublinear Memory Cost. April 2018. URL https://arxiv.org/abs/1804.04235v1. [43] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper, and Bryan Catanzaro. Megatron-lm: Training multi-billion parameter language models using model parallelism. CoRR, abs/1909.08053, 2019. URL http://arxiv.org/abs/1909.08053. [44] Samuel L. Smith, Pieter-Jan Kindermans, and Quoc V. Le. Don’t Decay the Learning Rate, Increase the Batch Size. arXiv:1711.00489 [cs, stat], November 2017. URL http://arxiv. org/abs/1711.00489. [45] Jasper Snoek, Hugo Larochelle, and Ryan P. Adams. Practical bayesian optimization of machine learning algorithms, 2012. [46] Jasper Snoek, Oren Rippel, Kevin Swersky, Ryan Kiros, Nadathur Satish, Narayanan Sundaram, Md. Mostofa Ali Patwary, Prabhat, and Ryan P. Adams. Scalable bayesian optimization using deep neural networks, 2015. [47] Danny Stoll, Jörg K.H. Franke, Diane Wagner, Simon Selg, and Frank Hutter. Hyperparameter transfer across developer adjustments, 2021. URL https://openreview.net/forum?id= WPO0vDYLXem.
 
 <!-- page 17 -->
@@ -588,7 +563,6 @@ Contents 1 Introduction 1 2 Parametrization Matters: A Primer 3 3 Hyperparameter
 ## List of Figures
 
 | 1 Training loss against learning rate on Transformers of varying $d_{model}$ trained with Adam . . . . . | 1 |
-|----------------------------------------------------------------------------------------------------------|---|
 |----------------------------------------------------------------------------------------------------------|---|
 
 <!-- page 21 -->
@@ -669,26 +643,27 @@ In addition to Table 3, we provide Table 8 as an equivalent µP formulation that
 
 <!-- page 23 -->
 
-<span id="page-22-1"></span>Table 8: Alternative (Equivalent) µP Formulation for Easier Implementation. Same format as in Table 3. In contrast to the formulation in Table 3, here all “vector-like” parameters (i.e. those that have only one dimension tending to infinity), including input and output weights and biases, have the same width scaling for initialization variance and SGD/Adam LR (note the 1/fan\_in for input weight/bias init. var. is Θ(1) in width). This has two benefits in practice: 1) implementation is unified and simplified for all “vector-like” parameters; 2) input and output weights can now be tied, in contrast to Table 3, which is a common design feature of Transformer models. Note that in this table, for biases, the fan\_in is 1 (compare to PyTorch nn.Linear default initialization of biases, where fan\_in refers to fan\_in of the layer.) This table can be derived from Table 3 via Lemma J.1. See Appendix B for further explanations.
+<span id="page-22-1"></span>Table 8: Alternative (Equivalent) µP Formulation for Easier Implementation. Same format as in Table 3. In contrast to the formulation in Table 3, here all “vector-like” parameters (i.e. those that have only one dimension tending to infinity), including input and output weights and biases, have the same width scaling for initialization variance and SGD/Adam LR (note the $1/\text{fan\_in}$ for input weight/bias init. var. is $\Theta(1)$ in width). This has two benefits in practice: 1) implementation is unified and simplified for all “vector-like” parameters; 2) input and output weights can now be tied, in contrast to Table 3, which is a common design feature of Transformer models. Note that in this table, for biases, the $\text{fan\_in}$ is 1 (compare to PyTorch nn.Linear default initialization of biases, where $\text{fan\_in}$ refers to $\text{fan\_in}$ of the layer.) This table can be derived from Table 3 via Lemma J.1. See Appendix B for further explanations.
 
-|                   | Input weights & all biases |                 | Output weights | Hidden weights |
-|-------------------|----------------------------|-----------------|----------------|----------------|
-| Init. Var.        | 1/fan_in                   | 1               | ( 1/fan_in)    | 1/fan_in       |
-| Multiplier SGD LR | fan_out (1)                | 1/fan_in fan_in | (1) (1)        | 1              |
-| Adam LR           | 1                          |                 | 1              | 1/fan_in (1)   |
+|  | Input weights & all biases | Output weights | Hidden weights |
+|---|---|---|---|
+| Init. Var. | $1/\text{fan\_in}$ | $1$ $(1/\text{fan\_in})$ | $1/\text{fan\_in}$ |
+| Multiplier | $1$ | $1/\text{fan\_in}$ $(1)$ | $1$ |
+| SGD LR | $\text{fan\_out}$ $(1)$ | $\text{fan\_in}$ $(1)$ | $1$ |
+| Adam LR | $1$ | $1$ | $1/\text{fan\_in}$ $(1)$ |
 
 <span id="page-22-0"></span>
 
 Table 9: µP Formulation in the Style of [57]. This table can be derived from Table 3 via Lemma J.1.
 
-|            | Input weights & all biases |             | Output weights  | Hidden weights |
-|------------|----------------------------|-------------|-----------------|----------------|
-| Init. Var. | 1/fan_out                  | ( 1/fan_in) | 1/fan_in        | 1/fan_in       |
-| Multiplier | √ fan_out                  | (1)         | 1/ √ fan_in (1) |                |
-| SGD LR     |                            |             | 1               | 1              |
-| Adam LR    | 1/ √ fan_out               | (1)         | 1/ √ fan_in (1) | 1/fan_in (1)   |
+|  | Input weights & all biases | Output weights | Hidden weights |
+|---|---|---|---|
+| Init. Var. | $1/\text{fan\_out}$ $(1/\text{fan\_in})$ | $1/\text{fan\_in}$ | $1/\text{fan\_in}$ |
+| Multiplier | $\sqrt{\text{fan\_out}}$ $(1)$ | $1/\sqrt{\text{fan\_in}}$ $(1)$ | $1$ |
+| SGD LR | $1$ | $1$ | $1$ |
+| Adam LR | $1/\sqrt{\text{fan\_out}}$ $(1)$ | $1/\sqrt{\text{fan\_in}}$ $(1)$ | $1/\text{fan\_in}$ $(1)$ |
 
-advantage of Table 8 is that it gives a uniform scaling rule of initialization and learning rate for all vector-like parameters. The multiplier rule in Table 8 can be more interpreted more generally as the following: a multiplier of order 1/fan\_in should accompany any weight that maps an infinite dimension to a finite one. This interpretation then nicely covers both the output logits and the attention logits (i.e. 1/d attention).
+advantage of Table 8 is that it gives a uniform scaling rule of initialization and learning rate for all vector-like parameters. The multiplier rule in Table 8 can be more interpreted more generally as the following: a multiplier of order $1/\text{fan\_in}$ should accompany any weight that maps an infinite dimension to a finite one. This interpretation then nicely covers both the output logits and the attention logits (i.e. $1/d$ attention).
 
 Scalar-like parameters are not as common as matrix-like and vector-like ones, but we will mention a few examples in Appendix B.2. The scaling rule for their initialization, learning rate (for both SGD and Adam), and multiplier is very simple: hold them constant with width.
 
@@ -710,15 +685,15 @@ To ground the abstract description in Tables 3, 8 and 9, we walk through the par
 
 We assume that the user wants to replicate SP when the model widths are equal to some base widths for example, when  $d_{model} = d_{model,0} = 128$ ,  $d_{ffn} = d_{ffn,0} = 512$ , etc, as in the MLP example in [Section 4](#). For this purpose, it's useful to define  $\tilde{d}_{model} = d_{model}/d_{model,0}$ ,  $\tilde{d}_{ffn} = d_{ffn}/d_{ffn,0}$ , and so on. One can always take  $d_{model,0} = d_{ffn,0} = \cdots = 1$  for a “pure”  $\mu$ P.
 
-Below, we introduce hyperparameters σ•, η• for each parameter tensor, as well as a few multipliers α•. One may always tie σ• (resp. η•) across all parameter tensors, but in our experiments, we found it beneficial to at least distinguish the input and output layer initialization and learning rates.
+Below, we introduce hyperparameters $\sigma_\bullet, \eta_\bullet$ for each parameter tensor, as well as a few multipliers $\alpha_\bullet$. One may always tie $\sigma_\bullet$ (resp. $\eta_\bullet$) across all parameter tensors, but in our experiments, we found it beneficial to at least distinguish the input and output layer initialization and learning rates.
 
-Input Word Embeddings The input word embedding matrix Wwordemb has size dmodel × vocabsize, where vocabsize is the fan-in and dmodel is the fan-out. Follow the “input weight & all biases” column in Tables 3, 8 and 9. For example, for Tables 3 and 8,
+Input Word Embeddings The input word embedding matrix $W^{wordemb}$ has size $d_{model} \times vocabsize$, where $vocabsize$ is the fan-in and $d_{model}$ is the fan-out. Follow the “input weight & all biases” column in Tables 3, 8 and 9. For example, for Tables 3 and 8,
 
 $$W^{wordemb} \sim \mathcal{N}(0, \sigma_{wordemb}^2), \quad \text{with Adam LR } \eta_{wordemb}$$
 
-Note here, because fan-in (vocabsize) here is independent of width (dmodel), the “1/fan\_in” for the initialization variance in these tables is equivalent to “1”, i.e. the initialization variance can be anything fixed with width. In this case of the word embedding, setting the variance to 1, for example, is more natural than setting the variance to 1/fan\_in, because the embedding is one-hot (1/fan\_in would be more natural for image inputs).
+Note here, because fan-in ($vocabsize$) here is independent of width ($d_{model}$), the “$1/\text{fan\_in}$” for the initialization variance in these tables is equivalent to “1”, i.e. the initialization variance can be anything fixed with width. In this case of the word embedding, setting the variance to 1, for example, is more natural than setting the variance to $1/\text{fan\_in}$, because the embedding is one-hot ($1/\text{fan\_in}$ would be more natural for image inputs).
 
-Positional Embeddings The (absolute or relative) positional embedding matrix Wposemb has size dmodel × contextsize, where contextsize is the fan-in and dmodel is the fan-out. With the same discussion as above for input word embeddings, follow the “input weight & all biases” column in Tables 3, 8 and 9. For example, for Tables 3 and 8,
+Positional Embeddings The (absolute or relative) positional embedding matrix $W^{posemb}$ has size $d_{model} \times contextsize$, where $contextsize$ is the fan-in and $d_{model}$ is the fan-out. With the same discussion as above for input word embeddings, follow the “input weight & all biases” column in Tables 3, 8 and 9. For example, for Tables 3 and 8,
 
 $$W^{posemb} \sim \mathcal{N}(0, \sigma_{posemb}^2), \quad \text{with Adam LR } \eta_{posemb}$$
 
@@ -726,13 +701,9 @@ $$W^{posemb} \sim \mathcal{N}(0, \sigma_{posemb}^2), \quad \text{with Adam LR } 
 
 $$w^{LN} \leftarrow 1, \quad \text{with Adam LR } \eta_{LNw}, \quad \text{and} \quad b^{LN} \leftarrow 0, \quad \text{with Adam LR } \eta_{LNb}$$
 
-**Self-Attention** There are 4 matrices,  $W^q, W^k \in \mathbb{R}^{(d_k n_{\text{head}} \times d_{\text{model}})}, W^v \in \mathbb{R}^{(d_v n_{\text{head}} \times d_{\text{model}})$ , and  $W^o \in \mathbb{R}^{d_{\text{model}} \times (d_v n_{\text{head}})}$  (where the shapes are  $\mathbb{R}_{\text{fan\_out}} \times \mathbb{R}_{\text{fan\_in}})$ . Since  $d_{\text{model}}, (d_k n_{\text{head}})$ , and  $(d_v n_{\text{head}})$  all scale with width (where the latter two are commonly just set to  $d_{\text{model}}$ ), all 4 matrices should be parametrized according to the “hidden weights” column in [Tables 3, 8 and 9](#). For example, for [Tables 3](#) and 8,
+**Self-Attention** There are 4 matrices,  $W^q, W^k \in \mathbb{R}^{(d_k n_{head}) \times d_{model}}, W^v \in \mathbb{R}^{(d_v n_{head}) \times d_{model}}$ , and  $W^o \in \mathbb{R}^{d_{model} \times (d_v n_{head})}$  (where the shapes are  $\mathbb{R}^{\text{fan\_out} \times \text{fan\_in}}$ ). Since  $d_{\text{model}}, (d_k n_{\text{head}})$ , and  $(d_v n_{\text{head}})$  all scale with width (where the latter two are commonly just set to  $d_{\text{model}}$ ), all 4 matrices should be parametrized according to the “hidden weights” column in [Tables 3, 8 and 9](#). For example, for [Tables 3](#) and 8,
 
-| \$W ^ q \sim \mathcal { N } ( 0 , \sigma _ q ^ 2 / d _ { m o d e l } ) ,\$ | with Adam LR ηq/ ˜dmodel                                                     |
-|----------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| Wk ∼ N (0, σ2 k/dmodel),                                                   | with Adam LR ηk/ ˜dmodel                                                     |
-| \$W ^ v \sim \mathcal { N } ( 0 , \sigma _ v ^ 2 / d _ { m o d e l } ) ,\$ | with Adam LR ηv/ ˜dmodel                                                     |
-| Wo ∼ N (0, σ2 o/(dvnhead)),                                                | with Adam LR \$\eta _ o / ( \tilde { d } _ v \tilde { n } _ { h e a d } )\$. |
+$$\begin{aligned} W^q &\sim \mathcal{N}(0, \sigma_q^2/d_{model}), & \text{with Adam LR } &\eta_q/\tilde{d}_{model} \\ W^k &\sim \mathcal{N}(0, \sigma_k^2/d_{model}), & \text{with Adam LR } &\eta_k/\tilde{d}_{model} \\ W^v &\sim \mathcal{N}(0, \sigma_v^2/d_{model}), & \text{with Adam LR } &\eta_v/\tilde{d}_{model} \\ W^o &\sim \mathcal{N}(0, \sigma_o^2/(d_v n_{head})), & \text{with Adam LR } &\eta_o/(\tilde{d}_v \tilde{n}_{head}). \end{aligned}$$
 
 **Attention Logit Scaling** We use  $1/d$  instead of  $1/\sqrt{d}$  attention. To be compatible with  $1/\sqrt{d}$  attention when at a particular base  $d_{head} = d_{head,0}$ , we set
 
@@ -744,9 +715,7 @@ where  $\alpha_{attn}$  is a tunable multiplier.
 
 **MLP** There are 2 matrices,  $W^1 \in \mathbb{R}^{d_{ffn} \times d_{model}}, W^2 \in \mathbb{R}^{d_{model} \times d_{ffn}}$  (where the shapes are  $\mathbb{R}^{fan\_out \times fan\_in}$ ), where  $d_{ffn}$  is commonly set to  $4d_{model}$ . Since both  $d_{model}, d_{ffn}$  scale with width, both matrices are considered “hidden weights.” For example, for [Tables 3 and 8](#),
 
-| \$W ^ 1 \sim \mathcal { N } ( 0 , \sigma _ q ^ 2 / d _ { m o d e l } ) ,\$ | with Adam LR ηq/ dmodel |
-|----------------------------------------------------------------------------|-------------------------|
-| W2 ∼ N (0, σ2 k/df fn),                                                    | with Adam LR ηk/ ˜df fn |
+$$\begin{aligned} W^1 &\sim \mathcal{N}(0, \sigma_q^2/d_{model}), & \text{with Adam LR } &\eta_q/\tilde{d}_{model} \\ W^2 &\sim \mathcal{N}(0, \sigma_k^2/d_{ffn}), & \text{with Adam LR } &\eta_k/\tilde{d}_{ffn} \end{aligned}$$
 
 Word Unembeddings Symmetric to the discussion on input word embeddings, the output word unembeddings should be parametrized according to the “output weights” column of Tables 3, 8 and 9. Often, the unembeddings are tied with the embeddings, and Tables 8 and 9 allow for this as their initialization schemes are symmetric between input and output weights.
 
@@ -769,7 +738,7 @@ where  $z$  is the final layer embedding of a token, and  $\alpha_{output}$  is 
 
 Learnable scalar multipliers For learnable scalar multipliers (e.g., softmax inverse temperature), one can initialize them to 1 and use a constant (in width) learning rate for both SGD and Adam. This is compatible with Tables 3, 8 and 9.
 
-Positional Bias Some Transformers use positional bias (of size contextsize×contextsize, which are added to the attention logits). They are considered “scalar-like” in that it has no width dimension. One can initialize them to 0 and use a constant (in width) learning rate for both SGD and Adam. This is compatible with Tables 3, 8 and 9.
+Positional Bias Some Transformers use positional bias (of size $contextsize \times contextsize$, which are added to the attention logits). They are considered “scalar-like” in that it has no width dimension. One can initialize them to 0 and use a constant (in width) learning rate for both SGD and Adam. This is compatible with Tables 3, 8 and 9.
 
 Spatial MLPs Recent works [12, 24, 31, 48, 49] on MLP-only architectures in NLP and CV replace the self-attention layer in Transformers with MLPs across tokens or spatial locations. In our language here, such MLPs have finite input and output dimensions (the context size) and infinite hidden dimensions, so their input, output, and hidden weights should be parametrized via the corresponding columns in Tables 3, 8 and 9.
 
@@ -1013,9 +982,7 @@ IWSLT14 De-En is a well-known machine translation benchmark. We use a Transforme
 
 <span id="page-30-1"></span>
 
-## F.2
-
-## WMT
+## F.2 WMT
 
 We scale up to WMT14 En-De using the large Transformer from [50], with a  $d_{model} = 1/4d_{ffn} = 1024$  and  $d_q = d_k = d_v = d_{model}/n_{head} = 64$ . We use the exact same setup and reproduce their result as our baseline. Then, we build the proxy model by shrinking the target model's  $d_{model}$  from the original 1024 to 256,  $d_{ffn}$  from 4096 to 256 and  $n_{head}$  from 16 to 4. This reduces the total parameter count from 211M to 15M. We then perform the HP search on the proxy model and take the best according to validation loss, before testing on the target model. We tune via random search the learning rate  $\eta$ , the output layer parameter multiplier  $\alpha_{output}$ , and the attention key-projection weight multiplier  $\alpha_{attn}$  following the grid
 
@@ -1025,15 +992,13 @@ We scale up to WMT14 En-De using the large Transformer from [50], with a  $d_{mo
 
 <span id="page-30-2"></span>
 
-## F.3
-
-## BERT
+## F.3 BERT
 
 Details of BERT Prototype Our proxy model has 10 Transformer layers with dmodel = df fn = 256. We also reduce the number of attention heads to 8 with a dhead of 32. We call it BERT Prototype since we can increase its width and depth according to our definitions to recover both BERT Base and BERT Large, which enables us to sweep HPs once and use for both models. Overall, BERT Prototype has 13M trainable parameters, a fraction of the 110M in BERT Base and the 350M in BERT Large.
 
 <!-- page 32 -->
 
-Hyperparameters Tuned for Pretraining We tune the following HPs for pretraining: Adam learning rate η, embedding learning rate ηemb, output weight multiplier αoutput, attention logits multiplier αattn, layernorm gain multiplier αLNgain , and bias multiplier αbias.
+Hyperparameters Tuned for Pretraining We tune the following HPs for pretraining: Adam learning rate $\eta$, embedding learning rate $\eta_{emb}$, output weight multiplier $\alpha_{output}$, attention logits multiplier $\alpha_{attn}$, layernorm gain multiplier $\alpha_{LN_{gain}}$, and bias multiplier $\alpha_{bias}$.
 
 We sample 256 combinations from the follow grid:
 
@@ -1046,13 +1011,11 @@ We sample 256 combinations from the follow grid:
 
 The ranges are chosen to include the implicit choices of these HPs in SP BERT Large.
 
-Finetuning Procedure and Hyperparameters We hand-pick the finetuning HPs after training the full-sized model. As regularization is an essential ingredient in successful finetuning, we do not transfer such HPs (at least via the suite of techniques presented in this work) (see Table 1). We focus on MNLI [52] and QQP, which are two representative tasks from GLUE [51]. Following [27], we used Adam [20] with a learning rate of 5 × 10−5 and a batch size of 64. The maximum number of epochs was set to 5. A linear learning rate decay schedule with warm-up of 0.1 was used. All the texts were tokenized using wordpieces and were chopped to spans no longer than 128 tokens.
+Finetuning Procedure and Hyperparameters We hand-pick the finetuning HPs after training the full-sized model. As regularization is an essential ingredient in successful finetuning, we do not transfer such HPs (at least via the suite of techniques presented in this work) (see Table 1). We focus on MNLI [52] and QQP, which are two representative tasks from GLUE [51]. Following [27], we used Adam [20] with a learning rate of $5 \times 10^{-5}$ and a batch size of 64. The maximum number of epochs was set to 5. A linear learning rate decay schedule with warm-up of 0.1 was used. All the texts were tokenized using wordpieces and were chopped to spans no longer than 128 tokens.
 
 <span id="page-31-0"></span>
 
-## F.4
-
-## GPT-3
+## F.4 GPT-3
 
 **Baseline 6.7B GPT-3 Transformer** As the GPT-3 codebase has evolved since the publication of [7], we re-trained the 6.7B model from scratch to remove changes in our codebase as a possible confounder. The main differences to [7] are 1) a modified learning rate decay schedule, where the learning rate is decayed to zero at the end of training rather than being decayed to 0.1 of the initial value, and 2) use of relative attention in place of absolute attention. Unfortunately, after all experiments were finished, we found this re-run baseline used absolute attention instead of relative attention, while the  $\mu$ Transfer model still used relative attention.
 
@@ -1060,12 +1023,12 @@ Random Search using Reduced-Width Proxy Model In order to find a good set of hyp
 
 The hyperparameter search space consists of the following hyperparameters:
 
-• learning rate: Sampled from 10Uniform(−4,−1)  
-• initialization scale: All the parameters are multiplied - sampled from 10Uniform(−1,1)  
-• attention temperature: Reciprocal of the multiplier applied to the input to attention softmax. Sampled from 4 Uniform(−1,1) .  
-• output temperature: Reciprocal of the multiplier applied to the input to softmax that produces the distribution over output tokens. Sampled from 4 Uniform(−1,1) .  
-• embedding multiplier: Scalar by which we multiply the output of the embedding layer. Sampled from 10Uniform(−1,1)  
-• relative position embedding multiplier: Scalar by which we multiply vectors representing relative position. Sampled from 10Uniform(−1,1) .
+• learning rate: Sampled from $10^{\text{Uniform}(-4,-1)}$  
+• initialization scale: All the parameters are multiplied - sampled from $10^{\text{Uniform}(-1,1)}$  
+• attention temperature: Reciprocal of the multiplier applied to the input to attention softmax. Sampled from $4^{\text{Uniform}(-1,1)}$.  
+• output temperature: Reciprocal of the multiplier applied to the input to softmax that produces the distribution over output tokens. Sampled from $4^{\text{Uniform}(-1,1)}$.  
+• embedding multiplier: Scalar by which we multiply the output of the embedding layer. Sampled from $10^{\text{Uniform}(-1,1)}$  
+• relative position embedding multiplier: Scalar by which we multiply vectors representing relative position. Sampled from $10^{\text{Uniform}(-1,1)}$.
 
 In order to make the search more efficient we reduced the total number of training tokens. We hypothesized that tuning hyperparameters on a reduced total number of tokens does not significantly affect optimal hyperparameters. To verify, we trained two different horizons and compared the results.
 
@@ -1096,13 +1059,7 @@ where
 
 <!-- page 34 -->
 
-GPT-3 6.7B GPT-3 6.7B + Transfe
-
-<span id="page-33-3"></span>Validation loss
-
-Training tokens
-
-3.0 1e11
+<span id="page-33-3"></span>*[Diagram: validation loss (2.0 to 2.5) against training tokens (0 to 3.0e11) for GPT-3 6.7B (blue) and GPT-3 6.7B + µTransfer (orange); the curves nearly coincide until about 2.4e11 tokens, then the blue curve flattens near 2.03 while the orange curve keeps falling to about 1.97.]*
 
 Figure 15: The training curves of the GPT-3 6.7B model with µTransfer (orange) and a re-run with the original settings from [7] (blue). The µTransfer model uses relative attention while the re-run uses absolute attention. In addition, the former was trained using FP32 activations and weights after initially encountering stability issues with the hyperparameters computed using µP, while the re-run used the original FP16 training. The µTransfer model seems to underperform in the middle of training, but achieves a much better final validation loss once the learning rate is fully decayed. While the original model uses a cosine schedule, the µTransfer model uses a linear learning rate decay schedule transferred from the proxy model.
 
@@ -1243,9 +1200,9 @@ Figure 16: ResNet on CIFAR-10 for different widths (compared to a base network).
 
 <span id="page-36-4"></span>
 
-Table 12: ResNet on CIFAR10: Transferring the best learning rate (η) and αoutput from widening factor 0.5 to 8; µP significantly outperforms SP given the same search grid. The best HPs are different as the models are parametrized to be identical at 1x width.23
+Table 12: ResNet on CIFAR10: Transferring the best learning rate ($\eta$) and $\alpha_{output}$ from widening factor 0.5 to 8; µP significantly outperforms SP given the same search grid. The best HPs are different as the models are parametrized to be identical at 1x width.23
 
-| Transfer Setup Best η | Best αoutput |   | Valid. Acc. (0.5x) | Valid. Acc. (8x) |
+| Transfer Setup | Best $\eta$ | Best $\alpha_{output}$ | Valid. Acc. (0.5x) | Valid. Acc. (8x) |
 |-----------------------|--------------|---|--------------------|------------------|
 | SP                    | 0.707        | 4 | 92.82%             | 94.86%           |
 | µP                    | 0.5          | 4 | 92.78%             | 95.29%           |
@@ -1275,16 +1232,14 @@ We randomly sample 64 HP combinations from the grid and train for 50 epochs, bef
 
 widening factor 0.125 to 1; µP significantly outperforms SP given the same search grid.
 
-| Transfer Setup | Best η | Best αoutput | Best γ  | Best β | Valid. Acc. (0.125x) | Valid. Acc. (1x) |
+| Transfer Setup | Best $\eta$ | Best $\alpha_{output}$ | Best $\gamma$ | Best $\beta$ | Valid. Acc. (0.125x) | Valid. Acc. (1x) |
 |----------------|--------|--------------|---------|--------|----------------------|------------------|
 | SP             | 32.768 | .625         | .000015 | .4375  | 58.12%               | 76.75%           |
 | µP             | 32.768 | .625         | .000015 | .4375  | 58.12%               | 77.16%           |
 
 <span id="page-36-2"></span>
 
-## G.2
-
-## Experiments on Transformers
+## G.2 Experiments on Transformers
 
 <span id="page-36-0"></span>
 
@@ -1298,7 +1253,7 @@ See Fig. 19.
 
 ## G.2.2 Post-Layernorm Transformers
 
-Fig. 17 shows the transferability of learning rate, αoutput, initialization standard deviation, and Adam β2 across width, batch size, sequence length, and training steps for post-layernorm Transformers. However, in general, we find transfer across depth to be fragile.
+Fig. 17 shows the transferability of learning rate,  $\alpha_{output}$ , initialization standard deviation, and Adam β2 across width, batch size, sequence length, and training steps for post-layernorm Transformers. However, in general, we find transfer across depth to be fragile.
 
 <span id="page-36-6"></span>
 
@@ -1316,9 +1271,7 @@ Figure 17: Empirical validation of µTransfer for Post-LN Transformers. Same set
 
 <span id="page-37-2"></span>
 
-## G.2.3
-
-## Hyperparameter Instability of SP Transformers
+## G.2.3 Hyperparameter Instability of SP Transformers
 
 Fig. 18 and Fig. 20 show the HP instability inherent in SP Transformers.
 
@@ -1337,52 +1290,19 @@ By model shape, we mean the collection of dimensions of all parameters of the mo
 
 <span id="page-38-0"></span>
 
-|                                                                                                                                                                                                                                                                                                                             |    | Standard Parametrization (SP) |           |           |                  |    |           |           |   |     |   |      |   |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----|-------------------------------|-----------|-----------|------------------|----|-----------|-----------|---|-----|---|------|---|
-|                                                                                                                                                                                                                                                                                                                             |    |                               | 128       | 7.0       |                  |    |           |           |   | 7.0 |   |      |   |
-| Training Loss                                                                                                                                                                                                                                                                                                               |    |                               | 256       | 6.5       |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               | 512       |           |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               | 1024      | 6.0       |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               | 2048 4096 | 5.5       |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               | 8192      | 5.0       |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               |           |           |                  |    |           |           |   | 5.0 |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               |           | 4.5       |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             | 20 |                               |           |           |                  | .0 |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    | 15 log2LearningRate           | 10        |           | 0 10 log2 output |    | 10        | log2 attn | 0 |     | 5 | log2 | 0 |
-| Maximal Update Parametrization ( P)                                                                                                                                                                                                                                                                                         |    |                               |           |           |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               |           | 5.00      |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               |           | 75        |                  |    |           |           |   |     |   |      |   |
-| Training Loss                                                                                                                                                                                                                                                                                                               |    |                               |           | 4.50      |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    |                               |           | 4.25 4.00 |                  |    |           |           |   |     |   |      |   |
-|                                                                                                                                                                                                                                                                                                                             |    | log2LearningRate              |           |           | 10 log2 output   |    | log2 attn |           |   |     |   | log2 |   |
-| width \$( d _ { m o d e l } )\$ at a time while keeping the rest fixed; we also scale \$d _ { h e a d }\$ linearly with \$d _ { m o d e l }\$ and fixing \$n _ { h e a d }\$. \$\alpha _ { o u t p u t }\$ , \$\alpha _ { a t t n }\$ are multipliers for output and key weights, and \$\sigma\$ is initialization standard |    |                               |           |           |                  |    |           |           |   |     |   |      |   |
-| Figure 18: Post-layernorm Transformer with SP and µP on Wikitext-2. We sweep one HP across deviation. This yields unstable result for SP, as expected, where missing points/curves represent divergence; in µP, the optimal HP choices stabilize as width increases.                                                        |    |                               |           |           |                  |    |           |           |   |     |   |      |   |
+*[Diagram: two rows of four panels of training loss for widths 128 to 8192. Top row, Standard Parametrization (SP): sweeps over $\log_2$ LearningRate, $\log_2 \alpha_{output}$, $\log_2 \alpha_{attn}$ and $\log_2 \sigma$, with erratic and missing curves. Bottom row, Maximal Update Parametrization (µP): the same four sweeps, with smooth curves whose minima stay in place as width grows.]*
+
+Figure 18: Post-layernorm Transformer with SP and µP on Wikitext-2. We sweep one HP across width ($d_{model}$) at a time while keeping the rest fixed; we also scale $d_{head}$ linearly with $d_{model}$ and fixing $n_{head}$. $\alpha_{output}$, $\alpha_{attn}$ are multipliers for output and key weights, and $\sigma$ is initialization standard deviation. This yields unstable result for SP, as expected, where missing points/curves represent divergence; in µP, the optimal HP choices stabilize as width increases.
 
 <span id="page-38-1"></span>
 
-| BatchSize Training Loss                                                                                                                                                                                                                                                                       |                      |       |             |        |       |     |             |             |         |                         |                         |             |        |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|-------|-------------|--------|-------|-----|-------------|-------------|---------|-------------------------|-------------------------|-------------|--------|
-| 2.                                                                                                                                                                                                                                                                                            |                      |       |             |        |       |     |             |             |         |                         |                         |             |        |
-| 2.0                                                                                                                                                                                                                                                                                           |                      |       |             |        |       |     |             |             | 2.0     |                         |                         |             |        |
-|                                                                                                                                                                                                                                                                                               |                      |       | 0 5         |        | 10 15 | 5.0 |             | 2.5 0.0 2.5 |         | (a) (b) (c) (d) (e) (f) |                         |             |        |
-| 6.5 6.0                                                                                                                                                                                                                                                                                       | eqLen 6.5 32 4 .0 28 |       |             |        |       |     |             |             | 5.0     |                         |                         |             |        |
-| Training Loss SeqLen 4.5 4.                                                                                                                                                                                                                                                                   |                      | .5 .0 |             |        |       |     |             |             | .0      |                         |                         |             |        |
-|                                                                                                                                                                                                                                                                                               |                      |       |             |        |       |     |             |             |         |                         |                         |             |        |
-|                                                                                                                                                                                                                                                                                               |                      |       |             | 10 7.0 |       |     | 2. 0.0 2.5  |             | 3.0 6.0 |                         | (a) (b) (c) (d) (e) (f) |             |        |
-| Step Training Loss                                                                                                                                                                                                                                                                            |                      |       |             |        |       |     |             |             |         |                         |                         |             |        |
-|                                                                                                                                                                                                                                                                                               | log2LearningRate     |       |             |        |       |     | log2InitStd |             |         |                         |                         |             | (e (f) |
-|                                                                                                                                                                                                                                                                                               |                      |       | log2 output |        |       |     |             |             |         |                         |                         | LR Schedule |        |
-| Figure 19: Empirical validation of µTransfer across Batch Size, Sequence Length, and Training Time on pre-LN Transformers. Same setting as Fig. 4. Despite some shift, the optimal HPs are roughly stable when transferring from batch size 32, sequence length 128, and 5000 training steps. |                      |       |             |        |       |     |             |             |         |                         |                         |             |        |
+*[Diagram: a 3 × 4 grid of panels of training loss. Rows vary BatchSize (20 to 512), SeqLen (32 to 512) and training Step (2032 to 9992); columns sweep $\log_2$ LearningRate, $\log_2 \alpha_{output}$, $\log_2$ InitStd and the LR Schedule (a) to (f). Within each panel the curves have their minima at roughly the same hyperparameter value.]*
+
+Figure 19: **Empirical validation of µTransfer across Batch Size, Sequence Length, and Training Time on pre-LN Transformers.** Same setting as Fig. 4. Despite some shift, the optimal HPs are roughly stable when transferring from batch size 32, sequence length 128, and 5000 training steps.
 
 <!-- page 40 -->
 
-Transformer on IWSLT14 De-En (Standard Parametriza
-
-<span id="page-39-0"></span>Training Loss
-
-17.5 15.0 12.5 10.0 7.5
-
-log2LearningRate
+<span id="page-39-0"></span>*[Diagram: training loss (2 to about 10) against log2 learning rate (-17.5 to -7.5) for Transformers on IWSLT14 De-En under standard parametrization, with one curve for each width 64, 128, 256, 512, 1024, 2048; the loss minimum moves toward smaller learning rates as width grows, and at large learning rates the loss of the widest models climbs to about 10.]*
 
 Figure 20: Learning rate landscape is highly unstable under standard parametrization in IWSLT.
 
@@ -1502,11 +1422,11 @@ Of course, there are many subtleties one must resolve to make the statements abo
 
 <!-- page 43 -->
 
-<span id="page-42-2"></span>Table 14: Expected entry size of Av for different matrices A and vector v correlated with each other, both having entries of size Θ(1).
+<span id="page-42-2"></span>Table 14: Expected entry size of $Av$ for different matrices $A$ and vector $v$ correlated with each other, both having entries of size $\Theta(1)$.
 
-|                  | Standard Gaussian (Nonlinear) Tensor Product A ∈ R n×n A ∈ R n×n |  | Vector A ∈ R 1×n |
-|------------------|------------------------------------------------------------------|--|------------------|
-| Entry size of Av | Θ(√ n)                                                           |  | Θ(n) Θ(n)        |
+|  | Standard Gaussian $A \in \mathbb{R}^{n \times n}$ | (Nonlinear) Tensor Product $A \in \mathbb{R}^{n \times n}$ | Vector $A \in \mathbb{R}^{1 \times n}$ |
+|---|---|---|---|
+| Entry size of $Av$ | $\Theta(\sqrt{n})$ | $\Theta(n)$ | $\Theta(n)$ |
 
 In particular, here we want to note the following basic intuition regarding the size of a sum of xi :
 
@@ -1534,7 +1454,7 @@ By the results of [57], each (pre-)activation vector and its gradient vector in 
 
 <span id="page-42-3"></span>
 
-25in the sense that the the variance of the entries are Θ(1)
+25in the sense that the the variance of the entries are $\Theta(1)$
 
 <span id="page-42-4"></span>
 
@@ -1560,9 +1480,9 @@ Furthermore, to each such vector  $v$  with  $\Theta(1)$ -sized coordinates, we 
 
 The case of (linear) tensor product matrix can be reduced to the outer product case by linearity. Given  $u, v, x \in \mathbb{R}^n$  having approximately iid coordinates (of size  $\Theta(1)$ ) like discussed above, we can form the outer product
 
-A def = u ⊗ v/n = uv>/n,
+<span id="page-43-2"></span>
 
-<span id="page-43-2"></span>(6)
+$$A \stackrel{\text{def}}{=} u \otimes v/n = uv^\top/n, \quad (6)$$
 
 which is the form of a single (batch size 1) gradient update to a weight matrix. Then, by Law of Large Numbers,
 
@@ -1571,9 +1491,9 @@ $$Ax = u \frac{v^\top x}{n} \approx cu, \quad \text{where} \quad c = \mathbb{E} 
 
 So  $Ax$  also has approximately iid coordinates, distributed like  $Z^{Ax} \stackrel{\text{def}}{=} Z^u \mathbb{E} Z^v Z^x$ . Likewise, if  $A$  is a sum of outer products  $A = \sum_{i=1}^k u^i \otimes v^i / n$ , then
 
-Ax = i=1 X k u i v i>x n , with coordinates distributed as Z Ax = i=1 X k Z u i EZ v i Z x .
+$$Ax = \sum_{i=1}^k u^i \frac{v^{i\top} x}{n}, \quad \text{with coordinates distributed as} \quad Z^{Ax} = \sum_{i=1}^k Z^{u^i} \,\mathbb{E} Z^{v^i} Z^x.$$
 
-Notice that each coordinate of  $A$  has size  $\Theta(1/n)$ . The above reasoning shows that, in order for  $A_x$  to have coordinate size  $\Theta(1)$  (assuming  $x$  does), then  $\Theta(1/n)$  is the right coordinate size for  $A$ , in the general case that  $v^i$  and  $x$  are correlated (as is generically the case during gradient descent, with  $A = \Delta W$  for some weights  $W$  and  $x$  being the previous activations).<sup>29</sup>
+Notice that each coordinate of  $A$  has size  $\Theta(1/n)$ . The above reasoning shows that, in order for  $Ax$  to have coordinate size  $\Theta(1)$  (assuming  $x$  does), then  $\Theta(1/n)$  is the right coordinate size for  $A$ , in the general case that  $v^i$  and  $x$  are correlated (as is generically the case during gradient descent, with  $A = \Delta W$  for some weights  $W$  and  $x$  being the previous activations).<sup>29</sup>
 
 <span id="page-43-1"></span>
 
@@ -1589,9 +1509,9 @@ We say a matrix of this form is a nonlinear tensor product matrix.
 $$(\mu/\sigma)_{\alpha\beta} = \psi(u_\alpha^1, \dots, u_\alpha^k, v_\beta^1, \dots, v_\beta^k) \stackrel{\text{def}}{=} \sum_i \gamma_i u_\alpha^i v_\beta^i / \sqrt{\sum_i \omega_i (u_\alpha^i v_\beta^i)^2}, \quad (8)$$
 where  $\gamma_i$  and  $\omega_i$  are the weights involved in the moving averages.
 
-Now suppose we have some  $A \in \mathbb{R}^{n \times n}$  of the form Eq. (7), where  $u^i, v^i \in \mathbb{R}^n$  have approximately iid coordinates (of size  $\Theta(1)$ ), and  $\psi = n^{-1}\psi$  where  $\psi$  doesn't depend on  $n$  (in terms of Adam where  $\psi$  corresponds to the  $\psi$  of Eq. (8), this corresponds to using a learning rate of  $1/n$ ). Then for  $x \in \mathbb{R}^n$  having approximately iid coordinates of size  $\Theta(1)$ , by Law of Large Numbers,
+Now suppose we have some  $A \in \mathbb{R}^{n \times n}$  of the form Eq. (7), where  $u^i, v^i \in \mathbb{R}^n$  have approximately iid coordinates (of size  $\Theta(1)$ ), and  $\psi = n^{-1}\bar\psi$  where  $\bar\psi$  doesn't depend on  $n$  (in terms of Adam where  $\bar\psi$  corresponds to the  $\psi$  of Eq. (8), this corresponds to using a learning rate of  $1/n$ ). Then for  $x \in \mathbb{R}^n$  having approximately iid coordinates of size  $\Theta(1)$ , by Law of Large Numbers,
 
-$$(Ax)_{\alpha} = \frac{1}{n} \sum_{i=1}^n \bar{\psi}(u_{\alpha}^1, \dots, u_{\alpha}^k, v_{\beta}^1, \dots, v_{\beta}^k) x_{\beta} \approx \mathbb{E} \bar{\psi}(u_{\alpha}^1, \dots, u_{\alpha}^k, Z^{v^1}, \dots, Z^{v^k}) Z^x \stackrel{\text{def}}{=} \Psi(u_{\alpha}^1, \dots, u_{\alpha}^k).$$
+$$(Ax)_{\alpha} = \frac{1}{n} \sum_{\beta=1}^n \bar{\psi}(u_{\alpha}^1, \dots, u_{\alpha}^k, v_{\beta}^1, \dots, v_{\beta}^k) x_{\beta} \approx \mathbb{E} \bar{\psi}(u_{\alpha}^1, \dots, u_{\alpha}^k, Z^{v^1}, \dots, Z^{v^k}) Z^x \stackrel{\text{def}}{=} \Psi(u_{\alpha}^1, \dots, u_{\alpha}^k).$$
 
 <span id="page-43-3"></span>
 
@@ -1667,13 +1587,15 @@ Below, we first assume for simplicity that the width of every layer is n, and we
 
 ## J.2.1 µP Derivation From the Desiderata
 
+Below, we will derive the µP formulation in Table 3. Tables 8 and 9 can be derived from Table 3 via the following equivalences, which can be easily derived via some simple calculations.
+
 <span id="page-45-1"></span>**Lemma J.1.** *Let  $f_t(\xi)$  denote the neural network function after  $t$  steps of training (using any fixed sequence of batches), evaluated on input  $\xi$ . Consider a parameter tensor  $W$  with learning rate  $C$ , initialized as  $W \sim \mathcal{N}(0, B^2)$ , and with a multiplier  $A$ . Then for any  $\theta > 0$ ,  $f_t(\xi)$  stays fixed for all  $t$  and  $\xi$  if we set*
 
 - • *when the optimizer is SGD*  
    $A \leftarrow A\theta, B \leftarrow B/\theta, C \leftarrow C/\theta^2$
 - • *when the optimizer is Adam,*
 
-## A ← Aθ, B ← B/θ, C ← C/θ;
+$$A \leftarrow A\theta, \ B \leftarrow B/\theta, \ C \leftarrow C/\theta;$$
 
 For example, for output weights, **Table 3** has  $A = 1$ ,  $B = 1/\text{fan\_in}$ ,  $C = \eta/\text{fan\_in}$  for SGD and Adam. Then taking  $\theta = 1/\text{fan\_in}$ , we get the entries in **Table 8**, with  $A = 1/\text{fan\_in}$ ,  $B = 1$ ,  $C = \eta \cdot \text{fan\_in}$  for SGD and  $C = \eta$  for Adam. Taking  $\theta = 1/\sqrt{\text{fan\_in}}$  instead, we get the entries in **Table 9**, with  $A = 1/\sqrt{\text{fan\_in}}$ ,  $B = 1/\text{fan\_in}$ ,  $C = \eta$  for SGD and  $\eta/\sqrt{\text{fan\_in}}$  for Adam. Similar calculations hold for the input weights scaling in those tables, after taking into consideration that  $\text{fan\_in}$  is considered a constant in terms of width for the input layer.
 
@@ -1713,11 +1635,11 @@ Obviously, we should replace n with fan-in for the output layers and with fan-ou
 
 Standard Parametrization (SP) SP doesn’t work essentially because it leads to blow-up in the infinite-width limit.
 
-1. 1. For Adam with LR  $\Theta(1)$ ,  $\Delta W$  would have  $\Theta(1)$ -coordinates, causing preactivations to blow up like  $\Theta(n)$  by Desideratum 1 and Table 14. We can avoid this blowup with LR  $\Theta(1/n)$ ,
+1. For Adam with LR  $\Theta(1)$ ,  $\Delta W$  would have  $\Theta(1)$ -coordinates, causing preactivations to blow up like  $\Theta(n)$  by Desideratum 1 and Table 14. We can avoid this blowup with LR  $\Theta(1/n)$ ,
 
 <!-- page 48 -->
 
-1. 2. For SGD, the gradient of  $\mathbb{R}^n \times \mathbb{R}^n$  weight has  $\Theta(1/\sqrt{n})$ -coordinates, so  $\Theta(1)$  learning rate would make preactivation scale like  $\Theta(\sqrt{n})$  and hence blow up. If we use  $\Theta(1/width)$  learning rate, then blow-up does not occur. However, this infinite-width limit is in the kernel regime [57] and thus does not allow HP transfer for the same reason that NTP below does not.
+2. For SGD, the gradient of  $\mathbb{R}^n \times \mathbb{R}^n$  weight has  $\Theta(1/\sqrt{n})$ -coordinates, so  $\Theta(1)$  learning rate would make preactivation scale like  $\Theta(\sqrt{n})$  and hence blow up. If we use  $\Theta(1/width)$  learning rate, then blow-up does not occur. However, this infinite-width limit is in the kernel regime [57] and thus does not allow HP transfer for the same reason that NTP below does not.
 
 Neural Tangent Parametrization (NTP) We have concrete examples, e.g. Word2Vec in [57], where the NTK limit has trivial performance — so HPs have no effect at all — vastly outperformed by finite-width networks — where HPs matter. More importantly, wider does not always do better in NTP, especially in tasks where feature learning is crucial [57, 61]. So in the context of modern deep learning e.g. large language model pretraining, NTP (or SP with Θ(1/width) LR) does not make sense for wide neural networks.
 

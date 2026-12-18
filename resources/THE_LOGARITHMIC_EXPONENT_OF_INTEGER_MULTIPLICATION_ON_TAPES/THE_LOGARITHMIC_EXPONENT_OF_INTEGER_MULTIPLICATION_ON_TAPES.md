@@ -14,9 +14,7 @@ A single deterministic multitape Turing machine multiplies two  $n$ -bit integer
 
 <span id="page-0-2"></span>
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 The product of two n-bit integers fits in 2n bits. Reading the operands and writing a string of that length takes only linear time. How much more work does it take to determine the bits of the product? On a tape the question concerns movement as well as arithmetic. A Fourier multiplication algorithm repeatedly combines digits stored far apart, and each tape head moves only one cell at a time.
 
@@ -121,17 +119,17 @@ A square matrix stored row by row becomes its transpose when the row and column 
 
 Write  $[d] = \{0, \dots, d - 1\}$  and store arrays in lexicographic order, most significant index first. The address is the position of a symbol in a stream. The machine never needs a separate address record for each symbol.
 
-<span id="page-5-1"></span>Theorem 2.1 (Interchange on fixed tapes). For each α > 1/2 there is a deterministic multitape Turing machine with a fixed finite alphabet and a fixed number of one-dimensional tapes with the following property. Given positive integers P, G, B, u in canonical binary and a bit array in lexicographic order on
+<span id="page-5-1"></span>Theorem 2.1 (Interchange on fixed tapes). For each $\alpha > 1/2$ there is a deterministic multitape Turing machine with a fixed finite alphabet and a fixed number of one-dimensional tapes with the following property. Given positive integers $P, G, B, u$ in canonical binary and a bit array in lexicographic order on
 
 $$[P] \times [2^u] \times [G] \times [2^u] \times [B],$$
 
-it writes the array obtained by interchanging the second and fourth indices. If V = P GB 2 2u , it uses Oα(V uα) transitions and visits Oα(V ) tape cells. In each transition each tape head moves by at most one cell. The same bounds hold for a stream over any fixed finite alphabet, with constants also depending on that alphabet.
+it writes the array obtained by interchanging the second and fourth indices. If $V = PGB\,2^{2u}$, it uses $O_\alpha(V u^\alpha)$ transitions and visits $O_\alpha(V)$ tape cells. In each transition each tape head moves by at most one cell. The same bounds hold for a stream over any fixed finite alphabet, with constants also depending on that alphabet.
 
 For  $P = G = B = 1$ , Theorem 2.1 transposes a binary matrix of side  $2^u$ . A digit-by-digit implementation of the swap makes a separate linear-volume pass for each of the  $u$  pairs of digits. Our algorithm shares a smaller collection of passes among many pairs. We prove the result for  $1/2 < \alpha < 1$ , which implies all larger exponents as well.
 
 ## 2.1 Tape operations and the target for one recursive step
 
-The recursion uses a prime radix b chosen below. A field of f consecutive digits takes values in Z/bfZ. A call interchanges two such fields in a single stream, leaving all other coordinates fixed. At each level we charge separately for calls and for operations that take linear time in the stream volume.
+The recursion uses a prime radix $b$ chosen below. A field of $f$ consecutive digits takes values in $\mathbb{Z}/b^f\mathbb{Z}$. A call interchanges two such fields in a single stream, leaving all other coordinates fixed. At each level we charge separately for calls and for operations that take linear time in the stream volume.
 
 Copying aligned streams, combining their entries by a fixed finite table, and splitting and merging streams at a fixed digit all take linear time. More generally, an invertible lower triangular rational change on a fixed number of fields, read in physical order, costs a linear number of tape steps. Apply the changes in descending order of the target field, so each controlling field still has its original value. A diagonal scaling acts on one field and each off-diagonal term shifts it by a multiple of an earlier field. These operations include preparation of the shifts in the presence of arbitrary intervening and trailing indices [45, Lemmas 3 and 4].
 
@@ -183,7 +181,7 @@ Write the  $m$  pairs of main fields in physical order as  $H_1, \dots, H_m, N_1
 rows, each a stream over a fixed finite commutative  $\mathbb{F}_p$ -algebra. For  $Q_j$  the exchange of  $H_j$  and  $N_j$ , one stage acts by
 
 <span id="page-8-2"></span>
-$$A_0 + \sum_{i=1}^m A_j Q_j, \quad (2.2)$$
+$$A_0 + \sum_{j=1}^m A_j Q_j, \quad (2.2)$$
 
 where the  $A_j$  are fixed  $R \times R$  scalar matrices independent of the label. The number of calls per input stream, averaged over all  $RN$  inputs, is at most
 
@@ -192,18 +190,18 @@ $$O\left(D(1+\lambda) \left(1 + \frac{mr_*}{N}\right)\right). \quad (2.3)$$
 
 All other work costs linear time in the input volume, with a constant allowed to depend on the finite stage.
 
-To prove this, choose a basis of  $\mathcal{D}_v$  once for each  $v$ . For query  $j$  the source address map  $S_{v,j}$  uses this basis for the early reserved fields and  $x_v, y_v$  for  $H_j, N_j$ . These  $D$  columns express the corresponding part of the address in  $\mathcal{D}$ . The late reserved fields and all spectators retain their values. The destination map  $T_{v,j}$  uses the same basis of  $\mathcal{D}_v$  and the reversed columns  $y_v, x_v$ . To specify the action of a scalar matrix  $M$  on labels, write  $X_v$  for the function giving the vector of  $R$  input symbols at each address of source  $v$ . For an address bijection  $U$  write  $(U_*X)(d) = X(U^{-1}d)$ . Map all source addresses into common coordinates  $z$ , apply the scalar transfers there, then use the inverse destination maps to return to physical addresses. With transfer matrix  $M$  on labels this gives the source-to-destination block  $M_{wv}(T_{w,j}^{-1}S_{v,j})*$ .
+To prove this, choose a basis of  $\mathcal{D}_v$  once for each  $v$ . For query  $j$  the source address map  $S_{v,j}$  uses this basis for the early reserved fields and  $x_v, y_v$  for  $H_j, N_j$ . These  $D$  columns express the corresponding part of the address in  $\mathcal{D}$ . The late reserved fields and all spectators retain their values. The destination map  $T_{v,j}$  uses the same basis of  $\mathcal{D}_v$  and the reversed columns  $y_v, x_v$ . To specify the action of a scalar matrix  $M$  on labels, write  $X_v$  for the function giving the vector of  $R$  input symbols at each address of source  $v$ . For an address bijection  $U$  write  $(U_*X)(d) = X(U^{-1}d)$ . Map all source addresses into common coordinates  $z$ , apply the scalar transfers there, then use the inverse destination maps to return to physical addresses. With transfer matrix  $M$  on labels this gives the source-to-destination block  $M_{wv}(T_{w,j}^{-1}S_{v,j})_*$ .
 
 At a fixed common address the output is consequently
 
 <span id="page-8-0"></span>
-$$Y_w(T_{w,j}^{-1} z) = \sum M_{wv} X_v(S_{v,j}^{-1} z). \quad (2.4)$$
+$$Y_w(T_{w,j}^{-1} z) = \sum_v M_{wv} X_v(S_{v,j}^{-1} z). \quad (2.4)$$
 
 For  $M = I$  only label  $w$  contributes to itself, and  $T_{w,j}^{-1}S_{w,j} = Q_j$ . Equation (2.4) is linear in  $M$ . Thus we can use the identity
 
-## I = P∗ − (L,K) X 1K1 T L,
+$$I = P_* - \sum_{(L,K)} \mathbf{1}_K \mathbf{1}_L^{\top},$$
 
-where (L, K) ranges over the disjoint directed rectangles of Lemma 2.2, with sources in L and destinations in K. The two terms may process addresses in different physical orders. At every addition or cancellation they must identify the same z.
+where $(L, K)$ ranges over the disjoint directed rectangles of Lemma 2.2, with sources in $L$ and destinations in $K$. The two terms may process addresses in different physical orders. At every addition or cancellation they must identify the same $z$.
 
 Preparing one layout for all queries at an endpoint. A rectangle may choose its own physical order for the common addresses. We will change basis on the reserves once at each of its endpoints. After that preparation every query can reach the common layout using only shifts controlled by earlier fields.
 
@@ -211,7 +209,7 @@ Fix a rectangle of Lemma 2.2 and list its sources with orientation  $(x_v, y_v)$
 
 $$E = \text{span}\{u_i - u_0, z_i - z_0 : i\}, \quad U = E \oplus \langle u_0, z_0 \rangle.$$
 
-Here E lies in the orthogonal complement of every oriented pair. Thus the indicated sum is direct and U is the span of all oriented vectors. Choose a complement C to U in D and fix bases of C and E.
+Here $E$ lies in the orthogonal complement of every oriented pair. Thus the indicated sum is direct and $U$ is the span of all oriented vectors. Choose a complement $C$ to $U$ in $\mathcal{D}$ and fix bases of $C$ and $E$.
 
 <!-- page 10 -->
 
@@ -264,28 +262,26 @@ To compute the whole product Q j Qj , use the simultaneous repair program of [47
 
 table needs only the sign pattern, which the scans just described generate. The result on every one of the R independent input streams is exact.
 
-The program uses  $O(\sqrt{m} \log m)$  stages of (2.2), pointwise operations, and at most  $4s$  full row conversions at each label, where  $s \leq R/(2m^3)$ . Each full conversion uses  $m$  calls. The correction thus costs at most  $4ms/R$  calls per input stream. The time spent in the stages is controlled by (2.3).  $\square$ 
+The program uses  $O(\sqrt{m \log m})$  stages of (2.2), pointwise operations, and at most  $4s$  full row conversions at each label, where  $s \leq R/(2m^3)$ . Each full conversion uses  $m$  calls. The correction thus costs at most  $4ms/R$  calls per input stream. The time spent in the stages is controlled by (2.3).  $\square$ 
 
 Choose  $1/2 < \gamma < \alpha$ . Take  $q$  to be the smallest power of two at least  $m^{1/p^2}$ . Then  $mr_*/N = O_p(1)$ ,  $D = O_p(m^{(2p-1)/p^2})$ , and
 
-$$D(1 + \lambda) \leq m^{(3p-1)/p^2 + o_p(1)} \quad (m \rightarrow \infty).$$
+$$D(1 + \lambda) \leq m^{(3p-1)/p^2 + o_p(1)} \qquad (m \longrightarrow \infty).$$
 
 Choose  $p$  sufficiently large that  $1/2 + (3p - 1)/p^2 < \gamma$ . For sufficiently large fixed  $m$ , the complete computation of the main swaps on  $W = RN$  independent streams uses at most  $Wm^\gamma$  calls. This follows by multiplying (2.3) by the number of stages and adding  $4ms/R$  per stream for repair. Also choose  $m$  so that
 
 <span id="page-11-0"></span>
-$$2m^{\gamma} + 2a < m^{\alpha}.$$
+$$2m^{\gamma} + 2a < m^{\alpha}. \quad (2.5)$$
 
-(2.5)
-
-All matrices, bases, row widths, and endpoint instructions have now been fixed. Choose a compatible radix prime b > W, with W > 2. All linear operations on data, including scalar extension arithmetic, are fixed finite tables. Recursive calls move symbols of this very same alphabet, regardless of the depth of recursion.
+All matrices, bases, row widths, and endpoint instructions have now been fixed. Choose a compatible radix prime $b > W$, with $W > 2$. All linear operations on data, including scalar extension arithmetic, are fixed finite tables. Recursive calls move symbols of this very same alphabet, regardless of the depth of recursion.
 
 ## 2.5 Running the recursion
 
 *Proof of Theorem 2.1.* First consider two width- $e$  fields in radix  $b$ , with arbitrary spectator ranges. Set  $f = \lfloor (e - 1) / (m + 2a) \rfloor$ . If  $f = 0$  the width is bounded, and individual digit moves cost linear time. For  $f \geq 1$ , partition each width- $e$  field, from the front, into one digit,  $a$  fields of width  $f$ , the  $m$  main fields of width  $f$ , another  $a$  fields of width  $f$ , and a remainder of fewer than  $m + 2a$  digits. The first group of  $a$  fields in the earlier chunk supplies the early reserve. The second group of  $a$  fields in the later chunk supplies the late reserve.
 
-Split on the first digit of the earlier chunk. Group its  $b$  values into batches of  $W$ , padding the last batch, and retain the batch number as a spectator. The result consists of  $W$  aligned streams, each of volume  $V'[b/W]/b \leq 2V'/W$ , where  $V'$  is the volume at this recursion node. Splitting, padding, and subsequent merging cost  $O_\alpha(V')$  independently of the prefix range. Run the finite main-swap computation, implementing each call by this same general interchange algorithm on a single stream. The complete operation applies the main swaps to each row separately and preserves every other address, including both occupied reserves. Discard the padding and merge. It remains to interchange  $2a$  corresponding pairs of width- $f$  fields and boundedly many pairs of individual digits. Perform the former recursively on the full stream and the latter directly.
+Split on the first digit of the earlier chunk. Group its  $b$  values into batches of  $W$ , padding the last batch, and retain the batch number as a spectator. The result consists of  $W$  aligned streams, each of volume  $V'\lceil b/W\rceil/b \leq 2V'/W$ , where  $V'$  is the volume at this recursion node. Splitting, padding, and subsequent merging cost  $O_\alpha(V')$  independently of the prefix range. Run the finite main-swap computation, implementing each call by this same general interchange algorithm on a single stream. The complete operation applies the main swaps to each row separately and preserves every other address, including both occupied reserves. Discard the padding and merge. It remains to interchange  $2a$  corresponding pairs of width- $f$  fields and boundedly many pairs of individual digits. Perform the former recursively on the full stream and the latter directly.
 
-Let T(e) bound time per symbol of the input stream, uniformly over the three spectator ranges. The construction gives
+Let $T(e)$ bound time per symbol of the input stream, uniformly over the three spectator ranges. The construction gives
 
 $$T(e) \leq C_\alpha + (2m^\gamma + 2a)T(f).$$
 
@@ -513,13 +509,13 @@ $$U_a = (a^{-1/2} e(jh/a))_{0 \leq j, h < a}, \quad H = 2^{-1/2} \begin{pmatrix}
 
 <span id="page-21-0"></span>**Lemma 5.2** (Synchronized short Fourier transforms). *For the axis lengths and widths of Equation (5.2), let  $k$  be sufficiently large. On the  $N = 2^k$  coordinates of the padded residue array, both*
 
-## U = O (Uai ⊕ I2 li−ai ) and U ∗
+$$\mathcal{U} = \bigotimes_i (U_{a_i} \oplus I_{2^{l_i} - a_i}) \qquad \text{and} \qquad \mathcal{U}^*$$
 
-factor into O(log(2 + k)) unitary layers. Partition the axes into disjoint consecutive blocks of O(log(2 + k)) address bits each. Every layer has one of the following forms.
+factor into $O(\log(2 + k))$ unitary layers. Partition the axes into disjoint consecutive blocks of $O(\log(2 + k))$ address bits each. Every layer has one of the following forms.
 
-1. 1. A permutation acting independently within each block.
-2. 2. A diagonal whose value at an address is the product of one unit-modulus coefficient from each block.
-3. 3. A normalized Walsh transform on one designated bit from each participating block, using  $O(k/\log(2+k))$  bits in total.
+1. A permutation acting independently within each block.
+2. A diagonal whose value at an address is the product of one unit-modulus coefficient from each block.
+3. A normalized Walsh transform on one designated bit from each participating block, using  $O(k/\log(2+k))$  bits in total.
 
 For any fixed  $C > 0$ , a deterministic fixed-tape machine constructs the schedule, the block permutations, and the block phase tables at  $Ck + O(\log(2 + k))$  fractional bits in  $\text{poly}_C(k)$  steps. It can then stream the coefficients of any full diagonal to absolute error  $2^{-Ck}$  in  $O_C(Nk \log(2 + k))$  steps.
 
@@ -529,11 +525,11 @@ Proof. It suffices to construct the forward transform. Reversing the schedule, i
 
 A truncated chirp gives a unitary  $V$  whose compression to  $T$  is a fixed positive multiple of  $U_a$ . In detail, zero-extend  $a^{-1/2}e(-h^2/(2a))$ ,  $|h| < a$ , to a cyclic kernel of length  $r$ . Its Fourier multipliers are
 
-$$\lambda_\xi = a^{-1/2} \sum_{|h| \leq a} e(-h^2/(2a) + \xi h/r).$$
+$$\lambda_\xi = a^{-1/2} \sum_{|h| < a} e(-h^2/(2a) + \xi h/r).$$
 
 We show below that  $|\lambda_\xi| \leq 40$ , uniformly in  $a, \xi$ . Choose  $J = 64$  and  $\phi = \pi/(4J + 2)$ . With  $z = \lambda_\xi \sin \phi$  we have  $|z| \leq 40\pi/258 < 1/2$ . Apply  $U_r$  on the first  $r$  coordinates, act on each pair  $(\xi, r + \xi)$  by the unitary
 
-L(z) = p 1 − |z| z 2 −z p 1 − |z| 2 ! ,
+$$L(z) = \begin{pmatrix} z & \sqrt{1-|z|^2} \\ \sqrt{1-|z|^2} & -\bar{z} \end{pmatrix},$$
 
 <!-- page 23 -->
 
@@ -541,9 +537,9 @@ then apply  $U_r^*$  on the first  $r$  coordinates. The compression to these  $
 
 Amplitude amplification now makes the first block exact [8, 10, 42]. For each vector  $v$  of an orthonormal basis of  $T$ , put  $w_v = (I - P)Vv / \cos \phi$ . These vectors in  $T^\perp$  are orthonormal because both  $V$  and  $U_a$  are isometries. In the plane spanned by  $w_v, U_a v$ ,
 
-$$V_v = \cos \phi w_v + \sin \phi U_a v.$$
+$$Vv = \cos \phi w_v + \sin \phi U_a v.$$
 
-The reflection  $I - 2P$  fixes  $w_v$  and reverses  $U_a v$ . On this plane  $2VPV^* - I$  reflects across  $V_v$ , since the other vectors of the basis of  $V(T)$  are orthogonal to the plane. The product of the reflections rotates through  $2\phi$  towards  $U_a v$ . Consequently
+The reflection  $I - 2P$  fixes  $w_v$  and reverses  $U_a v$ . On this plane  $2VPV^* - I$  reflects across  $Vv$ , since the other vectors of the basis of  $V(T)$  are orthogonal to the plane. The product of the reflections rotates through  $2\phi$  towards  $U_a v$ . Consequently
 
 $$B = [(2VPV^* - I)(I - 2P)]^J V = U_a \oplus B'$$
 
@@ -552,7 +548,8 @@ for a unitary  $B'$  on  $T^\perp$ , since  $(2J+1)\phi = \pi/2$ . The only refl
 To restore the neighboring values, we use  $B$  as a change of basis. The chirp
 
 $$\chi(t) = e((t^2 + (a \bmod 2)t)/(2a))$$
-is  $a$ -periodic, and  $\chi(j)\chi(-h)/\chi(j-h) = e(jh/a)$ . Thus  $U_a = D_1CD_3$ , where  $D_1(j) = \chi(j)D_3(h) = \chi(-h)$  and  $C$  is the circulant with kernel  $a^{-1/2}\overline{\chi(t)}$ . In the Fourier basis  $D_2 = U_aCU_a^*$  is a diagonal of phases,
+
+is  $a$ -periodic, and  $\chi(j)\chi(-h)/\chi(j-h) = e(jh/a)$ . Thus  $U_a = D_1CD_3$ , where  $D_1(j) = \chi(j)$ , $D_3(h) = \chi(-h)$  and  $C$  is the circulant with kernel  $a^{-1/2}\overline{\chi(t)}$ . In the Fourier basis  $D_2 = U_aCU_a^*$  is a diagonal of phases,
 
 $$D_2(\xi) = a^{-1/2} \sum_{h=0}^{a-1} \overline{\chi(h)} e(\xi h/a).$$
 
@@ -562,12 +559,7 @@ $$(D_1 \oplus I)B^*(D_2 \oplus I)B(D_3 \oplus I) = U_a \oplus I.$$
 
 <span id="page-22-0"></span>Indeed the middle conjugation acts by  $C$  on  $T$  and by  $(B')^*B' = I$  on its complement. The identity holds on arbitrary data in the borrowed coordinates (Figure 3). Each use of  $U_r$  or its adjoint has radix-two depth  $O(\log a)$  [19], and the number of such uses is absolute.
 
-$$U_a v$$
-
-|                 | D2 | U a ∗   | D1 | U |
-|-----------------|----|---------|----|---|
-| B′              | I  | (B′ ) ∗ | I  | I |
-| Execution order |    |         |    |   |
+*[Diagram: left, a quarter-plane with axes $w_v$ (horizontal) and $U_a v$ (vertical); the vector $Vv$ makes angle $\phi$ with $w_v$, and two successive arcs rotate it by $2\phi$ each towards $U_a v$. Right, an execution-order chain read left to right with two rows: row $T$ has boxes $D_3$, $U_a$, $D_2$, $U_a^*$, $D_1$ and row $T^\perp$ has boxes $I$, $B'$, $I$, $(B')^*$, $I$; the boxes $U_a$ and $B'$ are labelled $B$ and the boxes $U_a^*$ and $(B')^*$ are labelled $B^*$; the arrow ends in $U_a$ on row $T$ and $I$ on row $T^\perp$.]*
 
 **Figure 3.** Building  $U_a \oplus I$  on occupied coordinates. In each plane spanned by  $w_v$  and  $U_a v$ , a pair of reflections rotates  $V v$  towards  $U_a v$  by  $2\phi$  (shown with  $J = 2$ ). On the right, the cyclic chirp multiplies by  $D_2$  in the amplified basis. The two transformations of the borrowed coordinates cancel.
 
@@ -787,8 +779,8 @@ A general 3-CNF can have order  $v^3$  clauses. To get a power saving in  $v$ , 
 
 At each node choose the first applicable rule below, breaking ties canonically. Each rule selects clauses with a common center and pairwise disjoint, nonempty remainders, the petals. 1. If a literal occurs in at least r two-literal clauses, take r of them with that literal as center.
 
-1. 2. If a pair of literals occurs in at least  $R$  three-literal clauses, take  $R$  of them with that pair as center.
-2. 3. If a literal occurs in more than  $2R^2$  three-literal clauses, choose  $R$  of them with that literal as center and disjoint two-literal petals. A petal excludes at most  $2R$  candidates since the preceding rule does not apply, so greedy selection suffices.
+2. If a pair of literals occurs in at least  $R$  three-literal clauses, take  $R$  of them with that pair as center.
+3. If a literal occurs in more than  $2R^2$  three-literal clauses, choose  $R$  of them with that literal as center and disjoint two-literal petals. A petal excludes at most  $2R$  candidates since the preceding rule does not apply, so greedy selection suffices.
 
 One child adds the center as a clause. The other adds every petal as a clause. An assignment satisfying the parent either satisfies the center or must satisfy every petal. Both children imply the parent. Each new clause is a strict subset of a selected clause, so no existing clause is contained in it. The new petals are disjoint and hence all survive simplification.
 
@@ -911,7 +903,7 @@ $$(1 - \rho)n \leq O_D\left(\frac{NP_0}{\sqrt{\log P_0}}\right) + \frac{n}{\sqrt
 |                                                 | B1 | A1                           |  | B1 |
 | etwork of price S                               | B2 | A2                           |  | B2 |
 |                                                 | B3 | A3                           |  | B3 |
-| Wire cost at least \$( 1 - \rho ) n - o ( n )\$ |    |                              |  |    |
+| Wire cost at least $(1 - \rho)n - o(n)$ |    |                              |  |    |
 
 Pin cost at most  $n/\sqrt{2} + o(n)$ 
 

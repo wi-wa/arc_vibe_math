@@ -10,9 +10,7 @@
 
 We prove lower bounds that match the known upper bounds on the exponents of rectangular matrix multiplication, due to Uznański and to Amanov, van den Berg and Zuiddam. The proof uses the arguments of OpenAI’s preprint showing that the square exponent equals  $9/4$ . Its main step constructs a homogeneous spectral tripod whose shared-label price attains its sharp value at all positive arm lengths simultaneously. Optimizing the weighted wire price on this tripod determines the rectangular exponent over every field. In particular, the dual exponent equals  $1/2$ , and for every fixed  $k > 1/2$  the exponent of the shape  $(1, k, 1)$  equals  $1 + k + 1/(4k)$ .
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 For fixed  $a, b, c \geq 0$ , let  $\omega_F(a, b, c)$  be the infimum of the exponents  $\tau$  such that an  $\lceil n^a \rceil \times \lceil n^b \rceil$  matrix can be multiplied by an  $\lceil n^b \rceil \times \lceil n^c \rceil$  matrix using  $O(n^\tau)$  formal arithmetic operations over the field  $F$ . Strassen's algorithm gave the first subcubic bound on the square exponent [29]. Coppersmith and Winograd later refined Strassen's laser method [30] to bound it by 2.376 [7], and a long line of subsequent work [28, 8, 33, 16, 2, 10, 34, 1] lowered this to 2.371177 [11]. Upper bounds on the rectangular exponents have a similarly long history. Coppersmith showed that an  $n \times n^k$  matrix can be multiplied by an  $n^k \times n$  matrix with  $n^{2+o(1)}$  operations for some  $k > 0$  [5], and later increased  $k$  [6]. Lotti and Romani [20], Huang and Pan [13], and Ke, Zeng, Han and Pan [14] gave bounds for other shapes, and refinements of the laser method improved these bounds further [15, 18, 17, 34, 1]. Christandl, Le Gall, Lysikov and Zuiddam proved barriers for this method [4].
 
@@ -20,27 +18,23 @@ In 2026, OpenAI introduced a new approach that combines degenerations of polynom
 
 Uznański extended the analysis to all rectangular shapes and proved the upper bound in (1) below over fields of characteristic zero [32]. Amanov, van den Berg and Zuiddam proved the same upper bound over every field [3]; they also showed that the degeneration ingredients of the argument cannot improve it. Filmus gave another proof over every field, with a Lean formalization [12], and Zhou recovered the bound as the value of a completely positive program on weighted triangles [36]. Song obtained bounds for asymmetric rectangular multiplication over arbitrary fields [27], and Li discusses the rectangular bounds in his exposition [19].
 
-On the lower-bound side, OpenAI’s November preprint shows that  $\omega_F = 9/4$  for every field  $E$  [24]. Applying this square lower bound to the tensor product of the three cyclic permutations of a shape gives  $\omega_F(a, b, c) \geq 3(a + b + c)/4$ , which does not capture the full dependence on the shape. We use the proof of the square lower bound, not only its statement, to recover this dependence and to show that the upper bound of [32, 3] is tight.
+On the lower-bound side, OpenAI’s November preprint shows that  $\omega_F = 9/4$  for every field  $F$  [24]. Applying this square lower bound to the tensor product of the three cyclic permutations of a shape gives  $\omega_F(a, b, c) \geq 3(a + b + c)/4$ , which does not capture the full dependence on the shape. We use the proof of the square lower bound, not only its statement, to recover this dependence and to show that the upper bound of [32, 3] is tight.
 
 <!-- page 2 -->
 
 **Theorem 1.** *Let  $a \geq b \geq c \geq 0$ . For every field  $F$ ,*
 
-| ωF (a, b, c) = | ⎪⎨ ⎧ a + b b, b 2 ⎪ (a+ ac + c) c c ≤ > a/(a ab/(a + + b). ), | (1) |
-|----------------|---------------------------------------------------------------|-----|
-|                | 4abc                                                          |     |
+$$\omega_F(a, b, c) = \begin{cases} a + b, & c \leq ab/(a + b), \\ \dfrac{(ab + ac + bc)^2}{4abc}, & c > ab/(a + b). \end{cases} \quad (1)$$
 
-When a = b = 0, the threshold in (1) is taken to be zero. Other orderings of a, b, c follow by permutation symmetry.
+*When  $a = b = 0$ , the threshold in (1) is taken to be zero. Other orderings of  $a, b, c$  follow by permutation symmetry.*
 
 The upper bound in (1) is the bound of [32, 3]; our contribution is the matching lower bound.
 
 **Corollary 2.** *Let  $\alpha_F = \sup\{k \geq 0 : \omega_F(1, k, 1) = 2\}$  be the dual exponent. Then*
 
-| ωF (1, k, 1) = ⎨ ⎧ 2, 1 + k + 1/(4k)k | 0 ≤ > k 1/2 ≤ 1/2, | (2) |
-|---------------------------------------|--------------------|-----|
-|---------------------------------------|--------------------|-----|
+$$\omega_F(1, k, 1) = \begin{cases} 2, & 0 \leq k \leq 1/2, \\ 1 + k + 1/(4k), & k > 1/2. \end{cases} \quad (2)$$
 
-Thus  $\alpha_F = 1/2$ . For every fixed  $k \geq 1$ , the exponent exceeds the input-size exponent  $1+k$  by exactly  $1/(4k)$ .
+*Thus  $\alpha_F = 1/2$ . For every fixed  $k \geq 1$ , the exponent exceeds the input-size exponent  $1+k$  by exactly  $1/(4k)$ .*
 
 For example,  $\omega_F(1, 2, 1) = 25/8$ . For comparison, Corollary 1.3 of [24] states the interval  $1/2 \leq \alpha_F \leq 2/3$ .
 
@@ -48,7 +42,7 @@ For example,  $\omega_F(1, 2, 1) = 25/8$ . For comparison, Corollary 1.3 of [24]
 
 The multiplication tensor of format (A, B, C) is
 
-$$\sum_{i=1}^A \sum_{j=1}^B \sum_{\ell=1}^C e_{ij} \otimes e_{jl} \otimes e_{\ell i}.$$
+$$\sum_{i=1}^A \sum_{j=1}^B \sum_{\ell=1}^C e_{ij} \otimes e_{j\ell} \otimes e_{\ell i}.$$
 
 Each summation index occurs at two of the three sites, so this tensor is the product of three pairwise wires.
 

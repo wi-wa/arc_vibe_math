@@ -56,9 +56,9 @@ The expansion technique of classical RMT For example, a typical quantity to calc
 
 <!-- page 3 -->
 
-## Thus the usual expansion technique runs into a wall very quickly.
+Thus the usual expansion technique runs into a wall very quickly.
 
-**Our proposed method** We express the trace  $\text{tr}(A^\top A)^k$  as an expectation  $\mathbb{E}_v v^\top (A^\top A)^k_v$ , where  $v$  is a standard Gaussian vector<sup>5</sup>. Then we inductively *analyze* the vectors  $Av, A^\top Av, AA^\top Av, (A^\top A)^2 v, \dots, (A^\top A)^k v$ , in a way we will soon describe below. Finally, this analysis of  $(A^\top A)^k v$  will allow us to calculate  $\mathbb{E}_v v^\top (A^\top A)^k v$ .
+**Our proposed method** We express the trace  $\text{tr}(A^\top A)^k$  as an expectation  $\mathbb{E}_v v^\top (A^\top A)^k v$ , where  $v$  is a standard Gaussian vector<sup>5</sup>. Then we inductively *analyze* the vectors  $Av, A^\top Av, AA^\top Av, (A^\top A)^2 v, \dots, (A^\top A)^k v$ , in a way we will soon describe below. Finally, this analysis of  $(A^\top A)^k v$  will allow us to calculate  $\mathbb{E}_v v^\top (A^\top A)^k v$ .
 
 <span id="page-2-1"></span>It turns out that the vectors  $v, Av, A^\top Av, AA^\top Av, (A^\top A)^2 v, \dots, (A^\top A)^k v$  will
 
@@ -67,22 +67,22 @@ The expansion technique of classical RMT For example, a typical quantity to calc
 
 <span id="page-2-2"></span>By *analyze*, we mean to calculate such correlations. Then  $\mathbb{E}_v v^\top (A^\top A)^k v$  is given by the correlation between  $v_\alpha$  and  $((A^\top A)^k v)_\alpha$ .
 
-## Example Let us use the classical example of iid A to make these two points more concrete.
+**Example** Let us use the classical example of iid A to make these two points more concrete.
 
 If  $v \in \mathbb{R}^n$  is a standard Gaussian vector, and  $A \in \mathbb{R}^{n \times n}, A_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$  is iid and independent from  $v$ , then it's not hard to see  $Av$  has coordinates which tend to iid Gaussians via some kind of central limit argument (illustrating point (1)). Next, we will soon see intuitively that  $A^\top Av$  is asymptotically the sum of  $v$  and a random Gaussian vector with iid coordinates, independent from  $v$  (illustrating point (1)). Thus  $A^\top Av$  is *coordinatewise* correlated with  $v$ , illustrating point (2).
 
 To get this intuition, write each coordinate
 
 <span id="page-2-3"></span>
-$$(A^\top A v)_\alpha = \sum_{\beta, \gamma} A_{\beta\alpha} A_{\beta\gamma} v_\gamma = \sum_{\beta} A_{\beta\alpha}^2 v_\alpha + \sum_{\beta: \gamma \neq \alpha} A_{\beta\alpha} A_{\beta\gamma} v_\gamma, \quad \beta, \gamma \in [n]. \quad (1)$$
+$$(A^\top A v)_\alpha = \sum_{\beta, \gamma} A_{\beta\alpha} A_{\beta\gamma} v_\gamma = \sum_{\beta} A_{\beta\alpha}^2 v_\alpha + \sum_{\beta; \gamma \neq \alpha} A_{\beta\alpha} A_{\beta\gamma} v_\gamma, \quad \beta, \gamma \in [n]. \quad (1)$$
 
-Because each  $A_{\beta\alpha}$  has variance  $1/n$ , the first sum will converge via law of large numbers to  $v_\alpha$ . In the second sum, one can note that each summand is uncorrelated with others (and higher order correlations drop off rapidly with  $n$ ), so one may expect the second sum to converge to a Gaussian through some central limit behavior. We can calculate that the second sum  $\sum_{\beta; \gamma \neq \alpha} A_{\beta\alpha} A_{\gamma\gamma} v_\gamma$  for different  $\alpha$ s will be uncorrelated, so their limits for different  $\alpha$  should be independent Gaussians. Likewise, it should be asymptotically independent from  $v$  for the same reason.
+Because each  $A_{\beta\alpha}$  has variance  $1/n$ , the first sum will converge via law of large numbers to  $v_\alpha$ . In the second sum, one can note that each summand is uncorrelated with others (and higher order correlations drop off rapidly with  $n$ ), so one may expect the second sum to converge to a Gaussian through some central limit behavior. We can calculate that the second sum  $\sum_{\beta; \gamma \neq \alpha} A_{\beta\alpha} A_{\beta\gamma} v_\gamma$  for different  $\alpha$ s will be uncorrelated, so their limits for different  $\alpha$  should be independent Gaussians. Likewise, it should be asymptotically independent from  $v$  for the same reason.
 
 This finishes our example and illustrates the overarching philosophy of our proposed method. But it is still tedious if we have to manually derive the correlation between  $v_\alpha$ ,  $(Av)_\alpha$ ,  $(A^\top Av)_\alpha$ , ...,  $((A^\top A)^k v)_\alpha$ . In addition, it's not entirely clear at this point that this method can handle the nonlinear ensemble example  $A = D_2 B D_1 B$  given above. This is where the Tensor Programs framework is crucial, which we overview now.
 
 ## 1.3 The Tensor Programs Framework
 
-The Tensor Programs framework can be thought of as a clean, scalable, and rigorous packaging of the intuition explained in the last section. We first demonstrate how one can apply this framework to compute the correlations between vα,(Av)α,(A>Av)α, . . . ,((A>A) kv)α. Then we describe in more general terms what the framework is about.
+The Tensor Programs framework can be thought of as a clean, scalable, and rigorous packaging of the intuition explained in the last section. We first demonstrate how one can apply this framework to compute the correlations between $v_\alpha, (Av)_\alpha, (A^\top Av)_\alpha, \dots, ((A^\top A)^k v)_\alpha$. Then we describe in more general terms what the framework is about.
 
 **Calculating  $\mathbb{E}_v v^\top (A^\top A)^k v$  with Tensor Programs** The framework associates a random variable  $Z^u \in \mathbb{R}$  to each  $u \in \{v, Av, A^\top Av, \dots, (A^\top A)^k v\}$ , representing the distribution of coordinates of  $u$  in the large  $n$  limit. It also comes with a set of symbolic rules to derive  $Z^{Av}$  given  $Z^v$ ,  $Z^{A^\top Av}$  given  $Z^{Av}$  and  $Z^v$ , and so on. For example, consistent with the intuition laid out in [Section 1.2](#),  $Z^v$  and  $Z^{Av}$  are defined as independent standard Gaussians (since  $v$  and  $Av$  are asymptotically standard Gaussian vectors, independent from each other), and  $Z^{A^\top Av} = Z^v + S$  for a standard Gaussian  $S \in \mathbb{R}$  independent from  $Z^v$  (and  $Z^{Av}$ ). Finally, we can calculate  $\lim_{n \rightarrow \infty} \mathbb{E}_v v^\top (A^\top A)^k v = \mathbb{E} Z^v Z^{(A^\top A)^k v}$ .
 
@@ -114,7 +114,7 @@ Note that insight 2 is a generalization of (1) and (2) in Section 1.2, and is re
 
 technical result of each of [50] and [51] is a *Master Theorem* that tells one how to mechanically track the correlation between vectors computed in a program. The difference between their versions of the Master Theorems is in the generality of programs considered: In [50], the Master Theorem applies to programs that allow one to re-use matrices, but one cannot use both a matrix and its transpose at the same time. For example, it applies to the computation  $AAv$  but not to  $A^\top Av$  (both computations reuse the matrix  $A$  but the latter do so through its transpose  $A^\top$ ). The Master Theorem of [51] allows  $A^\top$ , but only under some restrictive condition. For example, it 1) allows  $DA^\top u$  where  $D$  is a diagonal matrix with diagonal given by  $Av$ , and  $u$  and  $v$  are independent standard Gaussian vectors, but 2) disallows  $A^\top Av$ .
 
-Nevertheless, the restrictions of [50] and [51]’s Master Theorems are natural for their respective settings. Thus, [50] and [51] are able to generalize research lines 1 and 3 to their most practically relevant scenarios (which is more than enough for the purpose of deep learning), but not all practically conceivable scenarios (for example, when a weight matrix and its transpose are both used in the forward pass of a neural network). Furthermore, their Master Theorems are not enough for proving the random matrix results of this paper, which requires machinery that handles programs like A>Av. A major contribution of this paper is to prove a Master Theorem for any Tensor Program, without the restrictions above7 . From this would naturally follow the aforementioned generalizations of [50, 51] as well as all of the RMT results in this paper.
+Nevertheless, the restrictions of [50] and [51]’s Master Theorems are natural for their respective settings. Thus, [50] and [51] are able to generalize research lines 1 and 3 to their most practically relevant scenarios (which is more than enough for the purpose of deep learning), but not all practically conceivable scenarios (for example, when a weight matrix and its transpose are both used in the forward pass of a neural network). Furthermore, their Master Theorems are not enough for proving the random matrix results of this paper, which requires machinery that handles programs like $A^\top Av$. A major contribution of this paper is to prove a Master Theorem for any Tensor Program, without the restrictions above7 . From this would naturally follow the aforementioned generalizations of [50, 51] as well as all of the RMT results in this paper.
 
 The Tensor Programs Series This paper will complete the rewriting of Yang [49]. Between [50], [51], and this paper, most results of Yang [49] are now re-presented in an accessible way. This paper also finishes the foundation for the current version of the Tensor Programs machinery, which we will rely on crucially for several future papers. We intend this paper to be an authoritative reference for the technical details and the formulation of this foundation, going forward.
 
@@ -149,7 +149,7 @@ way of thinking is NETSOR is just tensor with ten reversed.
 
 <span id="page-4-3"></span>
 
-9 Following neural network convention, φ(x) = (φ(x1), . . . , φ(xn)).
+9 Following neural network convention, $\phi(x) = (\phi(x_1), \dots, \phi(x_n))$.
 
 <!-- page 6 -->
 
@@ -222,21 +222,21 @@ Each vector  $h$  will have coordinates roughly distributed as some random varia
 **ZNonlin** For any fixed (i.e. constant as  $n \rightarrow \infty$ )  $k$  and  $\phi : \mathbb{R}^k \rightarrow \mathbb{R}$ , we have
 
 $$Z^{\phi(x^1, \dots, x^k)} \stackrel{\text{def}}{=} \phi(Z^{x^1}, \dots, Z^{x^k}).$$
-<span id="page-7-5"></span><span id="page-7-3"></span><span id="page-7-2"></span>**ZMatMul**  $Z^{Wx} \stackrel{\text{def}}{=} \hat{Z}^{Wx} + \hat{Z}^{Wx}$  for every  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  and vector  $x$ , where  
-**ZHat**  $\hat{Z}^{Wx}$  is a Gaussian variable with zero mean. Let  $\mathcal{V}_W$  denote the set of all vectors in the program of the form  $Wy$  for some  $y$ . Then  $\{\hat{Z}^{yW} : Wy \in \mathcal{V}_W\}$  is defined to be jointly Gaussian with zero mean and covariance  
-$$\text{Cov} \left( \hat{Z}^{Wx}, \hat{Z}^{yW} \right) \stackrel{\text{def}}{=} \sigma_W^2 \mathbb{E} Z^x Z^y, \quad \text{for any } Wx, Wy \in \mathcal{V}_W.$$
+<span id="page-7-5"></span><span id="page-7-3"></span><span id="page-7-2"></span>**ZMatMul**  $Z^{Wx} \stackrel{\text{def}}{=} \hat{Z}^{Wx} + \dot{Z}^{Wx}$  for every  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  and vector  $x$ , where  
+**ZHat**  $\hat{Z}^{Wx}$  is a Gaussian variable with zero mean. Let  $\mathcal{V}_W$  denote the set of all vectors in the program of the form  $Wy$  for some  $y$ . Then  $\{\hat{Z}^{Wy} : Wy \in \mathcal{V}_W\}$  is defined to be jointly Gaussian with zero mean and covariance  
+$$\text{Cov} \left( \hat{Z}^{Wx}, \hat{Z}^{Wy} \right) \stackrel{\text{def}}{=} \sigma_W^2 \mathbb{E} Z^x Z^y, \quad \text{for any } Wx, Wy \in \mathcal{V}_W.$$
   
-Furthermore,  $\{\hat{Z}^{yW} : Wy \in \mathcal{V}_W\}$  is mutually independent from  $\{\hat{Z}^v : v \in \mathcal{V} \cup \bigcup_{\bar{W} \neq W} \mathcal{V}_{\bar{W}}\}$ , where  $\bar{W}$  ranges over  $\mathcal{W} \cup \{A^\top : A \in \mathcal{W}\}$ .  
+Furthermore,  $\{\hat{Z}^{Wy} : Wy \in \mathcal{V}_W\}$  is mutually independent from  $\{\hat{Z}^v : v \in \mathcal{V} \cup \bigcup_{\bar{W} \neq W} \mathcal{V}_{\bar{W}}\}$ , where  $\bar{W}$  ranges over  $\mathcal{W} \cup \{A^\top : A \in \mathcal{W}\}$ .  
 **ZDot** By the definition in this box,  $Z^x$  is always a deterministic function of a set of  $\hat{Z}^\bullet$  random variables. Then the partial derivative  $\partial Z^x / \partial \hat{Z}^\bullet$  can be defined symbolically and is another random variable. Then we set  
-$$\hat{Z}^{Wx} \stackrel{\text{def}}{=} \sigma_W^2 \sum Z^y \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}},$$
+$$\dot{Z}^{Wx} \stackrel{\text{def}}{=} \sigma_W^2 \sum Z^y \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}},$$
   
 summing over  $\hat{Z}^{W^\top y}, W^\top y \in \mathcal{V}_{W^\top}$ , that  $Z^x$  is a function of (where  $\mathcal{V}_{W^\top}$  is defined in **ZHat**). There is some nuance in this definition, so see [Remark 2.11](#) and [2.12](#).
 
-The rules above are largely the same as in [51], except the definition of  $\hat{Z}^{Wx}$  and  $\hat{Z}^{Wx}$ . In the restricted NETSOR $\top$  programs of [51],  $\hat{Z}^{Wx}$  turns out to be 0 (see [Theorem D.1](#)), so  $\hat{Z}^{Wx}$  was implicitly identified with  $Z^{Wx}$ . However, a general NETSOR $\top$  program will have  $\hat{Z}^{Wx} \neq 0$ .
+The rules above are largely the same as in [51], except the definition of  $\hat{Z}^{Wx}$  and  $\dot{Z}^{Wx}$ . In the restricted NETSOR $\top$  programs of [51],  $\dot{Z}^{Wx}$  turns out to be 0 (see [Theorem D.1](#)), so  $\hat{Z}^{Wx}$  was implicitly identified with  $Z^{Wx}$ . However, a general NETSOR $\top$  program will have  $\dot{Z}^{Wx} \neq 0$ .
 
-**Remark 2.6.** Note that  $Z^x$ ,  $\hat{Z}^x$ ,  $\hat{Z}^x$  only depend on how  $x$  is computed in the NETSOR $\top$  program (i.e. the program structure), not the specific (random) value of  $x$ .
+**Remark 2.6.** Note that  $Z^x$ ,  $\hat{Z}^x$ ,  $\dot{Z}^x$  only depend on how  $x$  is computed in the NETSOR $\top$  program (i.e. the program structure), not the specific (random) value of  $x$ .
 
-**Example 2.7.** In [Example 2.4](#),  $\dot{Z}^h^l$  as defined in [ZDot](#) is always zero (because we never use  $W^{l\top}$  in [Eq. \(2\)](#)), and by [ZMatMul](#), we simply have  $Z^h^1 = \hat{Z}^h^1 = \mathcal{N}(0, \|\xi\|^2/d)$ , and recursively,  $Z^h^l = \hat{Z}^h^l = \mathcal{N}(0, \mathbb{E}(Z^{x^{l-1}})^2)$ ,  $Z^x^l = \phi(Z^h^l)$ , exactly as derived in [Example 2.4](#).
+**Example 2.7.** In [Example 2.4](#),  $\dot{Z}^{h^l}$  as defined in [ZDot](#) is always zero (because we never use  $W^{l\top}$  in [Eq. \(2\)](#)), and by [ZMatMul](#), we simply have  $Z^{h^1} = \hat{Z}^{h^1} = \mathcal{N}(0, \|\xi\|^2/d)$ , and recursively,  $Z^{h^l} = \hat{Z}^{h^l} = \mathcal{N}(0, \mathbb{E}(Z^{x^{l-1}})^2)$ ,  $Z^{x^l} = \phi(Z^{h^l})$ , exactly as derived in [Example 2.4](#).
 
 <span id="page-7-7"></span>**Example 2.8.** Write  $x = A^\top Av$  in [Example 2.5](#) as an explicit NETSOR $\top$  program  $y = Av, x = A^\top y$ . Then by [ZHat](#),  $\hat{Z}^x = \mathcal{N}(0, 1)$ , independent from  $Z^y$  and  $Z^v$ . By [ZDot](#),  $\dot{Z}^x = Z^v \mathbb{E} \frac{\partial Z^y}{\partial \hat{Z}^{Av}} = Z^v \mathbb{E} \frac{\partial(\hat{Z}^{Av} + \dot{Z}^{Av})}{\partial \hat{Z}^{Av}} = Z^v \mathbb{E} 1 = Z^v$ . This verifies the decomposition  $A^\top Av \approx v + g$  in [Example 2.5](#). **Remark 2.9** (Intuition for definition of  $Z^h$ ). The rules [ZInit](#) and [ZNonlin](#) aptly follow the stated intuition of “ $Z^h$  as coordinate distribution of  $h$ .” The [ZMatMul](#) rule is more complex, so let’s digest it a bit.
 
@@ -252,15 +252,13 @@ Let us illustrate the meaning of the coefficients of this linear combination thr
 
 $$\langle y^i, Wx \rangle = \langle W^\top y^i, x \rangle.$$
 
-Thus, if  $x$  is correlated with  $W^\top y^i$ , then  $Wx$  should also be correlated with  $y^i$ . The ZDot rule remarkably, says that such correlations are the *only* correction needed to the “Gaussian description” of  $Wx$ :  $Wx$  splits into the sum of 1) a component with coordinates  $\approx \hat{Z}^{Wx}$  that resides in the linear span of  $\{y^i\}_i$ , which is entirely determined by the inner products  $\langle y^i, Wx \rangle = \langle W^\top y^i, x \rangle$  for all  $i$ ,<sup>13</sup> and 2) another orthogonal component with coordinates  $\approx \hat{Z}^{Wx}$  that comes from naively assuming  $W^\top$  to be independent of  $W$ .
+Thus, if  $x$  is correlated with  $W^\top y^i$ , then  $Wx$  should also be correlated with  $y^i$ . The ZDot rule remarkably, says that such correlations are the *only* correction needed to the “Gaussian description” of  $Wx$ :  $Wx$  splits into the sum of 1) a component with coordinates  $\approx \dot{Z}^{Wx}$  that resides in the linear span of  $\{y^i\}_i$ , which is entirely determined by the inner products  $\langle y^i, Wx \rangle = \langle W^\top y^i, x \rangle$  for all  $i$ ,<sup>13</sup> and 2) another orthogonal component with coordinates  $\approx \hat{Z}^{Wx}$  that comes from naively assuming  $W^\top$  to be independent of  $W$ .
 
 The following Master Theorem rigorously relates the symbolically constructed random variables Z h to the vectors h in the program and their analytic limits. It is one of our main results and will also be our main workhorse in this paper.
 
 <span id="page-8-7"></span><span id="page-8-0"></span>**Theorem 2.10** (NETSOR $\top$  Master Theorem). *Fix a NETSOR $\top$  program. Suppose the initial matrices  $\mathcal{W}$  and vectors  $\mathcal{V}$  are sampled in the fashion of [Setup 2.2](#). Assume all nonlinearities  $\phi$  used in [Nonlin](#) are polynomially bounded. Then for any fixed  $k$  and any polynomially bounded<sup>14</sup>  $\psi : \mathbb{R}^k \rightarrow \mathbb{R}$ , as  $n \rightarrow \infty$ ,*
 
-n 1 Xn ψ(h 1 α, . . . , hk α) a.s. −−→ E ψ(Z h 1 , . . . , Zh k ),
-
-(3)
+$$\frac{1}{n} \sum_{\alpha=1}^{n} \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow{\text{a.s.}} \mathbb{E}\, \psi(Z^{h^1}, \dots, Z^{h^k}), \quad (3)$$
 
 *for any collection of vectors  $h^1, \dots, h^k$  in the program, where  $Z^{h^i}$  are defined in [Box 1](#).<sup>15</sup>*
 
@@ -268,8 +266,8 @@ n 1 Xn ψ(h 1 α, . . . , hk α) a.s. −−→ E ψ(Z h 1 , . . . , Zh k ),
 
 <span id="page-8-1"></span>**Remark 2.11 (Partial derivative).** The partial derivative in **ZDot** should be interpreted as follows. By a simple inductive argument,  $Z^x$  for every vector  $x$  in the program is defined *uniquely* as a deterministic function  $\varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k})$  of some  $x^1, \dots, x^k \in \mathcal{V}$  or introduced by **MatMul.<sup>16</sup>** For instance, in **Example 2.8**,  $Z^x = \hat{Z}^x + \hat{Z}^v$  if  $v \in \mathcal{V}$ , so  $\varphi$  is given by  $\varphi(a, b) = a + b$ . Then
 
-$$\partial Z^x / \partial \hat{Z}^x^i \stackrel{\text{def}}{=} \partial_i \varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k}), \quad \text{and} \quad \partial Z^x / \partial \hat{Z}^z \stackrel{\text{def}}{=} 0 \text{ for any } z \notin \{x^1, \dots, x^k\}.$$
-Note this definition depends on the precise way the program is written, not just on the underlying mathematics. For example, if  $y, z \in \mathcal{V}$  and  $x = \phi(W(y + z))$ , then  $Z^x = \phi(\hat{Z}^W(y+z))$  so that  $\partial Z^x / \partial \hat{Z}^W y = \partial Z^x / \partial \hat{Z}^W z = 0$ . If instead, we have  $x = \phi(Wy + Wz)$ , then  $Z^x = \phi(\hat{Z}^W y + \hat{Z}^W z)$  so that  $\partial Z^x / \partial \hat{Z}^W(x+y) = 0$ . However, in both cases,  $\hat{Z}^W\top x = (Z^y + Z^z) \mathbb{E} \phi'(\hat{Z}^W(y+z))$ .
+$$\partial Z^x / \partial \hat{Z}^{x^i} \stackrel{\text{def}}{=} \partial_i \varphi(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^k}), \quad \text{and} \quad \partial Z^x / \partial \hat{Z}^z \stackrel{\text{def}}{=} 0 \text{ for any } z \notin \{x^1, \dots, x^k\}.$$
+Note this definition depends on the precise way the program is written, not just on the underlying mathematics. For example, if  $y, z \in \mathcal{V}$  and  $x = \phi(W(y + z))$ , then  $Z^x = \phi(\hat{Z}^{W(y+z)})$  so that  $\partial Z^x / \partial \hat{Z}^{Wy} = \partial Z^x / \partial \hat{Z}^{Wz} = 0$ . If instead, we have  $x = \phi(Wy + Wz)$ , then  $Z^x = \phi(\hat{Z}^{Wy} + \hat{Z}^{Wz})$  so that  $\partial Z^x / \partial \hat{Z}^{W(x+y)} = 0$ . However, in both cases,  $\dot{Z}^{W^\top x} = (Z^y + Z^z) \mathbb{E} \phi'(\hat{Z}^{W(y+z)})$ .
 
 <span id="page-8-3"></span><span id="page-8-2"></span>
 
@@ -283,17 +281,16 @@ Note this definition depends on the precise way the program is written, not just
 
 <span id="page-8-6"></span>
 
-<sup>16</sup>In the context of NETSOR  $\top^+$  introduced later in [Appendix E](#), this is still true, but  $\varphi$  here will take the form of a parametrized nonlinearity  $\varphi(-; \hat{\theta}_1, \dots, \hat{\theta}_l)$  with some deterministic parameters  $\hat{\theta}_1, \dots, \hat{\theta}_l$ .
+<sup>16</sup>In the context of NETSOR  $\top^+$  introduced later in [Appendix E](#), this is still true, but  $\varphi$  here will take the form of a parametrized nonlinearity  $\varphi(-; \mathring{\theta}_1, \dots, \mathring{\theta}_l)$  with some deterministic parameters  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$ .
 
 <!-- page 10 -->
 
 **Remark 2.12** (Partial derivative expectation). The quantity  $\mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}}$  is well defined if  $Z^x$  is differentiable in  $\hat{Z}^{W^\top y}$ . However, even if this is not the case, e.g. if  $x = \theta(W^\top y)$  where  $\theta$  is the Heavyside step function, we can still define this expectation by leveraging Stein's lemma (Lemma K.4):
 
-In **ZDot**, suppose  $\{W^\top y^i\}_{i=1}^k$  are all elements of  $\mathcal{V}_{W^\top}$  introduced before  $x$ . Define the matrix  $C \in \mathbb{R}^{k \times k}$  by  $C_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{y^j} Z^{y^i}$  and define the vector  $b \in \mathbb{R}^k$  by  $b_i \stackrel{\text{def}}{=} \mathbb{E} \hat{Z}^{W^\top y^i} Z^x$ . If  $a = C^+ b$  (where  $C^+$  denotes the pseudoinverse of  $C$ ), then in **ZDot** we may set
+In **ZDot**, suppose  $\{W^\top y^i\}_{i=1}^k$  are all elements of  $\mathcal{V}_{W^\top}$  introduced before  $x$ . Define the matrix  $C \in \mathbb{R}^{k \times k}$  by  $C_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{y^i} Z^{y^j}$  and define the vector  $b \in \mathbb{R}^k$  by  $b_i \stackrel{\text{def}}{=} \mathbb{E} \hat{Z}^{W^\top y^i} Z^x$ . If  $a = C^+ b$  (where  $C^+$  denotes the pseudoinverse of  $C$ ), then in **ZDot** we may set
 
-$$\sigma_W^2 \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y^i}} = a_i.$$
-
-<span id="page-9-3"></span>(4)
+<span id="page-9-3"></span>
+$$\sigma_W^2 \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y^i}} = a_i. \quad (4)$$
 
 This definition agrees with the partial derivative expectation by Stein’s lemma (Lemma K.4) when the latter is well defined. Theorem 2.10 holds with this broader definition of partial derivative expectation. Extensions In Appendix E, we describe NETSOR>+, an extension to NETSOR> by allowing programs to compute the average coordinate of a vector, and use such scalars in Nonlin. In Appendix F, we also describe modification to the Master Theorems if, instead of requiring all matrices in W to be square, we allow rectangular matrices.
 
@@ -307,18 +304,20 @@ The Semicircle Law [45, 46] is a classical result, of central importance in stat
 
 **Theorem 3.2 (Semicircle Law for GOE).** *For each  $n \geq 1$ , define the random symmetric matrix<sup>17</sup>  $A = A(n) = W + W^{\top}$  for iid Gaussian matrix  $W \in \mathbb{R}^{n \times n}$ ,  $W_{\alpha\beta} \sim \mathcal{N}(0, 1/2n)$ . Let  $\lambda_1, \dots, \lambda_n \in \mathbb{R}$  be the eigenvalues of  $A$ ; these are random variables. Then for every compactly supported, continuous  $\varphi : \mathbb{R} \rightarrow \mathbb{R}$ , as  $n \rightarrow \infty$ , we have*
 
-n 1 α=1 Xn ϕ(λα) a.s. −−→ E λ∼µsc ϕ(λ).
+$$\frac{1}{n} \sum_{\alpha=1}^n \varphi(\lambda_\alpha) \xrightarrow{\text{a.s.}} \mathbb{E}_{\lambda \sim \mu_{\text{sc}}} \varphi(\lambda).$$
 
-In this section, we give a new proof of this beautiful result using the NETSOR> Master Theorem. Our purpose is two-fold: we 1) give concrete examples of how to compute with the Master Theorem, especially the new ZW x rule, and 2) demonstrate our framework is at least powerful enough to prove this cornerstone result. In Appendix H, we also prove the Marchenko-Pastur Law with this technique. By the well-known Moment Method (see Fact G.2), it suffices to prove
+In this section, we give a new proof of this beautiful result using the NETSOR> Master Theorem. Our purpose is two-fold: we 1) give concrete examples of how to compute with the Master Theorem, especially the new $\dot{Z}^{Wx}$ rule, and 2) demonstrate our framework is at least powerful enough to prove this cornerstone result. In Appendix H, we also prove the Marchenko-Pastur Law with this technique. By the well-known Moment Method (see Fact G.2), it suffices to prove
 
-n −1 tr A r a.s. −−→ E λ∼µ λ r , r = 1, 2, . . .
+$$n^{-1} \operatorname{tr} A^r \xrightarrow{\text{a.s.}} \mathbb{E}_{\lambda \sim \mu_{\text{sc}}} \lambda^r, \quad r = 1, 2, \dots$$
 
-It is well known that the semicircle distribution has moments given by the Catalan numbers Ck λ∼µsc E λ r =  0 otherwise Ck if r = 2k
+It is well known that the semicircle distribution has moments given by the Catalan numbers $C_k$
+
+$$\mathbb{E}_{\lambda \sim \mu_{\text{sc}}} \lambda^r = \begin{cases} C_k & \text{if } r = 2k \\ 0 & \text{otherwise} \end{cases}$$
 
 where the Catalan numbers  $C_k$  are the unique numbers satisfying
 
 <span id="page-9-2"></span>
-$$C_0 = 1, \quad C_{k+1} = \sum_0^k C_i C_{k-i}. \quad (5)$$
+$$C_0 = 1, \quad C_{k+1} = \sum_{i=0}^k C_i C_{k-i}. \quad (5)$$
 
 The first few Catalan numbers are  $C_0 = 1, C_1 = 1, C_2 = 2, C_3 = 5, C_4 = 14$ . For more background, see Tao [42].
 
@@ -434,9 +433,7 @@ $$b_{t+1}^{t+1} = 1, \quad b_r^{t+1} = \sum_{s=r}^{t-1} b_r^s b_{s+1}^t, \forall
 
 Using the Catalan identity Eq. (5), we can check that the solution is
 
-| b t r =  0 C(t−r) | /2 | otherwise. if t − r is even |
-|--------------------|----|-----------------------------|
-|--------------------|----|-----------------------------|
+$$b_r^t = \begin{cases} C_{(t-r)/2} & \text{if } t - r \text{ is even} \\ 0 & \text{otherwise.} \end{cases}$$
 
 Then
 
@@ -461,7 +458,7 @@ A powerful analogue of independence (of scalar random variables) in random matri
 <span id="page-12-2"></span>**Definition 4.1.** Fix  $k$ . Consider collections of random matrices  $\mathcal{W}_n^1, \dots, \mathcal{W}_n^k \subseteq \mathbb{R}^{n \times n}$  for each  $n \geq 1$ , of constant cardinalities (with  $n$ ). (For example, each  $\mathcal{W}_n^i$  can be  $\{W, W^\top\}$  for some weight matrix  $W$  in a neural network). We say  $\mathcal{W}_n^1, \dots, \mathcal{W}_n^k$  are *almost surely asymptotically free*<sup>19</sup>, if
 
 $$n^{-1} \operatorname{tr} \left( \prod_{i=1}^k (P_i(\mathcal{W}_n^{j_i}) - \tau_i) \right) \xrightarrow{\text{a.s.}} 0$$
-where  $\tau_i = n^{-1} \text{tr}(P_i(\mathcal{W}_n^{ji}))$ ,  $P_i$  is a (noncommutative) polynomial in  $|\mathcal{W}_n^{ji}|$  variables, and  $j_1, \dots, j_k \in [k]$  are indices with no two adjacent  $j_i$  equal, with  $\{P_i\}_i$ ,  $\{j_i\}_i$  independent of  $n$ .<<sup>20 21</sup>
+where  $\tau_i = n^{-1} \text{tr}(P_i(\mathcal{W}_n^{j_i}))$ ,  $P_i$  is a (noncommutative) polynomial in  $|\mathcal{W}_n^{j_i}|$  variables, and  $j_1, \dots, j_k \in [k]$  are indices with no two adjacent  $j_i$  equal, with  $\{P_i\}_i$ ,  $\{j_i\}_i$  independent of  $n$ .<sup>20 21</sup>
 
 <span id="page-12-1"></span>
 
@@ -475,7 +472,7 @@ to converge to 0. In most scenarios (where we have tail bounds on the matrix ope
 
 <span id="page-12-5"></span><span id="page-12-4"></span>
 
-20Note here Q is a non-commutative product, where in its expansion, i goes from right to left.
+20Note here $\prod$ is a non-commutative product, where in its expansion, $i$ goes from right to left.
 
 21One can also formulate the asymptotic freeness of subalgebras of a non-commutative algebra, in which case our definition here is equivalent to the freeness of the subalgebras generated by the respective collections of random matrices.
 
@@ -525,17 +522,22 @@ If  $f(\xi)$  is an MLP as in Eq. (2) with width  $n$ , then the Jacobian  $J = 
 $$J = W^L D^{L-1} W^{L-1} D^{L-2} \cdots W^2 D^1,$$
 where  $W^l$  are its weight matrices and  $D^l = \text{Diag}(\phi'(h^l))$  are the diagonal matrices with activation derivatives on the diagonals. Then the singular values of  $J$  are the square roots of the spectrum of
 
-$$J^\top J = D^1 W^{2^\top} \cdots D^{L-1} W^{L^\top} W^L D^{L-1} \cdots W^2 D^1.$$
-<span id="page-14-2"></span>Now here's the non-rigorous part: With the random initialization  $W_{\alpha\beta}^1 \sim \mathcal{N}(0, 1/d)$  and  $W_{\alpha\beta}^2, \dots, W_{\alpha\beta}^L \sim \mathcal{N}(0, 1/n)$ , prior works assume that the random matrix collections  $\{W^2, W^{2\top}\}, \dots, \{W^L, W^{L\top}\}, \{D^1\}, \dots, \{D^{L-1}\}$  are asymptotically free. (11) Then, with this assumption, noting that the spectrum of  $AB$  and  $BA$  agree for any two matrices  $A, B$  of appropriate sizes<sup>25</sup>, we have
+$$J^\top J = D^1 W^{2\top} \cdots D^{L-1} W^{L\top} W^L D^{L-1} \cdots W^2 D^1.$$
+
+<span id="page-14-2"></span>Now here's the non-rigorous part: With the random initialization  $W_{\alpha\beta}^1 \sim \mathcal{N}(0, 1/d)$  and  $W_{\alpha\beta}^2, \dots, W_{\alpha\beta}^L \sim \mathcal{N}(0, 1/n)$ , prior works assume that the random matrix collections
+
+$$\{W^2, W^{2\top}\}, \dots, \{W^L, W^{L\top}\}, \{D^1\}, \dots, \{D^{L-1}\} \text{ are asymptotically free.} \quad (11)$$
+
+Then, with this assumption, noting that the spectrum of  $AB$  and  $BA$  agree for any two matrices  $A, B$  of appropriate sizes<sup>25</sup>, we have
 
 $$\mu_{J^\top J} = \mu_{D^1 W^{2\top} \dots D^{L-1} W^{L\top} W^L D^{L-1} \dots W^2 D^1} = \mu_{(D^1)^2 W^{2\top} \dots D^{L-1} W^{L\top} W^L D^{L-1} \dots W^2}$$
 so that, by the freeness assumption of  $D^1$  from the other matrices, we have
 
-$$\lim_{n \rightarrow \infty} \mu_{J^\top J} = \lim_{n \rightarrow \infty} \mu_{(D^1)^2} \boxtimes \lim_{n \rightarrow \infty} \mu_{W^2 \dots D^{L-1} W^{L^\top} W^L D^{L-1} \dots W^2}$$
+$$\lim_{n \rightarrow \infty} \mu_{J^\top J} = \lim_{n \rightarrow \infty} \mu_{(D^1)^2} \boxtimes \lim_{n \rightarrow \infty} \mu_{W^2 \dots D^{L-1} W^{L\top} W^L D^{L-1} \dots W^2}$$
 where  $\boxtimes$  denotes multiplicative free convolution. Repeating this logic yields
 
-$$\lim_{n \rightarrow \infty} \mu_{J^\top J} = \lim_{n \rightarrow \infty} \mu_{(D^1)^2} \boxtimes \lim_{n \rightarrow \infty} \mu_{W^2 W^{2^\top} \boxtimes \dots \boxtimes \lim_{n \rightarrow \infty} \mu_{W^L W^{L^\top}}.}$$
-Since  $\lim_{n \rightarrow \infty} \mu_{W^i W^{i^\top}}$  is just the Marchenko-Pastur distribution (Eq. (26)) and  $\lim_{n \rightarrow \infty} \mu_{(D^1)^2}$  is (at least, at the time, heuristically) distributed like  $\phi'(Z^{h^l})$ , the standard S-transform technique (see Speicher [41]) allows one to explicitly compute  $\lim_{n \rightarrow \infty} \mu_{J^\top J}$ .
+$$\lim_{n \rightarrow \infty} \mu_{J^\top J} = \lim_{n \rightarrow \infty} \mu_{(D^1)^2} \boxtimes \lim_{n \rightarrow \infty} \mu_{W^2 W^{2\top}} \boxtimes \dots \boxtimes \lim_{n \rightarrow \infty} \mu_{W^L W^{L\top}}.$$
+Since  $\lim_{n \rightarrow \infty} \mu_{W^i W^{i\top}}$  is just the Marchenko-Pastur distribution (Eq. (26)) and  $\lim_{n \rightarrow \infty} \mu_{(D^l)^2}$  is (at least, at the time, heuristically) distributed like  $\phi'(Z^{h^l})$ , the standard S-transform technique (see Speicher [41]) allows one to explicitly compute  $\lim_{n \rightarrow \infty} \mu_{J^\top J}$ .
 
 Our contribution Of course, by Theorem 4.2 and the NETSOR> program Eq. (2), Eq. (11) is now completely rigorous. In fact, Theorem 4.2 implies a much more general result.
 
@@ -543,15 +545,15 @@ Our contribution Of course, by Theorem 4.2 and the NETSOR> program Eq. (2), Eq. 
 
 <span id="page-14-5"></span>Since almost all neural networks can be written in NETSOR  $\top$ , as shown in Yang [50, 51, Corollary 5.1] is a very universal result. By this corollary, the entire computation above in fact (after easily checking  $Z^{h^1}, \dots, Z^{h^{L-1}}$  are mutually independent) yields a proof of the following almost sure convergence: **Theorem 5.2.** *Consider an MLP  $f(\xi)$  as in Eq. (2) with  $L$  hidden layers, width  $n$ , and nonlinearity  $\phi$  with bounded weak derivative<sup>26</sup>  $\phi'$ . Then its Jacobian  $J = \partial h^L / \partial h^1 \in \mathbb{R}^{n \times n}$  on a fixed input  $\xi \in \mathbb{R}^d$  has the  $n \rightarrow \infty$  limit*
 
-µJ>J a.s. −−→ µφ0(Zh1 ) - · · · - µφ0(ZhL−1 ) - µ -(L−1) mp
+$$\mu_{J^\top J} \xrightarrow{\text{a.s.}} \mu_{\phi'(Z^{h^1})} \boxtimes \dots \boxtimes \mu_{\phi'(Z^{h^{L-1}})} \boxtimes \mu_{\text{mp}}^{\boxtimes (L-1)}$$
 
-where µmp is the Marchenko-Pastur distribution with shape ratio 1 (see Eq. (26)), µφ0(Zhl ) is the distribution of the random variable φ 0 (Z h l ), and a.s. −−→ denotes almost sure convergence of random measures (Definition G.1).
+where $\mu_{\text{mp}}$ is the Marchenko-Pastur distribution with shape ratio 1 (see Eq. (26)), $\mu_{\phi'(Z^{h^l})}$ is the distribution of the random variable $\phi'(Z^{h^l})$, and $\xrightarrow{\text{a.s.}}$ denotes almost sure convergence of random measures (Definition G.1).
 
-Most nonlinearities  $\phi$  in deep learning practice have bounded weak derivatives (such as tanh or ReLU), and thus is covered by [Theorem 5.2](#). When  $\phi$  is identity, [Theorem 5.2](#) just recovers the Marchenko-Pastur Law. Note here the dependence of  $\mu_{J^\top J}$  on input  $\xi$  comes purely through  $\mu_{\phi'(Z^{h^1}), \dots, \mu_{\phi'(Z^{h^L-1})}$ .
+Most nonlinearities  $\phi$  in deep learning practice have bounded weak derivatives (such as tanh or ReLU), and thus is covered by [Theorem 5.2](#). When  $\phi$  is identity, [Theorem 5.2](#) just recovers the Marchenko-Pastur Law. Note here the dependence of  $\mu_{J^\top J}$  on input  $\xi$  comes purely through  $\mu_{\phi'(Z^{h^1})}, \dots, \mu_{\phi'(Z^{h^{L-1}})}$ .
 
 <span id="page-14-0"></span>
 
-24Note we study the Jacobian of the body of the network, whose dimensions n tend to infinity. The perhaps more natural input-output Jacobian has finite dimensions, so there’s no asymptotic distribution to speak of.
+24Note we study the Jacobian of the body of the network, whose dimensions $n$ tend to infinity. The perhaps more natural input-output Jacobian has finite dimensions, so there’s no asymptotic distribution to speak of.
 
 <span id="page-14-1"></span>
 
@@ -563,7 +565,7 @@ Most nonlinearities  $\phi$  in deep learning practice have bounded weak derivat
 
 <!-- page 16 -->
 
-**Generalizations Theorem 5.2** generalizes straightforwardly to the case when the MLP has non-unit width ratios, in which case the  $\mu_{\text{MLP}}^{\boxtimes (L-1)}$  should be replaced by free multiplicative convolution of Marchenko-Pastur distributions of different shape ratios (see Eq. (26)). Also, like the remark below **Theorem 4.2**, we expect **Theorem 5.2** holds if  $\phi'$  is just polynomially bounded and **Corollary 5.1** holds if  $\mathcal{D}$  is defined using polynomially bounded (instead of bounded)  $\psi$ . We leave this to future work.
+**Generalizations Theorem 5.2** generalizes straightforwardly to the case when the MLP has non-unit width ratios, in which case the  $\mu_{\text{mp}}^{\boxtimes (L-1)}$  should be replaced by free multiplicative convolution of Marchenko-Pastur distributions of different shape ratios (see Eq. (26)). Also, like the remark below **Theorem 4.2**, we expect **Theorem 5.2** holds if  $\phi'$  is just polynomially bounded and **Corollary 5.1** holds if  $\mathcal{D}$  is defined using polynomially bounded (instead of bounded)  $\psi$ . We leave this to future work.
 
 Computing the Jacobian Singular Value Distribution of Any Neural Architecture More generally, Corollary 5.1 allows us to compute the Jacobian singular value of neural networks of any architecture (such as residual networks, recurrent networks, convolutional networks, etc).
 
@@ -575,7 +577,7 @@ Indeed, the Jacobian can always be expressed as a polynomial in the matrices and
 
 ## 6 Proof Sketch of the Master Theorem
 
-Here we explain the main ideas of the proof of Theorem 2.10. The Master Theorems of Yang [50, 51] all use some subset of these ideas for their proofs, so this section also summarizes the core insights there. We start by proving an easier version of Theorem 2.10 that assumes all nonlinearities in Nonlin are sufficiently smooth (Section 6.1). Then we show how to remove the smoothness assumption (Sections 6.2 and 6.2.2). Finally, we give an outline in Section 6.3 for proving the form of Z in Box 1.
+Here we explain the main ideas of the proof of Theorem 2.10. The Master Theorems of Yang [50, 51] all use some subset of these ideas for their proofs, so this section also summarizes the core insights there. We start by proving an easier version of Theorem 2.10 that assumes all nonlinearities in Nonlin are sufficiently smooth (Section 6.1). Then we show how to remove the smoothness assumption (Sections 6.2 and 6.2.2). Finally, we give an outline in Section 6.3 for proving the form of $\dot{Z}$ in Box 1.
 
 <span id="page-15-1"></span>
 
@@ -589,9 +591,7 @@ Suppose the program has G-vars  $g^1, \dots, g^m$  introduced in that order. Sin
 
 <span id="page-15-3"></span>
 
-| n 1 Xn 1 ψ(g 1 α, . . . , gm α ) −−→ a.s. E ψ(Z g 1 , . . . , Zgm ). | (12) |
-|----------------------------------------------------------------------|------|
-|----------------------------------------------------------------------|------|
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) \xrightarrow{\text{a.s.}} \mathbb{E}\, \psi(Z^{g^1}, \dots, Z^{g^m}). \quad (12)$$
 
 The base case is when  $g^1, \dots, g^m \in \mathcal{V}$  are the initial vectors. Then [Eq. \(12\)](#) converges by law of large numbers.
 
@@ -607,28 +607,32 @@ $$\mathbf{X} = A\mathbf{Y}, \quad \mathbf{U} = A^{\top} \mathbf{V}$$
 
 for matrices  $\mathbf{X}, \mathbf{Y}, \mathbf{U}, \mathbf{V}$  with previous vectors as columns. For example, if the program is  $\{g^2 = Ag^1, g^3 = A^\top g^2\}$ , then conditioning on  $g^1, g^2, g^3$ , we have  $\mathbf{X} = g^2, \mathbf{Y} = g^1, \mathbf{U} = g^3, \mathbf{V} = g^2$ . By standard formulas for Gaussian conditioning (see [Lemma K.9](#)), we can derive the following conditional distribution<sup>28</sup>
 
-$$A \stackrel{d}{=} g^1, \dots, g^m E + \Pi_1 \tilde{A} \Pi_2, \quad g^{m+1} \stackrel{d}{=} g^1, \dots, g^m \left( E + \Pi_1 \tilde{A} \Pi_2 \right) h,$$
+$$A \overset{\text{d}}{=}_{g^1, \dots, g^m} E + \Pi_1 \tilde{A} \Pi_2, \quad g^{m+1} \overset{\text{d}}{=}_{g^1, \dots, g^m} \left( E + \Pi_1 \tilde{A} \Pi_2 \right) h,$$
 
-<span id="page-16-4"></span><span id="page-16-2"></span>where  $\bar{A}$  is an iid copy of  $A$ ,  $E \in \mathbb{R}^{n \times n}$  is the “conditional mean”, and  $\Pi_1, \Pi_2 \in \mathbb{R}^{n \times n}$  are two orthogonal projection matrices into subspaces of dimension  $n - O(1)$ . Then we can see each coordinate  $g_\alpha^{m+1}$  is conditionally distributed like  $(Eh)_\alpha + \sigma \Pi_1 \zeta$  where  $\sigma^2 = \|\Pi_2 h\|^2/n$  and  $\zeta \sim \mathcal{N}(0, I)$ . Now we make several approximations that can be made rigorous using the smoothness of  $\psi$ :
+<span id="page-16-4"></span><span id="page-16-2"></span>where  $\tilde{A}$  is an iid copy of  $A$ ,  $E \in \mathbb{R}^{n \times n}$  is the “conditional mean”, and  $\Pi_1, \Pi_2 \in \mathbb{R}^{n \times n}$  are two orthogonal projection matrices into subspaces of dimension  $n - O(1)$ . Then we can see each coordinate  $g_\alpha^{m+1}$  is conditionally distributed like  $(Eh)_\alpha + \sigma \Pi_1 \zeta$  where  $\sigma^2 = \|\Pi_2 h\|^2/n$  and  $\zeta \sim \mathcal{N}(0, I)$ . Now we make several approximations that can be made rigorous using the smoothness of  $\psi$ :
 
-1. 1. Since  $\Pi_1$  has small corank, we approximate  $\Pi_1 \approx I$ .<sup>29</sup>
-2. 2. It turns out  $\sigma^2$  can be rewritten as a continuous function of quantities in the form of Eq. (12), so by induction hypothesis,  $\sigma \xrightarrow{\text{a.s.}} \hat{\sigma}$  for some deterministic limit  $\hat{\sigma} \geq 0$  (see Lemma L.6). We make the approximation  $\sigma \approx \hat{\sigma}$ .
-3. 3. Similarly, it turns out  $Eh = \sum_{i=1}^r a_i h^i$  where  $h^i$  are some previous vectors (which are necessarily **Nonlin** images of  $g^1, \dots, g^m$ ), and each  $a_i$  is a (continuous function of) average of Eq. (12)'s form (see Lemma L.7). They converge  $a_i \xrightarrow{\text{a.s.}} \hat{a}_i$  by induction hypothesis, so we approximate  $a_i \approx \hat{a}_i$ . Noet that the specific forms of  $a_i$  and  $h^i$  here will dictate the form of  $\tilde{Z}^{g^{m+1}}$ ; see Section 6.3.
+1. Since  $\Pi_1$  has small corank, we approximate  $\Pi_1 \approx I$ .<sup>29</sup>
+2. It turns out  $\sigma^2$  can be rewritten as a continuous function of quantities in the form of Eq. (12), so by induction hypothesis,  $\sigma \xrightarrow{\text{a.s.}} \mathring{\sigma}$  for some deterministic limit  $\mathring{\sigma} \geq 0$  (see Lemma L.6). We make the approximation  $\sigma \approx \mathring{\sigma}$ .
+3. Similarly, it turns out  $Eh = \sum_{i=1}^r a_i h^i$  where  $h^i$  are some previous vectors (which are necessarily **Nonlin** images of  $g^1, \dots, g^m$ ), and each  $a_i$  is a (continuous function of) average of Eq. (12)'s form (see Lemma L.7). They converge  $a_i \xrightarrow{\text{a.s.}} \mathring{a}_i$  by induction hypothesis, so we approximate  $a_i \approx \mathring{a}_i$ . Noet that the specific forms of  $a_i$  and  $h^i$  here will dictate the form of  $\dot{Z}^{g^{m+1}}$ ; see Section 6.3.
 
 <span id="page-16-3"></span>In summary, we have now approximated, for each  $\alpha \in [n]$ ,
 
 <span id="page-16-5"></span>
-$$g_{\alpha}^{m+1} \approx_{g^1, \dots, g^m} \sum_{i=1}^r \hat{a}_i h_{\alpha}^i + \hat{\sigma} \zeta_{\alpha}, \quad \zeta_{\alpha} \sim \mathcal{N}(0, 1). \quad (13)$$
+$$g_{\alpha}^{m+1} \overset{\text{d}}{\approx}_{g^1, \dots, g^m} \sum_{i=1}^r \mathring{a}_i h_{\alpha}^i + \mathring{\sigma} \zeta_{\alpha}, \quad \zeta_{\alpha} \sim \mathcal{N}(0, 1). \quad (13)$$
 
 Thus, as  $g_\alpha^{m+1}$  is iid in  $\alpha \in [n]$  with this approximation, by law of large numbers, we should expect Eq. (12) for  $m \leftarrow m + 1$  to concentrate around its conditional expectation for large  $n$ :
 
-n 1 α=1 Xn ψ(g 1 α, . . . , gm α , gm+1 α ) − S a.s. −−→ 0, where S def = n 1 α=1 Xn z∼N(0,1) E ψ g 1 α, . . . , gm α ,˚σz + i=1 Xr ˚aih i α ! .
+$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m, g_\alpha^{m+1}) - S \right| \xrightarrow{\text{a.s.}} 0,$$
+
+$$\text{where} \quad S \stackrel{\text{def}}{=} \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_{z \sim \mathcal{N}(0,1)} \psi \left( g_\alpha^1, \dots, g_\alpha^m, \mathring{\sigma} z + \sum_{i=1}^r \mathring{a}_i h_\alpha^i \right).$$
 
 Now S is in the form of Eq. (12) so we can apply induction hypothesis. This finishes the proof sketch. In this proof sketch, we have substituted many quantities for their limits (that are inductively proven to exist). This is only possibly because we assume all nonlinearities are sufficiently smooth. What if we don’t have this assumption? (This is important, for example, for expressing the backpropagation of a ReLU neural network, since ReLU’s (weak) derivative is not continuous).
 
 <span id="page-16-1"></span><span id="page-16-0"></span>
 
-29this is roughly because Π1 is multiplied to A, which generically sends a vanishing amount of its image to the subspace represented by Π1.
+28see Appendix K.1 for definition of $\stackrel{\text{d}}{=}$
+
+29this is roughly because $\Pi_1$ is multiplied to $\tilde{A}$, which generically sends a vanishing amount of its image to the subspace represented by $\Pi_1$.
 
 <!-- page 18 -->
 
@@ -636,11 +640,13 @@ Now S is in the form of Eq. (12) so we can apply induction hypothesis. This fini
 
 ## 6.2 Getting Rid of Smoothness Assumption
 
-The key insight into the removal of smoothness assumption on Nonlin is that, we get smoothness for free from averaging. Here’s the main strategy: If we can show the conditional concentration n 1 Xn ψ(g 1 α, . . . , gm α , gm+1 α ) − S¯ a.s. −−→ 0,
+The key insight into the removal of smoothness assumption on Nonlin is that, we get smoothness for free from averaging. Here’s the main strategy: If we can show the conditional concentration
 
-where S¯ def = E " n 1 α=1 Xn ψ(g 1 α, . . . , gm α , gm+1 α ) g 1 , . . . , gm # , (14)
+$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m, g_\alpha^{m+1}) - \bar{S} \right| \xrightarrow{\text{a.s.}} 0,$$
 
-then  $\tilde{S}$  can be expressed as an average of *smooth* functions of  $g_\alpha^1, \dots, g_\alpha^m$  and some scalars  $a_1, \dots, a_r, \sigma$  (as in [Items 2](#) and [3](#) above) that converge to deterministic limits. The smoothness of these functions come from the Gaussian averaging inside the conditional expectation, even if  $\psi$  itself is not smooth. This works as long as  $\sigma > 0$ ; we shall discuss this assumption more thoroughly in [Section 6.2.2](#). With this smoothness, we can again replace  $a_1, \dots, a_r, \sigma$  with their limits  $\hat{a}_1, \dots, \hat{a}_r, \hat{\sigma}$ , and then the proof is finished by the induction hypothesis, as in [Section 6.1](#).
+$$\text{where} \quad \bar{S} \stackrel{\text{def}}{=} \mathbb{E} \left[ \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m, g_\alpha^{m+1}) \,\middle|\, g^1, \dots, g^m \right], \quad (14)$$
+
+then  $\bar{S}$  can be expressed as an average of *smooth* functions of  $g_\alpha^1, \dots, g_\alpha^m$  and some scalars  $a_1, \dots, a_r, \sigma$  (as in [Items 2](#) and [3](#) above) that converge to deterministic limits. The smoothness of these functions come from the Gaussian averaging inside the conditional expectation, even if  $\psi$  itself is not smooth. This works as long as  $\sigma > 0$ ; we shall discuss this assumption more thoroughly in [Section 6.2.2](#). With this smoothness, we can again replace  $a_1, \dots, a_r, \sigma$  with their limits  $\mathring{a}_1, \dots, \mathring{a}_r, \mathring{\sigma}$ , and then the proof is finished by the induction hypothesis, as in [Section 6.1](#).
 
 Thus, if we can prove Eq. (14) without using smoothness of  $\psi$ , then we would be done. Revisiting the approximations we made in our first-attempt proof, we see that we need to remake our law of large number argument (Item 1) without substituting  $\Pi_1 \approx I$ . This substitution has been quite convenient, as it made  $g_\alpha^{m+1}$  conditionally iid in  $\alpha$ , so that the usual law of large numbers can apply. Now, we have to manually wrestle with the correlations between  $g_\alpha^{m+1}$  and  $g_\beta^{m+1}$  for pairs  $\alpha, \beta \in [n]$ .
 
@@ -661,7 +667,7 @@ Suppose, for simplicity,  $\phi$  is even, so that  $\mathbb{E} \phi(\zeta_\alph
 $$\mathbb{E} \phi(z_1) \phi(z_2) = b_1^2 c + b_2^2 c^2 + \cdots. \quad (15)$$
 If we assume  $\Sigma^n$  has unit diagonal, then by this identity, we have
 
-$$\begin{aligned} \frac{1}{n^2} \sum_{\alpha \neq \beta} \mathbb{E} \phi(\zeta_\alpha^n) \phi(\zeta_\beta^n) &= \frac{1}{n^2} \sum_{i \geq 1} b_i^2 \sum_{\alpha \neq \beta} (\Sigma_{\alpha\beta}^n)^i \stackrel{1}{\leq} \frac{1}{n^2} \sum_{i \geq 1} b_i^2 n \sqrt{\sum_{\alpha \neq \beta} (\Sigma_{\alpha\beta}^n)^{2i}} \\ &\leq \frac{1}{n} \left( \sum_{i \geq 1} b_i^2 \right) \sqrt{\sum_{\alpha \neq \beta} (\Sigma_{\alpha\beta}^n)^2} \stackrel{3,4}{=} O(1/n). \end{aligned}$$
+$$\begin{aligned} \frac{1}{n^2} \sum_{\alpha \neq \beta} \mathbb{E} \phi(\zeta_\alpha^n) \phi(\zeta_\beta^n) &= \frac{1}{n^2} \sum_{i \geq 1} b_i^2 \sum_{\alpha \neq \beta} (\Sigma_{\alpha\beta}^n)^i \stackrel{1}{\leq} \frac{1}{n^2} \sum_{i \geq 1} b_i^2 n \sqrt{\sum_{\alpha \neq \beta} (\Sigma_{\alpha\beta}^n)^{2i}} \\ &\stackrel{2}{\leq} \frac{1}{n} \left( \sum_{i \geq 1} b_i^2 \right) \sqrt{\sum_{\alpha \neq \beta} (\Sigma_{\alpha\beta}^n)^2} \stackrel{3,4}{=} O(1/n). \end{aligned}$$
 <span id="page-17-1"></span>
 
 <sup>30</sup>The full theorem ([Corollary K.24](#)) allows each  $\zeta_\alpha^n$  to have its own  $\phi_\alpha : \mathbb{R} \rightarrow \mathbb{R}$  and this is in fact what's needed to finish the proof of [Theorem 2.10](#). However, for conveying the main insights, we will be content with the simplified statement here.
@@ -676,13 +682,13 @@ To prove the strong version of [Theorem 6.2](#), we need to bound the higher mom
 
 ## 6.2.2 Rank Stability
 
-We have glossed over two important points in the above sketches: A) The scalars  $\sigma$  and  $a_i$  in Eq. (13) depend on the pseudo-inverse of some Gram matrix of vectors in the program. Even though this Gram matrix will converge almost surely, its rank could drop suddenly in the limit, causing its pseudo-inverse to diverge, so that  $\sigma$  and  $a_i$  also diverge (see [Proposition L.5](#)). B) if  $\sigma = 0$  (the “conditional standard deviation of  $g^{m+1}$  given  $g^1, \dots, g^m$ ”), then the conditional expectation involves no “averaging” so the argument of “getting smoothness for free” does not work (see [Appendix L.6](#)). More precisely, there are several scenarios for  $\sigma$  and its limit  $\hat{\sigma}$ :
+We have glossed over two important points in the above sketches: A) The scalars  $\sigma$  and  $a_i$  in Eq. (13) depend on the pseudo-inverse of some Gram matrix of vectors in the program. Even though this Gram matrix will converge almost surely, its rank could drop suddenly in the limit, causing its pseudo-inverse to diverge, so that  $\sigma$  and  $a_i$  also diverge (see [Proposition L.5](#)). B) if  $\sigma = 0$  (the “conditional standard deviation of  $g^{m+1}$  given  $g^1, \dots, g^m$ ”), then the conditional expectation involves no “averaging” so the argument of “getting smoothness for free” does not work (see [Appendix L.6](#)). More precisely, there are several scenarios for  $\sigma$  and its limit  $\mathring{\sigma}$ :
 
-1.  $\dot{\sigma} > 0$  so, since  $\sigma \xrightarrow{\text{a.s.}} \dot{\sigma}, \sigma > 0$  almost surely as well.
+1.  $\mathring{\sigma} > 0$  so, since  $\sigma \xrightarrow{\text{a.s.}} \mathring{\sigma}, \sigma > 0$  almost surely as well.
 
-2.  $\dot{\sigma} = 0$  and  $\sigma = 0$  a.s. for large  $n$ .
+2.  $\mathring{\sigma} = 0$  and  $\sigma = 0$  a.s. for large  $n$ .
 
-3.  $\hat{\sigma} = 0$  and  $\sigma > 0$  a.s., only converging to 0 at  $n = \infty$ .
+3.  $\mathring{\sigma} = 0$  and  $\sigma > 0$  a.s., only converging to 0 at  $n = \infty$ .
 
 In the case of 1), the arguments of [Section 6.2](#) go through, but this most likely won't work in the cases of 2) and 3). Intuitively, case 2) can perhaps allow us to reduce  $g^{m+1}$  to a deterministic function of  $g^1, \dots, g^m$ , and show  $\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m, g_\alpha^{m+1})$  is a.s. equal to  $\frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_\alpha^1, \dots, g_\alpha^m)$  for an appropriate  $\bar{\psi}$ , so we can apply the induction hypothesis. But this argument cannot apply to case 3), because of the randomness in  $g^{m+1}$  even after conditioning.
 
@@ -690,31 +696,31 @@ It turns out the intuition for case 2) is correct and case 3) doesn’t happen! 
 
 <span id="page-18-0"></span>**Theorem 6.3** (Rank Stability). *Let  $y, y^1, \dots, y^k$  be any collection of vectors in a NETSOR  $\top$  program. If  $Z^y = b_1 Z^{y^1} + \dots + b_k Z^{y^k}$ , then almost surely, for large enough  $n$ ,  $y = b_1 y^1 + \dots + b_k y^k$ .*
 
-Indeed, if  $\hat{\sigma} = 0$ , then it turns out we can show  $Z^{g^{m+1}}$  is a linear combination of  $Z^{g^1}, \dots, Z^{g^m}$ , so rank stability tells us  $g^{m+1}$  is the *same* linear combination of  $g^1, \dots, g^m$  (almost surely, for large  $n$ ), i.e. we are in case 2). Thereafter, we can straightforwardly reduce to induction hypothesis. On the other hand, this also shows case 3) can never occur. Now it just suffices to show **Theorem 6.3**, which can be done essentially by a simultaneous induction with the main induction hypothesis. See **Appendix L** for more details.
+Indeed, if  $\mathring{\sigma} = 0$ , then it turns out we can show  $Z^{g^{m+1}}$  is a linear combination of  $Z^{g^1}, \dots, Z^{g^m}$ , so rank stability tells us  $g^{m+1}$  is the *same* linear combination of  $g^1, \dots, g^m$  (almost surely, for large  $n$ ), i.e. we are in case 2). Thereafter, we can straightforwardly reduce to induction hypothesis. On the other hand, this also shows case 3) can never occur. Now it just suffices to show **Theorem 6.3**, which can be done essentially by a simultaneous induction with the main induction hypothesis. See **Appendix L** for more details.
 
 <span id="page-18-2"></span>
 
-## 6.3
-
-## The Calculation of Z
+## 6.3 The Calculation of $\dot{Z}$
 
 As remarked in [Remark 2.9](#), the adjunction relation  $\langle y, Wx\rangle = \langle W^\top y, x\rangle$  is importantly related to the existence and form of  $\dot{Z}^{Wx}$ . If we assume the Master Theorem, then this adjunction implies the identity  $\mathbb{E} Z^y Z^{Wx} = \mathbb{E} Z^{W^\top y} Z^x$  for any  $x, y$  in the program. In fact, a very similar identity exists as well for  $\dot{Z}$ :
 
-EZ yZ˙ W x = EZˆW >yZ x .
+$$\mathbb{E}\, Z^y \dot{Z}^{Wx} = \mathbb{E}\, \hat{Z}^{W^\top y} Z^x.$$
 
-This is proved in [Lemma L.3](#). With this identity, we can verify ([Lemma L.10](#)) that, in the notation of [Eq. \(13\)](#) (using the precise form of  $\dot{a}_i$  omitted here),
+This is proved in [Lemma L.3](#). With this identity, we can verify ([Lemma L.10](#)) that, in the notation of [Eq. \(13\)](#) (using the precise form of  $\mathring{a}_i$  omitted here),
 
-i=1 Xr ˚aiZ˙ h i = Z˙ gm+1 .
+$$\sum_{i=1}^r \mathring{a}_i \dot{Z}^{h^i} = \dot{Z}^{g^{m+1}}.$$
 
 <!-- page 20 -->
 
-Xr ˚aiZˆh i + ˚σz d=g 1,...,gm Zˆgm+1 , z ∼ N (0, 1).
+Additionally, straightforward computation ([Lemma L.19](#)) shows
+
+$$\sum_{i=1}^r \mathring{a}_i \hat{Z}^{h^i} + \mathring{\sigma} z \overset{\mathrm{d}}{=}_{g^1, \dots, g^m} \hat{Z}^{g^{m+1}}, \quad z \sim \mathcal{N}(0, 1).$$
 
 Then we can rewrite Eq. (13) heuristically as
 
-$$g_{\alpha}^{m+1} \approx_{g^1, \dots, g^m}^d \sum_{i=1}^d \hat{a}_i h_{\alpha}^i + \hat{\sigma} \zeta_{\alpha}, \quad \zeta_{\alpha} \sim \mathcal{N}(0, 1).$$
+$$g_{\alpha}^{m+1} \overset{\mathrm{d}}{\approx}_{g^1, \dots, g^m} \sum_{i=1}^r \mathring{a}_i h_{\alpha}^i + \mathring{\sigma} \zeta_{\alpha}, \quad \zeta_{\alpha} \sim \mathcal{N}(0, 1).$$
 
-$$\approx_{g^1, \dots, g^m}^d \sum_{i=1}^r \hat{a}_i Z^{h^i} + \hat{\sigma} \zeta_\alpha = \left( \sum_{i=1}^r \hat{a}_i \dot{Z}^{h^i} \right) + \left( \sum_{i=1}^r \hat{a}_i \hat{Z}^{h^i} + \hat{\sigma} \zeta_\alpha \right) = \dot{Z}^{g^{m+1}} + \hat{Z}^{g^{m+1}},$$
+$$\overset{\mathrm{d}}{\approx}_{g^1, \dots, g^m} \sum_{i=1}^r \mathring{a}_i Z^{h^i} + \mathring{\sigma} \zeta_\alpha = \left( \sum_{i=1}^r \mathring{a}_i \dot{Z}^{h^i} \right) + \left( \sum_{i=1}^r \mathring{a}_i \hat{Z}^{h^i} + \mathring{\sigma} \zeta_\alpha \right) = \dot{Z}^{g^{m+1}} + \hat{Z}^{g^{m+1}},$$
 as desired.
 
 ## 7 Related Works
@@ -751,7 +757,7 @@ We thank Boris Hanin, Sam Schoenholz, Zhiyuan Li, Jeffrey Pennington, Etai Littw
 <!-- page 22 -->
 
 [11] Simon S. Du, Xiyu Zhai, Barnabas Poczos, and Aarti Singh. Gradient Descent Provably Optimizes Over-parameterized Neural Networks. arXiv:1810.02054 [cs, math, stat], October  
-2018. URL http://arxiv.org/abs/1810.02054. [12] Simon S. Du, Kangcheng Hou, Barnabás Póczos, Ruslan Salakhutdinov, Ruosong Wang, and Keyulu Xu. Graph neural tangent kernel: Fusing graph neural networks with graph kernels, 2019. [13] Adrià Garriga-Alonso, Laurence Aitchison, and Carl Edward Rasmussen. Deep Convolutional Networks as shallow Gaussian Processes. arXiv:1808.05587 [cs, stat], August 2018. URL http://arxiv.org/abs/1808.05587. [14] Boris Hanin. Which Neural Net Architectures Give Rise To Exploding and Vanishing Gradients? January 2018. URL https://arxiv.org/abs/1801.03744. [15] Boris Hanin and David Rolnick. How to Start Training: The Effect of Initialization and Architecture. arXiv:1803.01719 [cs, stat], March 2018. URL http://arxiv.org/abs/1803. 01719. [16] Soufiane Hayou, Arnaud Doucet, and Judith Rousseau. On the Selection of Initialization and Activation Function for Deep Neural Networks. arXiv:1805.08266 [cs, stat], May 2018. URL http://arxiv.org/abs/1805.08266. [17] Tamir Hazan and Tommi Jaakkola. Steps Toward Deep Kernel Methods from Infinite Neural Networks. arXiv:1508.05133 [cs], August 2015. URL http://arxiv.org/abs/1508.05133. [18] Jiri Hron, Yasaman Bahri, Jascha Sohl-Dickstein, and Roman Novak. Infinite attention: Nngp and ntk for deep attention networks, 2020. [19] Arthur Jacot, Franck Gabriel, and Clément Hongler. Neural Tangent Kernel: Convergence and Generalization in Neural Networks. arXiv:1806.07572 [cs, math, stat], June 2018. URL http://arxiv.org/abs/1806.07572. [20] Steven Kivelson, Dung-Hai Lee, and Shou-Cheng Zhang. Global phase diagram in the quantum Hall effect. Physical Review B, 46(4):2223–2238, July 1992. ISSN 0163-1829, 1095-3795. doi: 10.1103/PhysRevB.46.2223. URL https://link.aps.org/doi/10.1103/PhysRevB.46. 2223. [21] A. M. Lane, R. G. Thomas, and E. P. Wigner. Giant Resonance Interpretation of the Nucleon- Nucleus Interaction. Physical Review, 98(3):693–701, May 1955. ISSN 0031-899X. doi: 10.1103/PhysRev.98.693. URL https://link.aps.org/doi/10.1103/PhysRev.98.693. [22] Nicolas Le Roux and Yoshua Bengio. Continuous neural networks. In Artificial Intelligence and Statistics, pages 404–411, 2007. [23] Jaehoon Lee, Yasaman Bahri, Roman Novak, Sam Schoenholz, Jeffrey Pennington, and Jascha Sohl-dickstein. Deep Neural Networks as Gaussian Processes. In International Conference on Learning Representations, 2018. URL https://openreview.net/forum?id=B1EA-M-0Z. [24] Jaehoon Lee, Lechao Xiao, Samuel S. Schoenholz, Yasaman Bahri, Jascha Sohl-Dickstein, and Jeffrey Pennington. Wide Neural Networks of Any Depth Evolve as Linear Models Under Gradient Descent. arXiv:1902.06720 [cs, stat], February 2019. URL http://arxiv.org/ abs/1902.06720. [25] Zenan Ling, Xing He, and Robert C. Qiu. Spectrum concentration in deep residual learning: a free probability approach. arXiv:1807.11694 [cs, stat], February 2019. URL http://arxiv. org/abs/1807.11694. arXiv: 1807.11694. [26] Etai Littwin, Tomer Galanti, and Lior Wolf. On the optimization dynamics of wide hypernetworks, 2020. [27] V A Marcenko and L A Pastur. DISTRIBUTION OF EIGENVALUES FOR SOME SETS OF ˇ RANDOM MATRICES. Mathematics of the USSR-Sbornik, 1(4):457–483, April 1967. ISSN 0025-5734. doi: 10.1070/SM1967v001n04ABEH001994. URL http://stacks.iop.org/ 0025-5734/1/i=4/a=A01?key=crossref.1d0b803ddab02373cb6b0690a61e734a.
+2018. URL http://arxiv.org/abs/1810.02054. [12] Simon S. Du, Kangcheng Hou, Barnabás Póczos, Ruslan Salakhutdinov, Ruosong Wang, and Keyulu Xu. Graph neural tangent kernel: Fusing graph neural networks with graph kernels, 2019. [13] Adrià Garriga-Alonso, Laurence Aitchison, and Carl Edward Rasmussen. Deep Convolutional Networks as shallow Gaussian Processes. arXiv:1808.05587 [cs, stat], August 2018. URL http://arxiv.org/abs/1808.05587. [14] Boris Hanin. Which Neural Net Architectures Give Rise To Exploding and Vanishing Gradients? January 2018. URL https://arxiv.org/abs/1801.03744. [15] Boris Hanin and David Rolnick. How to Start Training: The Effect of Initialization and Architecture. arXiv:1803.01719 [cs, stat], March 2018. URL http://arxiv.org/abs/1803. 01719. [16] Soufiane Hayou, Arnaud Doucet, and Judith Rousseau. On the Selection of Initialization and Activation Function for Deep Neural Networks. arXiv:1805.08266 [cs, stat], May 2018. URL http://arxiv.org/abs/1805.08266. [17] Tamir Hazan and Tommi Jaakkola. Steps Toward Deep Kernel Methods from Infinite Neural Networks. arXiv:1508.05133 [cs], August 2015. URL http://arxiv.org/abs/1508.05133. [18] Jiri Hron, Yasaman Bahri, Jascha Sohl-Dickstein, and Roman Novak. Infinite attention: Nngp and ntk for deep attention networks, 2020. [19] Arthur Jacot, Franck Gabriel, and Clément Hongler. Neural Tangent Kernel: Convergence and Generalization in Neural Networks. arXiv:1806.07572 [cs, math, stat], June 2018. URL http://arxiv.org/abs/1806.07572. [20] Steven Kivelson, Dung-Hai Lee, and Shou-Cheng Zhang. Global phase diagram in the quantum Hall effect. Physical Review B, 46(4):2223–2238, July 1992. ISSN 0163-1829, 1095-3795. doi: 10.1103/PhysRevB.46.2223. URL https://link.aps.org/doi/10.1103/PhysRevB.46. 2223. [21] A. M. Lane, R. G. Thomas, and E. P. Wigner. Giant Resonance Interpretation of the Nucleon- Nucleus Interaction. Physical Review, 98(3):693–701, May 1955. ISSN 0031-899X. doi: 10.1103/PhysRev.98.693. URL https://link.aps.org/doi/10.1103/PhysRev.98.693. [22] Nicolas Le Roux and Yoshua Bengio. Continuous neural networks. In Artificial Intelligence and Statistics, pages 404–411, 2007. [23] Jaehoon Lee, Yasaman Bahri, Roman Novak, Sam Schoenholz, Jeffrey Pennington, and Jascha Sohl-dickstein. Deep Neural Networks as Gaussian Processes. In International Conference on Learning Representations, 2018. URL https://openreview.net/forum?id=B1EA-M-0Z. [24] Jaehoon Lee, Lechao Xiao, Samuel S. Schoenholz, Yasaman Bahri, Jascha Sohl-Dickstein, and Jeffrey Pennington. Wide Neural Networks of Any Depth Evolve as Linear Models Under Gradient Descent. arXiv:1902.06720 [cs, stat], February 2019. URL http://arxiv.org/ abs/1902.06720. [25] Zenan Ling, Xing He, and Robert C. Qiu. Spectrum concentration in deep residual learning: a free probability approach. arXiv:1807.11694 [cs, stat], February 2019. URL http://arxiv. org/abs/1807.11694. arXiv: 1807.11694. [26] Etai Littwin, Tomer Galanti, and Lior Wolf. On the optimization dynamics of wide hypernetworks, 2020. [27] V A Marčenko and L A Pastur. DISTRIBUTION OF EIGENVALUES FOR SOME SETS OF RANDOM MATRICES. Mathematics of the USSR-Sbornik, 1(4):457–483, April 1967. ISSN 0025-5734. doi: 10.1070/SM1967v001n04ABEH001994. URL http://stacks.iop.org/ 0025-5734/1/i=4/a=A01?key=crossref.1d0b803ddab02373cb6b0690a61e734a.
 
 <!-- page 23 -->
 
@@ -856,22 +862,23 @@ by dominated convergence and the boundedness of  $f_i$ . Now in the LHS, only  $
 
 hypothesis, converges to some finite quantity. Thus their total contribution to the LHS is vanishing with n. Hence, we have
 
-all distinct β1,...,βr E E i=1 Y fi(h 1 βi , . . . , hk βi ) a.s. −−→ Y i=1 E fi(Z h 1 , . . . , Zh k ).
+$$\mathbb{E}_{\substack{\beta_1, \dots, \beta_r \\ \text{all distinct}}} \mathbb{E} \prod_{i=1}^r f_i(h_{\beta_i}^1, \dots, h_{\beta_i}^k) \xrightarrow{\text{a.s.}} \prod_{i=1}^r \mathbb{E} f_i(Z^{h^1}, \dots, Z^{h^k}).$$
 
 Finally, we note that the inner expectation in the LHS here is symmetric in all such distinct β1, . . . , βr, so
 
-<span id="page-26-1"></span>E Yr fi(h 1 βi , . . . , hk βi ) a.s. −−→ Yr E fi(Z h 1 , . . . , Zh k )
+<span id="page-26-1"></span>
+$$\mathbb{E} \prod_{i=1}^r f_i(h_{\beta_i}^1, \dots, h_{\beta_i}^k) \xrightarrow{\text{a.s.}} \prod_{i=1}^r \mathbb{E} f_i(Z^{h^1}, \dots, Z^{h^k})$$
 
 for any distinct  $\beta_1, \dots, \beta_r$ , and in particular, for  $\beta_1, \dots, \beta_r = \alpha_1, \dots, \alpha_r$ , as desired.
 
 ## A.3 Extensions to NETSOR>+ and Programs with Variable Dimensions
 
-<span id="page-26-3"></span>All of the theorems above hold as stated for programs with variable dimensions (Appendix F), if these programs are setup as in Setup F.5. Likewise, Theorems A.1, A.5 and A.6 hold for NETSOR>+ programs (Appendix E) as well, if rank stability (Assumption E.7) is satisfied and all nonlinearities ϕ u (−; −) are parameter-controlled at Θu (see Theorems E.11 and F.10). Similarly, Theorem A.7. Theorem A.2 holds for NETSOR>+ programs if rank stability is satisfied and the following conditions on nonlinearities hold:
+<span id="page-26-3"></span>All of the theorems above hold as stated for programs with variable dimensions (Appendix F), if these programs are setup as in Setup F.5. Likewise, Theorems A.1, A.5 and A.6 hold for NETSOR>+ programs (Appendix E) as well, if rank stability (Assumption E.7) is satisfied and all nonlinearities $\varphi^u(-; -)$ are parameter-controlled at $\mathring{\Theta}^u$ (see Theorems E.11 and F.10). Similarly, Theorem A.7. Theorem A.2 holds for NETSOR>+ programs if rank stability is satisfied and the following conditions on nonlinearities hold:
 
-- • for every vector  $h$  with defining nonlinearity  $\varphi^h(-; -)$  and limit parameters  $\hat{\Theta}^h$ ,  $\varphi^h(\vec{x}; \hat{\Theta}^h)$  is linearly bounded in  $\vec{x}$ , and for any  $\Theta$ ,
-  $$|\varphi^h(\vec{x}; \Theta) - \varphi^h(\vec{x}; \hat{\Theta}^h)| \leq f(\Theta - \hat{\Theta}^h) \phi(\vec{x}) \quad (20)$$
+- • for every vector  $h$  with defining nonlinearity  $\varphi^h(-; -)$  and limit parameters  $\mathring{\Theta}^h$ ,  $\varphi^h(\vec{x}; \mathring{\Theta}^h)$  is linearly bounded in  $\vec{x}$ , and for any  $\Theta$ ,
+  $$|\varphi^h(\vec{x}; \Theta) - \varphi^h(\vec{x}; \mathring{\Theta}^h)| \leq f(\Theta - \mathring{\Theta}^h) \phi(\vec{x}) \quad (20)$$
   for some linearly bounded  $\phi$  and some continuous function  $f$ , taking values in  $\mathbb{R}$ , with  $f(0) = 0$ .
-- • for every scalar  $c$  with defining nonlinearity  $\varphi^c(-; -)$  and limit parameters  $\hat{\Theta}^c$ ,  $\varphi^c(\vec{x}; \hat{\Theta}^c)$  is quadratically bounded in  $\vec{x}$  and Eq. (20) is satisfied for some quadratically bounded  $\phi$  and some continuous function  $f$ , taking values in  $\mathbb{R}$ , with  $f(0) = 0$ .
+- • for every scalar  $c$  with defining nonlinearity  $\varphi^c(-; -)$  and limit parameters  $\mathring{\Theta}^c$ ,  $\varphi^c(\vec{x}; \mathring{\Theta}^c)$  is quadratically bounded in  $\vec{x}$  and Eq. (20) is satisfied for some quadratically bounded  $\phi$  and some continuous function  $f$ , taking values in  $\mathbb{R}$ , with  $f(0) = 0$ .
 
 <span id="page-26-0"></span>
 
@@ -964,29 +971,27 @@ We say a vector is a G-var if it is in V or it is introduced by MatMul.
 
 We will typically discuss NETSOR>+ programs when C, V, and W are sampled as follows. Note V and W are sampled the same way here as in Setup 2.2.
 
-<span id="page-28-4"></span>**Setup E.2** (NETSOR $^+$ ). *1) each random scalar  $c$  in  $\mathcal{C}$  converges to a deterministic limit  $\hat{c} \in \mathbb{R}$  as  $n \rightarrow \infty$ ; 2) for each initial  $W \in \mathcal{W}$ ,  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  for an associated variance  $\sigma_W^2$ ; 3) there is a multivariate Gaussian  $Z^{\mathcal{V}} = \{Z^g : g \in \mathcal{V}\} \in \mathbb{R}^{|\mathcal{V}|}$  such that the initial set of vectors  $\mathcal{V}$  are sampled like  $\{g_{\alpha} : g \in \mathcal{V}\} \sim Z^{\mathcal{V}}$  iid for each  $\alpha \in [n]$ .*
+<span id="page-28-4"></span>**Setup E.2** (NETSOR $^+$ ). *1) each random scalar  $c$  in  $\mathcal{C}$  converges to a deterministic limit  $\mathring{c} \in \mathbb{R}$  as  $n \rightarrow \infty$ ; 2) for each initial  $W \in \mathcal{W}$ ,  $W_{\alpha\beta} \sim \mathcal{N}(0, \sigma_W^2/n)$  for an associated variance  $\sigma_W^2$ ; 3) there is a multivariate Gaussian  $Z^{\mathcal{V}} = \{Z^g : g \in \mathcal{V}\} \in \mathbb{R}^{|\mathcal{V}|}$  such that the initial set of vectors  $\mathcal{V}$  are sampled like  $\{g_{\alpha} : g \in \mathcal{V}\} \sim Z^{\mathcal{V}}$  iid for each  $\alpha \in [n]$ .*
 
-<span id="page-28-6"></span>**Definition E.3** (Key Intuition for NETSOR $\top^+$ ). Just like in the NETSOR $\top$  case, each vector  $h$  in the program has roughly iid coordinates when  $n \gg 1$ , each of which is distributed like a random variable  $Z^h$ . In addition, each scalar  $\theta$  in the program will converge to a deterministic limit  $\hat{\theta}$ . We'll recursively define  $Z^h$  and  $\hat{\theta}$  as follows.
+<span id="page-28-6"></span>**Definition E.3** (Key Intuition for NETSOR $\top^+$ ). Just like in the NETSOR $\top$  case, each vector  $h$  in the program has roughly iid coordinates when  $n \gg 1$ , each of which is distributed like a random variable  $Z^h$ . In addition, each scalar  $\theta$  in the program will converge to a deterministic limit  $\mathring{\theta}$ . We'll recursively define  $Z^h$  and  $\mathring{\theta}$  as follows.
 
 <span id="page-28-2"></span><span id="page-28-1"></span>35i.e. its forward and backward propagations at initialization can be written in a NETSOR> program. As shown in Yang [50, 51], this covers almost all classic and modern neural networks. 36What we refer to as NETSOR> + program is the same as “simplified NETSOR> +” in Yang [51]
 
 <!-- page 30 -->
 
-**ZInit** If  $h \in \mathcal{V}$ , then  $Z^h$  is defined as the distribution of each coordinate of  $h$  given in [Setup E.2](#). We also set  $\hat{Z}^h \stackrel{\text{def}}{=} Z^h$  and  $\dot{Z}^h \stackrel{\text{def}}{=} 0$ . Likewise, if  $\theta \in \mathcal{C}$ , then  $\hat{\theta}$  is defined as the limit of  $\theta$  specified in [Setup E.2](#).
+**ZInit** If  $h \in \mathcal{V}$ , then  $Z^h$  is defined as the distribution of each coordinate of  $h$  given in [Setup E.2](#). We also set  $\hat{Z}^h \stackrel{\text{def}}{=} Z^h$  and  $\dot{Z}^h \stackrel{\text{def}}{=} 0$ . Likewise, if  $\theta \in \mathcal{C}$ , then  $\mathring{\theta}$  is defined as the limit of  $\theta$  specified in [Setup E.2](#).
 
 ## ZMatMul Same as in ZMatMul in NETSOR>
 
 **ZNonlin<sup>+</sup>** Given  $\phi : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$ , previous scalars  $\theta_1, \dots, \theta_l \in \mathbb{R}$  and vectors  $x^1, \dots, x^k \in \mathbb{R}^n$ , we have
 
-$$Z^{\phi(x^1, \dots, x^k; \theta_1, \dots, \theta_l)} \stackrel{\text{def}}{=} \phi(Z^{x^1}, \dots, Z^{x^k}; \hat{\theta}_1, \dots, \hat{\theta}_l).$$
+$$Z^{\phi(x^1, \dots, x^k; \theta_1, \dots, \theta_l)} \stackrel{\text{def}}{=} \phi(Z^{x^1}, \dots, Z^{x^k}; \mathring{\theta}_1, \dots, \mathring{\theta}_l).$$
 **ZMoment** Given same setup as above and scalar  $\theta = \frac{1}{n} \sum_{\alpha=1}^n \phi(x_\alpha^1, \dots, x_\alpha^k; \theta_1, \dots, \theta_l)$ , then
 
-$$\hat{\theta} \stackrel{\text{def}}{=} \mathbb{E} \phi(Z^{x^1}, \dots, Z^{x^k}; \hat{\theta}_1, \dots, \hat{\theta}_l).$$
-Here  $\hat{\theta}_1, \dots, \hat{\theta}_l$  are deterministic, so the expectation is taken over  $Z^{x^1}, \dots, Z^{x^k}$ .
+$$\mathring{\theta} \stackrel{\text{def}}{=} \mathbb{E} \phi(Z^{x^1}, \dots, Z^{x^k}; \mathring{\theta}_1, \dots, \mathring{\theta}_l).$$
+Here  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$  are deterministic, so the expectation is taken over  $Z^{x^1}, \dots, Z^{x^k}$ .
 
-## E.1
-
-## NETSOR>+ Master Theorem for Pseudo-Lipschitz Nonlinearities
+## E.1 NETSOR $\top$ <sup>+</sup> Master Theorem for Pseudo-Lipschitz Nonlinearities
 
 Pseudo-Lipschitz functions are, roughly speaking, functions whose weak derivatives are polynomially bounded.
 
@@ -1004,14 +1009,14 @@ Master Theorem We state the Master Theorem below assuming a generic regularity c
 <span id="page-29-2"></span>Theorem E.5 (Pseudo-Lipschitz NETSOR>+ Master Theorem). Fix a NETSOR>+ program. Suppose the initial matrices W, vectors V, and scalars C are sampled in the fashion of Setup E.2. Suppose the program satisfies the rank stability assumption below (Assumption E.7). Assume all φ used in Nonlin+ are pseudo-Lipschitz (or, we can assume the slightly weaker Assumption E.6). Then
 
 - • For any fixed  $k$  and any polynomially-bounded  $\psi : \mathbb{R}^k \rightarrow \mathbb{R}$ , as  $n \rightarrow \infty$ ,
-  $$\frac{1}{n} \sum_1^n \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{h^1}, \dots, Z^{h^k}),$$
+  $$\frac{1}{n} \sum_{\alpha=1}^n \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{h^1}, \dots, Z^{h^k}),$$
 
-- • Any scalar  $\theta$  in the program tends to  $\hat{\theta}$  almost surely, where  $\hat{\theta}$  is as defined in [Definition E.3](#).
+- • Any scalar  $\theta$  in the program tends to  $\mathring{\theta}$  almost surely, where  $\mathring{\theta}$  is as defined in [Definition E.3](#).
 
 <span id="page-29-1"></span>Assumption E.6. Suppose
 
-1. If a function φ(; −) : R 0+l → R with only parameter arguments is used in Moment, then φ is continuous in those arguments.  
-2. Any other function φ(−; −) : R k+l → R with parameters (where k > 0) used in Nonlin+ or Moment is pseudo-Lipschitz in all of its arguments (both inputs and parameters).
+1. If a function $\phi(; -) : \mathbb{R}^{0+l} \to \mathbb{R}$ with only parameter arguments is used in Moment, then $\phi$ is continuous in those arguments.  
+2. Any other function $\phi(-; -) : \mathbb{R}^{k+l} \to \mathbb{R}$ with parameters (where $k > 0$) used in Nonlin+ or Moment is pseudo-Lipschitz in all of its arguments (both inputs and parameters).
 
 Statement 1 in [Assumption E.6](#) essentially says that if we have scalars  $\theta_1, \dots, \theta_l$  in the program then we can produce a new scalar by applying a continuous function (a weaker restriction than a pseudo-Lipschitz function) to them. Indeed, if  $\theta_1, \dots, \theta_l$  converge almost surely, then this new scalar does too.
 
@@ -1027,44 +1032,44 @@ Most commonly,  $\{Z^h : h \in \mathcal{H}\}$  will be linearly independent for 
 
 **Parameter-Control Theorem E.5** will follow from the more general Master Theorem we state in this section, which allows for more general nonlinearities which only needs to be *mildly* smooth in the scalar parameters  $\theta_1, \dots, \theta_l$ , but not necessarily in  $x_\alpha^1, \dots, x_\alpha^k$ :
 
-<span id="page-30-5"></span>**Definition E.8** (Parameter-Control). We say a parametrized function  $\phi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  is *polynomially parameter-controlled* or just *parameter-controlled* for short<sup>39</sup>, at  $\hat{\Theta} \in \mathbb{R}^l$  if
+<span id="page-30-5"></span>**Definition E.8** (Parameter-Control). We say a parametrized function  $\phi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  is *polynomially parameter-controlled* or just *parameter-controlled* for short<sup>39</sup>, at  $\mathring{\Theta} \in \mathbb{R}^l$  if
 
-1. φ(−; Θ) is polynomially bounded, and
+1. $\phi(-; \mathring{\Theta})$ is polynomially bounded, and
 
-1. 2. there are some polynomially bounded  $\bar{\phi}: \mathbb{R}^k \rightarrow \mathbb{R}$  and some function  $f: \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that has  $f(\hat{\Theta}) = 0$  and that is continuous at  $\hat{\Theta}$ , such that, for all  $x^1, \dots, x^k \in \mathbb{R}$  and  $\Theta \in \mathbb{R}^l$ ,  
-   $$|\phi(x^1, \dots, x^k; \Theta) - \phi(x^1, \dots, x^k; \hat{\Theta})| \leq f(\Theta) \bar{\phi}(x^1, \dots, x^k).$$
+2. there are some polynomially bounded  $\bar{\phi}: \mathbb{R}^k \rightarrow \mathbb{R}$  and some function  $f: \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that has  $f(\mathring{\Theta}) = 0$  and that is continuous at  $\mathring{\Theta}$ , such that, for all  $x^1, \dots, x^k \in \mathbb{R}$  and  $\Theta \in \mathbb{R}^l$ ,  
+   $$|\phi(x^1, \dots, x^k; \Theta) - \phi(x^1, \dots, x^k; \mathring{\Theta})| \leq f(\Theta) \bar{\phi}(x^1, \dots, x^k).$$
 
-Note that  $f$  and  $\bar{\phi}$  here can depend on  $\hat{\Theta}$ . The following examples come from Yang [50].
+Note that  $f$  and  $\bar{\phi}$  here can depend on  $\mathring{\Theta}$ . The following examples come from Yang [50].
 
-*Example E.9.* Any function that is (pseudo-)Lipschitz in  $x^1, \dots, x^k$  and  $\Theta$  is polynomially parameter-controlled. An example of a discontinuous function that is polynomially parameter-controlled is  $\phi(x; \theta) = \text{step}(\theta x)$ : For  $\hat{\theta} \neq 0$ , we have
+*Example E.9.* Any function that is (pseudo-)Lipschitz in  $x^1, \dots, x^k$  and  $\Theta$  is polynomially parameter-controlled. An example of a discontinuous function that is polynomially parameter-controlled is  $\phi(x; \theta) = \text{step}(\theta x)$ : For  $\mathring{\theta} \neq 0$ , we have
 
 $$|\phi(x; \theta) - \phi(x; \mathring{\theta})| \leq \frac{|\mathring{\theta} - \theta|}{|\mathring{\theta}|},$$
 
-so we can set  $f(\theta) = \frac{|\hat{\theta} - \theta|}{\|\hat{\theta}\|}$  and  $\bar{\phi} = 1$  in [Definition E.8](#).
+so we can set  $f(\theta) = \frac{|\mathring{\theta} - \theta|}{|\mathring{\theta}|}$  and  $\bar{\phi} = 1$  in [Definition E.8](#).
 
 Next, note that we can always express a vector in a NETSOR $^+$  program as a nonlinear image of previous G-vars. For example, if  $z = \phi(x^1, x^2; \theta_1), x^1 = Wv, x^2 = \psi(y; \theta_2), y = Wu$ , then  $z$  can be directly expressed in terms of G-vars:  $z = \hat{\phi}(Wv, Wu; \theta_1, \theta_2) \stackrel{\text{def}}{=} \phi(Wv, \psi(Wu; \theta_2); \theta_1)$ .
 
-## Therefore, we can make the following definition
+Therefore, we can make the following definition
 
 **Definition E.10** ( $\varphi^\bullet$ ,  $\Theta^\bullet$  Notation). For any  $\mathbb{R}^n$  vector  $x$  in a NETSOR  $\mathbb{T}^+$  program (Definition E.1) let  $\varphi^x$  and  $\Theta^x$  be the parametrized nonlinearity and the scalars such that  $x = \varphi^x(z^1, \dots, z^k; \Theta^x)$  for some G-vars  $z^1, \dots, z^k$ . Likewise, for any scalar  $c$  in a NETSOR  $\mathbb{T}^+$  program, let  $\varphi^c$  and  $\Theta^c$  be the parametrized nonlinearity and the scalars such that  $c = \frac{1}{n} \sum_{\alpha=1}^n \varphi^x(z_\alpha^1, \dots, z_\alpha^k; \Theta^c)$  for some G-vars  $z^1, \dots, z^k$ .
 
 <span id="page-30-1"></span>Theorem E.11 (Parameter-Controlled NETSOR>+ Master Theorem). Fix a NETSOR> program.
 
-Suppose the initial matrices W, vectors V, and scalars C are sampled in the fashion of Setup E.2. Suppose the program satisfies the rank stability assumption (Assumption E.7). Assume ϕ u (−; −) is parameter-controlled at Θu for all vectors and scalars u. Then
+Suppose the initial matrices W, vectors V, and scalars C are sampled in the fashion of Setup E.2. Suppose the program satisfies the rank stability assumption (Assumption E.7). Assume $\varphi^u(-; -)$ is parameter-controlled at $\mathring{\Theta}^u$ for all vectors and scalars $u$. Then
 
 <span id="page-30-3"></span><span id="page-30-2"></span><sup>37</sup>i.e. either  $W \in \mathcal{W}$  or  $W^\top \in \mathcal{W}$ 
 
 <sup>38</sup>In the case of variable dimension NETSOR $\mathbb{T}^+$  programs, this is the same except  $W \in \mathbb{R}^{n \times m}$  can have unequal dimensions and the limit is taken in the manner of Setup F.5.
 
-<span id="page-30-4"></span><sup>39</sup>This overloads the meaning of *parameter-controlled* from Yang [50], where the definition replaces the “polynomially bounded” in the definition here with “bounded by  $e^{C\|\cdot\|^2-\epsilon+c}$  for some  $C, c, \epsilon > 0$ .” In this paper, we shall never be concerned with the latter (more generous) notion of boundedness, so there should be no risk of confusion.
+<span id="page-30-4"></span><sup>39</sup>This overloads the meaning of *parameter-controlled* from Yang [50], where the definition replaces the “polynomially bounded” in the definition here with “bounded by  $e^{C\|\cdot\|^{2-\epsilon}+c}$  for some  $C, c, \epsilon > 0$ .” In this paper, we shall never be concerned with the latter (more generous) notion of boundedness, so there should be no risk of confusion.
 
 <!-- page 32 -->
 
-- • For any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\hat{\Theta}$  as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ ,
-  $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^k; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^k}; \hat{\Theta}).$$
+- • For any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\mathring{\Theta}$  as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ ,
+  $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^k; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^k}; \mathring{\Theta}).$$
   for any  $G$ -vars  $g^1, \dots, g^k$ , where  $Z^{g^i}$  are as defined in [Definition E.3](#).
 
-• Any scalar θ in the program tends to θ almost surely, where θ is as defined in Definition E.3.
+- • Any scalar $\theta$ in the program tends to $\mathring{\theta}$ almost surely, where $\mathring{\theta}$ is as defined in Definition E.3.
 
 Since pseudo-Lipschitz parametrized functions and parameterless polynomially bounded functions are both parameter-controlled, Theorem E.11 implies Theorem E.5 trivially. Proof of Theorem E.11 can be found in Appendix M
 
@@ -1072,11 +1077,13 @@ Necessity of the Master Theorems’ Assumptions The following remarks from [50] 
 
 **Remark E.12 (Necessity of parameter-control).** Suppose  $\psi(x; \theta) = \mathbb{I}(\theta x \neq 0)$ . For  $\theta \neq 0$ ,  $\psi$  is 1 everywhere except  $\psi(0; \theta) = 0$ . For  $\theta = 0$ ,  $\psi$  is identically 0. Thus it's easily seen that  $\psi$  is not parameter-controlled at  $\theta = 0$ .
 
-Now, if  $g \in \mathbb{R}^n$  is sampled like  $g_\alpha \sim \mathcal{N}(0, 1)$  and if  $\theta = 1/n$  so that  $\theta \rightarrow \hat{\theta} = 0$ , then
+Now, if  $g \in \mathbb{R}^n$  is sampled like  $g_\alpha \sim \mathcal{N}(0, 1)$  and if  $\theta = 1/n$  so that  $\theta \rightarrow \mathring{\theta} = 0$ , then
 
-but n 1 α=1 Xn ψ(gα; θ) a.s. −−→ 1
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha; \theta) \xrightarrow{\text{a.s.}} 1$$
 
-$$\mathbb{E} \psi(Z^g; \hat{\theta}) = \mathbb{E} 0 = 0.$$
+but
+
+$$\mathbb{E} \psi(Z^g; \mathring{\theta}) = \mathbb{E} 0 = 0.$$
 
 So our Master Theorem can’t hold in this case.
 
@@ -1084,18 +1091,17 @@ So our Master Theorem can’t hold in this case.
 
 Now consider the (parameterless) nonlinearity  $\psi(x, y)$  that is 1 except on the line  $y = 0$ , where it is 0. Then
 
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(\bar{g}_\alpha^1, \bar{g}_\alpha^2) \xrightarrow{\text{a.s.}} 1$$
+
 since  $\bar{g}_\alpha^2$  is almost surely nonzero, but
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \psi(\bar{g}_\alpha^1, \bar{g}_\alpha^2) \xrightarrow{\text{a.s.}} 1$$
-nonzero, but
-
-$$\mathbb{E} \psi(Z^{\bar{g}^2}, Z^{\bar{g}^1}) = \mathbb{E} \psi(Z^{\bar{g}^1}, 0) = \mathbb{E} 0 = 0.$$
+$$\mathbb{E} \psi(Z^{\bar{g}^1}, Z^{\bar{g}^2}) = \mathbb{E} \psi(Z^{\bar{g}^1}, 0) = \mathbb{E} 0 = 0.$$
 
 Note this example uses the non-smoothness of  $\psi$  in an essential way. Therefore, we conjecture that rank stability assumption can be removed in [Theorem E.5](#).
 
 <span id="page-31-1"></span>Remark E.14 (Rank stability already holds for NETSOR> programs). It turns out that, as long as we only have parameterless nonlinearities, we get rank stability Assumption E.7 for free. This is formulated explicitly in Lemma L.11. It is as a result of our proof of Theorem 2.10 that interleaves an inductive proof of this rank stability (more generally, the inductive hypothesis CoreSet) with an inductive proof of the “empirical moment” convergence (the inductive hypothesis Moments).
 
-**Relative Utilities of Theorem E.5 and Theorem E.11** While pseudo-Lipschitz functions are closed under composition (at the expense of increasing degree), this is in general not true for parameter-control. Thus, the assumptions of [Theorem E.11](#) are relatively more cumbersome to check: one has to manually unwind the nonlinearities into  $\varphi^x$  and then check this nested function is parameter-controlled. However, this increased flexibility of the parameter-control condition allows us to prove useful theorems that is not possible with the just [Theorem E.5](#). For example, if  $\varphi^x(z; \theta) = z/\theta$ , then  $\varphi^x$  is not pseudo-Lipschitz, but it is parameter-controlled if  $\hat{\theta} > 0$ . This fact is used in Yang [50, 51] to compute the Gaussian Process kernel and the Neural Tangent Kernel of a randomly initialized neural network with layernorm.
+**Relative Utilities of Theorem E.5 and Theorem E.11** While pseudo-Lipschitz functions are closed under composition (at the expense of increasing degree), this is in general not true for parameter-control. Thus, the assumptions of [Theorem E.11](#) are relatively more cumbersome to check: one has to manually unwind the nonlinearities into  $\varphi^x$  and then check this nested function is parameter-controlled. However, this increased flexibility of the parameter-control condition allows us to prove useful theorems that is not possible with the just [Theorem E.5](#). For example, if  $\varphi^x(z; \theta) = z/\theta$ , then  $\varphi^x$  is not pseudo-Lipschitz, but it is parameter-controlled if  $\mathring{\theta} > 0$ . This fact is used in Yang [50, 51] to compute the Gaussian Process kernel and the Neural Tangent Kernel of a randomly initialized neural network with layernorm.
 
 <!-- page 33 -->
 
@@ -1108,8 +1114,8 @@ Sometimes, the rank stability assumption Assumption E.7 can be difficult to chec
 1. For any fixed  $k$  and any pseudo-Lipschitz  $\psi: \mathbb{R}^k \rightarrow \mathbb{R}$ , as  $n \rightarrow \infty$ ,
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \psi(h_{\alpha}^1, \dots, h_{\alpha}^k) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{h^1}, \dots, Z^{h^k}),$$
-for any vectors h 1 , . . . , hk in the program, where Z h i are as defined in Definition E.3.  
-2. Any scalar θ in the program tends to θ almost surely, where θ is as defined in Definition E.3.
+for any vectors $h^1, \dots, h^k$ in the program, where $Z^{h^i}$ are as defined in Definition E.3.  
+2. Any scalar $\theta$ in the program tends to $\mathring{\theta}$ almost surely, where $\mathring{\theta}$ is as defined in Definition E.3.
 
 **Difference between Theorem E.5 and Theorem E.15** is 1) Theorem E.5 needs rank stability Assumption E.7 and 2) the test function  $\psi$  in Theorem E.15(1) is pseudo-Lipschitz.
 
@@ -1119,11 +1125,11 @@ Proving Theorem E.15 The main difficulty with proving Theorem E.5 without rank s
 
 ## F Programs with Variable Dimension
 
-We can also allow the matrices and vectors to have variable dimensions (not all equal to n). This is useful in reasoning about neural networks of varying widths in each layer, and in proving the Marchenko-Pastur law for arbitrary rectangular shape ratio (see Appendix H). The reader should feel free to skip ahead and read this section only when approaching these topics.
+We can also allow the matrices and vectors to have variable dimensions (not all equal to $n$). This is useful in reasoning about neural networks of varying widths in each layer, and in proving the Marchenko-Pastur law for arbitrary rectangular shape ratio (see Appendix H). The reader should feel free to skip ahead and read this section only when approaching these topics.
 
 Here we need to spend a few words on the right analogue of “large- $n$ ” limit we should take. The basic idea is that, every time we apply one of the [MatMul](#), [Nonlin<sup>+</sup>](#), or [Moment](#) rules, we implicitly set equal some dimensions of the matrices and/or vectors involved. These equalities partitions the vectors into classes sharing common dimensions. The limit we shall take is one in which the dimension of each class tends to infinity, such that the dimension ratio of each pair of distinct classes tends to a fixed number strictly in  $(0, \infty)$ .
 
-Notation In this section, we let dim(x) denote the dimension of a vector x. We present a relatively self-contained exposition, but inevitably this will be highly similar to the nonvariable-dimension case, so we highlight important differences in red.
+Notation In this section, we let $\dim(x)$ denote the dimension of a vector $x$. We present a relatively self-contained exposition, but inevitably this will be highly similar to the nonvariable-dimension case, so we highlight important differences in red.
 
 <span id="page-32-2"></span>Definition F.1. A NETSOR> program (with variable dimensions) is just a sequence of vectors inductively generated via one of the following ways from an initial set V of random vectors and a set W of random matrices
 
@@ -1150,11 +1156,9 @@ Note that in both definitions above, the essential change is that the matrix in 
 The initial vectors in  $\mathcal{V}$  can have varying dimensions. When we take the “large dimension” limit, we may seek to hold certain pairs of such dimensions to be equal. We formalize this as an equivalence relation between vectors in  $\mathcal{V}$ :  $x \simeq y$  if we hold  $\dim(x) = \dim(y)$  as this dimension tends to infinity. In addition, we have the following natural constraints on the dimensions of vectors involved in each rule.
 
 <span id="page-33-1"></span>
-$$\int \text{If } y = \phi(x^1, \dots, x^k), \text{ then } \dim(y) = \dim(x^i), \forall i.$$
+$$\begin{cases} \text{If } y = \phi(x^1, \dots, x^k), \text{ then } \dim(y) = \dim(x^i), \forall i. \\ \text{If } y = Wx \text{ and } \bar{y} = W\bar{x}, \text{ then } \dim(x) = \dim(\bar{x}) \text{ and } \dim(y) = \dim(\bar{y}). \end{cases} \quad (23)$$
 
-If y = W x and y¯ = Wx¯, then dim(x) = dim(¯x) and dim(y) = dim(¯y).
-
-This allows us to extend the equivalence relation ' on V as discussed above to all vectors in the program.
+This allows us to extend the equivalence relation  $\simeq$  on  $\mathcal{V}$  as discussed above to all vectors in the program.
 
 <span id="page-33-2"></span>Definition F.3. Given an equivalence relation ' on the vectors of a program, we extend this to an equivalence relation on all vectors of the program as the smallest equivalence relation containing the relation
 
@@ -1178,9 +1182,9 @@ where each  $W^l \in \mathbb{R}^{n^l \times n^{l-1}}$ . Suppose we sample  $W_{\
 
 <!-- page 35 -->
 
-**How the limit is taken** We shall consider a limit where for every matrix  $W \in \mathbb{R}^{n \times m}$  in  $\mathcal{W}$ , the dimensions  $n, m$  (which are dimensions of corresponding CDCs) tend to  $\infty$  such that their ratio  $n/m \rightarrow \rho \in (0, \infty)$  for some finite but nonzero  $\rho$ . Note this implies  $\sigma_{W^\top}^2 = \frac{n}{m} \sigma_W^2 \rightarrow \hat{\sigma}_{W^\top}^2 \stackrel{\text{def}}{=} \rho \sigma_W^2$ . We also define  $\hat{\sigma}_W^2 \stackrel{\text{def}}{=} \sigma_W^2$  for convenience.
+**How the limit is taken** We shall consider a limit where for every matrix  $W \in \mathbb{R}^{n \times m}$  in  $\mathcal{W}$ , the dimensions  $n, m$  (which are dimensions of corresponding CDCs) tend to  $\infty$  such that their ratio  $n/m \rightarrow \rho \in (0, \infty)$  for some finite but nonzero  $\rho$ . Note this implies  $\sigma_{W^\top}^2 = \frac{n}{m} \sigma_W^2 \rightarrow \mathring{\sigma}_{W^\top}^2 \stackrel{\text{def}}{=} \rho \sigma_W^2$ . We also define  $\mathring{\sigma}_W^2 \stackrel{\text{def}}{=} \sigma_W^2$  for convenience.
 
-<span id="page-34-1"></span>**Definition F.6.** Given this setup, each vector  $h$  again has roughly iid coordinates distributed like  $Z^h$ , which is defined as follows. Likewise, for  $\text{NETSOR}^+$  programs, each scalar  $\theta$  will tend to a deterministic limit  $\hat{\theta}$ , as defined below. This is exactly the same as in [Box 1](#) or [Definition E.3](#) except that  $\sigma_W$  should be replaced by  $\hat{\sigma}_W$ . We highlight the places where this occurs in **red** below.
+<span id="page-34-1"></span>**Definition F.6.** Given this setup, each vector  $h$  again has roughly iid coordinates distributed like  $Z^h$ , which is defined as follows. Likewise, for  $\text{NETSOR}^+$  programs, each scalar  $\theta$  will tend to a deterministic limit  $\mathring{\theta}$ , as defined below. This is exactly the same as in [Box 1](#) or [Definition E.3](#) except that  $\sigma_W$  should be replaced by  $\mathring{\sigma}_W$ . We highlight the places where this occurs in **red** below.
 
 ZInit Same as in Box 1 or Definition E.3.
 
@@ -1194,7 +1198,7 @@ Furthermore,  $\{\hat{Z}^{Wy} : Wy \in \mathcal{V}_W\}$  is mutually independent
 
 ZDot With partial derivative interpreted naively (but see [Remark 2.11](#) and [F.7](#)),
 
-$$\dot{Z}^{Wx} \stackrel{\text{def}}{=} \hat{\sigma}_W^2 \sum Z^y \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}},$$
+$$\dot{Z}^{Wx} \stackrel{\text{def}}{=} \mathring{\sigma}_W^2 \sum Z^y \mathbb{E} \frac{\partial Z^x}{\partial \hat{Z}^{W^\top y}},$$
 summing over  $W^\top y \in \mathcal{V}_{W^\top}$  introduced before  $x$ .
 
 ZNonlin Same as in Box 1 or Definition E.3.
@@ -1214,21 +1218,22 @@ $$\frac{1}{n} \sum_{s=1}^n \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow{\tex
 
 <!-- page 36 -->
 
-• For any fixed k and any polynomially-bounded ψ : R k → R, in the limit described in Setup F.5,  
-• Any scalar θ in the program tends to θ almost surely, where θ is as defined in Definition F.6.
+- • *For any fixed $k$ and any polynomially-bounded $\psi : \mathbb{R}^k \to \mathbb{R}$, in the limit described in Setup F.5,*
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \psi(h_\alpha^1, \dots, h_\alpha^k) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{h^1}, \dots, Z^{h^k}),$$
 
 for any vectors  $h^1, \dots, h^k \in \mathbb{R}^n$  in the same CDC, where  $Z^{h^i}$  are as defined in Definition F.6.
 
+- • *Any scalar $\theta$ in the program tends to $\mathring{\theta}$ almost surely, where $\mathring{\theta}$ is as defined in Definition F.6.*
+
 Again, Theorem F.9 strictly generalized by the following Master Theorem for Parameter-Controlled nonlinearities.
 
-<span id="page-35-2"></span>Theorem F.10 (Variable Dimension Parameter-Controlled NETSOR>+ Master Theorem). Fix a NETSOR> program (with variable dimensions). Suppose the initial matrices W, vectors V, and scalars C are sampled in the fashion of Setup F.5. Suppose the program satisfies the rank stability assumption (Assumption E.7). Assume ϕ u (−; −) is parameter-controlled at Θu for all vectors and scalars u. Then
+<span id="page-35-2"></span>Theorem F.10 (Variable Dimension Parameter-Controlled NETSOR>+ Master Theorem). Fix a NETSOR> program (with variable dimensions). Suppose the initial matrices W, vectors V, and scalars C are sampled in the fashion of Setup F.5. Suppose the program satisfies the rank stability assumption (Assumption E.7). Assume $\varphi^u(-; -)$ is parameter-controlled at $\mathring{\Theta}^u$ for all vectors and scalars $u$. Then
 
-- • For any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\hat{\Theta}$ , and for any  $\psi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ , we have
-  $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^k; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^k}; \hat{\Theta}).$$
+- • For any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\mathring{\Theta}$ , and for any  $\psi(-; -) : \mathbb{R}^k \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ , we have
+  $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^k; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^k}; \mathring{\Theta}).$$
   in the limit described in [Setup F.5](#), for any  $G$ -vars  $g^1, \dots, g^k \in \mathbb{R}^n$  in the same CDC, where  $Z^{g^i}$  are as defined in [Definition F.6](#).
-- • Any scalar  $\theta$  in the program tends to  $\hat{\theta}$  almost surely, where  $\hat{\theta}$  is as defined in [Definition F.6](#).
+- • Any scalar  $\theta$  in the program tends to  $\mathring{\theta}$  almost surely, where  $\mathring{\theta}$  is as defined in [Definition F.6](#).
 
 G
 
@@ -1303,29 +1308,29 @@ Now, all that is left is to *compute*  $Z^{v^i}$ .
 
 ## H.1 Explicit Calculations of the First Few Moments
 
-To give a concrete feel for the proof, we first calculate the first few moments as examples. Before we begin, note that  $\hat{\sigma}_A^2 = 1$  and  $\hat{\sigma}_{A^\top}^2 = \rho$  (where  $\hat{\sigma}_{A^\top}^2$  is as defined in [Setup F.5](#)).
+To give a concrete feel for the proof, we first calculate the first few moments as examples. Before we begin, note that  $\mathring{\sigma}_A^2 = 1$  and  $\mathring{\sigma}_{A^\top}^2 = \rho$  (where  $\mathring{\sigma}_{A^\top}^2$  is as defined in [Setup F.5](#)).
 
-**First Moment** First we have  $Z^v = \mathcal{N}(0, 1)$ ,  $Z^{u^1} = \mathcal{N}(0, \hat{\sigma}_{A^\top}^2) = \mathcal{N}(0, \rho)$ , independent of each other. Then
+**First Moment** First we have  $Z^v = \mathcal{N}(0, 1)$ ,  $Z^{u^1} = \mathcal{N}(0, \mathring{\sigma}_{A^\top}^2) = \mathcal{N}(0, \rho)$ , independent of each other. Then
 
 $$Z^{v^1} = \hat{Z}^{v^1} + \dot{Z}^{v^1},$$
 
-where  $\dot{Z}^{v^1} = \hat{\sigma}_A^2 Z^v \mathbb{E} \frac{\partial Z^{u^1}}{\partial \hat{Z}^{u^1}} = Z^v$  and  $\hat{Z}^{v^1} = \mathcal{N}(0, \rho)$  independent of everything else. Thus, the first moment of  $AA^\top$  has limit
+where  $\dot{Z}^{v^1} = \mathring{\sigma}_A^2 Z^v \mathbb{E} \frac{\partial Z^{u^1}}{\partial \hat{Z}^{u^1}} = Z^v$  and  $\hat{Z}^{v^1} = \mathcal{N}(0, \rho)$  independent of everything else. Thus, the first moment of  $AA^\top$  has limit
 
 $$\frac{1}{n} \operatorname{tr} AA^\top \xrightarrow{\text{a.s.}} \mathbb{E} Z^v Z^{v^1} = \mathbb{E} Z^v \dot{Z}^{v^1} = \mathbb{E}(Z^v)^2 = 1 = \mathbb{E}_{\lambda \sim \mu_{\text{mp}}} \lambda$$
 
 **Second Moment** Next, we have  $Z^{u^2} = Z^{A^\top v^1} = \hat{Z}^{u^2} + \dot{Z}^{u^2}$  where
 
-$$\dot{Z}^{u^2} = \hat{\sigma}_{A^\top}^2 \left( Z^{u^1} \mathbb{E} \frac{\partial Z^{v^1}}{\partial \hat{Z}^{v^1}} \right) = \rho Z^{u^1},$$
+$$\dot{Z}^{u^2} = \mathring{\sigma}_{A^\top}^2 \left( Z^{u^1} \mathbb{E} \frac{\partial Z^{v^1}}{\partial \hat{Z}^{v^1}} \right) = \rho Z^{u^1},$$
 
 and  $\hat{Z}^{u^2}$  is zero-mean and jointly Gaussian with  $\hat{Z}^{u^1}$ , with
 
-$$\operatorname{Var} \left( \hat{Z}^{u^2} \right) = \hat{\sigma}_{A^\top}^2 \mathbb{E} \left( Z^{v^1} \right)^2 = \rho \left( \mathbb{E} \left( \hat{Z}^{v^1} \right)^2 + \mathbb{E} \left( \dot{Z}^{v^1} \right)^2 \right) = \rho(\rho + 1) = \rho^2 + \rho$$
+$$\operatorname{Var} \left( \hat{Z}^{u^2} \right) = \mathring{\sigma}_{A^\top}^2 \mathbb{E} \left( Z^{v^1} \right)^2 = \rho \left( \mathbb{E} \left( \hat{Z}^{v^1} \right)^2 + \mathbb{E} \left( \dot{Z}^{v^1} \right)^2 \right) = \rho(\rho + 1) = \rho^2 + \rho$$
 
-$$\operatorname{Cov} \left( \hat{Z}^{u^2}, \hat{Z}^{u^1} \right) = \hat{\sigma}_{A^\top}^2 \mathbb{E} Z^{v^1} Z^v = \rho \mathbb{E} \dot{Z}^{v^1} Z^v = \rho.$$
+$$\operatorname{Cov} \left( \hat{Z}^{u^2}, \hat{Z}^{u^1} \right) = \mathring{\sigma}_{A^\top}^2 \mathbb{E} Z^{v^1} Z^v = \rho \mathbb{E} \dot{Z}^{v^1} Z^v = \rho.$$
 
 Then  $Z^{v^2} = Z^{A^u 2} = \hat{Z}^{v^2} + \dot{Z}^{v^2}$ , where
 
-$$\dot{Z}^{v^2} = \hat{\sigma}_A^2 \left( Z^{v^1} \mathbb{E} \frac{\partial Z^{u^2}}{\partial \hat{Z}^{u^2}} + Z^v \mathbb{E} \frac{\partial Z^{u^2}}{\partial \hat{Z}^{u^1}} \right) = Z^{v^1} + \rho Z^v.$$
+$$\dot{Z}^{v^2} = \mathring{\sigma}_A^2 \left( Z^{v^1} \mathbb{E} \frac{\partial Z^{u^2}}{\partial \hat{Z}^{u^2}} + Z^v \mathbb{E} \frac{\partial Z^{u^2}}{\partial \hat{Z}^{u^1}} \right) = Z^{v^1} + \rho Z^v.$$
 
 Thus, the second moment of  $AA^\top$  has limit
 
@@ -1354,46 +1359,56 @@ $$Z^{v^i} = \sum_{j=0}^i a_j^i \hat{Z}^{v^j}, \quad Z^{u^i} = \sum_{j=1}^i b_j^i
 
 <!-- page 39 -->
 
-Since  $\hat{Z}^v = \hat{Z}^v^0$  is independent from all other  $\hat{Z}^\bullet$ , we thus seek to prove
+Since  $\hat{Z}^v = \hat{Z}^{v^0}$  is independent from all other  $\hat{Z}^\bullet$ , we thus seek to prove
+
+$$a_0^k = \mathbb{E} Z^{v^k} Z^v = \mathbb{E}_{\lambda \sim \mu_{\text{mp}}} \lambda^k.$$
 
 Given Eq. (29), we see
 
-$$a_0^k = \mathbb{E} Z^{v^k} Z^v = \mathbb{E}_{\lambda \sim \mu_{\text{mp}}} \lambda^k.$$
-$$a_j^i = \mathbb{E} \frac{\partial Z^{v^i}}{\partial \hat{Z}^{jv}}, \quad b_j^i = \mathbb{E} \frac{\partial Z^{u^i}}{\partial \hat{Z}^{uj}}.$$
+$$a_j^i = \mathbb{E} \frac{\partial Z^{v^i}}{\partial \hat{Z}^{v^j}}, \quad b_j^i = \mathbb{E} \frac{\partial Z^{u^i}}{\partial \hat{Z}^{u^j}}.$$
 
 Plugging Eq. (29) into Eq. (28), we see
 
-$$\begin{aligned}\dot{Z}^i &= \sum_{j=0}^{i-1} Z^{jv} \mathbb{E} \frac{\partial Z^{ui}}{\partial \hat{Z}^{uj+1}} = \sum_{j=0}^{i-1} Z^{jv} b_{j+1}^i \\&= \sum_{j=0}^{i-1} \left( \sum_{l=0}^j a_l^j \hat{Z}^{vl} \right) b_{j+1}^i = \sum_{l=0}^{i-1} \hat{Z}^{vl} \sum_{j=l}^{i-1} a_l^j b_{j+1}^i.\end{aligned}$$
+$$\begin{aligned} \dot{Z}^{v^i} &= \sum_{j=0}^{i-1} Z^{v^j} \mathbb{E} \frac{\partial Z^{u^i}}{\partial \hat{Z}^{u^{j+1}}} = \sum_{j=0}^{i-1} Z^{v^j} b_{j+1}^i \\ &= \sum_{j=0}^{i-1} \left( \sum_{l=0}^j a_l^j \hat{Z}^{v^l} \right) b_{j+1}^i = \sum_{l=0}^{i-1} \hat{Z}^{v^l} \sum_{j=l}^{i-1} a_l^j b_{j+1}^i. \end{aligned}$$
+
 Then
 
-i X a lZˆv i l = Z v i = Zˆv i + Z˙ v i = Zˆv i + i−1 l=0 X Zˆv l X i−1 j=l a l j b i j+1. l=0
+$$\sum_{l=0}^i a_l^i \hat{Z}^{v^l} = Z^{v^i} = \hat{Z}^{v^i} + \dot{Z}^{v^i} = \hat{Z}^{v^i} + \sum_{l=0}^{i-1} \hat{Z}^{v^l} \sum_{j=l}^{i-1} a_l^j b_{j+1}^i.$$
 
 Matching coefficients, we obtain the recurrence relation
 
 <span id="page-38-0"></span>
-$$a_i^i = 1, \quad \text{and for all } l = 0, \dots, i-1, \quad a_l^i = \sum_{j=l}^{i-1} a_j^j b_{j+1}^i. \quad (30)$$
+$$a_i^i = 1, \quad \text{and for all } l = 0, \dots, i-1, \quad a_l^i = \sum_{j=l}^{i-1} a_l^j b_{j+1}^i. \quad (30)$$
+
+Similarly
 
 $$\begin{aligned}\dot{Z}^{u^i} &= \rho \sum_{j=1}^{i-1} Z^{u^j} \mathbb{E} \frac{\partial Z^{v^{i-1}}}{\partial \hat{Z}^{v^j}} = \rho \sum_{j=1}^{i-1} Z^{u^j} a_j^{i-1} \\&= \rho \sum_{j=1}^{i-1} \left( \sum_{l=1}^j b_l^j \hat{Z}^{u^l} \right) a_j^{i-1} = \rho \sum_{l=1}^{i-1} \hat{Z}^{u^l} \sum_{j=l}^{i-1} b_l^j a_j^{i-1}.\end{aligned}$$
 
-Then l=1 i X b lZˆu i l = Z u i = Zˆu i + Z˙ u i = Zˆu i + ρ i−1 l=1 X Zˆu l X i−1 j=l b l j a i−1 j .
+Then
+
+$$\sum_{l=1}^i b_l^i \hat{Z}^{u^l} = Z^{u^i} = \hat{Z}^{u^i} + \dot{Z}^{u^i} = \hat{Z}^{u^i} + \rho \sum_{l=1}^{i-1} \hat{Z}^{u^l} \sum_{j=l}^{i-1} b_l^j a_j^{i-1}.$$
 
 <span id="page-38-1"></span>Matching coefficients, we get
 
 $$b_i^i = 1, \quad \text{and for all } l = 1, \dots, i-1, \quad b_l^i = \rho \sum_{j=l}^{i-1} b_l^j a_j^{i-1}. \quad (31)$$
+
 Let  $M_r \stackrel{\text{def}}{=} \mathbb{E}_{\lambda \sim \mu_{\text{mp}}} \lambda^r$ . Then we claim that the solution to the recurrence Eq. (30) and Eq. (31) is given by
 
 $$a_j^i = M_{i-j}, \quad b_i^i = 1, \quad \text{and} \quad b_j^i = \rho M_{i-j} \quad \text{for all } i-j \geq 1.$$
+
 Plugging into Eq. (30) and Eq. (31), we see it remains to show the following Catalan-like identity
 
-$$M_s = \rho \sum_{s-2}^{s-1} M_r M_{s-1-r} + (1 + \rho) M_{s-1}. \quad (32)$$
+$$M_s = \rho \sum_{r=1}^{s-2} M_r M_{s-1-r} + (1 + \rho) M_{s-1}. \quad (32)$$
 
 This can be done by a change of variables to express  $\mathbb{E}_{\lambda \sim \mu_{\text{mp}}} \lambda^r$  as an expectation over the semicircle law  $\mu_{\text{sc}}$ :
 
-$$M_r = \mathbb{E}_{\lambda \sim \mu} \quad \lambda^r = \mathbb{E}_{\lambda \sim \mu} (1 + \rho + \lambda \sqrt{\rho})^{r-1}.$$
+$$M_r = \mathbb{E}_{\lambda \sim \mu_{\text{mp}}} \lambda^r = \mathbb{E}_{\lambda \sim \mu_{\text{sc}}} (1 + \rho + \lambda \sqrt{\rho})^{r-1}.$$
 
-<span id="page-38-2"></span>λ∼µm
+<span id="page-38-2"></span>
 
-<span id="page-38-3"></span>Expanding the power and using the Catalan identity Eq. (5) for the moments of the semicircle law, we have Mr = b(rX−1)/2c α k (1 + α) r−1−2k   Ck r 2 − 1 k (33)
+<span id="page-38-3"></span>Expanding the power and using the Catalan identity Eq. (5) for the moments of the semicircle law, we have
+
+$$M_r = \sum_{k=0}^{\lfloor (r-1)/2 \rfloor} \alpha^k (1 + \alpha)^{r-1-2k} \binom{r-1}{2k} C_k \quad (33)$$
 
 where  $C_k$  is the  $k$ th Catalan number. Then one can verify Eq. (32) by expanding  $M_r$  into Catalan numbers using Eq. (33), and repeatedly applying the Catalan identity  $C_k = \sum_{i=0}^{k-1} C_i C_{k-1-i}$ . This finishes the proof of the Marchenko-Pastur law.
 
@@ -1434,7 +1449,7 @@ The following is the key workhorse of this section. It says that, in a program  
 
 <!-- page 41 -->
 
-<span id="page-40-0"></span>**Lemma I.5** (Independence from Uncorrelation). *Consider a NETSOR $^\top$  program  $\pi = \pi_1|_{\pi_2}$ , and  $\pi_2$  calculates  $Av$  (in the sense of [Remark I.4](#)) where  $v$  is a vector of  $\pi_1$  and  $A$  is a polynomial in  $\{W, W^\top\}$  for some  $W \in \mathcal{W}$ . If  $\mathbb{E} Z^v Z^x = \mathbb{E} Z^v \hat{Z}^y = 0$  for every  $x, y \in \pi_1$  with  $y = Wx$  or  $y = W^\top x$ , then  $\pi_2$  is independent from  $\pi_1$ .*
+<span id="page-40-0"></span>**Lemma I.5** (Independence from Uncorrelation). *Consider a NETSOR $^\top$  program  $\pi = \pi_1|\pi_2$ , and  $\pi_2$  calculates  $Av$  (in the sense of [Remark I.4](#)) where  $v$  is a vector of  $\pi_1$  and  $A$  is a polynomial in  $\{W, W^\top\}$  for some  $W \in \mathcal{W}$ . If  $\mathbb{E} Z^v Z^x = \mathbb{E} Z^v \hat{Z}^y = 0$  for every  $x, y \in \pi_1$  with  $y = Wx$  or  $y = W^\top x$ , then  $\pi_2$  is independent from  $\pi_1$ .*
 
 <span id="page-40-3"></span>Note if  $Wv$  or  $W^\top v$  appears in  $\pi_1$ , then the premise implies  $Z^v = 0$  and the theorem becomes vacuously true. So to get nontrivial implications,  $Wv$  and  $W^\top v$  should not appear in  $\pi_1$ . Given **Lemma I.5**, we can obtain a more explicit form of  $Z^{Av}$  by some straightforward calculation.
 
@@ -1447,13 +1462,13 @@ where  $S$  is zero-mean and independent from  $\{Z^u : u \in \pi_1\}$ , and  $\
 *Proof.* By [Lemma I.5](#), we can assume that  $W$  (where  $A$  is a polynomial in  $\{W, W^\top\}$ ) is independent from everything in  $\pi_1$ . Then a simple induction on the degree of  $A$  in  $W$  shows that
 
 $$Z^{Av} = \tau Z^v + S \quad (34)$$
-<span id="page-40-2"></span>(34)
+<span id="page-40-2"></span>
 
 where  $S$  is zero-mean and independent from  $\{Z^u : u \in \pi_1\}$ .
 
 However, at this point, we don't know what  $\tau$  would be. To understand  $\tau$ , we proceed as follows. Let  $\bar{v}$  be sampled iid according to  $\bar{v}_\alpha \sim Z^v$  (which can be constructed with a NETSOR  $\top$  program<sup>40</sup>), so that  $Z^{\bar{v}} \stackrel{\text{d}}{=} Z^v$ . Then we can easily see from the definition of  $Z$  that  $Z^{A\bar{v}} = \tau Z^{\bar{v}} + \bar{S}$  where  $\tau$  here is the same as  $\tau$  in Eq. (34) and  $(Z^{\bar{v}}, \bar{S}) \stackrel{\text{d}}{=} (Z^v, S)$ . Then by the Master Theorem,
 
-$$\tau \mathbb{E}(Z^{\bar{v}})^2 = \mathbb{E} Z^{A^{\bar{v}}} Z^{\bar{v}} = \lim_{n \rightarrow \infty} \frac{1}{n} \bar{v}^\top A \bar{v} = \lim_{n \rightarrow \infty} \frac{1}{n} \operatorname{tr} A \mathbb{E}(Z^{\bar{v}})^2$$
+$$\tau \mathbb{E}(Z^{\bar{v}})^2 = \mathbb{E} Z^{A\bar{v}} Z^{\bar{v}} = \lim_{n \rightarrow \infty} \frac{1}{n} \bar{v}^\top A \bar{v} = \lim_{n \rightarrow \infty} \frac{1}{n} \operatorname{tr} A \mathbb{E}(Z^{\bar{v}})^2$$
 
 we get  $\tau = \lim_{n \rightarrow \infty} \frac{1}{n} \operatorname{tr} A$  as desired.
 
@@ -1463,9 +1478,7 @@ Another Look at How Simple GIA Check Implies GIA The lemmas above give us anothe
 
 *Proof sketch for an MLP.* Consider the MLP  $f(\xi) = W^{L+1}x^L(\xi)$  with input  $\xi \in \mathbb{R}^d$  and output dimension 1, where we recursively define, for  $l = 1, \dots, L$ ,
 
-| \$g ^ l ( \xi ) = W ^ l x ^ { l - 1 } ( \xi )\$ | dxl−1 (ξ) = | Wl>dgl (ξ)                                                             |
-|-------------------------------------------------|-------------|------------------------------------------------------------------------|
-| x l (ξ) = φ(g l (ξ))                            |             | \$d g ^ l ( \xi ) = \phi ' ( g ^ l ( \xi ) ) \odot d x ^ l ( \xi ) .\$ |
+$$\begin{aligned} g^l(\xi) &= W^l x^{l-1}(\xi) & \qquad dx^{l-1}(\xi) &= W^{l\top} dg^l(\xi) \\ x^l(\xi) &= \phi(g^l(\xi)) & \qquad dg^l(\xi) &= \phi'(g^l(\xi)) \odot dx^l(\xi). \end{aligned}$$
 
 Here, the dimensionalities are  $W^1 \in \mathbb{R}^{n \times d}; W^2, \dots, W^L \in \mathbb{R}^{n \times n}; W^{L+1} \in \mathbb{R}^{1 \times n}$ , and for all  $l \in [L]$ ,  $g^l, x^l, dx^l, dg^l \in \mathbb{R}^n$ .
 
@@ -1473,15 +1486,11 @@ Let  $\pi_F$  be the program that computes  $g^l, x^l, l = 1, \dots, L$ , on an 
 
 ---
 
-<sup>40</sup>The vector  $v$  can always be expressed as  $\phi(g^1, \dots, g^k)$  for some G-vars  $g^1, \dots, g^k$  and some function
+<sup>40</sup>The vector  $v$  can always be expressed as  $\phi(g^1, \dots, g^k)$  for some G-vars  $g^1, \dots, g^k$  and some function  $\phi: \mathbb{R}^k \rightarrow \mathbb{R}$ . Then  $\bar{v}$  can be constructed as  $\phi(\bar{g}^1, \dots, \bar{g}^k)$  where  $\{\bar{g}_\alpha^1, \dots, \bar{g}_\alpha^k\} \sim \mathcal{N}(\mu, \Sigma)$  with  $\mu_i = \mathbb{E} Z^{g^i}$  and  $\Sigma_{ij} = \mathbb{E} Z^{g^i} Z^{g^j}$ .
 
-<span id="page-40-5"></span><span id="page-40-4"></span><sup>41</sup> Here 
-$$dx^l$$
- should be interpreted as  $\sqrt{n} \partial f / \partial x^l$ , and likewise for  $dg^l$ .
+<span id="page-40-5"></span><span id="page-40-4"></span><sup>41</sup>Here  $dx^l$  should be interpreted as  $\sqrt{n} \partial f / \partial x^l$ , and likewise for  $dg^l$ .
 
 <span id="page-40-1"></span>
-
- $\phi: \mathbb{R}^k \rightarrow \mathbb{R}$ . Then  $\bar{v}$  can be constructed as  $\phi(\bar{g}^1, \dots, \bar{g}^k)$  where  $\{\bar{g}_\alpha^1, \dots, \bar{g}_\alpha^k\} \sim \mathcal{N}(\mu, \Sigma)$  with  $\mu_i = \mathbb{E} Z^{g^i}$  and  $\Sigma_{ij} = \mathbb{E} Z^{g^i} Z^{g^k}$ .
 
 <sup>42</sup>For concreteness (which will not matter much below): we sample  $W_{\alpha\beta}^l \sim \mathcal{N}(0, 1/n)$  for  $l = 2, \dots, L+1$ , and suppose  $g_{\alpha}^1 \stackrel{\text{d}}{=} \mathcal{N}(0, 1)$ , induced by appropriate sampling of  $W^1$ .
 
@@ -1576,11 +1585,11 @@ Then the quantity in [Eq. \(36\)](#) is just  $\frac{1}{n} v^\top v^t$ .
 
 **Example** If  $A^i = (W^\top)^2 W$  for some  $W \in \mathcal{W}$  then we can unpack  $v^i = (A^i - \frac{1}{n}u^{i\top} A^i u^i)v^{i-1}$  into the subprogram
 
-h g 2 = W>h 1 = W vi−1 1 h g 2 = W>g 3 = W>h 2 2 g 3 = W>g = 1 i>h 3 = A 3 i v i−1 h 1 = W ui i = 3 − · i−1
+$$\begin{array}{llll} g^1 = W v^{i-1} & g^2 = W^\top g^2 & g^3 = W^\top g^3 = A^i v^{i-1} & h^1 = W u^i \\ h^2 = W^\top h^1 & h^3 = W^\top h^2 & c = \frac{1}{n} u^{i\top} h^3 & v^i = g^3 - c \cdot v^{i-1}. \end{array}$$
 
 Here  $c$  is computed using `Moment` and  $v^i$  is computed using `Nonlin+`, and everything else uses `MatMul`. Similarly, if  $A^i = \text{Diag}(x)$  for some  $x \in \pi$  with bounded coordinates, then we can unpack  $v^i = (A^i - \frac{1}{n}u^{i\top} A^i u^i)v^{i-1}$  into
 
-## g = x v i−1 h = x u i c = 1 u i>h vi = g − c · v.
+$$\begin{array}{llll} g = x \odot v^{i-1} & h = x \odot u^i & c = \frac{1}{n} u^{i\top} h & v^i = g - c \cdot v. \end{array}$$
 
 Here c is computed using Moment and everything else is computed using Nonlin+. Note that, in both examples, the nonlinearities involved satisfy the nonlinearity conditions of Theorem A.7. One can easily see this is true in general for the entire subprogram π 0 . By induction on t, we prove the following claim, which would imply Eq. (36).
 
@@ -1601,7 +1610,7 @@ Induction:
 
 **DiagonalCase:** Suppose  $A^i = \text{Diag}(x)$  for some  $x \in \pi$ . By the non-consecutive assumption,  $A^{i-1}$  is not diagonal. So IH tells us  $Z^{v^{i-1}}$  is independent from  $\mathcal{X}^{i-2}$ . One can see easily that  $Z^{v^i} = Z^{v^{i-1}}(Z^x - \mathbb{E} Z^x)$ . We need to prove  $\mathbb{E} Z^{v^i} R = 0$  for all  $R \in \mathcal{X}^{i-1} \cup \hat{\mathcal{X}}^{i-1}$ . We divide into cases:
 
-1. 1. Suppose  $R \in \mathcal{X}^{i-2} \cup \hat{\mathcal{X}}^{i-2}$ . Then  $\mathbb{E} Z^{v^i} R = \mathbb{E} Z^{v^{i-1}}(Z^x - \mathbb{E} Z^x)R = \mathbb{E} Z^{v^{i-1}} \mathbb{E}(Z^x - \mathbb{E} Z^x)R = 0$  because  $Z^{v^{i-1}}$  is independent from  $Z^x$  and  $R$  and is zero-mean.
+1. Suppose  $R \in \mathcal{X}^{i-2} \cup \hat{\mathcal{X}}^{i-2}$ . Then  $\mathbb{E} Z^{v^i} R = \mathbb{E} Z^{v^{i-1}}(Z^x - \mathbb{E} Z^x)R = \mathbb{E} Z^{v^{i-1}} \mathbb{E}(Z^x - \mathbb{E} Z^x)R = 0$  because  $Z^{v^{i-1}}$  is independent from  $Z^x$  and  $R$  and is zero-mean.
 
 <span id="page-43-0"></span>
 
@@ -1810,9 +1819,9 @@ $$\left| \mathbb{E} \prod_{i=1}^k \phi_i(z_i) \right| \leq C_{k,|I|} \left( \pro
 
 for some constant  $C_{k,|I|}$  depending on  $k$  and  $|I|$  but independent of  $\{\phi_i\}_i$  and  $\lambda$ .
 
-*Proof.* In the notation of *Theorem K.15*,  $\left( \{n_{(ij)}\}_{j \neq i} \right)^{m_i} \leq (k-1)^{m_i}$  by the multinomial theorem. Thus
+*Proof.* In the notation of *Theorem K.15*,  $\binom{m_i}{\{n_{(ij)}\}_{j \neq i}} \leq (k-1)^{m_i}$  by the multinomial theorem. Thus
 
-$$\begin{aligned} \left| \mathbb{E} \prod_{i=1}^k \phi_i(z_i) \right| &\leq \sum_{\substack{(n_{(ij)})_{i < j}: \\ \forall r \in I, m_r \geq 1}} \left| \left( \prod_{r=1}^k a_{rm} \sqrt{\binom{m_r}{\{n_{(rj)}\}_{j \neq r}} \right) \left( \prod_{i < j} \lambda_{ij}^{n_{(ij)}} \right) \right| \\ &\leq \sum_{\substack{(n_{(ij)})_{i < j}: \\ \forall r \in I, m_r \geq 1}} \left( \prod_{r=1}^k \|\phi_r\|_G \sqrt{(k-1)^{m_r}} \right) \left( \prod_{i < j} \left( \frac{\lambda}{k-1} \right)^{n_{(ij)}} \right) \\ &\leq \sum_{\substack{(n_{(ij)})_{i < j}: \\ \forall r \in I, m_r \geq 1}} \left( \prod_{r=1}^k \|\phi_r\|_G \right) \lambda^{\sum_{i < j} n_{(ij)}} \\ &= \left( \prod_{r=1}^k \|\phi_r\|_G \right) \left( B_{|I|} \lambda^{\lceil|I|/2\rceil} (1 + o(1)) \right). \end{aligned}$$
+$$\begin{aligned} \left| \mathbb{E} \prod_{i=1}^k \phi_i(z_i) \right| &\leq \sum_{\substack{(n_{(ij)})_{i < j}: \\ \forall r \in I, m_r \geq 1}} \left| \left( \prod_{r=1}^k a_{r m_r} \sqrt{\binom{m_r}{\{n_{(rj)}\}_{j \neq r}}} \right) \left( \prod_{i < j} \lambda_{ij}^{n_{(ij)}} \right) \right| \\ &\leq \sum_{\substack{(n_{(ij)})_{i < j}: \\ \forall r \in I, m_r \geq 1}} \left( \prod_{r=1}^k \|\phi_r\|_G \sqrt{(k-1)^{m_r}} \right) \left( \prod_{i < j} \left( \frac{\lambda}{k-1} \right)^{n_{(ij)}} \right) \\ &\leq \sum_{\substack{(n_{(ij)})_{i < j}: \\ \forall r \in I, m_r \geq 1}} \left( \prod_{r=1}^k \|\phi_r\|_G \right) \lambda^{\sum_{i < j} n_{(ij)}} \\ &= \left( \prod_{r=1}^k \|\phi_r\|_G \right) \left( B_{|I|} \lambda^{\lceil|I|/2\rceil} (1 + o(1)) \right). \end{aligned}$$
 
 where  $B_V$  is the number of ways to cover  $V$  vertices with  $\lceil V/2 \rceil$  edges, and  $o(1)$  is a term that goes to 0 as  $\lambda \rightarrow 0$  and is bounded above by a function of  $k$  whenever  $\lambda < 1/2$ . Then an appropriate  $C_{k,|I|}$  can be chosen to obtain the desired result.  $\square$ 
 
@@ -1854,19 +1863,11 @@ where  $B_{|I|}$  is the number of ways of covering  $|I|$  vertices with  $\lce
 
 *Proof.* Because  $\Pi = \Pi^2$ , we have for each  $i$ ,  $\Pi_{ii} = \sum_j \Pi_{ij}^2 = \sum_j \Pi_{ii} \Pi_{jj} C_{ij}^2 \implies 1 - \Pi_{ii} = \sum_{j \neq i} \Pi_{jj} C_{ij}^2$ . At the same time, each  $C_{ij}^2 \in [0, 1]$ . Thus we seek an upper bound on the following linear program in the  $n(n-1)/2$  variables  $C_{(ij)}^2$  (which identify  $C_{ij} = C_{ji} = C_{(ij)}$ ).
 
-## Maximize X C (ij) 2
-
-$$\begin{aligned} & \bigcup_{i \neq j} (ij) \\ \text{s.t. } & \forall i, 1 - \Pi_{ii} = \sum_{j \neq i} \Pi_{jj} C_{(ij)}^2 \\ & \forall i < j, C_{(ij)}^2 \in [0, 1]. \end{aligned}$$
+$$\begin{aligned} \text{Maximize} \quad & \sum_{i \neq j} C_{(ij)}^2 \\ \text{s.t.} \quad & \forall i, \ 1 - \Pi_{ii} = \sum_{j \neq i} \Pi_{jj} C_{(ij)}^2 \\ & \forall i < j, \ C_{(ij)}^2 \in [0, 1]. \end{aligned}$$
 
 This LP has the dual
 
-$$\text{Minimize} \sum_{i < j} \tau_{ij} + \sum_{i=1}^n (1 - \Pi_{ii}) \zeta_i$$
-
-i<j
-
-s.t.  $\forall i < j, \tau_{ij} + \zeta_i \Pi_{jj} + \zeta_j \Pi_{ii} \geq 1$   
- $\forall i < j, \tau_{ij} \geq 0$   
- $\forall i, \zeta_i \in \mathbb{R}.$ 
+$$\begin{aligned} \text{Minimize} \quad & \sum_{i < j} \tau_{ij} + \sum_{i=1}^n (1 - \Pi_{ii}) \zeta_i \\ \text{s.t.} \quad & \forall i < j, \ \tau_{ij} + \zeta_i \Pi_{jj} + \zeta_j \Pi_{ii} \geq 1 \\ & \forall i < j, \ \tau_{ij} \geq 0 \\ & \forall i, \ \zeta_i \in \mathbb{R}. \end{aligned}$$
 
 Any feasible value of the dual LP is an upper bound on the original LP. We now set the dual variables. We will set  $\tau_{ij} = 1 - \zeta_i \Pi_{jj} - \zeta_j \Pi_{ii}$  for all  $i < j$ , so that the objective is now
 
@@ -1874,11 +1875,9 @@ $$\binom{n}{2} - (k-1) \sum_{i=1}^n \zeta_i.$$
 
 <span id="page-51-0"></span>It remains to 1) set the variables  $\zeta_i$  and 2) verify that  $1 - \zeta_i \Pi_{jj} + \zeta_j \Pi_{ii} \geq 0$  for all  $i < j$ .
 
-| (t)                                                                         | f(t) |   |     |   |   |
-|-----------------------------------------------------------------------------|------|---|-----|---|---|
-| x or                                                                        |      |   |     |   |   |
-|                                                                             |      | 2 | 3 4 | 5 | 6 |
-| Figure 2: Illustration of \$\hat { \pi } , x _ { t }\$ , and \$t _ { x }\$. |      |   |     |   |   |
+*[Diagram: two plots against $t \in (0, 6]$. Left: the step function $\pi(t)$ taking the values $\Pi_{11}, \dots, \Pi_{66}$ on successive unit intervals, decreasing from about 0.95 to 0.2. Right: the increasing concave curve labelled $f(t)$, on a vertical axis from $-k/2$ to $k/2$, with levels $x_1, \dots, x_4$ marked and dashed lines linking "$x$ or $x_t$" on the vertical axis to "$t_x$ or $t$" on the horizontal axis.]*
+
+Figure 2: Illustration of $\hat{\pi}$, $x_t$, and $t_x$.
 
 **WLOG**, assume  $\Pi_{11} \geq \cdots \geq \Pi_{nn} > 0$ . Define the function  $\pi : (0, n] \rightarrow \mathbb{R}$  as the piecewise constant extension of the diagonal of  $\Pi$  to a real function on  $(0, n]$ :
 
@@ -1886,7 +1885,7 @@ $$\pi(t) \stackrel{\text{def}}{=} \Pi_{ii}, \quad \text{where} \quad i = \lceil 
 
 Note  $\pi$  is nonincreasing and takes values in  $(0, 1]$ . Define  $f$  as the integral of  $\pi$ :
 
-f(s) def = Z s 0 π(t) dt.
+$$f(s) \stackrel{\text{def}}{=} \int_0^s \pi(t) \, dt.$$
 
 Note  $f$  is increasing and concave because  $\pi$  is positive and nonincreasing, so  $f$  has an inverse  $f^{-1}$ . Additionally,  $f(0) = 0$ ,  $f(n) = k$ .
 
@@ -2082,7 +2081,6 @@ $$\mathbb{E}[(Q - \mathbb{E} Q)^{2p}] \leq \mathcal{C} n^{-1.5+1/L} \sqrt[L]{\fr
 
 $$\sum_{\alpha < \beta} (\Sigma_{\alpha\beta}^n)^2 / (\Sigma_{\alpha\alpha}^n \Sigma_{\beta\beta}^n) \leq R$$
 
-<β
 
 for some  $R > 0$  independent of  $n$ . Let  $\phi_\alpha^n : \mathbb{R} \rightarrow \mathbb{R}, \alpha \in [n], n \geq 1$ , be functions with mean  $\mu_\alpha^n \stackrel{\text{def}}{=} \mathbb{E}_{\zeta_\alpha^n} \phi_\alpha^n(\zeta_\alpha^n)$ . Then, as  $n \rightarrow \infty$ ,
 
@@ -2092,31 +2090,31 @@ if one of the following condition holds:
 
 - • For some  $p \geq 6$  and some  $S$  independent of  $n$ ,
 
-$$\mathbb{E}_{\zeta^n} (\phi_\alpha^n (\zeta_\alpha^n) - \mu_\alpha^n)^{2p} \leq S.$$
-• For some q > 12 and some S independent of n,
+$$\mathbb{E}_{\zeta_\alpha^n} (\phi_\alpha^n (\zeta_\alpha^n) - \mu_\alpha^n)^{2p} \leq S.$$
+- • For some $q > 12$ and some $S$ independent of $n$,
 
-n 1 α=1 Xn ζn E α (φ n α(ζ α) − µ n n α) 2q < S.
+$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_{\zeta_\alpha^n} (\phi_\alpha^n(\zeta_\alpha^n) - \mu_\alpha^n)^{2q} < S.$$
 
-*Proof of Theorem K.23.* Define the correlation matrix  $C = D^{-1/2} \Pi D^{-1/2}$ ,  $D = \text{Diag}(\Pi)$ . The premise of the theorem implies  $\sum_{i < j} C_{ij}^2 \leq R$ . Let  $\psi_i(y) = \phi_i(\sqrt{\Pi_{ii}y}) - \mathbb{E}_{x \sim \mathcal{N}(0,1)}[\phi_i(\sqrt{\Pi_{ii}x})]$  be the scaled, centered version of  $\phi_i$ .
+*Proof of Theorem K.23.* Define the correlation matrix  $C = D^{-1/2} \Pi D^{-1/2}$ ,  $D = \text{Diag}(\Pi)$ . The premise of the theorem implies  $\sum_{i < j} C_{ij}^2 \leq R$ . Let  $\psi_i(y) = \phi_i(\sqrt{\Pi_{ii}}\, y) - \mathbb{E}_{x \sim \mathcal{N}(0,1)}[\phi_i(\sqrt{\Pi_{ii}}\, x)]$  be the scaled, centered version of  $\phi_i$ .
 
 Order the off-diagonal entries of the correlation matrix in the order of decreasing squared value:
 
 <span id="page-56-1"></span>
-$$C_{(ij)(1)}^2 \geq C_{(ij)(2)}^2 \geq \dots \geq C_{(ij)(N)}^2,$$
+$$C_{(ij)^{(1)}}^2 \geq C_{(ij)^{(2)}}^2 \geq \dots \geq C_{(ij)^{(N)}}^2,$$
 
 where  $N = \binom{n}{2}$ , and  $(ij)^{(t)} = (i^{(t)} j^{(t)})$  are unordered pairs of distinct indices  $i^{(t)} \neq j^{(t)}$ . Since  $\sum_t C_{(ij)^{(t)}}^2 \leq R$ , by [Remark K.20](#), we deduce that
 
-$$|C_{(ij)}^{(t)}| \leq n^{-1/4} \quad \text{for all } t > R\sqrt{n}. \quad (41)$$
+$$|C_{(ij)^{(t)}}| \leq n^{-1/4} \quad \text{for all } t > R\sqrt{n}. \quad (41)$$
 
 Consider the (2p)th centered moment
 
-E n 1 i=1 Xn ψi(yi) !2p = n −2p E X 2p Y 1 ψσ(a)(yσ(a)), σ:[2p]→ [n] a=
+$$\mathbb{E}\left(\frac{1}{n} \sum_{i=1}^n \psi_i(y_i)\right)^{2p} = n^{-2p}\, \mathbb{E} \sum_{\sigma:[2p]\to[n]} \prod_{a=1}^{2p} \psi_{\sigma(a)}(y_{\sigma(a)}),$$
 
 where  $y \sim \mathcal{N}(0, C)$ . We shall bound the sum to show that this moment is not too large.
 
 First note the naive bound via AM-GM,
 
-$$\mathbb{E} \left| \prod_{a=1}^{2p} \psi_{\sigma(a)}(y_{\sigma(a)}) \right| \leq \mathbb{E} \frac{1}{2p} \sum_{a=1}^{2p} \psi_{\sigma(a)}(y_{\sigma(a)})^{2p} \leq \max_{i \in [n]} \mathbb{E} [ \psi_i(y)^{2p} ]$$
+$$\mathbb{E} \left| \prod_{a=1}^{2p} \psi_{\sigma(a)}(y_{\sigma(a)}) \right| \leq \mathbb{E} \frac{1}{2p} \sum_{a=1}^{2p} \psi_{\sigma(a)}(y_{\sigma(a)})^{2p} \leq \max_{i \in [n]} \mathbb{E}_{y \sim \mathcal{N}(0,1)} [ \psi_i(y)^{2p} ]$$
 
 $$= \max_{i \in [n]} \mathbb{E}[(\phi_i(z_i) - \mathbb{E} \phi_i(z_i))^{2p} : z_i \sim \mathcal{N}(0, \Pi_{ii})] \stackrel{\text{def}}{=} B_{2p}. \quad (42)$$
 
@@ -2189,15 +2187,16 @@ In this section, we will give the proof for our main theorem.
 **A Bit of Notation and Terminology** Note that, for each  $n$ , the randomness of our program specified by [Theorem 2.10](#) comes from the sampling of the initial vectors  $\mathcal{V}$  and matrices  $\mathcal{W}$ . Let  $\mathbf{U}$  be the product space obtained from multiplying together the corresponding probability space for each  $n$ . Each sample from this product probability space thus correspond to a sequence  $\{S(n)\}_n$  of instantiatiations of  $\mathcal{V}$  and  $\mathcal{W}$ . Below, when we say “almost surely” (often abbreviated “a.s.”), we mean “almost surely over the probability of  $\mathbf{U}$ .” We will also often make statements of the form
 
 $$\text{almost surely (or, a.s.), for all large } n, \quad \mathcal{A}(n) \text{ is true}$$
+
 where  $\mathcal{A}(n)$  is a claim parametrized by  $n$ . This means that for all but a U-probability-zero set of sequences  $\{S(n)\}_n$ ,  $\mathcal{A}(n)$  is true for large enough  $n$ . Note that the order of the qualifiers is very important here.
 
 Let  $g^1, \dots, g^M$  be all of the G-vars (including those of  $\mathcal{V}$ ) in the program. It suffices to prove **Theorem 2.10** where  $k = M$  and the vector  $\{h^i\}_i$  are the G-vars  $g^1, \dots, g^M$ , since all other vectors are **Nonlin** images of them. For convenience, we also assume that for all  $g \in \mathcal{V}$ , we have  $\mathbb{E} Z^g = 0$ ; this is without loss of generality (WLOG) since any nonzero mean can be absorbed into applications of **Nonlin**.
 
-We induct, but on what? A natural way of going about proving Theorem 2.10 is by inducting on the number of variables in a program. While this would be the main backbone of the proof, it turns out such a proof would require us to assume a certain rank condition (Lemma L.11) on g 1 , . . . , gM which is not so easy to check. Thus, it would be more fruitful to perform a simultaneous induction on our claim (Moments) along with another statement, parametrized by m, that would prove such a condition for us.
+We induct, but on what? A natural way of going about proving Theorem 2.10 is by inducting on the number of variables in a program. While this would be the main backbone of the proof, it turns out such a proof would require us to assume a certain rank condition (Lemma L.11) on $g^1, \dots, g^M$ which is not so easy to check. Thus, it would be more fruitful to perform a simultaneous induction on our claim (Moments) along with another statement, parametrized by m, that would prove such a condition for us.
 
 <span id="page-59-2"></span>**Moments( $m$ )** For any polynomially-bounded  $\psi : \mathbb{R}^m \rightarrow \mathbb{R}$ , as  $n \rightarrow \infty$ ,
 
-n 1 α=1 Xn ψ(g 1 α, . . . , gm α ) a.s. −−→ E ψ  Z g 1 , . . . , Zgm  .
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) \xrightarrow{\text{a.s.}} \mathbb{E}\, \psi\left(Z^{g^1}, \dots, Z^{g^m}\right).$$
 
 <span id="page-59-6"></span><span id="page-59-4"></span><span id="page-59-1"></span>**CoreSet**( $m$ ) There exists a “core set”  $\mathcal{M} \subseteq [m]$  such that,
 
@@ -2206,12 +2205,15 @@ n 1 α=1 Xn ψ(g 1 α, . . . , gm α ) a.s. −−→ E ψ  Z g 1 , . . . , Zgm 
 **Density**( $m$ ) The distribution of the random vector
 
 $$\{Z^{g^j}\}_{j \in \mathcal{M}} \in \mathbb{R}^{\mathcal{M}}$$
+
 is absolutely continuous w.r.t. the Lebesgue measure in  $\mathbb{R}^{\mathcal{M}}$ , and vice versa.<sup>45</sup> In other words, for every measurable set  $U \subseteq \mathbb{R}^{\mathcal{M}}$ ,
 
-$$\Pr(\{Z^{g^j}\}_{j \in \mathcal{M}} \in U] = 0 \iff U \text{ has Lebesgue measure 0.}$$
+$$\Pr[\{Z^{g^j}\}_{j \in \mathcal{M}} \in U] = 0 \iff U \text{ has Lebesgue measure 0.}$$
+
 **NullAvoid**( $m$ ) for every triangular array of Lesbegue measure zero sets  $\{U_{n\alpha} \in \mathbb{R}^{\mathcal{M}}\}_{n \in \mathbb{N}, \alpha \in [n]}$ , almost surely for all large enough  $n$ , for all  $\alpha \in [n]$ , we have
 
 $$\{g_\alpha^i\}_{i \in \mathcal{M}} \notin U_{n\alpha}.$$
+
 <span id="page-59-5"></span>In other words, the values  $\{g_\alpha^i\}_{\alpha \in \mathcal{M}}$  of the core set “avoid” Lebesgue measure zero sets asymptotically. Intuitively, this says that the distribution of these values are not singular. (Note the LHS depends on  $n$  although we are suppressing it notationally)
 
 Let us explain in brief why we need to consider CoreSet satisfying Basis and NullAvoid.
@@ -2455,14 +2457,14 @@ $$g \stackrel{\text{d}}{=}_{\mathcal{B}} \omega + \sigma \Pi_{\mathbf{V}}^{\perp
 
 $$\text{with} \quad \omega \stackrel{\text{def}}{=} Eh \in \mathbb{R}^n, \quad \sigma \stackrel{\text{def}}{=} \sigma_A \sqrt{\|\Pi_{\mathbf{Y}}^{\perp} h\|^2 / n} \in \mathbb{R}. \quad (54)$$
 
-where  $\omega, \sigma, \Pi_{\mathbf{V}}^{\perp}$  are all deterministic conditioned on  $\mathcal{B}$ , and the only randomness after conditioning comes from  $z$ . We will see below that  $\omega$  can be expressed explicitly as a linear combination in  $\mathbf{X}$  and  $\mathbf{V}$  (Lemma L.7), and  $\sigma$  converges to a deterministic limit  $\hat{\sigma}$  (Lemma L.6). But to get there, we need to first define a few useful matrices and vectors of fixed dimensions
+where  $\omega, \sigma, \Pi_{\mathbf{V}}^{\perp}$  are all deterministic conditioned on  $\mathcal{B}$ , and the only randomness after conditioning comes from  $z$ . We will see below that  $\omega$  can be expressed explicitly as a linear combination in  $\mathbf{X}$  and  $\mathbf{V}$  (Lemma L.7), and  $\sigma$  converges to a deterministic limit  $\mathring{\sigma}$  (Lemma L.6). But to get there, we need to first define a few useful matrices and vectors of fixed dimensions
 
 $$\begin{aligned} \Upsilon & \stackrel{\text{def}}{=} \mathbf{Y}^{\top} \mathbf{Y} / n \in \mathbb{R}^{r \times r} \quad \Lambda \stackrel{\text{def}}{=} \mathbf{V}^{\top} \mathbf{V} / n \in \mathbb{R}^{s \times s} \quad \Gamma \stackrel{\text{def}}{=} \mathbf{U}^{\top} \mathbf{Y} / n \in \mathbb{R}^{s \times r} \\ \gamma & \stackrel{\text{def}}{=} \mathbf{Y}^{\top} h / n \in \mathbb{R}^r \quad \delta \stackrel{\text{def}}{=} \mathbf{U}^{\top} h / n \in \mathbb{R}^s. \end{aligned} \quad (55)$$
 
-By induction hypothesis **Moments( $m - 1$ )**,  $\Upsilon, \Lambda, \Gamma, \gamma, \delta$  all converge a.s. to corresponding deterministic limits  $\hat{\Upsilon}, \hat{\Lambda}, \hat{\Gamma}, \hat{\gamma}, \hat{\delta}$ :
+By induction hypothesis **Moments( $m - 1$ )**,  $\Upsilon, \Lambda, \Gamma, \gamma, \delta$  all converge a.s. to corresponding deterministic limits  $\mathring{\Upsilon}, \mathring{\Lambda}, \mathring{\Gamma}, \mathring{\gamma}, \mathring{\delta}$ :
 
 <span id="page-64-4"></span>
-$$\begin{aligned} \Upsilon_{ij} & \xrightarrow{\text{a.s.}} \hat{\Upsilon}_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{y^i} Z^{y^j} = (\sigma_A)^{-2} \text{Cov}(\hat{Z}^{x^i}, \hat{Z}^{x^j}) \\ \Lambda_{ij} & \xrightarrow{\text{a.s.}} \hat{\Lambda}_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{v^i} Z^{v^j} = (\sigma_A)^{-2} \text{Cov}(\hat{Z}^{u^i}, \hat{Z}^{u^j}) \\ \gamma_i & \xrightarrow{\text{a.s.}} \hat{\gamma}_i \stackrel{\text{def}}{=} \mathbb{E} Z^{y^i} Z^h = (\sigma_A)^{-2} \text{Cov}(\hat{Z}^{x^i}, \hat{Z}^g) \\ \Gamma_{ij} & \xrightarrow{\text{a.s.}} \hat{\Gamma}_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{u^i} Z^{y^j} \\ \delta_i & \xrightarrow{\text{a.s.}} \hat{\delta}_i \stackrel{\text{def}}{=} \mathbb{E} Z^{u^i} Z^h \end{aligned} \quad (56)$$
+$$\begin{aligned} \Upsilon_{ij} & \xrightarrow{\text{a.s.}} \mathring{\Upsilon}_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{y^i} Z^{y^j} = (\sigma_A)^{-2} \text{Cov}(\hat{Z}^{x^i}, \hat{Z}^{x^j}) \\ \Lambda_{ij} & \xrightarrow{\text{a.s.}} \mathring{\Lambda}_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{v^i} Z^{v^j} = (\sigma_A)^{-2} \text{Cov}(\hat{Z}^{u^i}, \hat{Z}^{u^j}) \\ \gamma_i & \xrightarrow{\text{a.s.}} \mathring{\gamma}_i \stackrel{\text{def}}{=} \mathbb{E} Z^{y^i} Z^h = (\sigma_A)^{-2} \text{Cov}(\hat{Z}^{x^i}, \hat{Z}^g) \\ \Gamma_{ij} & \xrightarrow{\text{a.s.}} \mathring{\Gamma}_{ij} \stackrel{\text{def}}{=} \mathbb{E} Z^{u^i} Z^{y^j} \\ \delta_i & \xrightarrow{\text{a.s.}} \mathring{\delta}_i \stackrel{\text{def}}{=} \mathbb{E} Z^{u^i} Z^h \end{aligned} \quad (56)$$
 
 <!-- page 66 -->
 
@@ -2521,13 +2523,13 @@ $$\mathring{\sigma}^2 = \sigma_A^2 \mathbb{E} Z^h \Pi^\perp Z^h = \sigma_A^2 \ma
 
 <!-- page 67 -->
 
-*Proof.* The identity for  $\dot{d}$  is obvious. We derive the identity for  $\dot{e}$ , and the proof of Eq. (60) follows similarly. First, we expand the definitions of  $\hat{\delta}$ ,  $\hat{\Gamma}$ ,  $\hat{\Upsilon}$ ,  $\hat{\gamma}$  in matrix notation of Definition L.1.
+*Proof.* The identity for  $\mathring{d}$  is obvious. We derive the identity for  $\mathring{e}$ , and the proof of Eq. (60) follows similarly. First, we expand the definitions of  $\mathring{\delta}$ ,  $\mathring{\Gamma}$ ,  $\mathring{\Upsilon}$ ,  $\mathring{\gamma}$  in matrix notation of Definition L.1.
 
-$$\hat{\delta} = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [Z^h], \quad \hat{\Gamma} = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [Z^{y^1}, \dots, Z^{y^r}], \quad \hat{\Upsilon} = \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^{y^1}, \dots, Z^{y^r}], \quad \hat{\gamma} = \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^h].$$
+$$\mathring{\delta} = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [Z^h], \quad \mathring{\Gamma} = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [Z^{y^1}, \dots, Z^{y^r}], \quad \mathring{\Upsilon} = \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^{y^1}, \dots, Z^{y^r}], \quad \mathring{\gamma} = \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^h].$$
 
 Then with the matrix form of  $\Pi$  in mind (Eq. (44)), we derive
 
-$$\hat{\delta} - \hat{\Gamma} \hat{\Upsilon}^+ \hat{\gamma} = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [(I - \Pi)Z^h] = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [\Pi^\perp Z^h] = \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi^\perp Z^h]. \quad (61)$$
+$$\mathring{\delta} - \mathring{\Gamma} \mathring{\Upsilon}^+ \mathring{\gamma} = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [(I - \Pi)Z^h] = \begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [\Pi^\perp Z^h] = \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi^\perp Z^h]. \quad (61)$$
 
 Here the last equality follows from the following
 
@@ -2535,7 +2537,7 @@ $$\begin{bmatrix} Z^{u^1} \\ \vdots \\ Z^{u^s} \end{bmatrix} [\Pi^\perp Z^h] = \
 
 where the middle equality follows because each  $Z^{u^j} - \hat{Z}^{u^j} = \dot{Z}^{u^j}$  is a linear combination of  $\{Z^{y^i}\}_{i=1}^r$  by ZDot. Finally, plugging in Eq. (61) to Eq. (58), we have
 
-$$\dot{e} = \dot{\Lambda}^+ (\hat{\delta} - \hat{\Gamma} \hat{\Upsilon}^+ \hat{\gamma}) = \begin{bmatrix} & \dot{\Lambda}^+ & \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi^\perp Z^h].$$
+$$\mathring{e} = \mathring{\Lambda}^+ (\mathring{\delta} - \mathring{\Gamma} \mathring{\Upsilon}^+ \mathring{\gamma}) = \begin{bmatrix} & \mathring{\Lambda}^+ & \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi^\perp Z^h].$$
 
 <span id="page-66-2"></span><span id="page-66-0"></span>□
 
@@ -2543,22 +2545,22 @@ Using Eq. (59), we can write the following
 
 <span id="page-66-1"></span>**Lemma L.9.** *Let  $\Pi : \mathcal{L} \rightarrow \mathcal{L}$  be the orthogonal projection operator onto the linear span of  $\{Z^{y^1}, \dots, Z^{y^r}\}$ . Then*
 
-$$\sum_{i=1}^r \dot{d}_i \dot{Z}^{x^i} = [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \dot{\Lambda}^+ & \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi Z^h]. \quad (62)$$
+$$\sum_{i=1}^r \mathring{d}_i \dot{Z}^{x^i} = [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \mathring{\Lambda}^+ & \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi Z^h]. \quad (62)$$
 
 *Proof.* By Lemma L.4, for each  $i \in [r]$ ,
 
-$$\dot{Z}^{x^i} = [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \dot{\Lambda}^+ & \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [Z^{y^i}]$$
+$$\dot{Z}^{x^i} = [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \mathring{\Lambda}^+ & \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [Z^{y^i}]$$
 
 because  $\{u^j\}_{j=1}^s$  contains all G-vars of the form  $W^\top$  vector introduced before  $x^i$ . By Proposition L.8,
 
-$$\dot{d} = \begin{bmatrix} & \dot{\Upsilon}^+ & \end{bmatrix} \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^h].$$
+$$\mathring{d} = \begin{bmatrix} & \mathring{\Upsilon}^+ & \end{bmatrix} \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^h].$$
 
 <!-- page 68 -->
 
 Then
 
 $$\begin{aligned}
-\sum_{i=1}^r \hat{d}_i \dot{Z}^{x^i} &= [\dot{Z}^{x^1}, \dots, \dot{Z}^{x^r}] \begin{bmatrix} \\ \dot{d} \end{bmatrix} \\
+\sum_{i=1}^r \mathring{d}_i \dot{Z}^{x^i} &= [\dot{Z}^{x^1}, \dots, \dot{Z}^{x^r}] \begin{bmatrix} \mathring{d} \end{bmatrix} \\
 &= [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \mathring{\Lambda}^+ \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [Z^{y^1}, \dots, Z^{y^r}] \\
 &\quad \times \begin{bmatrix} & \mathring{\Upsilon}^+ \end{bmatrix} \begin{bmatrix} Z^{y^1} \\ \vdots \\ Z^{y^r} \end{bmatrix} [Z^h] \\
 &= (Z^{v^1}, \dots, Z^{v^s}) \begin{bmatrix} & \mathring{\Lambda}^+ \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [\Pi Z^h]
@@ -2570,12 +2572,12 @@ By combining [Lemma L.9](#) with [Proposition L.8](#), we get
 
 <span id="page-67-1"></span>**Lemma L.10.**
 
-$$\sum_{i=1}^r \hat{d}_i \dot{Z}^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} = \dot{Z}^g.$$
+$$\sum_{i=1}^r \mathring{d}_i \dot{Z}^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} = \dot{Z}^g.$$
 
 *Proof.* By realizing the  $\Pi^\perp$  and  $\Pi$  in [Eq. \(59\)](#) and [Eq. \(62\)](#) “cancel” to get identity, we have
 
 $$\begin{aligned}
-\sum_{i=1}^r \hat{d}_i \dot{Z}^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} &= [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \mathring{\Lambda}^+ \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [Z^h] \\
+\sum_{i=1}^r \mathring{d}_i \dot{Z}^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} &= [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & \mathring{\Lambda}^+ \end{bmatrix} \begin{bmatrix} \hat{Z}^{u^1} \\ \vdots \\ \hat{Z}^{u^s} \end{bmatrix} [Z^h] \\
 &= [Z^{v^1}, \dots, Z^{v^s}] \begin{bmatrix} & C^+ \end{bmatrix} \begin{bmatrix} b \end{bmatrix}.
 \end{aligned}$$
 
@@ -2589,7 +2591,7 @@ $$\begin{aligned}
 g &= g^m, h, \phi \cdots \text{Eq. (48)} & x^i, y^i, u^j, v^j \cdots \text{Eq. (49)} & \mathbf{X}, \mathbf{Y}, \mathbf{U}, \mathbf{V} \cdots \text{Eq. (50)} \\
 \Pi_{\mathbf{V}}, \Pi_{\mathbf{Y}} \cdots \text{Eq. (51)} & & E \cdots \text{Eq. (52)} & \omega, \sigma \cdots \text{Eq. (54)} \\
 \Upsilon, \Lambda, \Gamma, \gamma, \delta \cdots \text{Eq. (55)} & \mathring{\Upsilon}, \mathring{\Lambda}, \mathring{\Gamma}, \mathring{\gamma}, \mathring{\delta} \cdots \text{Eq. (56)} & \mathring{\sigma} \cdots \text{Eq. (57)} \\
-d &, e, \dot{d}, \mathring{e} \cdots \text{Eq. (58)}
+d &, e, \mathring{d}, \mathring{e} \cdots \text{Eq. (58)}
 \end{aligned}$$
 
 In addition,  $\mathcal{B}$  denotes the  $\sigma$ -algebra spanned by  $g^1, \dots, g^{m-1}$ .
@@ -2598,13 +2600,13 @@ In addition,  $\mathcal{B}$  denotes the  $\sigma$ -algebra spanned by  $g^1, \d
 
 ## L.5 Rank Stability and Zero Stability
 
-In this section, we prove the following consequence of [CoreSet\( \$m-1\$ \)](#) and [Moments\( \$m-1\$ \)](#).
+In this section, we prove the following consequence of [CoreSet($m-1$)](#) and [Moments($m-1$)](#).
 
 <span id="page-67-0"></span>**Lemma L.11** (Rank Stability). *For any collection of polynomially-bounded functions  $\{\psi_j : \mathbb{R}^{m-1} \rightarrow \mathbb{R}\}_{j=1}^l$ , let  $K \in \mathbb{R}^{l \times l}$  be the random matrix (depending on  $n$ ) defined by*
 
 $$K_{ij} = \frac{1}{n} \sum_{\alpha=1}^n \psi_i(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}) \psi_j(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}).$$
 
-By [Moments\( \$m-1\$ \)](#),
+By [Moments($m-1$)](#),
 
 $$K \xrightarrow{\text{a.s.}} \mathring{K}$$
 
@@ -2614,17 +2616,17 @@ for some matrix  $\mathring{K} \in \mathbb{R}^{l \times l}$ .
 
 1. Then, almost surely, for large enough  $n$ ,
 
-$$\ker \hat{K} = \ker \dot{K}, \quad \text{im } K = \text{im } \dot{K}, \quad \text{and} \quad \text{rank } K = \text{rank } \dot{K}.$$
+$$\ker K = \ker \mathring{K}, \quad \text{im } K = \text{im } \mathring{K}, \quad \text{and} \quad \text{rank } K = \text{rank } \mathring{K}.$$
 
 Here  $\ker$  denotes null space and  $\text{im}$  denotes image space.
 
-2. Suppose  $I \subseteq [l]$  is any subset such that  $\hat{K}|_I$ , the restriction of  $\hat{K}$  to rows and columns corresponding to  $I$ , satisfies
+2. Suppose  $I \subseteq [l]$  is any subset such that  $\mathring{K}|_I$ , the restriction of  $\mathring{K}$  to rows and columns corresponding to  $I$ , satisfies
 
-$$|I| = \text{rank } \hat{K}|_I = \text{rank } \dot{K}.$$
+$$|I| = \text{rank } \mathring{K}|_I = \text{rank } \mathring{K}.$$
 
-There are unique coefficients  $\{F_{ij}\}_{i \in [l], j \in I}$  that expresses each row of  $\hat{K}$  as linear combinations of rows corresponding to  $I$ :
+There are unique coefficients  $\{F_{ij}\}_{i \in [l], j \in I}$  that expresses each row of  $\mathring{K}$  as linear combinations of rows corresponding to  $I$ :
 
-$$\forall i \in [l], \quad \hat{K}_i = \sum_{j \in I} F_{ij} \dot{K}_j.$$
+$$\forall i \in [l], \quad \mathring{K}_i = \sum_{j \in I} F_{ij} \mathring{K}_j.$$
 
 Then, a.s. for all large  $n$ , for all  $\alpha \in [n]$ ,
 
@@ -2644,7 +2646,7 @@ $$\psi(g_\alpha^1, \dots, g_\alpha^{m-1}) = 0$$
 
 We give the proof of **Lemma L.11** now, assuming **Lemma L.12**.
 
-*Proof.* Let  $z \in \mathbb{R}^l$  be in the null space of  $\hat{K}$ , i.e.  $z^\top \hat{K}z = 0$ . Then we also have  $z^\top Kz \xrightarrow{\text{a.s.}} z^\top \dot{K}z = 0$ . But
+*Proof.* Let  $z \in \mathbb{R}^l$  be in the null space of  $\mathring{K}$ , i.e.  $z^\top \mathring{K}z = 0$ . Then we also have  $z^\top Kz \xrightarrow{\text{a.s.}} z^\top \mathring{K}z = 0$ . But
 
 $$z^\top Kz = \frac{1}{n} \sum_{\alpha=1}^n \Psi(g_\alpha^1, \dots, g_\alpha^{m-1}), \quad \text{where} \quad \Psi(g_\alpha^1, \dots, g_\alpha^{m-1}) \stackrel{\text{def}}{=} \left( \sum_{i=1}^l z_i \psi_i(g_\alpha^1, \dots, g_\alpha^{m-1}) \right)^2$$
 
@@ -2652,17 +2654,17 @@ and  $\Psi$  is a nonnegative function. By **Lemma L.12**, we have that: almost 
 
 $$\Psi(g_\alpha^1, \dots, g_\alpha^{m-1}) = 0 \quad \text{for all } \alpha \in [n] \implies z^\top Kz = 0.$$
 
-*Proof of Claim 1.* If we apply this argument to a basis  $\{z^1, \dots, z^t\}$  of  $\ker \hat{K}$ , then we get,
+*Proof of Claim 1.* If we apply this argument to a basis  $\{z^1, \dots, z^t\}$  of  $\ker \mathring{K}$ , then we get,
 
-$$\text{a.s. for all large } n, \quad \ker \hat{K} \subseteq \ker K,$$
+$$\text{a.s. for all large } n, \quad \ker \mathring{K} \subseteq \ker K,$$
 
 so that
 
-$$\text{a.s. for all large } n, \quad \text{rank } \hat{K} \geq \text{rank } K.$$
+$$\text{a.s. for all large } n, \quad \text{rank } \mathring{K} \geq \text{rank } K.$$
 
-Because the rank function is lower semicontinuous (i.e. the rank can drop suddenly, but cannot increase suddenly), and  $K \xrightarrow{\text{a.s.}} \hat{K}$ , we also have
+Because the rank function is lower semicontinuous (i.e. the rank can drop suddenly, but cannot increase suddenly), and  $K \xrightarrow{\text{a.s.}} \mathring{K}$ , we also have
 
-$$\text{a.s. for all large } n, \quad \text{rank } \hat{K} \leq \text{rank } K.$$
+$$\text{a.s. for all large } n, \quad \text{rank } \mathring{K} \leq \text{rank } K.$$
 
 Combined with the above, this gives the desired result on rank. The equality of null space then follows from the equality of rank, and the equality of image space follows immediately, as the image space is the orthogonal complement of the null space.
 
@@ -2730,26 +2732,26 @@ as desired.  $\square$
 
 In this section, we show
 
-$$\text{Moments(m-1) and [CoreSet\(m-1\)](#) } \implies \text{[CoreSet\(m\)](#).}$$
+$$\text{Moments}(m-1) \text{ and } \text{CoreSet}(m-1) \implies \text{CoreSet}(m).$$
 
 More explicitly, we need to think about whether to add  $m$  to the core set  $\mathcal{M}$  of  $[m-1]$  in order to maintain the [Basis](#), [Density](#), and [NullAvoid](#) properties.
 
-We proceed by casework on whether  $\hat{\sigma} = 0$ .
+We proceed by casework on whether  $\mathring{\sigma} = 0$ .
 
 <!-- page 71 -->
 
-## L.6.1 If ˚σ = 0.
+## L.6.1 If $\mathring{\sigma} = 0$.
 
 We will show that the core set properties are maintained if we don’t add m to the core set.
 
  **$\mathcal{M}$  can be kept the same** Recall that  $g = Ah$  and  $x^i = Ay^i$  where  $h$  was introduced by  $h = \phi(g^1, \dots, g^{m-1})$ , for some polynomially bounded  $\phi$ . Suppose we likewise have  $y^i = \hat{\phi}^i(g^1, \dots, g^{m-1})$ , for each  $i \in [r]$ , for polynomially bounded  $\hat{\phi}^i : \mathbb{R}^{m-1} \rightarrow \mathbb{R}$  (where  $\hat{\phi}^i$  only depends on the G-vars that came before  $y^i$ , but we implicitly pad coordinates of  $\hat{\phi}^i$  to allow it to take all of  $g^1, \dots, g^{m-1}$  as inputs). By **Basis**, we know that, a.s. for large enough  $n$ , each of  $g^1, \dots, g^{m-1}$  is a (unique, constant-in- $n$ ) linear combination of  $\{g^j\}_{j \in \mathcal{M}}$ . Therefore, we can express
 
 $$h = \psi(\{g^j\}_{j \in \mathcal{M}}), \quad \text{and} \quad \forall i \in [r], \quad y^i = \hat{\psi}^i(\{g^j\}_{j \in \mathcal{M}}) \quad (63)$$
-for some polynomially bounded  $\psi, \hat{\psi}^i : \mathbb{R}^M \rightarrow \mathbb{R}$ . Let  $\Pi : \mathcal{L} \rightarrow \mathcal{L}$  be the orthogonal projection onto the subspace spanned by  $Z^{y^1}, \dots, Z^{y^r}$ . By Eq. (60), we have  $\hat{\sigma}^2 = \sigma_A^2 \mathbb{E}(\Pi^\perp Z^h)^2$ . Therefore,  $\hat{\sigma} = 0$  implies that
+for some polynomially bounded  $\psi, \hat{\psi}^i : \mathbb{R}^M \rightarrow \mathbb{R}$ . Let  $\Pi : \mathcal{L} \rightarrow \mathcal{L}$  be the orthogonal projection onto the subspace spanned by  $Z^{y^1}, \dots, Z^{y^r}$ . By Eq. (60), we have  $\mathring{\sigma}^2 = \sigma_A^2 \mathbb{E}(\Pi^\perp Z^h)^2$ . Therefore,  $\mathring{\sigma} = 0$  implies that
 
 <span id="page-70-0"></span>
 
-## Z h a.s. = ΠZ h
+$$Z^h \stackrel{\text{a.s.}}{=} \Pi Z^h.$$
 
 Since  $Z^h, Z^{y^1}, \dots, Z^{y^r}$  are resp. deterministic images of  $Z^{\mathcal{M}}$  under the functions  $\psi, \hat{\psi}^1, \dots, \hat{\psi}^r$ , this shows that  $\psi$  is a linear combination of  $\hat{\psi}^1, \dots, \hat{\psi}^r$  almost surely under the law of  $Z^{\mathcal{M}}$ . But by **Density**  $(m - 1)$ , the law of  $Z^{\mathcal{M}}$  is absolutely continuous w.r.t. the Lesbegue measure (and vice versa), so this statement also holds under Lesbegue measure: For a set  $U \subseteq \mathbb{R}^{\mathcal{M}}$  of Lesbegue measure zero and a set of coefficients  $c_1, \dots, c_r \in \mathbb{R}$ , we have
 
@@ -2759,35 +2761,35 @@ By **NullAvoid**( $m - 1$ ) applied to  $U_{n\alpha} = U$  for all  $n$  and  $\
 
 $$\begin{aligned}\psi(\{g^j\}_{j \in \mathcal{M}}) &= \sum_{i=1}^r c_i \hat{\psi}^i(\{g^j\}_{j \in \mathcal{M}}), \quad \text{so that by Eq. (63)} \\ g = Ah &= A\psi(\{g^j\}_{j \in \mathcal{M}}) = \sum_{i=1}^r c_i A \hat{\psi}^i(\{g^j\}_{j \in \mathcal{M}}), = \sum_{i=1}^r c_i A y^i = \sum_{i=1}^r c_i x^i.\end{aligned}$$
 
-This shows that, if we keep the core set as M, then Basis is still satisfied. Since the core set is not changing, Density and NullAvoid just follows from the induction hypothesis. For usage later in the proof of Moments(m), we record our observation here as a lemma.
+This shows that, if we keep the core set as $\mathcal{M}$, then Basis is still satisfied. Since the core set is not changing, Density and NullAvoid just follows from the induction hypothesis. For usage later in the proof of Moments(m), we record our observation here as a lemma.
 
-<span id="page-70-1"></span>**Lemma L.14.** *If  $\hat{\sigma} = 0$ , then there are coefficients  $c_1, \dots, c_r \in \mathbb{R}$  independent of  $n$  such that a.s. for large enough  $n$ ,*
+<span id="page-70-1"></span>**Lemma L.14.** *If  $\mathring{\sigma} = 0$ , then there are coefficients  $c_1, \dots, c_r \in \mathbb{R}$  independent of  $n$  such that a.s. for large enough  $n$ ,*
 
 $$g = \sum_{i=1}^r c_i x^i.$$
 
-## L.6.2 If ˚σ > 0.
+## L.6.2 If $\mathring{\sigma} > 0$.
 
 It's clear that  $g$  cannot be in the linear span of  $\{x^i\}_{i \in [r]}$  asymptotically, so we will add  $g$  to the core set, and the **Basis** property follows immediately. In the below, we shall write  $\mathcal{M}$  for the old core set, and  $\mathcal{M}' \stackrel{\text{def}}{=} \mathcal{M} \cup \{g\}$  for the new one.
 
-It remains to show Density and NullAvoid for M0 .
+It remains to show Density and NullAvoid for $\mathcal{M}'$.
 
-**Density( $m$ ) holds** By definition (ZMatMul), we have
+**Density($m$) holds** By definition (ZMatMul), we have
 
 $$Z^g = \hat{Z}^g + \dot{Z}^g = \hat{Z}^g + \sum_{j=1}^s a_j Z^{v^j}$$
 
-where  $a_j$  are the partial derivative expectations in **ZDot** (whose specific values we will not care about) and **Eq. (4)**. Note that for all  $j \in [s]$ ,  $Z^j$  only depends on  $\hat{Z}^g^1, \dots, \hat{Z}^g^{m-1}$ . Let  $\mathcal{Z}$  be the  $\sigma$ -algebra
+where  $a_j$  are the partial derivative expectations in **ZDot** (whose specific values we will not care about) and **Eq. (4)**. Note that for all  $j \in [s]$ ,  $Z^{v^j}$  only depends on  $\hat{Z}^{g^1}, \dots, \hat{Z}^{g^{m-1}}$ . Let  $\mathcal{Z}$  be the  $\sigma$ -algebra
 
 <!-- page 72 -->
 
 generated by  $Z^{g^1}, \dots, Z^{g^{m-1}}$ , which is the same as the  $\sigma$ -algebra generated by  $\hat{Z}^{g^1}, \dots, \hat{Z}^{g^{m-1}}$  by [Proposition I.7](#). Then conditioned on  $\mathcal{Z}$ , we can follow a quick calculation to see that
 
-$$\hat{Z}^g \stackrel{d}{=} _{\mathcal{Z}} \hat{\sigma} z + \sum_{i=1}^r \hat{d}_i \hat{Z}^{x^i}$$
+$$\hat{Z}^g \overset{\text{d}}{=}_{\mathcal{Z}} \mathring{\sigma} z + \sum_{i=1}^r \mathring{d}_i \hat{Z}^{x^i}$$
 
-where  $z \sim \mathcal{N}(0, 1)$  is independent from  $\mathcal{Z}$ , and  $\hat{d}$  is as in [Lemma L.7](#). This allows us to write
+where  $z \sim \mathcal{N}(0, 1)$  is independent from  $\mathcal{Z}$ , and  $\mathring{d}$  is as in [Lemma L.7](#). This allows us to write
 
-$$Z^g \stackrel{d}{=} _{\mathcal{Z}} \hat{\sigma} z + F(\hat{Z}^{g^1}, \dots, \hat{Z}^{g^{m-1}})$$
+$$Z^g \overset{\text{d}}{=}_{\mathcal{Z}} \mathring{\sigma} z + F(\hat{Z}^{g^1}, \dots, \hat{Z}^{g^{m-1}})$$
 
-for some deterministic function  $F$ . Since  $\hat{\sigma} > 0$ , this shows that the distribution of  $Z^g$  conditioned on  $\mathcal{Z}$  is absolutely continuous w.r.t. the 1-dimensional Lebesgue measure, and vice versa. If we apply [Lemma L.15](#) below with  $X_1 = Z^g$ ,  $X_2 = \{Z^{g^i}\}_{i \in \mathcal{M}}$ , and  $Y = (\hat{Z}^{g^1}, \dots, \hat{Z}^{g^{m-1}})$ , then the lemma premise [Eq. \(65\)](#) follows from the above reasoning, and the lemma premise [Eq. \(64\)](#) follows from induction hypothesis [Density\( \$m - 1\$ \)](#) (for  $\mathcal{M}$ ). This then yields [Density\( \$m\$ \)](#) (for  $\mathcal{M}'$ ), as desired.
+for some deterministic function  $F$ . Since  $\mathring{\sigma} > 0$ , this shows that the distribution of  $Z^g$  conditioned on  $\mathcal{Z}$  is absolutely continuous w.r.t. the 1-dimensional Lebesgue measure, and vice versa. If we apply [Lemma L.15](#) below with  $X_1 = Z^g$ ,  $X_2 = \{Z^{g^i}\}_{i \in \mathcal{M}}$ , and  $Y = (\hat{Z}^{g^1}, \dots, \hat{Z}^{g^{m-1}})$ , then the lemma premise [Eq. \(65\)](#) follows from the above reasoning, and the lemma premise [Eq. \(64\)](#) follows from induction hypothesis [Density($m - 1$)](#) (for  $\mathcal{M}$ ). This then yields [Density($m$)](#) (for  $\mathcal{M}'$ ), as desired.
 
 <span id="page-71-0"></span>**Lemma L.15.** *Consider a random vector  $X = (X_1, X_2) \in \mathbb{R}^a \times \mathbb{R}^b$  and another random vector  $Y \in \mathbb{R}^c$ . Suppose  $X_2$  is deterministic conditioned on  $Y$ . Let  $\lambda$  denote the Lebesgue measure in any Euclidean space. If*
 
@@ -2823,7 +2825,7 @@ Now we tackle [NullAvoid](#).
 
 <!-- page 73 -->
 
-**NullAvoid**( $m$ ) **holds** First, let's assume that, a.s. for large enough  $n$ ,  $\mathbf{\Pi}_{\mathbf{V}}^\perp$  has no zero diagonal entry; we shall show this fact below in [Lemma L.16](#). Because the conditional variance of  $g_\alpha^m$  given  $g^1, \dots, g^{m-1}$  is  $\sigma^2(\mathbf{\Pi}_{\mathbf{V}}^\perp)_{\alpha\alpha}$ , and because  $\hat{\sigma} > 0$  by assumption in this section, this implies that, a.s. for all large enough  $n$ ,
+**NullAvoid**( $m$ ) **holds** First, let's assume that, a.s. for large enough  $n$ ,  $\mathbf{\Pi}_{\mathbf{V}}^\perp$  has no zero diagonal entry; we shall show this fact below in [Lemma L.16](#). Because the conditional variance of  $g_\alpha^m$  given  $g^1, \dots, g^{m-1}$  is  $\sigma^2(\mathbf{\Pi}_{\mathbf{V}}^\perp)_{\alpha\alpha}$ , and because  $\mathring{\sigma} > 0$  by assumption in this section, this implies that, a.s. for all large enough  $n$ ,
 
 <span id="page-72-1"></span>
 $$g_\alpha^m, \text{ conditioned on } g^1, \dots, g^{m-1}, \text{ has density for all } \alpha \in [n]. \quad (68)$$
@@ -2844,7 +2846,7 @@ This finishes the proof of **NullAvoid** for  $\mathcal{M}'$ , and also **CoreSe
 
 <span id="page-72-0"></span>**Lemma L.16.** *Almost surely, for large enough  $n$ ,  $\mathbf{\Pi}_{\mathbf{V}}^\perp$  has no zero diagonal entry.*
 
-*Proof.* WLOG, assume  $\hat{\Lambda}$  is full rank. Otherwise, by [Lemma L.11\(2\)](#), we can replace  $v^1, \dots, v^s$  by a linearly independent spanning set  $v^{i_1}, \dots, v^{i_k}$  such that 1) each  $v^j$  is almost surely, for all large  $n$ , a linear combination of them and such that 2) their 2nd moment matrix is full rank in the limit. Then the projection matrix associated to  $v^{i_1}, \dots, v^{i_k}$  is, almost surely, for all large  $n$ , the same as  $\mathbf{\Pi}_{\mathbf{V}}$ .
+*Proof.* WLOG, assume  $\mathring{\Lambda}$  is full rank. Otherwise, by [Lemma L.11\(2\)](#), we can replace  $v^1, \dots, v^s$  by a linearly independent spanning set  $v^{i_1}, \dots, v^{i_k}$  such that 1) each  $v^j$  is almost surely, for all large  $n$ , a linear combination of them and such that 2) their 2nd moment matrix is full rank in the limit. Then the projection matrix associated to  $v^{i_1}, \dots, v^{i_k}$  is, almost surely, for all large  $n$ , the same as  $\mathbf{\Pi}_{\mathbf{V}}$ .
 
 By the Sherman-Morrison formula ([Fact L.17](#)),
 
@@ -2866,7 +2868,7 @@ and consequently
 
 $$\max_{\alpha \in [n]} |\lambda_{\min}(\Lambda_{-\alpha}) - \lambda_{\min}(\Lambda)| \xrightarrow{\text{a.s.}} 0.$$
 
-Because  $\Lambda \xrightarrow{\text{a.s.}} \hat{\Lambda}$ , we know that, a.s. for large enough  $n$ ,  $\lambda_{\min}(\Lambda)$  is bounded away from 0 by a constant (independent of  $n$ ). Altogether, this implies that all  $\Lambda_{-\alpha}$  are nonsingular, as desired.  $\square$ 
+Because  $\Lambda \xrightarrow{\text{a.s.}} \mathring{\Lambda}$ , we know that, a.s. for large enough  $n$ ,  $\lambda_{\min}(\Lambda)$  is bounded away from 0 by a constant (independent of  $n$ ). Altogether, this implies that all  $\Lambda_{-\alpha}$  are nonsingular, as desired.  $\square$ 
 
 <span id="page-72-2"></span>**Fact L.17** (Sherman-Morrison formula). *For any nonsingular matrix  $A \in \mathbb{R}^{l \times l}$  and vector  $a \in \mathbb{R}^l$ , we have*
 
@@ -2910,9 +2912,9 @@ More specifically, we will show that for any polynomially-bounded  $\psi : \math
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}).$$
 
-By **Lemma L.14**, if  $\hat{\sigma} = 0$ , then almost surely, for large enough  $n$ ,  $g = g^m$  is just a (fixed) linear combination of  $g^1, \dots, g^{m-1}$ , so **Moments** is trivially true. Therefore, in the below, we assume
+By **Lemma L.14**, if  $\mathring{\sigma} = 0$ , then almost surely, for large enough  $n$ ,  $g = g^m$  is just a (fixed) linear combination of  $g^1, \dots, g^{m-1}$ , so **Moments** is trivially true. Therefore, in the below, we assume
 
-$$\hat{\sigma} > 0. \quad (\star)$$
+$$\mathring{\sigma} > 0. \quad (\star)$$
 
 This assumption will be crucial for our arguments involving smoothness induced by Gaussian averaging.
 
@@ -2926,7 +2928,7 @@ $$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m) - \ma
 
 where, with  $\omega, \sigma$  (Eq. (54)),  $\mathring{\sigma}$  (Eq. (57)),  $\Pi_{\mathbf{V}}$  (Eq. (51)),  $\mathring{d}, \mathring{e}$  (Eq. (58)) as in Appendix L.4, and with  $z \sim \mathcal{N}(0, 1)$ , we have defined
 
-$$\begin{aligned} \mathbf{A} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m) - \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \omega_{\alpha} + \sigma z \sqrt{(\Pi_{\mathbf{V}}^{\perp})_{\alpha\alpha}} \right) \right| \\ \mathbf{B} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \omega_{\alpha} + \sigma z \sqrt{(\Pi_{\mathbf{V}}^{\perp})_{\alpha\alpha}} \right) \right. \\ &\quad \left. - \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j + \mathring{\sigma} z \right) \right| \\ \mathbf{C} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j + \mathring{\sigma} z \right) - \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}) \right|. \end{aligned}$$
+$$\begin{aligned} \mathsf{A} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_{\alpha}^1, \dots, g_{\alpha}^m) - \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \omega_{\alpha} + \sigma z \sqrt{(\Pi_{\mathbf{V}}^{\perp})_{\alpha\alpha}} \right) \right| \\ \mathsf{B} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \omega_{\alpha} + \sigma z \sqrt{(\Pi_{\mathbf{V}}^{\perp})_{\alpha\alpha}} \right) \right. \\ &\quad \left. - \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j + \mathring{\sigma} z \right) \right| \\ \mathsf{C} &\stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j + \mathring{\sigma} z \right) - \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}) \right|. \end{aligned}$$
 
 Note that B and C are random variables in  $\mathcal{B}$ , but A has additional randomness even after conditioning on  $\mathcal{B}$ . We will show that each of A, B, C goes to 0 almost surely, which would finish the proof of Theorem 2.10.
 
@@ -2948,79 +2950,81 @@ A simple inductive argument with [Box 1](#) shows that  $Z^{x^1}, \dots, Z^{x^r}
 
 $$\Psi(Z^{g^1}, \dots, Z^{g^{m-1}}) \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{N}(0, 1)} \psi \left( Z^{g^1}, \dots, Z^{g^{m-1}}, \sum_{i=1}^r \mathring{d}_i Z^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} + \mathring{\sigma} z \right).$$
 
-The function  $\Psi$  is polynomially bounded since  $\psi$  is, and  $Z^{x^1}, \dots, Z^{x^r}, Z^{v^1}, \dots, Z^{v^s}$  are polynomially-bounded functions of  $Z^{g^1}, \dots, Z^{g^{m-1}}$ . Observe that the function that expresses  $Z^{x^i}$  in terms of  $Z^{g^1}, \dots, Z^{g^{m-1}}$  is the same function that expresses  $x_{\alpha}^i$  in terms of  $g_{\alpha}^1, \dots, g_{\alpha}^{m-1}$  for all  $\alpha \in [n]$ ; likewise for  $Z^{v^j}$  and  $v_{\alpha}^j$ . Applying the induction hypothesis [Moments\( \$m-1\$ \)](#) to  $\Psi$ , we obtain
+The function  $\Psi$  is polynomially bounded since  $\psi$  is, and  $Z^{x^1}, \dots, Z^{x^r}, Z^{v^1}, \dots, Z^{v^s}$  are polynomially-bounded functions of  $Z^{g^1}, \dots, Z^{g^{m-1}}$ . Observe that the function that expresses  $Z^{x^i}$  in terms of  $Z^{g^1}, \dots, Z^{g^{m-1}}$  is the same function that expresses  $x_{\alpha}^i$  in terms of  $g_{\alpha}^1, \dots, g_{\alpha}^{m-1}$  for all  $\alpha \in [n]$ ; likewise for  $Z^{v^j}$  and  $v_{\alpha}^j$ . Applying the induction hypothesis [Moments($m-1$)](#) to  $\Psi$ , we obtain
 
 $$\begin{aligned} & \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \psi \left( g_{\alpha}^1, \dots, g_{\alpha}^{m-1}, \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j + \mathring{\sigma} z \right) \\ &= \frac{1}{n} \sum_{\alpha=1}^n \Psi(g_{\alpha}^1, \dots, g_{\alpha}^{m-1}) \\ &\xrightarrow{\text{a.s.}} \mathbb{E} \Psi(Z^{g^1}, \dots, Z^{g^{m-1}}) \\ &\quad \text{by Moments}(m-1) \\ &= \mathbb{E} \psi \left( Z^{g^1}, \dots, Z^{g^{m-1}}, \sum_{i=1}^r \mathring{d}_i Z^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} + \mathring{\sigma} z \right). \end{aligned}$$
 
 <!-- page 76 -->
 
-## By Lemma L.19 below, this is precisely
+By Lemma L.19 below, this is precisely
 
 $$\mathbb{E} \psi \left( Z^{g^1}, \dots, Z^{g^{m-1}}, Z^{g^m} \right)$$
 
 as desired.
 
-<span id="page-75-0"></span>Lemma L.19. Let Z be the σ-algebra generated by Z g 1 , . . . , Zgm−1 . Then for z ∼ N (0, 1) sampled independently of Z,
+<span id="page-75-0"></span>
 
-Z g d=Z ˚σz + i=1 Xr d˚iZ x i + j=1 Xs ˚ejZ v j
+**Lemma L.19.** *Let $\mathcal{Z}$ be the $\sigma$-algebra generated by $Z^{g^1}, \dots, Z^{g^{m-1}}$. Then for $z \sim \mathcal{N}(0, 1)$ sampled independently of $\mathcal{Z}$,*
 
-where dand ˚e are as in Eq. (58) and ˚σ is as in Eq. (57).
+$$Z^g \overset{\text{d}}{=}_{\mathcal{Z}} \mathring{\sigma} z + \sum_{i=1}^r \mathring{d}_i Z^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j}$$
 
-*Proof.* We can split each  $Z^{x^i}$  into  $\hat{Z}^{x^i} + \dot{Z}^{x^i}$ , to obtain
+*where $\mathring{d}$ and $\mathring{e}$ are as in Eq. (58) and $\mathring{\sigma}$ is as in Eq. (57).*
 
-$$\hat{\sigma}z + \sum_{i=1}^r \dot{d}_i Z^{x^i} + \sum_{i=1}^s \dot{e}_j Z^{v^j}$$
+*Proof.* We can split each $Z^{x^i}$ into $\hat{Z}^{x^i} + \dot{Z}^{x^i}$, to obtain
 
-= ˚σz + i=1 Xr d˚iZˆx i ! +   i=1 Xr d˚iZ˙ x i + j=1 Xs ˚ejZ v j  
+$$\begin{aligned} &\mathring{\sigma} z + \sum_{i=1}^r \mathring{d}_i Z^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j} \\ &= \left(\mathring{\sigma} z + \sum_{i=1}^r \mathring{d}_i \hat{Z}^{x^i}\right) + \left(\sum_{i=1}^r \mathring{d}_i \dot{Z}^{x^i} + \sum_{j=1}^s \mathring{e}_j Z^{v^j}\right) \\ &= \left(\mathring{\sigma} z + \sum_{i=1}^r \mathring{d}_i \hat{Z}^{x^i}\right) + \dot{Z}^g \qquad \text{by Lemma L.10} \\ &\overset{\text{d}}{=}_{\mathcal{Z}} \hat{Z}^g + \dot{Z}^g \qquad \text{see below for justification} \\ &= Z^g, \end{aligned}$$
 
-$$= \left( \mathring{\sigma} z + \sum_{i=1}^r \mathring{d}_i \mathring{Z}^x \right) + \mathring{Z}^g \\ \stackrel{\text{d}}{=} _{\mathcal{Z}} \mathring{Z}^g + \mathring{Z}^g \\ = Z^g,$$
+as desired. It remains to justify the second-to-last equality, which is easily done via the usual formula for Gaussian conditioning (Proposition K.3): Let  $\hat{Z}$  be the column vector  $(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^r})^\top$ . Then we know that  $\hat{Z}$  and  $\hat{Z}^g$  are jointly Gaussian with zero mean<sup>47</sup>. The covariance between  $\hat{Z}$  and  $\hat{Z}^g$  is  $\sigma_A^2 \mathring{\gamma}$  and  $\hat{Z}$  has covariance matrix  $\sigma_A^2 \mathring{\Upsilon}$  by Eq. (56). Then by Proposition K.3, we know that, conditioned on  $\mathcal{Z}$ ,  $\hat{Z}^g$  is distributed as a Gaussian with mean
 
-by Lemma L.10 see below for justification
 
-as desired. It remains to justify the second-to-last equality, which is easily done via the usual formula for Gaussian conditioning (Proposition K.3): Let  $\hat{Z}$  be the column vector  $(\hat{Z}^{x^1}, \dots, \hat{Z}^{x^r})^\top$ . Then we know that  $\hat{Z}$  and  $\hat{Z}^g$  are jointly Gaussian with zero mean<sup>47</sup>. The covariance between  $\hat{Z}$  and  $\hat{Z}^g$  is  $\sigma_A^2 \hat{\gamma}$  and  $\hat{Z}$  has covariance matrix  $\sigma_A^2 \hat{\Upsilon}$  by Eq. (56). Then by Proposition K.3, we know that, conditioned on  $\mathcal{Z}$ ,  $\hat{Z}^g$  is distributed as a Gaussian with mean
 
-σ 2 A˚γ >(σ 2 AΥ) ˚ +Zˆ = d˚>Zˆ = i=1 Xr d˚iZˆx i ,
+$$\sigma_A^2 \mathring{\gamma}^\top (\sigma_A^2 \mathring{\Upsilon})^+ \hat{Z} = \mathring{d}^\top \hat{Z} = \sum_{i=1}^r \mathring{d}_i \hat{Z}^{x^i},$$
 
 by Eq. (58) and variance
 
-$$\mathbb{E}(Z^g)^2 - \sigma_A^2 \dot{\gamma}^\top (\sigma_A^2 \mathring{\Upsilon})^+ \sigma_A^2 \dot{\gamma} = \dot{\sigma}$$
+$$\mathbb{E}(Z^g)^2 - \sigma_A^2 \mathring{\gamma}^\top (\sigma_A^2 \mathring{\Upsilon})^+ \sigma_A^2 \mathring{\gamma} = \mathring{\sigma}$$
 
 by Lemma L.6. This is exactly what we needed.
 
-<span id="page-75-2"></span>L.7.2
+<span id="page-75-2"></span>
 
-## A Converges Almost Surely to 0
+## L.7.2 A Converges Almost Surely to 0
 
-In this section we show  $A \xrightarrow{\text{a.s.}} 0$ .
+In this section we show  $\mathsf{A} \xrightarrow{\text{a.s.}} 0$ .
 
 For each  $\alpha \in [n]$ , define the function  $\psi_\alpha : \mathbb{R} \rightarrow \mathbb{R}$  by
 
 $$\psi_\alpha(x) \stackrel{\text{def}}{=} \psi(g_\alpha^1, \dots, g_\alpha^{m-1}, \omega_\alpha + \sigma x),$$
+
 <span id="page-75-1"></span>with  $\omega$  and  $\sigma$  defined in Eq. (54). This is a random function depending on the random vectors  $g_\alpha^1, \dots, g_\alpha^{m-1}$ , and it changes with  $n$  as well. We also consider the “centered version”  $\tilde{\psi}_\alpha : \mathbb{R} \rightarrow \mathbb{R}$  of  $\psi_\alpha$ ,
 
 $$\tilde{\psi}_\alpha(x) \stackrel{\text{def}}{=} \psi_\alpha(x) - \mathbb{E}_y \psi_\alpha(y)$$
+
 with expectation taken over  $y \sim \mathcal{N}(0, (\mathbf{\Pi}_\mathbf{V}^\perp)_{\alpha\alpha})$  (but not  $g_\alpha^1, \dots, g_\alpha^{m-1}$ ). Note by Eq. (53),
 
-## A d=B n 1 α=1 Xn ψ˜ α(zα)
+$$\mathsf{A} \overset{\text{d}}{=}_{\mathcal{B}} \left|\frac{1}{n} \sum_{\alpha=1}^n \tilde{\psi}_\alpha(z_\alpha)\right|$$
+
+where $z \sim \mathcal{N}(0, \mathbf{\Pi}_\mathbf{V}^\perp)$.
+
+<sup>47</sup>recall we have assumed WLOG that $\mathbb{E} Z^g = 0$ for all $g \in \mathcal{V}$; see discussion at the beginning of Appendix L.
 
 <!-- page 77 -->
 
 **Proof idea** To prove our claim, we will show that, for almost all (i.e. probability 1 in the probability space  $U$  defined in the beginning of [Appendix L](#)) sequences of  $(g^1, \dots, g^{m-1}) = (g^1(n), \dots, g^{m-1}(n))$  in  $n$  — which we shall call *amenable sequences of  $g^1, \dots, g^{m-1}$*  — we have a moment bound
 
-<span id="page-76-0"></span>E[A 2λ |B] = E z∼N(0,Π⊥ V) n 1 α=1 Xn ψ˜ α(zα) ! < Cn−1.25 (70)
+<span id="page-76-0"></span>$$\mathbb{E}[\mathsf{A}^{2\lambda}|\mathcal{B}] = \mathbb{E}_{z \sim \mathcal{N}(0, \mathbf{\Pi}_\mathbf{V}^\perp)} \left(\frac{1}{n} \sum_{\alpha=1}^n \tilde{\psi}_\alpha(z_\alpha)\right)^{2\lambda} < C n^{-1.25} \quad (70)$$
 
-for some large  $\lambda$  and some constant  $C > 0$  depending only on  $\lambda$  and the particular sequence of  $\{(g^1(n), \dots, g^{m-1}(n))\}_n$ . Then we apply [Lemma K.2](#) to show that, conditioned on any amenable sequence,  $C$  converges to 0 almost surely over all randomness remaining after conditioning. Since almost all sequences are amenable, this shows that the convergence is also almost sure without the conditioning.
+for some large  $\lambda$  and some constant  $C > 0$  depending only on  $\lambda$  and the particular sequence of  $\{(g^1(n), \dots, g^{m-1}(n))\}_n$ . Then we apply [Lemma K.2](#) to show that, conditioned on any amenable sequence,  $\mathsf{A}$  converges to 0 almost surely over all randomness remaining after conditioning. Since almost all sequences are amenable, this shows that the convergence is also almost sure without the conditioning.
 
 **The moment bound** For  $\lambda \geq 6$  and any  $q > 1$ , we first apply [Theorem K.23](#) to get the bound
 
-$$\mathbb{E}_z \left( \frac{1}{n} \sum_{\alpha=1}^n \tilde{\psi}_\alpha(z_\alpha) \right)^{2\lambda} \leq c n^{-1.5+1/q} q^{\sqrt{\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E} \tilde{\psi}_\alpha(z_\alpha)^{2\lambda} q}}$$
+$$\mathbb{E}_z \left( \frac{1}{n} \sum_{\alpha=1}^n \tilde{\psi}_\alpha(z_\alpha) \right)^{2\lambda} \leq c n^{-1.5+1/q} \sqrt[q]{\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E} \tilde{\psi}_\alpha(z_\alpha)^{2\lambda q}}$$
 
 where on both sides  $z \sim \mathcal{N}(0, \Pi_{\mathbf{V}}^\perp)$ , and  $c$  is a constant depending only on  $\lambda$  and  $m$ , but not on  $n$ , the functions  $\psi_\alpha$ , or  $g^1, \dots, g^{m-1}$ . To obtain Eq. (70), we will show that
 
 <span id="page-76-1"></span>
 
-| n 1 Xn 1 E ψ˜ α(zα) 2λq | (71) |
-|-------------------------|------|
-|-------------------------|------|
+$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E} \tilde{\psi}_\alpha(z_\alpha)^{2\lambda q} \quad (71)$$
 
 is uniformly bounded (in  $n$ ), almost surely over the randomness of the sequences  $\{g^1(n), \dots, g^{m-1}(n)\}_n$ . We take all such sequences to be the *amenable sequences*. For  $q > 4$ , we then get the desired moment bound Eq. (70).
 
@@ -3041,50 +3045,45 @@ where in the second inequality we applied power mean inequality  $\mu_\alpha \le
 
 constants, such that they will only depend on  $\lambda, p, q$ . Continuing the chain of inequalities above
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \tilde{\psi}_\alpha(z_\alpha)^{2\lambda q} \leq c + \frac{1}{n} C 2^{2\lambda q} \sum_{\alpha=1}^n \mathbb{E}_z (|g_\alpha^1|^p + \dots + |g_\alpha^{m-1}|^p + |\omega_\alpha + \sigma z_\alpha|^p)^{2\lambda q}$$
+$$\begin{aligned} \frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z \tilde{\psi}_\alpha(z_\alpha)^{2\lambda q} &\leq c + \frac{1}{n} C 2^{2\lambda q} \sum_{\alpha=1}^n \mathbb{E}_z \left(|g_\alpha^1|^p + \dots + |g_\alpha^{m-1}|^p + |\omega_\alpha + \sigma z_\alpha|^p\right)^{2\lambda q} \\ &\leq c + \frac{1}{n} C_1 \sum_{\alpha=1}^n \mathbb{E}_z \left(|g_\alpha^1|^p + \dots + |g_\alpha^{m-1}|^p + |\omega_\alpha|^p + |\sigma z_\alpha|^p\right)^{2\lambda q} \\ &\leq c + \frac{1}{n} C_2 \sum_{\alpha=1}^n \mathbb{E}_z |g_\alpha^1|^{2\lambda q p} + \dots + |g_\alpha^{m-1}|^{2\lambda q p} + |\omega_\alpha|^{2\lambda q p} + |\sigma z_\alpha|^{2\lambda q p}. \end{aligned} \quad (72)$$
 
-$$\begin{aligned} &\leq c + \frac{1}{n} C_1 \sum_{\alpha=1}^n \mathbb{E}_z (|g_{\alpha}^1|^p + \dots + |g_{\alpha}^{m-1}|^p + |\omega_{\alpha}|^p + |\sigma z_{\alpha}|^p)^{2\lambda q} \\ &\leq c + \frac{1}{n} C_2 \sum_{\alpha=1}^n \mathbb{E}_z |g_{\alpha}^1|^{2\lambda q p} + \dots + |g_{\alpha}^{m-1}|^{2\lambda q p} + |\omega_{\alpha}|^{2\lambda q p} + |\sigma z_{\alpha}|^{2\lambda q p}. \end{aligned}$$
+We now proceed to show that the summands of Eq. (72) are almost surely uniformly bounded, which finishes our proof of $\mathsf{A} \xrightarrow{\text{a.s.}} 0$.
 
-(72)
+- • By Moments$(m-1)$,
 
-We now proceed to show that the summands of Eq. (72) are almost surely uniformly bounded, which finishes our proof of A a.s. −−→ 0.
+$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z |g_\alpha^1|^{2\lambda q p} + \dots + |g_\alpha^{m-1}|^{2\lambda q p}$$
 
-• By Moments(m − 1),
+almost surely converges to a deterministic value, so it is almost surely uniformly bounded in $n$.
 
-- • In addition,  $\sigma \xrightarrow{\text{a.s.}} \hat{\sigma}$ , so that, almost surely, for large enough  $n$ , we have  $\sigma \leq \hat{\sigma} + 1$ . (The order of the qualifiers is important here; in general this statement cannot be made uniformly in  $n$ ). Therefore, *almost surely, for large enough  $n$* ,
+- • In addition, $\sigma \xrightarrow{\text{a.s.}} \mathring{\sigma}$, so that, almost surely, for large enough $n$, we have $\sigma \leq \mathring{\sigma} + 1$. (The order of the qualifiers is important here; in general this statement cannot be made uniformly in $n$). Therefore, *almost surely, for large enough $n$*,
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z |g_{\alpha}^1|^{2\lambda qp} + \dots + |g_{\alpha}^{m-1}|^{2\lambda qp}$$
-verges to a deterministic value, so it is almost surely uni-
+$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z |\sigma z_\alpha|^{2\lambda q p} \leq \frac{1}{n} \sum_{\alpha=1}^n |\mathring{\sigma} + 1|^{2\lambda q p} \mathbb{E}_z |z_\alpha|^{2\lambda q p}.$$
 
-→  $\hat{\sigma}$ , so that, almost surely, for large enough  $n$ , we have  
-fiers is important here; in general this statement cannot be  
-*almost surely, for large enough  $n$* ,
+This is almost surely uniformly bounded in $n$ because $\mathrm{Var}(z_\alpha) = (\mathbf{\Pi}_\mathbf{V}^\perp)_{\alpha\alpha} \in [0, 1]$ for all $\alpha$ by Lemma K.18, so that $\mathbb{E}_z |z_\alpha|^{2\lambda q p}$ (which is purely a monotonic function of $\mathrm{Var}(z_\alpha)$) is bounded as well.
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \mathbb{E}_z |\sigma z_{\alpha}|^{2\lambda qp} \leq \frac{1}{n} \sum_{\alpha=1}^n |\hat{\sigma} + 1|^{2\lambda qp} \mathbb{E}_z |z_{\alpha}|^{2\lambda qp}.$$
+- • It remains to bound  $\frac{1}{n} \sum_{\alpha=1}^n |\omega_\alpha|^{2\lambda qp}$ . We extract our reasoning here into the [Lemma L.20](#) below, as we will need to reuse this for later. This finishes the proof of $\mathsf{A} \xrightarrow{\text{a.s.}} 0$ .
 
-- • It remains to bound  $\frac{1}{n} \sum_{\alpha=1}^n |\omega_\alpha|^{2\lambda qp}$ . We extract our reasoning here into the [Lemma L.20](#) below, as we will need to reuse this for later. This finishes the proof of A  $\xrightarrow{\text{a.s.}} 0$ .
-
-<span id="page-77-0"></span>Lemma L.20. For any polynomially bounded function ϕ : R → R,
+<span id="page-77-0"></span>**Lemma L.20.** *For any polynomially bounded function $\varphi : \mathbb{R} \to \mathbb{R}$,*
 
 $$\frac{1}{n} \sum_{\alpha=1}^n |\varphi(\omega_\alpha)|$$
 
-is almost surely uniformly bounded in n.
+is almost surely uniformly bounded in $n$.
 
 *Proof.* It suffices to prove this for  $\varphi(x) = |x|^d$  for any  $d > 0$ .
 
 Expanding  $\omega$  according to [Lemma L.7](#), we get
 
-$$\frac{1}{n} \sum_{\alpha=1}^n |\omega_{\alpha}|^d = \frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i (\hat{d}_i + \hat{\epsilon}_i) + \sum_{j=1}^s v_{\alpha}^j (\hat{e}_j + \tilde{\epsilon}_j) \right|^a$$
+$$\frac{1}{n} \sum_{\alpha=1}^n |\omega_{\alpha}|^d = \frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i (\mathring{d}_i + \hat{\varepsilon}_i) + \sum_{j=1}^s v_{\alpha}^j (\mathring{e}_j + \check{\varepsilon}_j) \right|^d$$
 
-for (fixed dimensional)  $\hat{\epsilon} \in \mathbb{R}^r$ ,  $\tilde{\epsilon} \in \mathbb{R}^s$  that go to 0 almost surely with  $n$ . Applying [Lemma K.1](#), we get
+for (fixed dimensional)  $\hat{\varepsilon} \in \mathbb{R}^r$ ,  $\check{\varepsilon} \in \mathbb{R}^s$  that go to 0 almost surely with  $n$ . Applying [Lemma K.1](#), we get
 
-$$\frac{1}{n} \sum_{\alpha=1}^n |\omega_{\alpha}|^d \leq \frac{1}{n} C_3 \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i \hat{d}_i \right|^d + \left| \sum_{j=1}^s v_{\alpha}^j \hat{e}_i \right| + \left| \sum_{i=1}^r x_{\alpha}^i \hat{\epsilon}_i \right| + \left| \sum_{j=1}^s v_{\alpha}^j \hat{\xi}_j \right|.$$
+$$\frac{1}{n} \sum_{\alpha=1}^n |\omega_{\alpha}|^d \leq \frac{1}{n} C_3 \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i \mathring{d}_i \right|^d + \left| \sum_{j=1}^s v_{\alpha}^j \mathring{e}_i \right|^d + \left| \sum_{i=1}^r x_{\alpha}^i \hat{\varepsilon}_i \right|^d + \left| \sum_{j=1}^s v_{\alpha}^j \check{\varepsilon}_j \right|^d.$$
 
 <!-- page 79 -->
 
 - • By induction hypothesis,
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i \dot{d}_i \right|^d$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i \mathring{d}_i \right|^d$$
 
 converges a.s. to a deterministic value, so it is a.s uniformly bounded in  $n$ .
 
@@ -3098,7 +3097,7 @@ $$\frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{i=1}^r x_{\alpha}^i \hat{\epsilon}_
 
 - • Likewise, because for each  $j$ ,  $v^j$  is a polynomially-bounded function of  $g^1, \dots, g^{m-1}$ <sup>48</sup>, the summands of
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \left( \sum_{j=1}^s |v_{\alpha}^j| \right)^d \quad \text{and} \quad \frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{j=1}^s v_{\alpha}^j \dot{e}_j \right|^d$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \left( \sum_{j=1}^s |v_{\alpha}^j| \right)^d \quad \text{and} \quad \frac{1}{n} \sum_{\alpha=1}^n \left| \sum_{j=1}^s v_{\alpha}^j \mathring{e}_j \right|^d$$
 
 are polynomially-bounded functions of  $g^1, \dots, g^{m-1}$  too. So by induction hypothesis, these sums converge a.s., implying the a.s. uniform-boundedness of them and of
 
@@ -3120,9 +3119,9 @@ $$\Psi_{\alpha}(w; \tau^2) \stackrel{\text{def}}{=} \mathbb{E}_{z \sim \mathcal{
 
 <span id="page-78-1"></span>**Our proof idea** is to write
 
-$$\begin{aligned} B &= \left| \frac{1}{n} \sum_{\alpha=1}^n \Psi_{\alpha}(\omega_{\alpha}; \sigma^2 d_{\alpha}) - \Psi_{\alpha} \left( \sum_{i=1}^r \dot{d}_i x_{\alpha}^i + \sum_{j=1}^s \dot{e}_j v_{\alpha}^j; \hat{\sigma}^2 \right) \right| \\ &\leq \frac{1}{n} \sum_{\alpha \in J} \left| \Psi_{\alpha}(\omega_{\alpha}; \sigma^2 d_{\alpha}) \right| + \left| \Psi_{\alpha} \left( \sum_{i=1}^r \dot{d}_i x_{\alpha}^i + \sum_{j=1}^s \dot{e}_j v_{\alpha}^j; \hat{\sigma}^2 \right) \right| \end{aligned} \quad (73)$$
+$$\begin{aligned} \mathsf{B} &= \left| \frac{1}{n} \sum_{\alpha=1}^n \Psi_{\alpha}(\omega_{\alpha}; \sigma^2 d_{\alpha}) - \Psi_{\alpha} \left( \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j; \mathring{\sigma}^2 \right) \right| \\ &\leq \frac{1}{n} \sum_{\alpha \in J} \left| \Psi_{\alpha}(\omega_{\alpha}; \sigma^2 d_{\alpha}) \right| + \left| \Psi_{\alpha} \left( \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j; \mathring{\sigma}^2 \right) \right| \end{aligned} \quad (73)$$
 
-$$+ \frac{1}{n} \sum_{\alpha \in J} \left| \Psi_{\alpha}(\omega_{\alpha}; \sigma^2 d_{\alpha}) - \Psi_{\alpha} \left( \sum_{i=1}^r \dot{d}_i x_{\alpha}^i + \sum_{j=1}^s \dot{e}_j v_{\alpha}^j; \hat{\sigma}^2 \right) \right| \quad (74)$$
+$$+ \frac{1}{n} \sum_{\alpha \in J} \left| \Psi_{\alpha}(\omega_{\alpha}; \sigma^2 d_{\alpha}) - \Psi_{\alpha} \left( \sum_{i=1}^r \mathring{d}_i x_{\alpha}^i + \sum_{j=1}^s \mathring{e}_j v_{\alpha}^j; \mathring{\sigma}^2 \right) \right| \quad (74)$$
 
 <span id="page-78-0"></span>
 
@@ -3168,35 +3167,35 @@ $$S_\alpha \stackrel{\text{def}}{=} 1 + |g_\alpha^1|^p + \cdots + |g_\alpha^{m-1
 
 To bound Eq. (74), first we expand
 
-$$\omega_\alpha = \sum_{i=1}^r x_\alpha^i (d_i + \hat{e}_i) + \sum_{j=1}^s v_\alpha^j (\hat{e}_j + \tilde{e}_j)$$
+$$\omega_\alpha = \sum_{i=1}^r x_\alpha^i (\mathring{d}_i + \hat{\epsilon}_i) + \sum_{j=1}^s v_\alpha^j (\mathring{e}_j + \check{\epsilon}_j)$$
 
 <!-- page 81 -->
 
 where, by [Lemma L.7](#),  $\hat{\epsilon} \in \mathbb{R}^r$ ,  $\check{\epsilon} \in \mathbb{R}^s$  are vectors that go to 0 almost surely with  $n$ . Then we apply the smoothness bound [Eq. \(76\)](#) to get, for each  $\alpha \in J$ 
 
-$$\begin{aligned} \left| \Psi_\alpha (\omega_\alpha; \sigma^2 d_\alpha) - \Psi_\alpha \left( \sum_{i=1}^r \mathring{d}_i x_\alpha^i + \sum_{j=1}^s \mathring{e}_j v_\alpha^j; \hat{\sigma}^2 \right) \right| &\leq R (1 + \min(\sigma^2 d_\alpha, \hat{\sigma}^2)^{-1}) X_\alpha Y_\alpha \\ &\leq R (1 + \min(\sigma^2/2, \hat{\sigma}^2)^{-1}) X_\alpha Y_\alpha \end{aligned}$$
+$$\begin{aligned} \left| \Psi_\alpha (\omega_\alpha; \sigma^2 d_\alpha) - \Psi_\alpha \left( \sum_{i=1}^r \mathring{d}_i x_\alpha^i + \sum_{j=1}^s \mathring{e}_j v_\alpha^j; \mathring{\sigma}^2 \right) \right| &\leq R (1 + \min(\sigma^2 d_\alpha, \mathring{\sigma}^2)^{-1}) X_\alpha Y_\alpha \\ &\leq R (1 + \min(\sigma^2/2, \mathring{\sigma}^2)^{-1}) X_\alpha Y_\alpha \end{aligned}$$
 
 using the definition of  $J$  that  $d_\alpha \geq 1/2$ ,  $\forall \alpha \in J$ . Here we have defined
 
-$$\begin{aligned} X_\alpha &\stackrel{\text{def}}{=} |\omega_\alpha - \sum_{i=1}^r \mathring{d}_i x_\alpha^i - \sum_{j=1}^s \mathring{e}_j v_\alpha^j| + |\sigma^2 d_\alpha - \hat{\sigma}^2| \\ &= \left| \sum_{i=1}^r x_\alpha^i \hat{\epsilon}_i + \sum_{j=1}^s v_\alpha^j \check{\epsilon}_j \right| + |\sigma^2 d_\alpha - \hat{\sigma}^2| \\ Y_\alpha &\stackrel{\text{def}}{=} S_\alpha + |\omega_\alpha|^p + \left| \sum_{i=1}^r x_\alpha^i \hat{\epsilon}_i + \sum_{j=1}^s v_\alpha^j \check{\epsilon}_j \right|^p + \max(\sigma^2 d_\alpha, \hat{\sigma}^2)^{p/2} + |\sigma^2 d_\alpha - \hat{\sigma}^2|^{p/2}. \end{aligned}$$
+$$\begin{aligned} X_\alpha &\stackrel{\text{def}}{=} |\omega_\alpha - \sum_{i=1}^r \mathring{d}_i x_\alpha^i - \sum_{j=1}^s \mathring{e}_j v_\alpha^j| + |\sigma^2 d_\alpha - \mathring{\sigma}^2| \\ &= \left| \sum_{i=1}^r x_\alpha^i \hat{\epsilon}_i + \sum_{j=1}^s v_\alpha^j \check{\epsilon}_j \right| + |\sigma^2 d_\alpha - \mathring{\sigma}^2| \\ Y_\alpha &\stackrel{\text{def}}{=} S_\alpha + |\omega_\alpha|^p + \left| \sum_{i=1}^r x_\alpha^i \hat{\epsilon}_i + \sum_{j=1}^s v_\alpha^j \check{\epsilon}_j \right|^p + \max(\sigma^2 d_\alpha, \mathring{\sigma}^2)^{p/2} + |\sigma^2 d_\alpha - \mathring{\sigma}^2|^{p/2}. \end{aligned}$$
 
 Thus,
 
-$$\begin{aligned} \text{Eq. (74)} &= \frac{1}{n} \sum_{\alpha \in J} \left| \Psi_\alpha (\omega_\alpha; \sigma^2 d_\alpha) - \Psi_\alpha \left( \sum_{i=1}^r \mathring{d}_i x_\alpha^i + \sum_{j=1}^s \mathring{e}_j v_\alpha^j; \hat{\sigma}^2 \right) \right| \\ &\leq R \frac{1}{n} (1 + \min(\sigma^2/2, \hat{\sigma}^2)^{-1}) \sum_{\alpha \in J} X_\alpha Y_\alpha \\ &\leq R (1 + \min(\sigma^2/2, \hat{\sigma}^2)^{-1}) \sqrt{\frac{1}{n} \sum_{\alpha \in J} X_\alpha^2} \sqrt{\frac{1}{n} \sum_{\alpha \in J} Y_\alpha^2}. \end{aligned}$$
+$$\begin{aligned} \text{Eq. (74)} &= \frac{1}{n} \sum_{\alpha \in J} \left| \Psi_\alpha (\omega_\alpha; \sigma^2 d_\alpha) - \Psi_\alpha \left( \sum_{i=1}^r \mathring{d}_i x_\alpha^i + \sum_{j=1}^s \mathring{e}_j v_\alpha^j; \mathring{\sigma}^2 \right) \right| \\ &\leq R \frac{1}{n} (1 + \min(\sigma^2/2, \mathring{\sigma}^2)^{-1}) \sum_{\alpha \in J} X_\alpha Y_\alpha \\ &\leq R (1 + \min(\sigma^2/2, \mathring{\sigma}^2)^{-1}) \sqrt{\frac{1}{n} \sum_{\alpha \in J} X_\alpha^2} \sqrt{\frac{1}{n} \sum_{\alpha \in J} Y_\alpha^2}. \end{aligned}$$
 
-Since  $\sigma \xrightarrow{\text{a.s.}} \hat{\sigma}$  and we have assumed  $\hat{\sigma} > 0$  by [Eq. \(\\*\)](#), we have  $(1 + \min(\sigma^2/2, \hat{\sigma}^2)^{-1})$  is almost surely uniformly bounded in  $n$ .
+Since  $\sigma \xrightarrow{\text{a.s.}} \mathring{\sigma}$  and we have assumed  $\mathring{\sigma} > 0$  by [Eq. \(\\*\)](#), we have  $(1 + \min(\sigma^2/2, \mathring{\sigma}^2)^{-1})$  is almost surely uniformly bounded in  $n$ .
 
 Therefore, [Eq. \(74\)](#) can be shown to converge a.s. to 0 if we show
 
 $$\begin{aligned} \sqrt{\frac{1}{n} \sum_{\alpha \in J} Y_\alpha^2} &\text{ is a.s. uniformly bounded in } n, \text{ and} \\ \sqrt{\frac{1}{n} \sum_{\alpha \in J} X_\alpha^2} &\xrightarrow{\text{a.s.}} 0 \end{aligned}$$
 
-We prove these two claims in [Lemmas L.22](#) and [L.23](#) below, which would finish our proof of  $B \xrightarrow{\text{a.s.}} 0$ , and of our main theorem [Theorem 2.10](#) as well.
+We prove these two claims in [Lemmas L.22](#) and [L.23](#) below, which would finish our proof of  $\mathsf{B} \xrightarrow{\text{a.s.}} 0$ , and of our main theorem [Theorem 2.10](#) as well.
 
 <span id="page-80-0"></span>**Lemma L.22.**  $\sqrt{\frac{1}{n} \sum_{\alpha \in J} X_\alpha^2} \xrightarrow{\text{a.s.}} 0$ .
 
 *Proof.* Note that
 
-$$\begin{aligned} X_\alpha &\leq \left| \sum_{i=1}^r x_\alpha^i \hat{\epsilon}_i + \sum_{j=1}^s v_\alpha^j \check{\epsilon}_j \right| + |\hat{\sigma}^2 - \sigma^2| + |\sigma^2 - \sigma^2 d_\alpha| \\ &\stackrel{\text{def}}{=} P_\alpha + Q_\alpha + R_\alpha. \end{aligned}$$
+$$\begin{aligned} X_\alpha &\leq \left| \sum_{i=1}^r x_\alpha^i \hat{\epsilon}_i + \sum_{j=1}^s v_\alpha^j \check{\epsilon}_j \right| + |\mathring{\sigma}^2 - \sigma^2| + |\sigma^2 - \sigma^2 d_\alpha| \\ &\stackrel{\text{def}}{=} P_\alpha + Q_\alpha + R_\alpha. \end{aligned}$$
 
 Then by triangle inequality (in  $\ell_2$ -norm),
 
@@ -3214,7 +3213,7 @@ where  $\mathcal{E}$  is the Gaussian expectation that  $\frac{1}{n} \sum_{\alph
 
 - • The quantity  $Q_{\alpha}$  actually doesn't depend on  $\alpha$ , so that
 
-$$\sqrt{\frac{1}{n} \sum_{\alpha \in J} Q_{\alpha}^2} \leq |\hat{\sigma}^2 - \sigma^2| \xrightarrow{\text{a.s.}} 0$$
+$$\sqrt{\frac{1}{n} \sum_{\alpha \in J} Q_{\alpha}^2} \leq |\mathring{\sigma}^2 - \sigma^2| \xrightarrow{\text{a.s.}} 0$$
 
 by [Lemma L.6](#).
 
@@ -3230,15 +3229,15 @@ by the definition that  $d_{\alpha} = (\mathbf{\Pi}_{\mathbf{V}}^\perp)_{\alpha\
 
 *Proof.* We have
 
-$$\begin{aligned} \sqrt{\frac{1}{n} \sum_{\alpha \in J} Y_{\alpha}^2} &\leq \sqrt{\frac{1}{n} \sum_{\alpha \in J} S_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in J} |\omega_{\alpha}|^{2p}} + \sqrt{\frac{1}{n} \sum_{\alpha \in J} \hat{X}_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in J} \max(\sigma^2 d_{\alpha}, \hat{\sigma}^2)^p} \\ &\leq \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} S_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} |\omega_{\alpha}|^{2p}} + \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} \hat{X}_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} \max(\sigma^2 d_{\alpha}, \hat{\sigma}^2)^p} \end{aligned}$$
+$$\begin{aligned} \sqrt{\frac{1}{n} \sum_{\alpha \in J} Y_{\alpha}^2} &\leq \sqrt{\frac{1}{n} \sum_{\alpha \in J} S_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in J} |\omega_{\alpha}|^{2p}} + \sqrt{\frac{1}{n} \sum_{\alpha \in J} \hat{X}_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in J} \max(\sigma^2 d_{\alpha}, \mathring{\sigma}^2)^p} \\ &\leq \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} S_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} |\omega_{\alpha}|^{2p}} + \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} \hat{X}_{\alpha}^2} + \sqrt{\frac{1}{n} \sum_{\alpha \in [n]} \max(\sigma^2 d_{\alpha}, \mathring{\sigma}^2)^p} \end{aligned}$$
 
 where
 
-$$\hat{X}_{\alpha} \stackrel{\text{def}}{=} \left| \sum_{i=1}^r x_{\alpha}^i \hat{\epsilon}_i + \sum_{j=1}^s v_{\alpha}^j \check{\epsilon}_j \right|^p + |\sigma^2 d_{\alpha} - \hat{\sigma}^2|^{p/2}$$
+$$\hat{X}_{\alpha} \stackrel{\text{def}}{=} \left| \sum_{i=1}^r x_{\alpha}^i \hat{\epsilon}_i + \sum_{j=1}^s v_{\alpha}^j \check{\epsilon}_j \right|^p + |\sigma^2 d_{\alpha} - \mathring{\sigma}^2|^{p/2}$$
 
 We proceed to show that each of 4 summands above are individually a.s. uniformly bounded in  $n$ .
 
-- •  $S_{\alpha}^2$  is a polynomially bounded function of  $g_{\alpha}^1, \dots, g_{\alpha}^{m-1}$ , so that by [Moments\( \$m - 1\$ \)](#),
+- •  $S_{\alpha}^2$  is a polynomially bounded function of  $g_{\alpha}^1, \dots, g_{\alpha}^{m-1}$ , so that by [Moments($m - 1$)](#),
 
 $$\frac{1}{n} \sum_{\alpha \in [n]} S_{\alpha}^2 \xrightarrow{\text{a.s.}} C$$
 
@@ -3258,9 +3257,9 @@ $$\frac{1}{n} \sum_{\alpha \in [n]} \hat{X}_\alpha^2 \xrightarrow{\text{a.s.}} 0
 
 so it is also a.s. uniformly bounded.
 
-- • Since  $d_\alpha \leq 1$ , we have  $\max(\sigma^2 d_\alpha, \dot{\sigma}^2) \leq \max(\sigma^2, \dot{\sigma}^2)$ , which is independent of  $\alpha$ . Therefore,
+- • Since  $d_\alpha \leq 1$ , we have  $\max(\sigma^2 d_\alpha, \mathring{\sigma}^2) \leq \max(\sigma^2, \mathring{\sigma}^2)$ , which is independent of  $\alpha$ . Therefore,
 
-$$\frac{1}{n} \sum_{\alpha \in [n]} \max(\sigma^2 d_\alpha, \dot{\sigma}^2)^p \leq \frac{1}{n} \sum_{\alpha \in [n]} \max(\sigma^2, \dot{\sigma}^2)^p = \max(\sigma^2, \dot{\sigma}^2)^{p/2} \xrightarrow{\text{a.s.}} \dot{\sigma}^p.$$
+$$\frac{1}{n} \sum_{\alpha \in [n]} \max(\sigma^2 d_\alpha, \mathring{\sigma}^2)^p \leq \frac{1}{n} \sum_{\alpha \in [n]} \max(\sigma^2, \mathring{\sigma}^2)^p = \max(\sigma^2, \mathring{\sigma}^2)^{p/2} \xrightarrow{\text{a.s.}} \mathring{\sigma}^p.$$
 
 and it is also a.s. uniformly bounded in  $n$ .  $\square$ 
 
@@ -3312,43 +3311,41 @@ By [Remark E.13](#), we see that rank stability assumption is necessary for the 
 
 As in [Appendix L](#), we will induct on the G-vars  $g^1, \dots, g^m$  in the program to show that
 
-1. 1. For any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\hat{\Theta}$  as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^m \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\hat{\Theta}$ ,
+1. For any random vector  $\Theta \in \mathbb{R}^l$  that converges almost surely to a deterministic vector  $\mathring{\Theta}$  as  $n \rightarrow \infty$ , and for any  $\psi(-; -) : \mathbb{R}^m \times \mathbb{R}^l \rightarrow \mathbb{R}$  parameter-controlled at  $\mathring{\Theta}$ ,
 
-$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}; \hat{\Theta}).$$
+$$\frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m; \Theta) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}; \mathring{\Theta}).$$
 
 for any G-vars  $g^1, \dots, g^m$ , where  $Z^{g^i}$  are as defined in [Definition E.3](#).
 
-1. 2. Each scalar  $\theta$  that is a deterministic function of  $g^1, \dots, g^m$  converges a.s. to  $\hat{\theta}$ .
+2. Each scalar  $\theta$  that is a deterministic function of  $g^1, \dots, g^m$  converges a.s. to  $\mathring{\theta}$.
 
 The latter trivially follows from former, so we will focus on proving the former in the inductive step.
 
-When we have parameters in nonlinearities, Eq. (69) needs to be modified to contain an additional term D:
+When we have parameters in nonlinearities, Eq. (69) needs to be modified to contain an additional term $\mathsf{D}$:
 
-$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m; \Theta) - \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}; \hat{\Theta}) \right| \leq D + A + B + C$$
+$$\left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m; \Theta) - \mathbb{E} \psi(Z^{g^1}, \dots, Z^{g^m}; \mathring{\Theta}) \right| \leq \mathsf{D} + \mathsf{A} + \mathsf{B} + \mathsf{C}$$
 
 where
 
-$$D \stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m; \Theta) - \psi(g_\alpha^1, \dots, g_\alpha^m; \hat{\Theta}) \right|$$
+$$\mathsf{D} \stackrel{\text{def}}{=} \left| \frac{1}{n} \sum_{\alpha=1}^n \psi(g_\alpha^1, \dots, g_\alpha^m; \Theta) - \psi(g_\alpha^1, \dots, g_\alpha^m; \mathring{\Theta}) \right|$$
 
 <!-- page 85 -->
 
-and A, B, C are as in Eq. (69) but replacing  $\psi(-)$  there with  $\psi(-; \hat{\Theta})$ . Because  $\psi(-; -)$  is parameter controlled at  $\hat{\Theta}$  by assumption,  $\psi(-; \hat{\Theta})$  is controlled, and A, B, C  $\xrightarrow{\text{a.s.}} 0$  with the same arguments as before (except using rank stability assumption Assumption E.7 where appropriate, instead of CoreSet).
+and $\mathsf{A}, \mathsf{B}, \mathsf{C}$ are as in Eq. (69) but replacing  $\psi(-)$  there with  $\psi(-; \mathring{\Theta})$ . Because  $\psi(-; -)$  is parameter controlled at  $\mathring{\Theta}$  by assumption,  $\psi(-; \mathring{\Theta})$  is controlled, and $\mathsf{A}, \mathsf{B}, \mathsf{C}$ $\xrightarrow{\text{a.s.}} 0$ with the same arguments as before (except using rank stability assumption Assumption E.7 where appropriate, instead of CoreSet).
 
 Now, by the other property of parameter-control, we have
 
-$$D \leq \frac{1}{n} \sum_{\alpha=1}^n \left| \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \hat{\Theta}) \right| \leq \frac{1}{n} \sum_{\alpha=1}^n f(\Theta) \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$$
+$$\mathsf{D} \leq \frac{1}{n} \sum_{\alpha=1}^n \left| \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \Theta) - \psi(g_{\alpha}^1, \dots, g_{\alpha}^m; \mathring{\Theta}) \right| \leq \frac{1}{n} \sum_{\alpha=1}^n f(\Theta) \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m) = f(\Theta) \frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$$
 
-= f(Θ) 1 n α=1 Xn ψ¯(g 1 α, . . . , gm α )
+for some controlled  $\bar{\psi} : \mathbb{R}^m \rightarrow \mathbb{R}$  and some  $f : \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that is continuous at  $\mathring{\Theta}$  and has  $f(\mathring{\Theta}) = 0$  (where  $\bar{\psi}$  and  $f$  can both depend on  $\mathring{\Theta}$ ). Since  $\Theta \xrightarrow{\text{a.s.}} \mathring{\Theta}$  by induction hypothesis, we have  $f(\Theta) \xrightarrow{\text{a.s.}} 0$ . In addition, by **Moments**,  $\frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$  converges a.s. as well to a finite constant. Therefore,
 
-for some controlled  $\bar{\psi} : \mathbb{R}^m \rightarrow \mathbb{R}$  and some  $f : \mathbb{R}^l \rightarrow \mathbb{R}^{\geq 0} \cup \{\infty\}$  that is continuous at  $\dot{\Theta}$  and has  $f(\dot{\Theta}) = 0$  (where  $\bar{\psi}$  and  $f$  can both depend on  $\dot{\Theta}$ ). Since  $\Theta \xrightarrow{\text{a.s.}} \dot{\Theta}$  by induction hypothesis, we have  $f(\Theta) \xrightarrow{\text{a.s.}} 0$ . In addition, by **Moments**,  $\frac{1}{n} \sum_{\alpha=1}^n \bar{\psi}(g_{\alpha}^1, \dots, g_{\alpha}^m)$  converges a.s. as well to a finite constant. Therefore,
-
-## D a.s. −−→ 0
+$$\mathsf{D} \xrightarrow{\text{a.s.}} 0$$
 
 as desired.
 
 ## M.3 Summary
 
-The proof of [Theorem E.11](#) would proceed as follows: We induct on [Moments](#) with the same setup as [Appendix L.4](#), except using [Assumption E.7](#) for [Proposition L.5](#). Then we prove the inductive step for [Moments](#) as in [Appendix L.7](#). We modify [Eq. \(69\)](#) to add a term  $D$  as in [Appendix M.2](#), which goes to 0 a.s. as argued there. The same arguments for  $A, B, C$   $\xrightarrow{\text{a.s.}} 0$ , exhibited in [Appendix L.7](#) still hold, except that in the proof of  $B$   $\xrightarrow{\text{a.s.}} 0$ , we apply [Assumption E.7](#) (instead of [Lemma L.11](#)) to allow us to assume  $\hat{\sigma} > 0$  and  $\sigma > 0$  almost surely.
+The proof of [Theorem E.11](#) would proceed as follows: We induct on [Moments](#) with the same setup as [Appendix L.4](#), except using [Assumption E.7](#) for [Proposition L.5](#). Then we prove the inductive step for [Moments](#) as in [Appendix L.7](#). We modify [Eq. \(69\)](#) to add a term $\mathsf{D}$ as in [Appendix M.2](#), which goes to 0 a.s. as argued there. The same arguments for $\mathsf{A}, \mathsf{B}, \mathsf{C}$ $\xrightarrow{\text{a.s.}} 0$ , exhibited in [Appendix L.7](#) still hold, except that in the proof of $\mathsf{B}$ $\xrightarrow{\text{a.s.}} 0$ , we apply [Assumption E.7](#) (instead of [Lemma L.11](#)) to allow us to assume  $\mathring{\sigma} > 0$  and  $\sigma > 0$  almost surely.
 
 <span id="page-84-0"></span>
 
@@ -3360,13 +3357,15 @@ In this section, we prove Theorem E.15.
 
 Assume each Nonlin+ instruction only takes G-vars instead of any vector in the program.
 
-Proof Plan We will inductively rewrite the program and maintain a 1) core set M of G-vars whose elements are orthogonal as vectors and have non-vanishing moments and 2) a set M of G-vars with vanishing moments. In particular, the vectors in M will take the form Av for some matrix A and some v with vanishing moments. Any vector in the original program will always be (mathematically) a linear combination of vectors in M and M. Then Moments largely reduces to that of M, which has rank stability.
+Proof Plan We will inductively rewrite the program and maintain a 1) core set $\mathcal{M}$ of G-vars whose elements are orthogonal as vectors and have non-vanishing moments and 2) a set $\overline{\mathcal{M}}$ of G-vars with vanishing moments. In particular, the vectors in $\overline{\mathcal{M}}$ will take the form Av for some matrix A and some v with vanishing moments. Any vector in the original program will always be (mathematically) a linear combination of vectors in $\mathcal{M}$ and $\overline{\mathcal{M}}$. Then Moments largely reduces to that of $\mathcal{M}$, which has rank stability.
 
 Every non-initial vector  $g$  of  $\mathcal{M}$  is created by **MatMul**, say  $g = Ah$  for some matrix  $A$  and vector  $h$ . For any matrix  $A$ , define  $\mathcal{M}_A^*$  to be the collection of all such  $h$ .
 
 ## N.1 Induction Hypotheses
 
 <span id="page-84-1"></span>Let  $g^1, \dots, g^M$  be all of the G-vars in the program, including initial vectors, in order of appearance. We inductively rewrite the program and expand  $\mathcal{M}$  and  $\overline{\mathcal{M}}$ , maintaining the following induction hypothesis for each  $m \in [M]$ .
+
+**IH**($m$) The following hold simultaneously
 
 <!-- page 86 -->
 
@@ -3375,6 +3374,7 @@ Every non-initial vector  $g$  of  $\mathcal{M}$  is created by **MatMul**, say 
 **Moments**( $m$ ) Let  $z^1, \dots, z^k$  be all vectors in  $\mathcal{M}$  and  $\bar{z}^1, \dots, \bar{z}^{\bar{k}}$  be all vectors in  $\overline{\mathcal{M}}$ . For any pseudo-Lipschitz  $\psi : \mathbb{R}^{k+\bar{k}} \rightarrow \mathbb{R}$ ,
 
 $$\frac{1}{n} \sum_{\alpha=1}^n \psi(z_{\alpha}^1, \dots, z_{\alpha}^k, \bar{z}_{\alpha}^1, \dots, \bar{z}_{\alpha}^{\bar{k}}) \xrightarrow{\text{a.s.}} \mathbb{E} \psi(Z^{z^1}, \dots, Z^{z^k}, 0, \dots, 0).$$
+
 **Orthogonal**( $m$ ) For all  $n$ , for any matrix  $A$ ,  $\mathcal{M}_A^*$  forms an orthogonal system of vectors where each vector has  $\ell_2$  norm  $\sqrt{n}$ 
 
 **VanSet**( $m$ ) Every vector of  $\overline{\mathcal{M}}$  has vanishing moments
@@ -3389,23 +3389,25 @@ WLOG, we may assume the initial vectors have identity covariance by applying Gra
 
 Assume  $\mathbf{IH}(m - 1)$ . We seek to show  $\mathbf{IH}(m)$ .
 
-Suppose  $g = g^m = Ah$  for some vector  $h$ . By [Rewrite\( \$m - 1\$ \)](#), we have
+Suppose  $g = g^m = Ah$  for some vector  $h$ . By [Rewrite($m - 1$)](#), we have
 
 $$h = \phi(z^1, \dots, z^k, \bar{z}^1, \dots, \bar{z}^{\bar{k}}; \theta_1, \dots, \theta_l)$$
-where 1)  $z^1, \dots, z^k$  are all of the vectors in  $\mathcal{M}$ , 2)  $\bar{z}^1, \dots, \bar{z}^{\bar{k}}$  are all of the vectors in  $\overline{\mathcal{M}}$ , 3)  $\theta_1, \dots, \theta_l$  are scalars created by **Moment** from  $z^1, \dots, z^k, \bar{z}^1, \dots, \bar{z}^{\bar{k}}$  and so converge a.s. to  $\hat{\theta}_1, \dots, \hat{\theta}_l$  by **Moments**( $m - 1$ ), and 4)  $\phi$  is pseudo-Lipschitz jointly in all of them.
+
+where 1)  $z^1, \dots, z^k$  are all of the vectors in  $\mathcal{M}$ , 2)  $\bar{z}^1, \dots, \bar{z}^{\bar{k}}$  are all of the vectors in  $\overline{\mathcal{M}}$ , 3)  $\theta_1, \dots, \theta_l$  are scalars created by **Moment** from  $z^1, \dots, z^k, \bar{z}^1, \dots, \bar{z}^{\bar{k}}$  and so converge a.s. to  $\mathring{\theta}_1, \dots, \mathring{\theta}_l$  by **Moments**( $m - 1$ ), and 4)  $\phi$  is pseudo-Lipschitz jointly in all of them.
 
 Let
 
 $$h^0 \stackrel{\text{def}}{=} \phi(z^1, \dots, z^k, 0, \dots, 0; \theta_1, \dots, \theta_l) \quad \text{and} \quad \Delta h \stackrel{\text{def}}{=} h - h^0.$$
+
 (Note both  $h^0$  and  $\Delta h$  are expressible by **Nonlin<sup>+</sup>** in terms of  $z^1, \dots, z^k, \bar{z}^1, \dots, \bar{z}^{\bar{k}}; \theta_1, \dots, \theta_l$ . Because  $\bar{z}^1, \dots, \bar{z}^{\bar{k}}$  have vanishing moments by induction hypothesis and  $\phi$  is pseudo-Lipschitz,  $\Delta h$  has vanishing moments as well by **Lemma N.3**. We insert  $A\Delta h$  into  $\overline{\mathcal{M}}$ ; we will prove that  $A\Delta h$  has vanishing moments below in **Lemma N.2**.
 
 Now define  $\hat{h}^0 \stackrel{\text{def}}{=} h^0 - \Pi h^0$  where  $\Pi$  is the projection onto the linear span of  $\mathcal{M}_A^*$ .  $\Pi h^0$  can be written as a **Nonlin<sup>+</sup>** like so:  $\Pi h^0 = \sum_{v \in \mathcal{M}_A^*} \frac{v^\top h^0}{n} v$ , where we used the induction hypothesis that  $\|v\|_2 = \sqrt{n}$  and  $\mathcal{M}_A^*$  is orthogonal. Then  $\hat{h}^0$  can also be written as a **Nonlin<sup>+</sup>**.
 
 We proceed by casework on whether  $Z^{\hat{h}^0} = 0$ .
 
-1) Suppose  $Z^{\hat{h}^0} = 0$ . Then  $A\hat{h}^0$  has vanishing moments by the same Gaussian conditioning technique as in [Appendix L](#), which is possible because we only need to condition on  $z^1, \dots, z^k$ , which are all of the G-vars that  $\hat{h}^0$  depends on, and **Orthogonal**( $m - 1$ ) implies they have rank stability. Then we add  $A\hat{h}^0$  to  $\overline{\mathcal{M}}$ . Because  $g = Ah = A(h^0 + \Delta h) = A(\hat{h}^0 + \Pi h^0 + \Delta h)$ , we can rewrite all instances of  $g$  in the program as the sum of  $A\hat{h}^0$ ,  $A\Delta h$  (in  $\overline{\mathcal{M}}$ ), and  $A\Pi h^0 = \sum_{v \in \mathcal{M}_A^*} \frac{v^T h^0}{n} Av$  (a linear combination of  $\mathcal{M}$ ).
+1) Suppose  $Z^{\hat{h}^0} = 0$ . Then  $A\hat{h}^0$  has vanishing moments by the same Gaussian conditioning technique as in [Appendix L](#), which is possible because we only need to condition on  $z^1, \dots, z^k$ , which are all of the G-vars that  $\hat{h}^0$  depends on, and **Orthogonal**( $m - 1$ ) implies they have rank stability. Then we add  $A\hat{h}^0$  to  $\overline{\mathcal{M}}$ . Because  $g = Ah = A(h^0 + \Delta h) = A(\hat{h}^0 + \Pi h^0 + \Delta h)$ , we can rewrite all instances of  $g$  in the program as the sum of  $A\hat{h}^0$ ,  $A\Delta h$  (in  $\overline{\mathcal{M}}$ ), and  $A\Pi h^0 = \sum_{v \in \mathcal{M}_A^*} \frac{v^\top h^0}{n} Av$  (a linear combination of  $\mathcal{M}$ ).
 
-2) Suppose  $Z^{\hat{h}^0} \neq 0$ . Define  $h^1 \stackrel{\text{def}}{=} h^0 / \frac{\|\hat{h}^0\|^2}{n}$  via **Nonlin<sup>+</sup>** (which is valid since  $\frac{\|\hat{h}^0\|^2}{n} \xrightarrow{\text{a.s.}} \mathbb{E}(Z^{\hat{h}^0})^2 \neq 0$  by induction hypothesis). We add  $Ah^1$  to  $\mathcal{M}$ . Because  $g = Ah = A(h^0 + \Delta h) = A(\frac{\|\hat{h}^0\|^2}{n} h^1 + \Pi h^0 + \Delta h)$ , we can rewrite all instances of  $g$  in the program as the sum of  $A\Delta h$  (in  $\overline{\mathcal{M}}$ ),  $\frac{\|\hat{h}^0\|^2}{n} Ah^1$ , and  $A\Pi h^0 = \sum_{v \in \mathcal{M}_*} \frac{v^\top h^0}{n} Av$  (linear combinations of  $\mathcal{M}$ ).
+2) Suppose  $Z^{\hat{h}^0} \neq 0$ . Define  $h^1 \stackrel{\text{def}}{=} h^0 / \frac{\|\hat{h}^0\|^2}{n}$  via **Nonlin<sup>+</sup>** (which is valid since  $\frac{\|\hat{h}^0\|^2}{n} \xrightarrow{\text{a.s.}} \mathbb{E}(Z^{\hat{h}^0})^2 \neq 0$  by induction hypothesis). We add  $Ah^1$  to  $\mathcal{M}$ . Because  $g = Ah = A(h^0 + \Delta h) = A(\frac{\|\hat{h}^0\|^2}{n} h^1 + \Pi h^0 + \Delta h)$ , we can rewrite all instances of  $g$  in the program as the sum of  $A\Delta h$  (in  $\overline{\mathcal{M}}$ ),  $\frac{\|\hat{h}^0\|^2}{n} Ah^1$ , and  $A\Pi h^0 = \sum_{v \in \mathcal{M}_A^*} \frac{v^\top h^0}{n} Av$  (linear combinations of  $\mathcal{M}$ ).
 
 <!-- page 87 -->
 
@@ -3425,14 +3427,14 @@ This finishes the induction, barring for the promised Lemma N.2 below.
 
 It's clear that  $A\Delta h$  at least has vanishing second moment because  $A$  has a uniformly (in  $n$ ) bounded operator norm from standard matrix concentration bounds. We need to work a bit harder to get all moments to vanish.
 
-Proof. We condition on z 1 , . . . , zk , z¯ 1 , . . . , z¯ k¯ . Suppose
+*Proof.* We condition on  $z^1, \dots, z^k, \bar{z}^1, \dots, \bar{z}^{\bar{k}}$ . Suppose
 
 $$u^j = A^\top v^j, \quad j = 1, \dots, s, \quad \text{and} \quad \bar{u}^j = A^\top \bar{v}^j, \quad j = 1, \dots, \bar{s}$$
 
 are respectively the elements of  $\mathcal{M}$  and  $\overline{\mathcal{M}}$  that are images of MatMul with  $A^\top$ . As in the  $(\hat{Z}, \hat{Z})$ -decomposition in the  $n \rightarrow \infty$  limit, we can write  $A\Delta h$ , for finite  $n$ , as a sum of 1) a Gaussian vector with vanishing 2nd moment and 2) a linear combination of  $\{v^j\}_{j=1}^s$  and  $\{\bar{v}^j\}_{j=1}^s$ , where the coefficient of  $v^j$  (resp.  $\bar{v}^j$ ) converges to  $\sigma_A^2 \mathbb{E} \partial Z^{\Delta h} / \partial Z^{v^j} = 0$  (resp.  $\sigma_A^2 \mathbb{E} \partial Z^{\Delta h} / \partial Z^{\bar{v}^j} < \infty$ ). The former has vanishing moments of all order by Gaussianity. Since  $v^j$  has bounded moments and  $\bar{v}^j$  has vanishing moments, the latter also has vanishing moments.  $\square$ 
 
-<span id="page-86-0"></span>**Lemma N.3.** *Let  $z^1, \dots, z^k$  have bounded moments,  $\bar{z}^1, \dots, \bar{z}^k$  have vanishing moments, and  $\theta_1, \dots, \theta_l \in \mathbb{R}$  converge almost surely to deterministic  $\hat{\theta}_1, \dots, \hat{\theta}_l \in \mathbb{R}$ . Then for any pseudo-Lipschitz  $\psi$  and  $t > 0$ ,*
+<span id="page-86-0"></span>**Lemma N.3.** *Let  $z^1, \dots, z^k$  have bounded moments,  $\bar{z}^1, \dots, \bar{z}^k$  have vanishing moments, and  $\theta_1, \dots, \theta_l \in \mathbb{R}$  converge almost surely to deterministic  $\mathring{\theta}_1, \dots, \mathring{\theta}_l \in \mathbb{R}$ . Then for any pseudo-Lipschitz  $\psi$  and  $t > 0$ ,*
 
-$$\frac{1}{n} \sum_1^n |\psi(z_\alpha^1, \dots, z_\alpha^k, \bar{z}_\alpha^1, \dots, \bar{z}_\alpha^k; \theta_1, \dots, \theta_l) - \psi(z_\alpha^1, \dots, z_\alpha^k, 0, \dots, 0; \dot{\theta}_1, \dots, \dot{\theta}_l)|^t \xrightarrow{\text{a.s.}} 0.$$
+$$\frac{1}{n} \sum_1^n |\psi(z_\alpha^1, \dots, z_\alpha^k, \bar{z}_\alpha^1, \dots, \bar{z}_\alpha^k; \theta_1, \dots, \theta_l) - \psi(z_\alpha^1, \dots, z_\alpha^k, 0, \dots, 0; \mathring{\theta}_1, \dots, \mathring{\theta}_l)|^t \xrightarrow{\text{a.s.}} 0.$$
 
 Proof. Holder’s inequality.

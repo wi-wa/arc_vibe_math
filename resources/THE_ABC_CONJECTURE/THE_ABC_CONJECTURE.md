@@ -27,17 +27,15 @@ The exponent  $1 + \varepsilon$  is arbitrarily close to the best possible. Inde
 
 <!-- page 2 -->
 
-1.1. Moving divisors. A prime divides abc in Theorem A precisely when the point (a : b) reduces to a zero of XY (X + Y ). We allow both this divisor and its field of definition to vary. For a number field K write
+1.1. Moving divisors. A prime divides abc in Theorem A precisely when the point (a : b) reduces to a zero of $XY(X + Y)$. We allow both this divisor and its field of definition to vary. For a number field K write
 
-δK = log | Disc K| [K : Q] .
+$$\delta_K = \frac{\log |\mathrm{Disc}\, K|}{[K : \mathbb{Q}]}.$$
 
 Write h for absolute logarithmic projective height, using the maximum norm also at infinity.
 
 For a binary form  $F$  over  $K$ , let  $h(F)$  be the height of its coefficient vector. For  $P \in \mathbf{P}^1(K)$  with  $F(P) \neq 0$ , put
 
 $$N_K^{(1)}(F, P) = \frac{1}{[K : \mathbb{Q}]} \sum_{\mathfrak{p}: \bar{F}(\bar{P})=0} \log N_{\mathfrak{p}}.$$
-
-P¯)
 
 At each finite prime  $\mathfrak{p}$  the two bars mean reduction after scaling the coefficients of  $F$  and the coordinates of  $P$  *separately* to be integral with at least one unit in each tuple. Each prime is counted once, irrespective of multiplicity or the number of factors meeting there.
 
@@ -51,15 +49,13 @@ For  $F = XY(X + Y)$  this gives  $abc$  over every fixed number field. Indeed, 
 
 $$\mathcal{H} = 1 + \sum_{i=1}^u h(F_i) + \sum_{Q \in D} h(Q).$$
 
-$$\overline{C} \in D$$
-
 For  $P \in C(K) \setminus D$  count a finite prime  $\mathfrak{p}$  once, with weight  $\log N\mathfrak{p}/[K : \mathbb{Q}]$ , if  $P$  and some point of  $D$  have the same reduction at a place above  $\mathfrak{p}$ . Use locally primitive coordinates in the given embedding over a finite Galois extension splitting the marks. Changing the place above  $\mathfrak{p}$  merely permutes the marks in this test. Denote the sum by  $N_{D,K}^{(1)}(P)$ .
 
 <span id="page-1-0"></span>**Theorem C** (Uniform heights on curves). *For every  $\eta > 0$  and every  $P \in C(K) \setminus D$ ,*
 
 $$\left( \frac{2g - 2 + \#D}{N} - \eta \right) h(P) \leq N_{D,K}^{(1)}(P) + O(\mathcal{H} + \delta_K).$$
 
-The implied constant depends only on η and upper bounds on [K : Q], m, N, u, #D and the degrees of the defining forms.
+*The implied constant depends only on $\eta$ and upper bounds on $[K : \mathbb{Q}]$, $m$, $N$, $u$, $\#D$ and the degrees of the defining forms.*
 
 The numerator  $2g - 2 + \#D$  is the degree of the logarithmic canonical bundle. When  $g \geq 2$  and  $D$  is empty, we obtain  $h(P) \ll 1 + \sum_i h(F_i) + \delta_K$ . Theorem C on the line gives back Theorem B, since the sum of the heights of the roots of  $F$  is  $h(F) + O_r(1)$  and the two counts coincide (Section 17). For the converse we project to the line, marking the branch values and the images of  $D$ . The count on the line also includes contacts with unmarked points above
 
@@ -69,13 +65,15 @@ these values. We bound their contribution using a form vanishing to high order a
 
 **1.3. Exceptional ranges of height.** Write  $\mathcal{I}_j = [2^{2^j}, 2^{2^{j+1}})$  for  $j = 0, 1, \dots$ . For  $0 < \eta < 1$  call  $j$  exceptional if a triple as in Theorem A has  $c \in \mathcal{I}_j$  and  $\log \text{rad}(abc) \leq (1 - \eta) \log c$ .
 
-<span id="page-2-0"></span>Theorem D (Exceptional ranges). There is an effectively computable absolute constant C such that the number of exceptional j at level η is at most
+<span id="page-2-0"></span>**Theorem D** (Exceptional ranges). *There is an effectively computable absolute constant $C$ such that the number of exceptional $j$ at level $\eta$ is at most*
 
-exp(︁ exp(︁ exp(C/η) )︁)︁.
+$$\exp\Big(\exp\big(\exp(C/\eta)\big)\Big).$$
 
 We can take  $C = 10^{12}$ . The intervals  $\mathcal{I}_j$  correspond to the dyadic intervals  $[2^j, 2^{j+1})$  for  $\log c / \log 2$ . Take  $\eta = \varepsilon / (1 + \varepsilon)$ . The exceptional intervals are exactly those containing a triple with  $c \geq \text{rad}(abc)^{1+\varepsilon}$ . Theorem D alone gives no upper bound for their indices. Conversely, beyond the threshold in (1.1) for  $\varepsilon / 2$  we have  $c \leq \text{rad}(abc)^{1+\varepsilon/2} < \text{rad}(abc)^{1+\varepsilon}$ , since  $\text{rad}(abc) > 1$ .
 
-Counting all intervals up to this threshold gives a much larger estimate than Theorem D. 1.4. The exponent of the radical. Oesterlé dates his discussion with Masser to 1985 [33, Section I.3, before Conjecture 3]. Their question arose in connection with Szpiro’s conjecture on the discriminant and conductor of an elliptic curve [51, Conjecture 1, p. 10]. The link is visible in the Frey–Hellegouarch equation [22, 18]
+Counting all intervals up to this threshold gives a much larger estimate than Theorem D.
+
+1.4. **The exponent of the radical.** Oesterlé dates his discussion with Masser to 1985 [33, Section I.3, before Conjecture 3]. Their question arose in connection with Szpiro’s conjecture on the discriminant and conductor of an elliptic curve [51, Conjecture 1, p. 10]. The link is visible in the Frey–Hellegouarch equation [22, 18]
 
 $$y^2 = x(x - a)(x + b).$$
 
@@ -87,15 +85,15 @@ $$\max(\deg f, \deg g, \deg h) \leq \#\{\alpha \in \mathbb{C} : (fgh)(\alpha) = 
 
 As in [33, Section I.3, Theorem 2], consider the determinant  $f'g - fg'$ . It is nonzero since  $f/g$  is nonconstant. Any two of the three polynomials give the same determinant up to sign. A root of multiplicity  $m$  in  $fgh$  occurs in just one of the three polynomials. Compute the determinant using that polynomial to see that the root contributes at least  $m - 1$  to its order of vanishing. The sum of these orders is at least  $\deg(fgh)$  minus the number of distinct roots of  $fgh$ , and at most the degree of the determinant. Using  $\deg f + \deg g - 1$  as the degree bound gives the assertion for  $\deg h$ . The other pairs give the rest. Our argument likewise seeks to retain the excess multiplicities from all three terms at once.
 
-**The size of a triple.** Write  $\mathbf{r} = \text{rad}(abc)$ . Stewart and Yu [45, p. 226], [46, (3)] credit Stewart and Tijdeman [47] with the effective bound  $\log c \ll \mathbf{r}^{15}$ . Using archimedean and  $p$ -adic estimates for linear forms in logarithms, Stewart and Yu ultimately reached  $\log c \ll \mathbf{r}^{1/3}(\log \mathbf{r})^3$  [46, Theorem 1]. For triples with a small summand, for instance  $a \leq c^{1-\eta}$  with  $0 < \eta < 1$  fixed, Pasten [40] obtained a subexponential estimate. In this case Pasten and Sepúlveda-Manzo [38, Theorem 1.3 of the preprint] even omit the primes of  $a$ , giving  $\log c \ll_{\eta, \varepsilon} \text{rad}(bc)^\varepsilon$  for every  $\varepsilon > 0$ . For general triples Zhang [56, Theorem 1.1] proposed  $\log c \ll_{\varepsilon} \mathbf{r}^\varepsilon$  for every  $\varepsilon > 0$ , using
+**The size of a triple.** Write  $\mathfrak{r} = \text{rad}(abc)$ . Stewart and Yu [45, p. 226], [46, (3)] credit Stewart and Tijdeman [47] with the effective bound  $\log c \ll \mathfrak{r}^{15}$ . Using archimedean and  $p$ -adic estimates for linear forms in logarithms, Stewart and Yu ultimately reached  $\log c \ll \mathfrak{r}^{1/3}(\log \mathfrak{r})^3$  [46, Theorem 1]. For triples with a small summand, for instance  $a \leq c^{1-\eta}$  with  $0 < \eta < 1$  fixed, Pasten [40] obtained a subexponential estimate. In this case Pasten and Sepúlveda-Manzo [38, Theorem 1.3 of the preprint] even omit the primes of  $a$ , giving  $\log c \ll_{\eta, \varepsilon} \text{rad}(bc)^\varepsilon$  for every  $\varepsilon > 0$ . For general triples Zhang [56, Theorem 1.1] proposed  $\log c \ll_{\varepsilon} \mathfrak{r}^\varepsilon$  for every  $\varepsilon > 0$ , using
 
 <!-- page 4 -->
 
-polynomial interpolation on subsets of an integer simplex. Inspired by Zhang’s approach, Pasten [39, Theorem 1.1] gives  $\log \log c \ll (\log \mathbf{r})/ \log \log \mathbf{r}$  for large  $\mathbf{r}$ .
+polynomial interpolation on subsets of an integer simplex. Inspired by Zhang’s approach, Pasten [39, Theorem 1.1] gives  $\log \log c \ll (\log \mathfrak{r})/ \log \log \mathfrak{r}$  for large  $\mathfrak{r}$ .
 
 An estimate  $c \leq \mathfrak{r}^C$  for some absolute  $C$  would follow by ruling out sequences on which  $\log \mathfrak{r} = o(\log c)$  as  $c \rightarrow \infty$ . The classical conjecture requires more: for every fixed  $0 < \eta < 1$ , it rules out an unbounded sequence with  $\log \mathfrak{r} \leq (1 - \eta) \log c$ .
 
-From three points to curves. The loss of two in the coefficient r − 2 in Theorem B has a geometric meaning. On the projective line the canonical divisor has degree −2. Adding the r roots of the form gives a divisor of degree r − 2. For a fixed squarefree binary form over Q, Granville [20, Theorem 5 and the preceding sentence] records this consequence of classical abc and attributes it to Elkies [13] and Langevin [27]. In Theorem B the dependence on the form and field is explicit up to a constant.
+From three points to curves. The loss of two in the coefficient $r - 2$ in Theorem B has a geometric meaning. On the projective line the canonical divisor has degree $-2$. Adding the $r$ roots of the form gives a divisor of degree $r - 2$. For a fixed squarefree binary form over $\mathbb{Q}$, Granville [20, Theorem 5 and the preceding sentence] records this consequence of classical abc and attributes it to Elkies [13] and Langevin [27]. In Theorem B the dependence on the form and field is explicit up to a constant.
 
 In Vojta's analogy with Nevanlinna theory [53], counting a prime just once is truncation at level one [52]. For a curve of genus  $g$  with reduced boundary  $D$ , the corresponding degree is  $2g - 2 + \#D$ . The case of three points on the line gives  $abc$ , while taking  $D$  empty in genus at least two predicts a height bound for rational points, hence the finiteness proved by Faltings [14]. For a fixed family of curves of genus at least two, Ih deduced a linear bound in the height of the parameter from Vojta's conjecture under the hypotheses of [24, Theorem 1.0.1,  $e = 1$ ].
 
@@ -234,7 +232,7 @@ $$\log \max_{\ell} \|S_{i,\ell}\|_v \leq 3TH_i \quad (v \mid \infty), \quad \sum
 
 $$\begin{aligned} G(S_{i,1} - S_{i,\ell}) &\equiv 0 \quad \text{at } z_i \quad (1 \leq i \leq N, 1 \leq \ell \leq b_0), \\ GS_{i_*,1} &\equiv I_d \quad \text{at } z_{i_*}. \end{aligned} \quad (2.2)$$
 
-<span id="page-9-2"></span>We reduce the entries of the probes to Fp at the indicated place and map the integer coordinates of zi into Ws(Fp) by the integer map. The congruences are of Witt jets through weight ρT P, where P = p s−1 . The matrix G may depend on the target but must work at all labels.
+<span id="page-9-2"></span>We reduce the entries of the probes to $\mathbb{F}_p$ at the indicated place and map the integer coordinates of $z_i$ into $W_s(\mathbb{F}_p)$ by the integer map. The congruences are of Witt jets through weight $\rho TP$, where $P = p^{s-1}$. The matrix $G$ may depend on the target but must work at all labels.
 
 At just one label, disjoint row supports and full column rank would allow even a constant G at every prime preserving the ranks. One could put a left inverse of each probe in its own block of columns of G. The inverses chosen at the target say nothing about the differences at the other labels. A single G, subject to the degree bound, must annihilate all those differences to high order.
 
@@ -250,7 +248,7 @@ Proposition 8.3 gives sufficient bounds for  $k$  and  $H_{\min}$  in (8.9) and 
 
 **The ring laws.** For addition, negation or multiplication let  $C_j$  denote the result of the operation on the  $j$ th ghost polynomials. The output slots  $F_j$  are determined successively by
 
-$$p^j F_j = C_j - \sum_i p^i F_i^{p^{j-i}}.$$
+$$p^j F_j = C_j - \sum_{i<j} p^i F_i^{p^{j-i}}.$$
 
 To see integrality, let  $\varphi$  raise the input variables to their  $p$ th powers and fix the integer coefficients. For  $j \geq 1$  the ghost formula gives  $C_j \equiv \varphi(C_{j-1}) \pmod{p^j}$ . If  $F_i$  is integral for  $i < j$ , then
 
@@ -411,15 +409,13 @@ $$A_{j-1} = \lceil 4/\delta_j \rceil (1 + \lfloor A_j \rfloor) A_j, \quad \delta
 afford. Instead we differentiate in the penultimate slot, losing at most  $P/p$  each time. Let  $\mathcal{D}$  be the invariant derivation given by the linear coefficient in an increment in its penultimate slot. It has weight  $P/p$  and
 
 <span id="page-15-0"></span>
-$$\mathcal{D}^p = \partial_Y.$$
-
-(3.4)
+$$\mathcal{D}^p = \partial_Y. \quad (3.4)$$
 
 To check (3.4), the last two slots with earlier slots zero form a copy of the additive group of  $W_2$  by Verschiebung. On it, in coordinates  $x, Y$ , the Witt addition polynomial gives  $\mathcal{D} = \partial_x - x^{p-1} \partial_Y$ . Its  $p$ -th iterate is a derivation by the Leibniz rule, and takes  $x$  to zero and  $Y$  to  $-(p-1)! = 1$  in the field. The other coordinates are fixed under these translations. Since translation in the last slot alone is ordinary addition in  $Y$ ,  $\partial_Y$  is also invariant. Equality at the origin therefore proves equality everywhere.
 
 Let  $K'$  be the fraction field in all variables except  $Y$ . The derivation preserves  $K'$  and sends  $Y$  into  $K'$  by triangularity. For  $d < p$  the polynomials
 
-## F, DF, . . . , D dF
+$$F, \ \mathcal{D}F, \ \dots, \ \mathcal{D}^d F$$
 
 are a  $K'$ -basis of  $K'[Y]_{\leq d}$ . Indeed a first dependence would make the span of the preceding terms stable under  $\mathcal{D}$ , by the Leibniz rule. It would then contain all  $\partial_Y^j F$ ,  $0 \leq j \leq d$ , a basis by their distinct degrees and nonzero leading coefficients.
 
@@ -496,17 +492,15 @@ Suppose now that a list as in Proposition 4.1 exists. We will construct the inte
 
 <span id="page-17-3"></span>
 
-| Aℓ = ∏︂ E G ℓe, e ∑︂ log Gℓe ≤ R + ϵH | (4.3) |
-|---------------------------------------|-------|
-|---------------------------------------|-------|
+$$A_\ell = \prod_{e=1}^E G_{\ell e}^e, \qquad \sum_{\ell,e} \log G_{\ell e} \leq R + \epsilon H \quad (4.3)$$
 
 with positive integers  $G_{\ell e}$ . Indeed, for a prime of exponent  $qE + r'$  in  $A_\ell$ , with  $0 \leq r' < E$ , put its  $q$ th power in  $G_{\ell E}$  and, if  $r' > 0$ , one copy in  $G_{\ell r'}$ . The excess in the sum of the logarithms over the radical term is at most  $\sum_\ell (\log A_\ell) / E \leq \epsilon H$ .
 
-Use the integer base  $b = \lceil \exp(H/k) \rceil$ . Each  $G_{\ell e}$  has  $n_{\ell e} = 1 + \lceil \log G_{\ell e} / \log b \rceil$  digits, between 1 and  $k + 1$ . There are at most  $(k + 1)^{3E}$  arrays of digit counts, so  $N + Z_{\text{bad}}$  of the triples have the same array. Keep these triples. Each now gives a point  $z \in \mathbb{Z}^f$  whose coordinates are the base and all the digits. We have  $f = 1 + \sum_{\ell, e} n_{\ell e} \leq F$  and  $\|z\|_{\infty} \leq 2 \exp(H/k) \leq \exp(2H/k)$ .
+Use the integer base  $b = \lceil \exp(H/k) \rceil$ . Each  $G_{\ell e}$  has  $n_{\ell e} = 1 + \lfloor \log G_{\ell e} / \log b \rfloor$  digits, between 1 and  $k + 1$ . There are at most  $(k + 1)^{3E}$  arrays of digit counts, so  $N + Z_{\text{bad}}$  of the triples have the same array. Keep these triples. Each now gives a point  $z \in \mathbb{Z}^f$  whose coordinates are the base and all the digits. We have  $f = 1 + \sum_{\ell, e} n_{\ell e} \leq F$  and  $\|z\|_{\infty} \leq 2 \exp(H/k) \leq \exp(2H/k)$ .
 
 Use the corresponding variables  $t = (t_b, (t_{\ell e j}))$  to form
 
-$$g_{\ell e}(t) = \sum_{i=0}^{n_{\ell e}-1} t_{\ell e j} t_b^j, \quad a_{\ell}(t) = \prod_{e=1}^E g_{\ell e}(t)^e.$$
+$$g_{\ell e}(t) = \sum_{j=0}^{n_{\ell e}-1} t_{\ell e j} t_b^j, \quad a_{\ell}(t) = \prod_{e=1}^E g_{\ell e}(t)^e.$$
 
 These polynomials are the same for the whole list, and  $a_\ell(z) = A_\ell$ . Each  $g_{\ell e}$  is monic linear in its own units digit variable, so over every field the  $g_{\ell e}$  are pairwise nonassociate primes. This holds even when their integer values have common prime factors. Their degrees  $n_{\ell e}$  survive every reduction. Since  $\log b \geq H/k$ , we have
 
@@ -519,9 +513,7 @@ $$k_\ell := \deg a_\ell = \sum_e e n_{\ell e} \leq k \frac{\log A_\ell}{H} + U_0
 
 When we evaluate  $g_{\ell e}$  on Witt variables  $Z$  in characteristic  $p$ , Proposition 3.1(ii) will give divisibility by the base slot of  $g_{\ell e}(Z)$  to order at least  $((e-1)/2 - 2\epsilon e)TP$ , where  $P = p^{s-1}$ . We will transfer these powers to the ordinary variables in groups of  $P$ . This gives a lower bound on the number of full groups independent of  $p$ . Passing from the Witt base powers to the ordinary Taylor variables can use up to  $2J_0$  groups in Section 4.6. The power left after this loss will be the exponent in  $h_{\ell}$ ; taking the ordinary Taylor coefficients of its multiples can use another  $J_0$  copies, as in the finite-place estimate below. Accordingly put
 
-$$b_e = \left\lfloor T \max \left( 0, \frac{e-1}{2} - 2\epsilon e \right) \right\rfloor, \quad b'_e = \max(0, b_e - 2J_0), \quad (4.5)$$
-
-$$h_\ell(t) = \prod g_{\ell e}(t)^{b'_e}.$$
+$$\begin{aligned} b_e &= \left\lfloor T \max \left( 0, \frac{e-1}{2} - 2\epsilon e \right) \right\rfloor, \quad b'_e = \max(0, b_e - 2J_0), \\ h_\ell(t) &= \prod_e g_{\ell e}(t)^{b'_e}. \end{aligned} \quad (4.5)$$
 
 A bound  $k_*$  per unit of degree suffices for substitution of any of the  $a_\ell$ . In the first block we can do better. By Proposition 3.1(i), at least  $1/2 - \epsilon$  of the degree bound is spent in  $X_1$ , where substitution of  $a_1$  contributes only  $k_1$  per unit. Thus we use
 
@@ -533,7 +525,7 @@ The bound  $b'_e \leq eT/2$  gives  $\deg h_\ell \leq k_\ell T/2$ . Together wit
 
 $$S_{i,\ell}[(\ell, I), J] = [u^J](h_\ell(z_i + u)(z_i + u)^I), \quad |I| \leq L_\ell, \quad |J| \leq J_0. \quad (4.6)$$
 
-<span id="page-18-0"></span>These integers depend on the list and  $T$  alone. The monomials  $t^I$  of degree at most  $J_0$  span the ordinary jets at  $z_i$  by translation. Multiplication by  $h_\ell$  preserves that span over  $\mathbb{Q}$ , as  $h_\ell(z_i) \neq 0$ . Thus the matrices have full column rank  $d = ({}^{J_0+f}_f)$ . Their common row count  $r = \sum_\ell ({}^{L_\ell+f}_f)$  is  $O_k(T^f)$  with the initial parameters fixed. For  $T \geq F$ ,
+<span id="page-18-0"></span>These integers depend on the list and  $T$  alone. The monomials  $t^I$  of degree at most  $J_0$  span the ordinary jets at  $z_i$  by translation. Multiplication by  $h_\ell$  preserves that span over  $\mathbb{Q}$ , as  $h_\ell(z_i) \neq 0$ . Thus the matrices have full column rank  $d = \binom{J_0+f}{f}$ . Their common row count  $r = \sum_\ell \binom{L_\ell+f}{f}$  is  $O_k(T^f)$  with the initial parameters fixed. For  $T \geq F$ ,
 
 $$\frac{r}{d} = \sum_{\ell} \prod_{j=1}^f \frac{L_{\ell} + j}{J_0 + j} \leq 3 \left( \frac{k + U_0 + 3}{\rho} \right)^f \leq A_0,$$
 
@@ -546,8 +538,7 @@ $$\begin{aligned} T^{-1} \log \|S_\ell\|_\infty &\leq U_0 \log(k+1) + (\mu_\ell 
 
 For  $\ell = 1$ , the expression  $\mu_1 = (1/2 + \epsilon)k_* + (1/2 - \epsilon)k_1$  gives the sharper bound
 
-$$T^{-1} \log \|S_1\|_\infty \leq (H + \log A)/2 + 3\epsilon H.$$
-(4.7)
+$$T^{-1} \log \|S_1\|_\infty \leq (H + \log A)/2 + 3\epsilon H. \quad (4.7)$$
 
 At the finite places we use the powers left undifferentiated in (4.6). Every entry of  $S_\ell$  is a multiple of  $\prod_e G_{\ell e}^{v_e}$  for suitable exponents  $v_e$ . Indeed, a term of order at most  $J_0$  in  $u$  can draw
 
@@ -630,22 +621,20 @@ Divide  $\Phi_\ell$  by  $\mathcal{B}_\ell(U)$  and, in each monomial of the quo
 
 $$m(Z)Q(U), \quad Q(U) = \mathcal{B}_\ell(U)U^I,$$
 
-where m is a slot monomial times a scalar and its base exponents are less than P. Weighted degrees of nonzero products add, since the top homogeneous parts multiply in a domain. This holds also for energy, in which the base slots have weight zero. Every positive slot has energy at least its degree. Consequently each term has
+where $m$ is a slot monomial times a scalar and its base exponents are less than $P$. Weighted degrees of nonzero products add, since the top homogeneous parts multiply in a domain. This holds also for energy, in which the base slots have weight zero. Every positive slot has energy at least its degree. Consequently each term has
 
 $$\deg_Z m \leq (s-1)D + f(P-1), \quad \deg_Z m + P \deg_U Q \leq \mu_\ell D.$$
 
 We must now replace  $U$  by the ordinary variables  $t$  while preserving the jets of  $\Phi_\ell$ . On the product of jets at label  $i$ , the two tuples have the same constant term because  $\bar{z}_i \in \mathbb{F}_p^f$ . More precisely,
 
 <span id="page-21-2"></span>
-$$U - t = \xi_0^P - u.$$
-
-(4.10)
+$$U - t = \xi_0^P - u. \quad (4.10)$$
 
 In particular every monomial in  $U - t$  of total degree greater than  $2J_0$  vanishes on every such product of jets. Each surviving term uses at most  $\lfloor \rho D/P \rfloor = J_0$  Frobenius powers and at most  $J_0$  ordinary increments.
 
 Write  $Q(t+h) = \sum_K Q_K(t)h^K$ . Replace  $Q(U)$  in each term by  $\sum_{|K| \leq 2J_0} Q_K(t)(U-t)^K$  and call the resulting sum  $\Psi_\ell(Z, t)$ . It agrees with  $\Phi$  on all the product jets. Moreover
 
-## $$\deg_Z \Psi_\ell \leq (s-1)D + f(P-1) + 2J_0P \leq (s+2)D, \quad \deg_t \Psi_\ell \leq \mu_\ell T$$
+$$\deg_Z \Psi_\ell \leq (s-1)D + f(P-1) + 2J_0P \leq (s+2)D, \quad \deg_t \Psi_\ell \leq \mu_\ell T$$
 
 for  $T \geq F$ , since  $\deg Q_K \leq \deg Q - |K|$  for every nonzero coefficient. To compute  $Q_K(t)$ , expand  $Q(t + h)$  factor by factor. In any contribution to  $[h^K]$ , at most  $|K|$  copies of the factors of  $\mathcal{B}_\ell$  can supply a positive power of  $h$ . The other copies supply their constant terms  $g_{\ell e}(t)$ . Thus  $h_\ell(t) = \prod_e g_{\ell e}(t)^{b'_e}$  divides every retained  $Q_K(t)$  and hence  $\Psi_\ell$ . This completes (4.8).
 
@@ -663,11 +652,9 @@ degree bound sqP in each channel. Then even the highest coefficients in a suffic
 
 **5.1. Extension and translation.** Consider first the diagonal map  $Z \mapsto (Z, \dots, Z)$  in length one, over  $\mathbb{F}_p$  with  $p > n$ . To extend  $Z^d$  for  $0 \leq d \leq n$ , average the squarefree products
 
-$$\sigma_d(X) = \binom{n}{d}^{-1} \sum_{I \subseteq \{1, \dots, n\}} \prod_{i \in I} X_i.$$
+$$\sigma_d(X) = \binom{n}{d}^{-1} \sum_{\substack{I \subseteq \{1, \dots, n\} \\ |I| = d}} \prod_{i \in I} X_i.$$
 
-|I|=d
-
-This gives degree at most one in each channel. Moreover, writing 1 = (1, . . . , 1), we have
+This gives degree at most one in each channel. Moreover, writing $\mathbf{1} = (1, \dots, 1)$, we have
 
 $$\sigma_d(X + Z\mathbf{1}) = \sum_{k=0}^d \binom{d}{k} \sigma_k(X) Z^{d-k}.$$
 
@@ -682,12 +669,10 @@ Use the same integer matrix for the additive homomorphism  $\mathcal{A} : W_s^f 
 
 $$c = 10^{-4}, \quad P = p^{s-1}, \quad D = \lfloor cnqP \rfloor.$$
 
-For all sufficiently large primes p there is an Fp-linear graded map T from scalar polynomials of weighted degree at most D on Wf s to scalar polynomials on Wn s . Its values have degree at most sqP in each channel. It sends 1 to 1 and satisfies the polynomial identity
+For all sufficiently large primes $p$ there is an $\mathbb{F}_p$-linear graded map $\mathcal{T}$ from scalar polynomials of weighted degree at most $D$ on $W_s^f$ to scalar polynomials on $W_s^n$. Its values have degree at most $sqP$ in each channel. It sends $1$ to $1$ and satisfies the polynomial identity
 
 <span id="page-22-1"></span>
-$$(\mathcal{T}h)(X + \mathcal{A}Z) = \mathcal{T}(h(\cdot + Z))(X)$$
-
-(5.2)
+$$(\mathcal{T}h)(X + \mathcal{A}Z) = \mathcal{T}(h(\cdot + Z))(X) \quad (5.2)$$
 
 for formal  $X \in W_s^n$  and  $Z \in W_s^f$ , where the right side applies  $\mathcal{T}$  in the indicated argument. In particular  $(\mathcal{T}h)(\mathcal{A}Z) = h(Z)$ , and equality of jets through any weight at  $z$  implies equality of the corresponding jets of the images at  $\mathcal{A}z$ .
 
@@ -739,7 +724,7 @@ crossing the cutoff map to zero on both sides of the module identity. Set  $\mat
 $$L((\mathcal{A}_*u)v) = uL(v)$$
 in the truncated algebra, using the class of v in B. The right side gives the pairing with uL(v) by the definition of multiplication in R. Since these tests include every coefficient extraction, this proves the formal identity. □ 5.3. From Witt addition to linear forms. By Lemma 5.3 it remains to prove that B is free over R through D. Two successive changes of variables will simplify this problem. First we remove the carries from Witt addition. Then we separate the base-p digits of the exponents within each slot. After these steps each input generator acts by a linear form with coefficients from one column of A.
 
-In each step we specialize the algebra and module, keeping the graded vector spaces fixed. The structure constants are polynomial in a parameter t, and for t ̸= 0 the data are isomorphic to those at the start of that step. Hence freeness through D at t = 0 suffices. Indeed, over the algebraic closure, fix the coordinate vectors of generators at zero. The matrices testing freeness through D have polynomial determinants nonzero at zero, so they are all invertible at some common nonzero parameter. This argument is for each fixed prime, even though D depends on p.
+In each step we specialize the algebra and module, keeping the graded vector spaces fixed. The structure constants are polynomial in a parameter t, and for  $t \neq 0$  the data are isomorphic to those at the start of that step. Hence freeness through D at t = 0 suffices. Indeed, over the algebraic closure, fix the coordinate vectors of generators at zero. The matrices testing freeness through D have polynomial determinants nonzero at zero, so they are all invertible at some common nonzero parameter. This argument is for each fixed prime, even though D depends on p.
 
 Freeness in this range descends under field extension. To see this for a module  $M$  over  $R$ , lift a homogeneous basis of  $M/R_{>0}M$  through degree  $D$  over the smaller field. These lifts generate through that degree by induction. The quotient commutes with field extension, so freeness over the larger field shows that the numbers of lifts in each degree make the surjective maps in the definition of freeness square.
 
@@ -879,14 +864,14 @@ We need to bound the ratio of the ambient dimension to the packet dimension unif
 
 <!-- page 30 -->
 
-carries Bg(α) to Bg ′g(α). Each packet has dimension b(α). The restriction of π to Bg is an isomorphism for every g. Write Fg : F b p → V for its inverse with image in Bg.
+carries $\mathcal{B}_g(\alpha)$ to $\mathcal{B}_{g'g}(\alpha)$. Each packet has dimension $b(\alpha)$. The restriction of $\pi$ to $\mathcal{B}_g$ is an isomorphism for every $g$. Write $F_g : \mathbb{F}_p^b \to V$ for its inverse with image in $\mathcal{B}_g$.
 
 Let  $W_0 = \binom{s+2}{3}$ . For  $q$  sufficiently large in terms of  $s$  and  $0 \leq t \leq 1/4$ , we have
 
 <span id="page-29-0"></span>
 $$\frac{\dim V}{b} \leq C_{\dim} := (2L_0/a)^{W_0}, \quad \frac{b(a+t)}{b} \leq \left(1 + \frac{t+W_0/q}{a}\right)^{W_0}. \quad (6.1)$$
 
-For fixed q, s, the dimension of V grows at most polynomially in p.
+For fixed $q, s$, the dimension of $V$ grows at most polynomially in $p$.
 
 *Proof.* For a full increment  $\Delta$ , we may first replace  $\Delta$  by  $N(\Delta)$ . By Lemma 6.1, a coefficient through any given weight then uses only normal form coefficients through the same weight. Restriction gives the reverse inclusion of spans. For  $h \in H$  we have
 
@@ -900,9 +885,9 @@ There are  $\sum_{w=1}^s w(s+1-w) = W_0$  slot coordinates in  $\mathcal{L}$ . F
 
 $$\frac{R^{W_0}}{W_0! \prod_j c_j} \quad \text{and} \quad \frac{(R + \sum_j c_j)^{W_0}}{W_0! \prod_j c_j}.$$
 
-Indeed, the unit cubes based at the exponent vectors cover the first simplex and lie in the second. Use the small weights, whose sum is at most W0P, and bound dim V by the corresponding count at L0qP, since the Carnot degree dominates the small weight. This gives (6.1) and the polynomial bound. □
+Indeed, the unit cubes based at the exponent vectors cover the first simplex and lie in the second. Use the small weights, whose sum is at most $W_0P$, and bound $\dim V$ by the corresponding count at $L_0qP$, since the Carnot degree dominates the small weight. This gives (6.1) and the polynomial bound. $\square$
 
-6.3. Decoding with unrestricted factors. Return to the data in Theorem 2.1. Let c be the absolute constant of Lemma 5.1. Choose
+6.3. Decoding with unrestricted factors. Return to the data in Theorem 2.1. Let $c$ be the absolute constant of Lemma 5.1. Choose
 
 <span id="page-29-1"></span>
 $$0 < \gamma \leq \frac{c}{2C_*}, \quad 0 < a < \frac{1}{2}, \quad 0 < \beta < 1, \quad a + \beta L_0 < \rho\gamma. \quad (6.2)$$
@@ -911,9 +896,7 @@ These choices precede the digit parameter  $k$ , the tuple length  $f$  and the 
 
 For label  $i$  and channel  $j$  put  $y_{ij} = (\mathcal{A}z_i)_j \in \mathbb{Z}$ . We also use its image under  $\mathbb{Z} \rightarrow W_s(\mathbb{F}_p)$ . To allow the interpolation paths to start at different points, we permit a known left translation, called a *mask*, in each channel. Given any tuple of masks  $m = (m_1, \dots, m_n)$  in  $\mathrm{G}(W_s(\mathbb{F}_p))^n$ , put
 
-$$g_{ij} = m_j \iota(y_{ij}), \quad \mathcal{G}_{i,m} = \sum_{J \subseteq \{1, \dots, n\}} \bigotimes_{j=1}^n V_{ij}(J), \quad V_{ij}(J) = \begin{cases} V & j \in J, \\ \mathcal{B}_{g_{ij}} & j \notin J. \end{cases}$$
-
-$$\leq \beta n$$
+$$g_{ij} = m_j \iota(y_{ij}), \quad \mathcal{G}_{i,m} = \sum_{\substack{J \subseteq \{1, \dots, n\} \\ |J| \leq \beta n}} \bigotimes_{j=1}^n V_{ij}(J), \quad V_{ij}(J) = \begin{cases} V & j \in J, \\ \mathcal{B}_{g_{ij}} & j \notin J. \end{cases}$$
 
 The decoder will work without knowing the exceptional positions  $J$ . At the target even the positions in  $J$  contribute their  $\pi$ -coordinates to the output tensor product.
 
@@ -921,7 +904,7 @@ The decoder will work without knowing the exceptional positions  $J$ . At the ta
 
 <span id="page-30-1"></span>
 
-## Lemma 6.3 (Robust decoding). Under the above hypotheses, for each target i∗ and each tuple m there is a linear map
+**Lemma 6.3** (Robust decoding). *Under the above hypotheses, for each target $i_*$ and each tuple $m$ there is a linear map*
 
 $$\mathcal{D}_m : V^{\otimes n} \otimes \mathbb{F}_p^r \longrightarrow (\mathbb{F}_p^b)^{\otimes n} \otimes \mathbb{F}_p^d$$
 
@@ -933,7 +916,7 @@ $$\begin{aligned}\mathcal{D}_m(v \otimes (S_{i,1} - S_{i,\ell})x) &= 0 & (v \in 
 
 $$\theta_j(L) = N(m_j^{-1}L)_{1,s+1}, \quad F'(L_1, \dots, L_n) = (\mathcal{T}G)(\theta_1(L_1), \dots, \theta_n(L_n)).$$
 
-## The left action gives
+The left action gives
 
 $$\theta_j(N(g_{ij}\Delta_j)) = N(\iota(y_{ij})\Delta_j)_{1,s+1} = y_{ij} + (\Delta_j)_{1,s+1}$$
 
@@ -952,13 +935,13 @@ Pairing the congruences with these products gives zero for each difference and  
 
 In particular,  $\pi F_g = I_b$  gives the identity
 
-Dm ⎛ ⎝ ⎛ ⎝⨂︂n j=1 Fgi∗j ⎞ ⎠ ⊗ Si∗,1 ⎞ ⎠ = Ibnd.
+$$\mathcal{D}_m \left( \left( \bigotimes_{j=1}^n F_{g_{i_*j}} \right) \otimes S_{i_*,1} \right) = I_{b^n d}.$$
 
 If we perturb each  $F_{g_{i*j}}$  by a map into  $\ker \pi$ , every term in the expansion with between one and  $\beta n$  perturbations vanishes. The lemma applies because those channels allow arbitrary vectors, and a single perturbed factor makes the projected product zero. Thus only products with errors in more than  $\beta n$  channels can affect the answer. To bound their ranks, we first study the error in a single channel.
 
 ## 7. Rational transport of packets
 
-<span id="page-30-0"></span>In channel  $j$  the decoder expects a vector in the packet at  $m_{j\iota}(y_{ij})$  for label  $i$ . We want to supply such vectors for every label from the same list of input packets. The packets depend on the prime  $p$ , but we must choose rational matrices of small height *before* choosing  $p$ . We let a matrix act only on the list index and ask that it carry a subspace of small codimension into the required packets.
+<span id="page-30-0"></span>In channel  $j$  the decoder expects a vector in the packet at  $m_j \iota(y_{ij})$  for label  $i$ . We want to supply such vectors for every label from the same list of input packets. The packets depend on the prime  $p$ , but we must choose rational matrices of small height *before* choosing  $p$ . We let a matrix act only on the list index and ask that it carry a subspace of small codimension into the required packets.
 
 <!-- page 32 -->
 
@@ -1030,7 +1013,7 @@ To divide the degree by  $P$ , we extract the exponents congruent to  $P - 1$  m
 
 $$A(T) = (T - t)^{P-1}v(T), \quad w(X) = \sum_{h > 0} ([T^{hP+P-1}]A(T))X^h.$$
 
-## Then $\deg w \leq L_0 q$ , and for each $x \in \mathbb{F}_p$ ,
+Then $\deg w \leq L_0 q$ , and for each $x \in \mathbb{F}_p$ ,
 
 $$[u^h]w(x + u) = [u^{hP+P-1}]A(x + u).$$
 
@@ -1071,9 +1054,7 @@ denominator dividing  $(m!)^d$ . Thus  $(m!)^{2\nu}$  works simultaneously for t
 
 The sum of absolute coefficients of  $Q_j$  is at most  $(m+1)^{m\nu}$ , and each inverse factor truncated modulo  $U^\nu$  has coefficient sum at most  $4^\nu$  by the binomial formula. Replacing  $U$  by  $X - j$  in the local correction introduces a factor of at most  $(m+1)^\nu$ . Evaluation of Taylor coefficients at shifted nodes introduces a further factor  $(1+m+T_*)^{m\nu}$ , and row sums add a factor of at most  $m\nu$ . The finite places contribute at most  $2\nu \log(m!)$  for the whole block diagonal by the common denominator. Thus, for shifts  $t$  or  $-t$ ,
 
-$$h_{\text{row}} \left( \bigoplus R_t \right) \leq 2\nu \log(m!) + \log(m\nu) + (m+1)\nu \log(m+1)$$
-
-$$+ m\nu \log(4(1 + m + T_*)) \\ \leq 10m\nu \log(2 + m + T_*). \quad \square$$
+$$\begin{aligned} h_{\text{row}} \Big( \bigoplus_t R_t \Big) &\leq 2\nu \log(m!) + \log(m\nu) + (m+1)\nu \log(m+1) \\ &\quad + m\nu \log\big(4(1 + m + T_*)\big) \\ &\leq 10m\nu \log(2 + m + T_*). \end{aligned} \quad \square$$
 
 ## 7.4. Expansion by elementary moves.
 
@@ -1084,9 +1065,7 @@ Let  $g$  and  $u$  be independent and uniform on  $\mathcal{X}_L$  and  $\mathc
 *Boundary estimate.* If  $v \in G(\mathbb{Z})$  has entries at every step  $w$  bounded by  $\xi e^{wL}$ , left or right translation by  $v$  changes  $\mu_L$  by at most  $2s^3\xi$  in total variation. In either product the displacement at step  $w$  is at most  $s\xi e^{wL}$  by triangular multiplication. Translation is bijective, so total variation equals the fraction leaving the box. Summing the two boundary strips of integral width at most  $\lfloor s\xi e^{wL} \rfloor$  over the coordinates gives the bound. In particular, conditioning on  $g$  and translating the larger box gives
 
 <span id="page-34-0"></span>
-$$\|\text{law}(gu) - \mu_{r_0} L\|_{\text{TV}} \leq 2s^3 e^{-L/(8s)}.$$
-
-(7.5)
+$$\| \text{law}(gu) - \mu_{r_0 L} \|_{\text{TV}} \leq 2s^3 e^{-L/(8s)}. \quad (7.5)$$
 
 *A word for the larger mask.* Every  $u$  as above is a product of at most  $U_s = 3s^32^s$  first-superdiagonal moves  $e(t)$  with  $|t| \leq M = \lceil e^{r_0 L} \rceil$ . Indeed, multiply the elementary matrices  $I + u_{ij}E_{ij}$  in decreasing order of row index. All cross terms vanish in that order. An entry of step  $w$  has absolute value at most  $M^w$ . Expanding its absolute value in base  $M$  with  $w - 1$  digits and a final quotient, and restoring the sign, expresses it as a sum of at most  $w$  products of  $w$  integers of absolute value at most  $M$ , allowing factors 1. With  $[X, Y] = X Y X^{-1} Y^{-1}$ , the identity
 
@@ -1182,7 +1161,7 @@ $$\Delta_{ij} = (R_{ij} \otimes I_V) \mathbf{F}^- - \mathbf{F}_{ij}^+ (R_{ij} \o
 require a splitting  $\Delta_{ij} = E_{ij} + E'_{ij}$  such that
 
 <span id="page-37-1"></span>
-$$\text{codim}_{\mathbb{F}P^b} \bigcap^N \ker E_{ij} \leq e^{-\lambda B} Db, \quad \text{rank } E'_{ij} \leq e^{-\kappa B} Db. \quad (8.5)$$
+$$\operatorname{codim}_{\mathbb{F}_p^{Db}} \bigcap_{i=1}^N \ker E_{ij} \leq e^{-\lambda B} Db, \quad \operatorname{rank} E'_{ij} \leq e^{-\kappa B} Db. \quad (8.5)$$
 
 *Decoding.* For a tuple  $m = (m_j)_{j=1}^n$  of output symbols let  $\mathcal{G}_{i,m} \subset V^{\otimes n}$  be spanned by pure tensors with  $j$ th factor in  $\text{im } F_{ij,m_j}^+$  outside a set of at most  $\beta n$  indices, where it can be arbitrary. For each target  $i_*$  and each  $m$  require a linear map
 
@@ -1192,9 +1171,7 @@ satisfying, for all  $i, \ell$  and  $x \in \mathbb{F}_p^d$ ,
 
 <span id="page-37-0"></span>
 
-| Si m(v ⊗ (i,1 − ,ℓ)x) = D S ⊗n | (v ∈ Gi,m), | (8.6) |
-|--------------------------------|-------------|-------|
-|--------------------------------|-------------|-------|
+$$\begin{aligned} \mathcal{D}_m(v \otimes (S_{i,1} - S_{i,\ell})x) &= 0 & (v \in \mathcal{G}_{i,m}), \\ \mathcal{D}_m(v \otimes S_{i_*,1} x) &= \pi^{\otimes n}(v) \otimes x & (v \in \mathcal{G}_{i_*,m}). \end{aligned} \quad (8.6)$$
 
 To see how the data interact, suppose first that all discrepancies vanish. For any column  $x_j$  and row  $y_j$  of  $R_{ij}$  we then have
 
@@ -1223,9 +1200,7 @@ $$\gamma = \min\{1, c/(4C_*)\}, \quad a = \frac{1}{4} \min\{1, \rho\gamma\}, \qu
 In particular  $a + \beta L_0 \leq \rho\gamma/2$ , so (6.2) holds. The dimension bound comes from (6.1) for large  $q$ . Use  $r_0 = 1 + 1/(8s)$  and  $c_{\text{exp}} = 1/(64s)$  from Lemma 7.1. Set
 
 <span id="page-38-4"></span>
-$$\lambda = \frac{c_{\exp}}{2W_0}, \quad L_- = \frac{B}{2W_0}, \quad L_+ = vL_-, \quad C_{\text{mask}} = v, \quad v = \min\{r_0^j : j \geq 0, \ r_0^j \lambda \geq \kappa + 1\},$$
-
-(8.8)
+$$\lambda = \frac{c_{\exp}}{2W_0}, \quad L_- = \frac{B}{2W_0}, \quad L_+ = vL_-, \quad C_{\text{mask}} = v, \quad v = \min\{r_0^j : j \geq 0, \ r_0^j \lambda \geq \kappa + 1\}, \quad (8.8)$$
 
 where  $j$  runs over integers. The alphabets are the boxes  $\mathcal{X}_{L_-}, \mathcal{X}_{L_+}$  with their uniform measures. By (7.3), at scale  $L$  the log cardinality is at most  $W_0 L + s^2 \log 3$ . Thus  $B \geq 2s^2 \log 3$  suffices for the two mask bounds. Enlarge  $B$  so  $L_-$  also meets the starting threshold in Lemma 7.1 and  $B \geq \log 4$ . Expansion starting at  $L_-$  now has leakage at most  $e^{-\lambda B}$ , and starting at  $L_+$  at most  $e^{-\kappa B}/4$ .
 
@@ -1246,7 +1221,7 @@ Let  $L_i$  be the first scale  $L_+ r_0^j$  with  $j \geq 0$  and  $L_i \geq 10
 
 Take  $q$  arbitrarily large and  $T$  a multiple of  $T_0$  in  $[\gamma nq, 2\gamma nq]$ . For such  $q$  every required expansion is available, as are the probes. We have  $C_*TP \leq cnqP$  at each residue characteristic. Apply the expansion from  $L_-$  to  $L_+$  once, obtaining a matrix  $P_0$ . For each pair  $i, j$  follow this by the three operations in Figure 2, whose product we denote by  $Q_{ij}$ . First expand from  $L_+$  to  $L_i$ . Next match the uniform measure on  $\mathcal{X}_{L_i}$  with its left translate by  $\tau = \iota(y_{ij})$ , using a permutation. Only the central coordinate changes. The unmatched fraction is at most
 
-$$\frac{|y_{ij}|}{2|\exp(sL_i)| + 1} \leq \exp(-(10s - 3)H_i/k) \leq e^{-\kappa B}/2.$$
+$$\frac{|y_{ij}|}{2\lfloor \exp(sL_i) \rfloor + 1} \leq \exp(-(10s - 3)H_i/k) \leq e^{-\kappa B}/2.$$
 
 <!-- page 40 -->
 
@@ -1482,7 +1457,7 @@ is the value of  $X$  at the given placement. By (9.2) it is at most the larger 
 
 *Moving one leg.* Put the new index  $i$  at  $z = (1 - \alpha)a + \alpha b$ . Read the two matrix products in (10.1) from column  $s$  at  $a$  to row  $r$  at  $b$ . The arrows below give the dimensions of the wires between the indicated linear maps, as in the proof of [36, Lemma 3.2].
 
-## U id R −−−−→ Li R+ −−−−−→ Dj V Dj R− −−−−−→ Li −−−−→ id R
+$$\begin{array}{cccccc} & a & & z & & b \\ U & \mathrm{id} & \xrightarrow{\;R\;} & L_i & \xrightarrow{\;R_+\;} & D_j \\ V & D_j & \xrightarrow{\;R_-\;} & L_i & \xrightarrow{\;R\;} & \mathrm{id} \end{array}$$
 
 In each row start with  $X^{\otimes k}$  placed with its old index  $j$  at the point where  $D_j$  acts. There we sum over  $j$ , while the map at  $z$  leaves  $i$  free. For example, in  $U$  the wire from  $a$  supplies  $s$  to  $z$ , and the wire from  $z$  to  $b$  sums the intermediate index  $u$  in  $\sum_{j,u} X_j(D_j)_{ru}(L_i)_{us}$ . All maps are integral in the exterior bases. Subtracting  $d\log R$  from the two wire contributions in each row and using  $|az| + |zb| = d$  gives
 
@@ -1502,9 +1477,7 @@ The two bounds in (10.2) now read  $N_b + (1 - \alpha)c + o(1)$  and  $N_a - \al
 
 For  $0 \leq \gamma \leq \alpha(1 - \alpha)$  let  $F_\gamma(N)$  be the weighted mean of the four endpoint values with weights as shown,
 
-| 0 1 − α − γ 1 | γ − | N) = Fγ((1 − α)N0a + αN1b + γ(δ1 − δ0). |
-|---------------|-----|-----------------------------------------|
-|---------------|-----|-----------------------------------------|
+$$\begin{array}{c|cc} & a & b \\ \hline 0 & 1 - \alpha - \gamma & \gamma \\ 1 & \gamma & \alpha - \gamma \end{array} \qquad F_\gamma(N) = (1 - \alpha)N_{0a} + \alpha N_{1b} + \gamma(\delta_1 - \delta_0).$$
 
 These weights are nonnegative and sum to one. We want to bound the desired value by  $F_0(N)$  which uses just the diagonal. The one-leg assertion and the induction hypothesis let us interpolate the distinguished leg and the remaining legs independently. This gives the bound  $F_{\alpha(1-\alpha)}(N)$ , since the weights in row 0 are then  $(1 - \alpha)^2$  and  $(1 - \alpha)\alpha$ , and those in row 1 are  $\alpha(1 - \alpha)$  and  $\alpha^2$ .
 
@@ -1514,16 +1487,13 @@ Suppose the bound  $F_\gamma$  holds for every tensor with this many moving legs
 
 entries of the tables with rows
 
-N j,· = U (︁ min{Nja, Njb + c}, Njb)︁ ,
-
-$$N_{j,.}^V = (N_{ja}, \min\{N_{jb}, N_{ja} - c\}).$$
+$$\begin{aligned} N^U_{j,\cdot} &= \big( \min\{N_{ja}, N_{jb} + c\},\ N_{jb} \big), \\ N^V_{j,\cdot} &= \big( N_{ja},\ \min\{N_{jb}, N_{ja} - c\} \big). \end{aligned}$$
 
 First, at either endpoint both operators can act there, giving the original upper bound  $N_{ja}$  or  $N_{jb}$ . Explicitly, let  $B_{iu} = D_u L_i$  for  $U$  and  $B_{iu} = L_i D_u$  for  $V$ . Depending on the location of the old index  $u$ , apply one of the following maps to its leg and the local end of the  $R$ -wire,
 
-$$a: \quad e_u \otimes e_r \longmapsto \sum_{i \circ} (B_{iu})_{rs} e_i \otimes e_s,$$
-$$b: e_u \otimes e_s \mapsto \sum_i (B_{iu})_{rs} e_i \otimes e_r.$$
+$$\begin{aligned} a:\quad e_u \otimes e_r &\longmapsto \sum_{i,s} (B_{iu})_{rs}\, e_i \otimes e_s, \\ b:\quad e_u \otimes e_s &\longmapsto \sum_{i,r} (B_{iu})_{rs}\, e_i \otimes e_r. \end{aligned}$$
 
-In the first map the local wire index is r: the unchanged end at b carries r, and the map at a outputs s. In the second map the local wire index is s: the unchanged end at a carries s, and the map at b outputs r. Other legs are untouched. The alternative in each minimum comes from (10.2) with z = a for U and z = b for V .
+In the first map the local wire index is $r$: the unchanged end at $b$ carries $r$, and the map at $a$ outputs $s$. In the second map the local wire index is $s$: the unchanged end at $a$ carries $s$, and the map at $b$ outputs $r$. Other legs are untouched. The alternative in each minimum comes from (10.2) with $z = a$ for $U$ and $z = b$ for $V$.
 
 In row  $j$  the difference between columns  $a$  and  $b$  is now  $\min(\delta_j, c)$  for  $N^U$  and  $\max(\delta_j, c)$  for  $N^V$ . Since  $c$  is the midpoint of  $\delta_0, \delta_1$ , the signed change of this difference from row 0 to row 1 is  $(\delta_1 - \delta_0)/2$  in both tables. Neither diagonal entry has increased. Consequently
 
@@ -1533,7 +1503,7 @@ To apply the assumed bound  $F_\gamma$  to each nonzero summand, we may subtract
 
 10.2. Copying a shared label. A label shared by two points can be used at each of them in forming tensor restrictions. For ordinary spectral functionals, the copying inequality of [36, Proposition 5.2] bounds the increase by the increment in mean width times the logarithm of the alphabet size. We use a weaker estimate with a direct construction by integral maps, so that it applies also to functionals at finite places. The construction uses quadratic weights as in the proof of that proposition. For an earlier use of such weights to separate a shared leg, see [37, Proposition 3.1].
 
-<span id="page-47-0"></span>Lemma 10.2 (Copying). Suppose a tensor X has distinguished legs at a, b indexed by 1, . . . , M, and is supported on equal values of these indices. Let X′ be obtained by appending a leg at z equal to their common value. Then
+<span id="page-47-0"></span>Lemma 10.2 (Copying). Suppose a tensor $X$ has distinguished legs at $a, b$ indexed by $1, \dots, M$, and is supported on equal values of these indices. Let $X'$ be obtained by appending a leg at $z$ equal to their common value. Then
 
 $$\mathcal{P}(X') \leq \mathcal{P}(X) + (|az| + |zb| - |ab|) \log M.$$
 
@@ -1543,7 +1513,7 @@ Use an  $M$ -wire from  $a$  to  $z$  carrying an index  $i$  and a  $2M$ -wire 
 
 To enforce  $x = y$ , assign integer weights to the surviving entries of the three linear maps. Their sum is
 
-⏞ ⏟⏟ ⏞ x 2 + 2xi a + y ⏞⏟⏟⏞ 2 + (−2xj) ⏞ ⏟⏟ ⏞ = (x − y) 2 .
+$$\underbrace{x^2 + 2xi}_{a} + \underbrace{y^2}_{z} + \underbrace{(-2xj)}_{b} = (x - y)^2.$$
 
 <!-- page 49 -->
 
@@ -1616,11 +1586,7 @@ By a stack at M of tensors with identical legs away from M we mean the tensor ob
 
 <!-- page 51 -->
 
-| L (x) | Dn | M (y) |
-|-------|----|-------|
-|-------|----|-------|
-
-<span id="page-50-0"></span>G A (α) sA = 1 + ℓ + G
+<span id="page-50-0"></span>*[Diagram: a trapezoid-shaped wire diagram over a horizontal baseline from A (index $\alpha$) on the left to T (index $\delta$) on the right. Heavy edges run from A up to L (index $x$), across the top from L to M (index $y$) with dimension $D^n$, and down from M to T; the edges A to L and M to T carry dimensions $m_-^n$ and $m_+^n$. A dashed chord joins A and M. Dotted verticals from L and M meet the baseline, splitting it into segments of length $1$ (A to the foot of L), $\ell$ and $G$ (to T), with the height of L and M marked $t$; the whole baseline is labeled $s_A = 1 + \ell + G$.]*
 
 **FIGURE 3.** The indices of  $W_i$  are in parentheses, and the heavy edges give the wire dimensions. The height and the gap  $LM$  are exaggerated. For an index of size  $m$  shared at  $A, M$ , the excess length of the path through  $L$  over the dashed chord gives the copying bound  $(|AL| + |LM| - |AM|) \log m$ .
 
@@ -1715,7 +1681,7 @@ entries. Half the logarithm of this bound is  $O_{B,n,b_0}(1 + \log(rD))$ , sinc
 
 $$\sum_v n_v \log F_v(E_v) \leq \zeta h/8 + \zeta h/4 - \zeta h + \zeta h/8 = -\sigma_0 h,$$
 
-## $$\max \left\{ \sum_v n_v \log^+ F_v(E_v), \sum_v n_v \log^+ F_v(Y_v) \right\} \leq (3 + \zeta/2)h < 10h.$$
+$$\max \left\{ \sum_v n_v \log^+ F_v(E_v), \sum_v n_v \log^+ F_v(Y_v) \right\} \leq (3 + \zeta/2)h < 10h.$$
 
 In the second line we used the same upper bound  $3h$  for either the chosen probe or its difference at infinity. Taking  $h_1 > 2 \log 2/\sigma_0$ , Proposition 9.3 now gives the asserted estimate.  $\square$ 
 
@@ -1784,15 +1750,12 @@ Expand using (12.2). Each channel using  $B_{ij}$  supplies a vector in  $\text{
 
 The remaining terms. Before inserting probes, mask copies or the decoder, form
 
-$$\mathcal{E}_i = \sum_{I \subset \{1, \dots, n\}} \bigotimes_{j=1}^n B_{ij}(I), \quad B_{ij}(I) = \begin{cases} \Delta_{ij}, & j \in I, \\ B_{ij}, & j \notin I. \end{cases}$$
+$$\mathcal{E}_i = \sum_{\substack{I \subseteq \{1, \dots, n\} \\ |I| > \beta n}} \bigotimes_{j=1}^n B_{ij}(I), \quad B_{ij}(I) = \begin{cases} \Delta_{ij}, & j \in I, \\ B_{ij}, & j \notin I. \end{cases}$$
 
-|I|>βn
 
 <span id="page-54-0"></span>For the error on  $U$ , let  $\mathcal{E}$  be the stack of the  $\mathcal{E}_i$  for  $i < i_*$  with the label at  $M$ . We estimate this stack as a whole to avoid a loss of order  $w \log N$  from summing separately decoded errors. For the other error take  $\mathcal{E} = \mathcal{E}_{i_*}$ . In either case keep  $x, y$  at  $L, M$  and put the packet indices directly below them, the  $b^n$  inputs at  $(0, 0)$  and the  $d_U^n$  outputs at  $(\ell, 0)$ . Figure 4 shows this placement.
 
-M (y, i)
-
-d n V G T
+*[Diagram: a trapezoid with corners L (x) and M (y, i) on the top row and points A and T on the bottom row; the bottom row carries the labels 1, b^n, d_V^n and G. Arrows labeled m^-(x) go from L to A and m^+(y) from M to T. A vertical dashed line marks the cut r_h and a horizontal dashed line marks the cut r_v.]*
 
 FIGURE 4. The two cuts of the same error tensor  $\mathcal{E}$ , shown schematically. The cut between columns gives  $r_h$ , estimated by splitting the discrepancies. The cut between rows gives  $r_v$ , estimated before splitting. The horizontal arrows move the packet indices to  $A, T$  over distances  $1, G$ , respectively. The sloping arrows send copies of the masks.
 
@@ -1804,13 +1767,11 @@ For  $\mathcal{E} = 0$  the corresponding error vanishes, as always happens when
 
 *Horizontal rank.* Transposing the horizontal flattening, we can compute  $r_h$  as the rank of
 
-$$(\mathbb{F}_p^{Db})^{\otimes n} \longrightarrow \bigoplus (\mathbb{F}_p^D \otimes V)^{\otimes n}$$
-
-## z ↦−→ (Eiz)i ,
+$$\begin{aligned} (\mathbb{F}_p^{Db})^{\otimes n} &\longrightarrow \bigoplus_i (\mathbb{F}_p^D \otimes V)^{\otimes n} \\ z &\longmapsto (\mathcal{E}_i z)_i, \end{aligned}$$
 
 where  $i$  runs over the included labels, a singleton for the error on  $C$ . Split each  $\Delta_{ij} = E_{ij} + E'_{ij}$  as in (8.5). In each channel take one of  $B_{ij}, E_{ij}, E'_{ij}$ . Fix such a pattern with  $u$  factors  $E_{ij}$  and  $v$  factors  $E'_{ij}$ , where  $u + v > \beta n$ . Its rank is at most
 
-$$(Db)^n \exp(-\lambda Bu) \min\{1, N \exp(-\kappa Bu)\}.$$
+$$(Db)^n \exp(-\lambda Bu) \min\{1, N \exp(-\kappa Bv)\}.$$
 
 Indeed, the map for this pattern factors through the tensor product obtained by replacing each of the  $u$  corresponding input factors by  $\mathbb{F}_p^{Db} / \bigcap_{i=1}^N \ker E_{ij}$ . Each such quotient has dimension at most  $\exp(-\lambda B) Db$ , giving the first bound for the whole stack. Within one label we can also use the rank bound for each of the  $v$  factors  $E'_{ij}$ . Multiplying the ranks within each label and adding over labels gives the second bound. Either  $u \geq \beta n/2$  or  $v > \beta n/2$ . In the latter case
 
@@ -1822,7 +1783,7 @@ $$\log r_h \leq n \log(Db) - \frac{1}{4}\beta\lambda nB.$$
 
 Vertical rank. Return to the unsplit identity (12.2). For fixed x, y, i, the slice in the bottom row belongs to
 
-$$\bigotimes_{j=1} \text{span}(\{F_\alpha^- : \alpha \text{ an input mask}\} \cup \{F_{ij, \delta}^+ : \delta \text{ an output mask}\}).$$
+$$\bigotimes_{j=1}^{n} \text{span}(\{F_\alpha^- : \alpha \text{ an input mask}\} \cup \{F_{ij, \delta}^+ : \delta \text{ an output mask}\}).$$
 
 Each block in (12.2) is a scalar multiple of a section or of a difference of two sections. This one space works for every subset  $I$  in  $\mathcal{E}_i$ . The two pieces of a split discrepancy need not belong to it.
 
@@ -1844,7 +1805,7 @@ $$P_{\text{id}} + Gn \log(d_V/b) + |MT| \log(r/d) \leq P_{\text{id}} + n(G \log 
 
 The saving of  $20c_0nB$  therefore implies the claim by (12.1).
 
-12.2. One test among many positions. We compare the actual test with its ideal output. Their difference consists of the two kinds of error bounded in Lemma 12.1, each with the other m − 1 factors still present.
+12.2. One test among many positions. We compare the actual test with its ideal output. Their difference consists of the two kinds of error bounded in Lemma 12.1, each with the other $m - 1$ factors still present.
 
 Conclusion of the proof of Proposition 8.2. Assume (12.1) and the hypotheses of Proposition 11.2. We will impose one further lower bound on B independent of n and K.
 
@@ -1855,9 +1816,9 @@ Tensor  $X_m$  with two wires from  $A$  to  $T$ , where  $m = m_*$ . The first 
 $$Z = (m-1)H_0 + P_{\text{id}} + s_A \log m.$$
 By construction, Proposition 11.2, Lemma 11.1 and  $d_V/b \leq C_{\text{dim}}$ ,
 
-$$\begin{aligned} H_p(Y) &\leq mH_0 + L_c + s_A \log m + s_A n \log d_V + o(1) \\ &\leq Z + L_c + n(|MT| + s_A \log C_{\text{dim}}) + o(1). \end{aligned}$$
+$$\begin{aligned} H_p(Y) &\leq mH_0 + L_c + s_A \log m + s_A n \log d_V + o(1) \\ &\leq Z + L_c + n(|MT| + s_A \log C_{\text{dim}}) + o(1). \end{aligned} \quad (12.3)$$
 
-(12.3)
+*The ideal match.* Define $Y_*$ separately by summing the words
 
 <span id="page-55-0"></span>
 $$U^{\otimes(j-1)} \otimes C_{\text{id}} \otimes U^{\otimes(m-j)} \quad (1 \leq j \leq m)$$
@@ -1986,11 +1947,11 @@ Indeed, take violations with the coefficient of  $1 + h(F) + \delta_K$  tending 
 
 **14.1. Changing the field.** For a nonzero fractional ideal  $I$  of a number field  $K$  put  $\nu_K(I) = [K : \mathbb{Q}]^{-1} \log NI$ . We omit the subscript when the field is clear. To work over a splitting field we must control both the change in the truncated count and the new discriminant. The following two bounds will also be used for curves. For triples over number fields, compare Granville and Stark [19, p. 510, Remark following (1)].
 
-<span id="page-59-1"></span>Lemma 14.1. Let L/K be finite of degree b. For a prime p of K, write eP, fP for the ramification indices and residue degrees above it. Then
+<span id="page-59-1"></span>Lemma 14.1. Let $L/K$ be finite of degree $b$. For a prime $\mathfrak{p}$ of $K$, write $e_{\mathfrak{P}}, f_{\mathfrak{P}}$ for the ramification indices and residue degrees above it. Then
 
 $$\sum_{\mathfrak{P}|\mathfrak{p}} \nu_L(\mathfrak{P}) = \nu_K(\mathfrak{p}) \left( 1 - \frac{1}{b} \sum_{\mathfrak{P}|\mathfrak{p}} (e_{\mathfrak{P}} - 1) f_{\mathfrak{P}} \right).$$
 
-The total loss on summing over any set of primes is at most δL − δK. In particular, the primes of K ramified in L have total weight at most b(δL − δK).
+The total loss on summing over any set of primes is at most $\delta_L - \delta_K$. In particular, the primes of $K$ ramified in $L$ have total weight at most $b(\delta_L - \delta_K)$.
 
 *Proof.* Use  $N\mathfrak{P} = (N\mathfrak{p})^{f_{\mathfrak{P}}}$  and  $\sum_{\mathfrak{P} \mid \mathfrak{p}} e_{\mathfrak{P}} f_{\mathfrak{P}} = b$ . The exponent of the relative different at  $\mathfrak{P}$  is at least  $e_{\mathfrak{P}} - 1$  [43, Chapter III, Proposition 13]. Its normalized log norm is  $\delta_L - \delta_K$  by the discriminant formula in a tower. At a ramified prime the loss is at least  $\nu_K(\mathfrak{p})/b$ .  $\square$ 
 
@@ -2063,20 +2024,20 @@ In the rational construction a factor of exponent e left about (e−1)T /2 copie
 
  $(e-1)/(2e)$  is largest for  $e = E$ , so we put all the variation at infinity into this factor, even if  $I_{jE}$  is the unit ideal. Use (14.2) on  $I_{je}$  to choose  $g_{je}$  with target logs
 
-tjev = {︄ ν(Ije) (e < E), ν(IjE) + (xjv − L ′ )/E (e = E).
+$$t_{jev} = \begin{cases} \nu(I_{je}) & (e < E), \\ \nu(I_{jE}) + (x_{jv} - L'_j)/E & (e = E). \end{cases}$$
 
 The means have the required values and  $\sum_e e t_{jev} = x_{jv}$  for every  $v \mid \infty$ . Hence in
 
 <span id="page-62-2"></span><span id="page-62-1"></span>
 $$A_j = c_j \prod_{e=1}^E g_{je}^e$$
 
-the multiplier  $c_j$  is small. Its infinite log moduli are  $o(H)$  and its denominator ideal is the product of the excess ideals  $(g_{je}I)_{je}^{-1}$  to powers  $e$ , of total normalized log norm  $o(H)$ .
+the multiplier  $c_j$  is small. Its infinite log moduli are  $o(H)$  and its denominator ideal is the product of the excess ideals  $(g_{je}) I_{je}^{-1}$  to powers  $e$ , of total normalized log norm  $o(H)$ .
 
 Choose a small integral primitive element  $\alpha$  of  $K$  by Lemma 14.2. The absolute discriminant of its monic minimal polynomial is a positive integer of log size  $o(H)$  divisible by  $[\mathcal{O}_K : \mathbb{Z}[\alpha]]$ . Multiply every  $g_{je}$  by this integer, adjusting  $c_j$  to preserve the factorization. Now  $g_{je} \in \mathbb{Z}[\alpha]$ . Multiply all  $A_j$ , and hence all  $c_j$ , by a common positive rational integer of log size  $o(H)$  clearing the denominators of the  $c_j$ . The relations among the  $A_j$  are unchanged. We use the same notation for the new quantities, since the log sizes, log norms and  $R$  change by at most  $o(H)$ .
 
 With  $G_{je} = \max_{v|\infty} \log |g_{je}|_v$  we have
 
-$$\sum eG_{je} = M_j + o(H), \quad E(G_{jE} - \log |g_{jE}|_v) = M_j - x_{jv} + o(H), \quad (14.5)$$
+$$\sum_e eG_{je} = M_j + o(H), \quad E(G_{jE} - \log |g_{jE}|_v) = M_j - x_{jv} + o(H), \quad (14.5)$$
 
 $$\sum_{j,e} \nu((g_{je})) \leq R + \frac{1}{E} \sum_j L'_j + o(H), \quad \sum_{j,e} e \nu((g_{je})) = \sum_j L'_j + o(H). \quad (14.6)$$
 
@@ -2090,7 +2051,7 @@ We need rational integer parameters z from which we can recover y up to finitely
 
 <span id="page-62-0"></span>**Proposition 14.3.** *On a subsequence there are tuples  $z = (z_1, \dots, z_{a_0})$  of small rational integers and fixed polynomials  $f_a \in \mathbb{Z}[z, Y]$  of positive  $Y$ -degrees  $d_a$  with*
 
-$$f_a(z, y_a) = 0, \quad B(z) \neq 0, \quad B = \prod (\text{lcY}(f_a) \text{ DiscY}(f_a)).$$
+$$f_a(z, y_a) = 0, \quad B(z) \neq 0, \quad B = \prod_a \big(\mathrm{lc}_Y(f_a)\, \mathrm{Disc}_Y(f_a)\big).$$
 
 The algebra
 
@@ -2153,21 +2114,21 @@ First we impose the directional vanishing conditions of Section 3 simultaneously
 
 <!-- page 66 -->
 
-Instead we first reduce the whole expression in the fixed root basis, with degree bound O(D). One change of basis then adds only O(P), which fits within O(D).
+Instead we first reduce the whole expression in the fixed root basis, with degree bound $O(D)$. One change of basis then adds only $O(P)$, which fits within $O(D)$.
 
 **15.1. Witt coordinates of simple roots.** Use the equations  $f_a(z, y_a) = 0$  and the localization at  $B(z)$  of Proposition 14.3. Write  $z_0, y_0$  for tuples of base slots. In characteristic  $p$ , take as coefficient algebra
 
 $$\mathcal{B} = \overline{\mathbb{F}}_p[\text{slots of } z, 1/B(z_0), y_0] / (f_a(z_0, y_{a,0}))_a.$$
 
-We take  $p > E$  sufficiently large throughout. The basis over the localized slot ring is  $y_0^J 0 \leq J_a < d_a$ , of size  $b_{\text{alg}}$ . We call these  $J$  the basis indices. All degree bounds on this algebra concern the coefficients in this basis. The constants in  $O(\cdot)$  in this section may depend on the fixed equations,  $E, r$ , the field degree bound, and auxiliary constants chosen before  $k$ . In particular they are independent of  $k$ , the list of labels,  $p$  and  $T$ .
+We take  $p > E$  sufficiently large throughout. The basis over the localized slot ring is  $y_0^J$ ,  $0 \leq J_a < d_a$ , of size  $b_{\text{alg}}$ . We call these  $J$  the basis indices. All degree bounds on this algebra concern the coefficients in this basis. The constants in  $O(\cdot)$  in this section may depend on the fixed equations,  $E, r$ , the field degree bound, and auxiliary constants chosen before  $k$ . In particular they are independent of  $k$ , the list of labels,  $p$  and  $T$ .
 
 <span id="page-65-0"></span>**Lemma 15.1.** *There is a unique tuple  $y$  of Witt roots of  $f_a(z, y_a) = 0$  over  $\mathcal{B}$  with the indicated bases. Each slot  $y_{a,h}$  can be written with denominator  $B(z_0)^{O(p^h)}$  and weighted numerator degree  $O(p^h)$ . Hence a scalar polynomial over  $\overline{\mathbb{F}}_p$  of weighted degree at most  $L \geq 1$  in the slots of  $z, y$  has, after this substitution, denominator exponent and numerator degree  $O(L)$ .*
 
-Under a Witt increment z ↦→ z + Ξ, lift the same roots, that is, retain their values modulo the ideal of increments. The h-th slot of the Witt difference ya(z + Ξ) − ya(z) has index at least p h in Ξ.
+Under a Witt increment $z \mapsto z + \Xi$, lift the same roots, that is, retain their values modulo the ideal of increments. The $h$-th slot of the Witt difference $y_a(z + \Xi) - y_a(z)$ has index at least $p^h$ in $\Xi$.
 
 *Proof.* The unique lifts used here are instances of formal étaleness [44, Tag 00UP]. For the general interaction of étale algebras and Witt vectors see also [6]. We describe the lifts explicitly to keep track of degrees. Once the earlier slots are known, slot  $h > 0$  of the equation is linear in  $y_{a,h}$  with unit coefficient
 
-$$(\partial_Y f_a(z_0, y_{a,0}))^{p''}.$$
+$$(\partial_Y f_a(z_0, y_{a,0}))^{p^h}.$$
 
 Indeed changing this slot adds a pure slot of index h to the root through that index. Its square vanishes in this truncation, and multiplication by the derivative gives the stated coefficient by the pure-slot formula.
 
@@ -2196,8 +2157,6 @@ scalar equations, with  $C_0$  independent of  $M, T_0, p$ . Indeed  $X_1 = X - 
 Choose  $M$  large enough that the ratio of the two monomial counts at  $(M + C_0)D_0$  and  $MD_0$  is at most two for all sufficiently large  $T_0$ . Indeed, comparing with simplex volumes by attaching one positive mesh cell at each lattice point gives the upper bound
 
 $$\left( \frac{M + C_0 + sa_0/T_0}{M} \right)^{sa_0},$$
-
-## M
 
 where  $a_0$  is the number of free parameters  $z$ . For  $a_0 = 0$  the ratio is one. We now fix  $T_0 \geq s^6$  large enough for both counts. The number of scalar conditions is at most
 
@@ -2339,7 +2298,7 @@ Increasing  $C_2$  accommodates this bound with the stated  $J_0$  degrees to sp
 $$D_i = \prod_e \partial_Y f_a(z_i, y_{a,i}), \quad J_0 = \lceil \rho T \rceil, \quad L_j^{\text{row}} = \lceil \mu_j T \rceil + C_2 T - \sum_e b'_e l_{je}.$$
 <span id="page-71-0"></span>The nonzero algebraic integer  $D_i$  has height  $o(H_i)$ . In the  $j$ -th block take the functions  $\mathcal{R}_{j,I,J}(t, \hat{y}) = h_j(t, \hat{y}) t^I \hat{y}^J$ ,  $|I| \leq L_j^{\text{row}}$ ,  $0 \leq J_a < d_a$ ,  $h_j = \prod g_{je} (t_{\text{dig}}, \hat{y}_\alpha)^{b'_e}$ . (16.1)
 
-## For a multi-index $U$ in $f$ variables with $|U| \leq J_0$ , define
+For a multi-index $U$ in $f$ variables with $|U| \leq J_0$ , define
 
 <span id="page-71-1"></span>
 $$S_{i,j}[(j, I, J), U] = D_i^{2J_0} [u^U] \mathcal{R}_{j,I,J}(\mathbf{z}_i + u, \hat{y}_i(\mathbf{z}_i + u)). \quad (16.2)$$
@@ -2376,7 +2335,7 @@ $$\frac{1}{T} \sum_{j<j'} \nu((Q_j, Q_{j'})) \leq \frac{1}{2} \sum_{j<j'} \nu((A
 
 by (14.3). We may therefore add the individual savings up to this error. From (16.3), (14.6) and  $\sum_j L'_j \leq rH + o(H)$  we obtain
 
-$$-\frac{1}{T} \sum_{v\downarrow\infty} n_v \min_j \log \|S_j\|_v \geq \sum_{j,e} \frac{v_e}{T} \nu((g_{je})) - o(H)$$
+$$-\frac{1}{T} \sum_{v\nmid\infty} n_v \min_j \log \|S_j\|_v \geq \sum_{j,e} \frac{v_e}{T} \nu((g_{je})) - o(H)$$
 
 <span id="page-72-1"></span>
 $$\geq \frac{1}{2} \left( \sum_j L'_j - R \right) - r \left( 3\epsilon + \frac{1}{2E} \right) H - o(H). \quad (16.4)$$
@@ -2425,8 +2384,6 @@ The resulting count sees every point above the marked values, including points w
 **17.1. The contribution of ramification.** Let  $C \subset \mathbf{P}_K^m$  and  $D$  satisfy the hypotheses of Theorem C. Thus  $N = \deg C$ ,  $g$  is the genus,  $F_i$  cut out  $C$  scheme-theoretically, and  $D$  is a Galois-stable set of geometric points. If the list of equations is empty, it cuts out the whole ambient projective space. As  $C$  is a curve, this is  $\mathbf{P}_K^1$  in its degree-one embedding. In the argument below its Jacobian matrix of equations has no rows and rank zero. We can assume  $2g - 2 + \#D > 0$ , since otherwise the coefficient of  $h(P)$  in the theorem is negative. Put
 
 $$\mathcal{H} = 1 + \sum_i h(F_i) + \sum_{Q \in D} h(Q).$$
-
-## $$\frac{D}{Q \in D}$$
 
 Choose a coordinate  $X$  not identically zero on  $C$ , and a linear form  $Y$  avoiding the at most  $N$  points where  $X = 0$ . Coefficients in  $\{0, \dots, N\}$  suffice. Indeed, the product of the linear conditions to be avoided is a nonzero polynomial of degree at most  $N$ , so it cannot vanish on the whole grid. Write
 
@@ -2514,7 +2471,7 @@ for all  $Q \in V$  and  $j$  with  $Q_j \neq 0$ . On each such chart this is eq
 
 If  $R(P) = 0$ , then  $h(P) \ll_b \mathcal{H}$  by Lemma 17.1(ii), since  $R$  cuts out a finite set on  $C$ . Summing (17.3) over  $Q \in V$  gives the result in this case.
 
-Suppose R(P) ̸= 0. On each of the chosen charts write
+Suppose  $R(P) \neq 0$ . On each of the chosen charts write
 
 $$R(x) - \sum_i A_{i,Q,j}(x) F_i(x) = \sum_{|\alpha| > b} c_{Q,j,\alpha}(x - q)^\alpha.$$
 

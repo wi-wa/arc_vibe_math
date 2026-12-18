@@ -12,9 +12,7 @@ September 23, 2026
 
 We prove that every centered log-concave probability measure with a Lebesgue density on  $\mathbb{R}^n$  and linear subgaussian parameter  $a$  satisfies  $\text{Ent}_\mu(f^2) \leq Ca^2 \int |Df|^2 d\mu$  for compactly supported smooth  $f$ , with one universal constant  $C$ . This resolves positively the dimension-free logarithmic Sobolev conjecture for subgaussian log-concave measures.
 
-## 1
-
-## Introduction
+## 1 Introduction
 
 A logarithmic Sobolev inequality controls the entropy of a function by its Dirichlet energy. Besides implying a Poincaré inequality, it gives Gaussian concentration for Lipschitz functions. For a log-concave measure, a natural question is whether Gaussian tails of all *linear* functions already force this stronger conclusion. We prove that they do, with a constant independent of dimension.
 
@@ -71,9 +69,7 @@ gives the Gaussian prediction identity used here. We prove its conditional integ
 
 Write  $R(\nu)$  for the best constant in the convention
 
-| Entν(f 2 ) ≤ 2R(ν) ∫  Df  2 dν. | (1.2) |
-|---------------------------------|-------|
-|---------------------------------|-------|
+$$\mathrm{Ent}_\nu(f^2) \leq 2R(\nu) \int |Df|^2 \, d\nu. \quad (1.2)$$
 
 Failure of Theorem 1.1 would give, after truncation, a weak quadratic tilt, and dilation, a sequence of compactly supported log-concave laws  $\mu$  such that  $R(\mu) = 1$  while their linear subgaussian parameters tend to zero. The argument derives incompatible descriptions of fluctuations associated with these normalized laws.
 
@@ -85,7 +81,7 @@ An exact change-of-reference identity shows that  $\eta$  itself satisfies a log
 
 The crucial extra information concerns prediction of  $w(Y)$  from a noisy observation of  $Y \sim \eta$ . With  $I = \mathbb{E}_\eta|w|^2$  and a fresh independent standard Gaussian  $G$ , we prove the limiting identity
 
-$$\frac{\mathbb{E}|\mathbb{E}[w(Y) \mid Y + \sqrt{r} G]|^2}{r} \rightarrow e^{-r}$$
+$$\frac{\mathbb{E}|\mathbb{E}[w(Y) \mid Y + \sqrt{r} G]|^2}{I} \longrightarrow e^{-r}$$
 
 on a fixed positive interval of noise variances. It follows by matching entropy contraction with an entropy-loss comparison proved using repeated Gaussian observations. At each observation, we discard at most one direction: the difference between the conditional means under two competing priors. Independent copies make the accumulated cost of discarding these directions negligible.
 
@@ -187,7 +183,7 @@ Couple a trajectory started at  $x$  to an independent stationary initial point 
 
 tails, this proves convergence of  $P_t q$  to  $\mathbb{E}_\pi q$  for bounded Lipschitz  $q$ , and hence convergence of its entropy to zero. Integrating the preceding two displays gives  $\text{Ent}_\pi(q) \leq \frac{1}{2} \int |Dq|^2/q d\pi$ . Apply this to  $q = f^2 + \varepsilon$  and let  $\varepsilon \downarrow 0$ .
 
-For general U, take its quadratic infimal convolutions
+For general  $U$ , take its quadratic infimal convolutions
 
 $$U_j(x) = \inf_z \{U(z) + j|x - z|^2\}.$$
 
@@ -200,12 +196,11 @@ $$\left| D_x \left( \int f(x, y)^2 d\pi_2(y) \right)^{1/2} \right|^2 \leq \int |
 Approximation removes zeros of the fiber norm. The variance version uses conditional variance and differentiation of the fiber mean. In particular, independent addition gives
 
 $$R(\text{Law}(X + Z)) \leq R(\text{Law}(X)) + R(\text{Law}(Z)). \quad (2.2)$$
+
 Second, Herbst's argument (see [14, Section 2.3]) shows that, if  $R(\pi) \leq R$ , every integrable 1-Lipschitz function  $u$  satisfies
 
 <span id="page-6-1"></span>
-$$\log \mathbb{E}_\pi e^{t(u - \mathbb{E}_\pi u)} \leq Rt^2/2.$$
-
-(2.3)
+$$\log \mathbb{E}_\pi e^{t(u - \mathbb{E}_\pi u)} \leq Rt^2/2. \quad (2.3)$$
 
 For a bounded smooth  $u$ , applying the inequality to  $e^{tu/2}$ , and writing  $\psi(t) = \log \mathbb{E}e^{tu}$ , gives  $t\psi'(t) - \psi(t) \leq Rt^2/2$ . Integrate the derivative of  $\psi(t)/t$  from zero. Bounded Lipschitz truncations and Fatou's lemma prove the assertion in general. In particular the conclusion applies to linear forms whenever their first moments are finite.
 
@@ -215,9 +210,9 @@ $$A_\pi = -\Delta - D \log \pi \cdot D.$$
 
 *This nonnegative symmetric operator is essentially self-adjoint in  $L^2(\pi)$ , and  $C_c^\infty$  is a core for its closure. In particular, if  $f \in L^2(\pi)$  and the distribution  $A_\pi f$  belongs to  $L^2(\pi)$ , then  $f \in \text{Dom}(A_\pi)$ . Its semigroup  $P_u = e^{-uA_\pi}$  preserves constants and is realized by the stationary diffusion*
 
-$$dY_u = \sqrt{2} dB_u + D \log \pi(Y_u) du, \quad Y_0 \sim \pi.$$
+$$dY_u = \sqrt{2} dB_u + D \log \pi(Y_u) du, \quad Y_0 \sim \pi. \quad (2.4)$$
 
-(2.4)
+*For  $f \in \text{Dom}(A_\pi)$  the stationary Itô formula holds in  $L^2$ , with drift  $-A_\pi f$  and martingale integrand  $\sqrt{2}\,Df$ .*
 
 <!-- page 8 -->
 
@@ -306,13 +301,15 @@ Suppose that the conclusion of Theorem 1.1 is false. This section constructs, fr
 
 ## 3.1 Normalization and Gaussian regularization
 
-<span id="page-9-4"></span>Lemma 3.1 (Normalized counterexamples). Failure of Theorem 1.1 produces a sequence of centered, compactly supported, full dimensional log-concave probabilities µ such that
+<span id="page-9-4"></span>Lemma 3.1 (Normalized counterexamples). Failure of Theorem 1.1 produces a sequence of centered, compactly supported, full dimensional log-concave probabilities  $\mu$  such that
 
 <span id="page-9-2"></span>
 
-|                                               | R(µ) = 1, sup Eµe ⟨X,θ⟩ 2/a2 ≤ 2, a −→ 0.  θ =1 | (3.1) |
-|-----------------------------------------------|-------------------------------------------------|-------|
-| For an absolute constant C, they also satisfy | log Eµe v·X ≤ Ca2  v  2 , Covµ(X) ≤ Ca2 Id.     | (3.2) |
+$$R(\mu) = 1, \qquad \sup_{|\theta|=1} \mathbb{E}_\mu e^{\langle X,\theta\rangle^2/a^2} \leq 2, \qquad a \longrightarrow 0. \quad (3.1)$$
+
+For an absolute constant $C$, they also satisfy
+
+$$\log \mathbb{E}_\mu e^{v \cdot X} \leq Ca^2|v|^2, \qquad \mathrm{Cov}_\mu(X) \leq Ca^2\mathrm{Id}. \quad (3.2)$$
 
 <span id="page-9-3"></span>Proof. Choose laws and compact smooth tests for which the entropy-to-energy ratio divided by the squared marginal parameter tends to infinity. The tests may be chosen with positive energy: a smooth test of zero energy is constant on the connected interior of the convex support, and its
 
@@ -522,23 +519,23 @@ $$\log \mathbb{E}_{\mu_s} e^{v \cdot Y} \leq C_J |v|^2, \quad \log \mathbb{E}_{\
 The first follows by independent Gaussian addition and Equation (3.2); the second follows by conditional Jensen from that equation. Entropy duality, optimized over the scalar multiple of each unit vector, gives
 
 <span id="page-15-0"></span>
-$$|p| \leq C_J \sqrt{D_0}, \quad |\mathbb{E}_\sigma b_s(Y)| \leq C a \sqrt{D_0}.$$
-
-(3.17)
+$$|p| \leq C_J \sqrt{D_0}, \quad |\mathbb{E}_\sigma b_s(Y)| \leq C a \sqrt{D_0}. \quad (3.17)$$
 
 All expectations exist. More explicitly, compact support of  $X$  makes  $\mathbb{E}_{\mu_s} e^{c|Y|^2} < \infty$  for some  $c > 0$ , entropy duality then implies  $\mathbb{E}_{\sigma} |Y|^2 < \infty$ . The latter fact is used only for integrability, not for a uniform bound in dimension.
 
 Let  $\sigma_u$  be the translate of  $\sigma$  by  $-up$ ,  $0 \leq u \leq 1$ , and let  $D_u = H(\sigma_u \mid \mu_s)$ . Change of variables in entropy and the Hessian bound give
 
-$$\begin{aligned} D_u &= D_0 + \mathbb{E}_\sigma[V_s(Y - up) - V_s(Y )] \\ &\leq D_0 - u|p|^2/s + up \cdot \mathbb{E}_\sigma b_\sigma(Y)/s + u^2|p|^2/(2s) \leq C_s D_0. \end{aligned}$$
+$$\begin{aligned} D_u &= D_0 + \mathbb{E}_\sigma[V_s(Y - up) - V_s(Y )] \\ &\leq D_0 - u|p|^2/s + u\, p \cdot \mathbb{E}_\sigma b_s(Y)/s + u^2|p|^2/(2s) \leq C_J D_0. \end{aligned}$$
 
 Thus Equation (3.17), applied to  $\sigma_u$ , implies  $|\mathbb{E}_\sigma b_s(Y - up)| \leq C_J a \sqrt{D_0}$  uniformly in  $u$ . Differentiating the exact entropy expression, and then integrating, gives
 
 <span id="page-15-2"></span><span id="page-15-1"></span>
 $$D_1 = D_0 - \frac{|p|^2}{2s} + O_J(aD_0). \quad (3.18)$$
 
-Indeed its derivative is  $-(1-u)|p|^2/s + p \cdot \mathbb{E}_\sigma b_s(Y - up)/s$ .  
-Write  $r(Y) = D \log(d\sigma/d\mu_s)(Y)$  in the weak square-root sense. Its mean is  
+Indeed its derivative is  $-(1-u)|p|^2/s + p \cdot \mathbb{E}_\sigma b_s(Y - up)/s$ .
+
+Write  $r(Y) = D \log(d\sigma/d\mu_s)(Y)$  in the weak square-root sense. Its mean is
+
 $$\mathbb{E}_\sigma r = \mathbb{E}_\sigma DV_s = (p - \mathbb{E}_\sigma b_s)/s. \quad (3.19)$$
 
 To justify this for finite Fisher information, the Lebesgue density  $q$  of  $\sigma$  has weak derivative  $Dq = q(r - DV_s) \in L^1$ :  $r$  is square integrable and  $DV_s$  has linear growth. Integrating against expanding cutoffs gives  $\int Dq = 0$  and hence Equation (3.19).
@@ -572,7 +569,7 @@ We can now obtain estimates that are uniform along the counterexample sequence. 
 
 $$R(\eta) \leq \lambda^{-1}, \quad w \in \text{Dom}(A_\eta)^n, \quad A_\eta w = (\lambda \text{Id} - K_s)w. \quad (3.22)$$
 
-## They can be chosen as follows.
+They can be chosen as follows.
 
 (i) If  $R_s > R_s^P$ , take the optimizer  $f$  of Lemma 3.4 and set
 
@@ -758,7 +755,7 @@ The next comparison relates the entropy lost under heat flow to the conditional 
 
 The choice of observation directions is related to function-preserving stochastic localization. Eldan–Koehler–Zeitouni [7, Section 2, Lemma 2] use controls approximating projection orthogonal to the covariance of the signal with a selected function. Chen and Eldan [6, Sections 2.4.2 and 3.2.3, Equation (27)] express the entropy drift through the difference of means under a measure and its normalized likelihood tilt, in a continuous-time setup with positive definite controls. Below we prove the cancellation and its error directly for finite Gaussian observations with singular projections, and use independent copies to control the discarded directions.
 
-<span id="page-21-0"></span>Lemma 4.2 (Entropy loss under a Gaussian observation). Let p and q be smooth strictly positive probability densities on R d , with q log-concave. Suppose
+<span id="page-21-0"></span>Lemma 4.2 (Entropy loss under a Gaussian observation). Let  $p$  and  $q$  be smooth strictly positive probability densities on  $\mathbb{R}^d$ , with  $q$  log-concave. Suppose
 
 $$H_0 = H(p \mid q) < \infty, \quad w = D \log(p/q), \quad I = \mathbb{E}_p |w|^2 < \infty, \quad \mathbb{E}_p e^{c |Y|^2} < \infty$$
 
@@ -779,31 +776,29 @@ where all Gaussian noises are independent. The same measurable rule is used unde
 
 For each realized retained history the likelihood, as a function of Y , is a Gaussian quadratic factor of precision
 
-| B = bId + δ −1 (1 − Pi) ⪰ bId. m∑ | (4.10) |
-|-----------------------------------|--------|
-|-----------------------------------|--------|
+$$B = b\mathrm{Id} + \delta \sum_{i=0}^{m-1} (1 - P_i) \succeq b\mathrm{Id}. \quad (4.10)$$
 
 <!-- page 23 -->
 
-There is no extra likelihood factor from the choices of Pi : each choice was already determined by the retained past. The factor is the same for both priors. Thus the posterior base has curvature at least B, and the posterior relative score is still W.
+There is no extra likelihood factor from the choices of  $P_i$ : each choice was already determined by the retained past. The factor is the same for both priors. Thus the posterior base has curvature at least B, and the posterior relative score is still W.
 
 We next bound the relative entropy lost in the additional observations. Condition on a retained history at one step and put  $Q = 1 - P_i$ . The projected posterior means agree. After subtracting their common mean, let  $X_c$  denote either centered projected signal in  $\text{ran } Q$ , whose dimension is at most  $Nd$ . The base posterior has curvature at least  $b\text{Id}$ . Its centered linear moment bound and integration over a Gaussian vector give
 
-$$\mathbb{E}_q[e^{\kappa|X_c|}^2 \mid \mathcal{H}_i] \leq (1 - 2\kappa/b)^{-Nd/2}, \quad 0 < 2\kappa < b.$$
+$$\mathbb{E}_q[e^{\kappa|X_c|^2} \mid \mathcal{H}_i] \leq (1 - 2\kappa/b)^{-Nd/2}, \quad 0 < 2\kappa < b.$$
 
 For the alternative, write  $a_i = \mathbb{E}_p[Y \mid \mathcal{H}_i]$ . For any sufficiently small  $\kappa > 0$ , conditional Jensen gives
 
-$$\mathbb{E}_p[e^{\kappa|Q(Y-a_i)|^2} \mid \mathcal{H}_i] \leq e^{2\kappa|a_i|^2} \mathbb{E}_p[e^{2\kappa|Y|^2} \mid \mathcal{H}_i] \leq (\mathbb{E} [1 + 2\kappa|Y|^2 + a_i^2])^2$$
+$$\begin{aligned}\mathbb{E}_p[e^{\kappa|Q(Y-a_i)|^2} \mid \mathcal{H}_i] & \leq e^{2\kappa|a_i|^2} \mathbb{E}_p[e^{2\kappa|Y|^2} \mid \mathcal{H}_i] \\ &\leq \left(\mathbb{E}_p[e^{2\kappa|Y|^2} \mid \mathcal{H}_i]\right)^2.\end{aligned}$$
 
 Squaring and applying conditional Jensen once more shows that its square, averaged over  $\mathcal{H}_i$ , is bounded by  $\mathbb{E}_p e^{8\kappa|Y|^2} < \infty$ . These bounds hold for every history sigma-field, so their constants do not depend on the mesh or on the adaptive choices.
 
 Let  $h_p, h_q$  be the output densities of  $\sqrt{\delta}X_c + G$  in ran  $Q$  and let  $\phi$  be standard Gaussian density there. Centering and Jensen give the pointwise bound
 
-$$\frac{h_q(x)}{\phi(x)} = \mathbb{E}_q e^{\sqrt{\delta} \cdot X_c - \delta |X_c|^2/2} \geq e^{-\delta N d/(2b)}.$$
+$$\frac{h_q(x)}{\phi(x)} = \mathbb{E}_q e^{\sqrt{\delta}\, x \cdot X_c - \delta |X_c|^2/2} \geq e^{-\delta N d/(2b)}.$$
 
 For either conditional signal, using a conditionally independent copy  $X'_c$  and integrating the Gaussian kernel gives
 
-∥ ∥ ∥ ∥ h ϕ − 1 ∥ ∥ ∥ ∥ 2 L2(ϕ) = E[e δXc·X′ c | Hi ] − 1.
+$$\left\| \frac{h}{\phi} - 1 \right\|_{L^2(\phi)}^2 = \mathbb{E}[e^{\delta X_c \cdot X'_c} \mid \mathcal{H}_i] - 1.$$
 
 The linear term vanishes because  $X_c$  is centered. The bound  $|e^t - 1 - t| \leq t^2 e^{|t|}/2$ , followed by  $|X_c \cdot X'_c| \leq (|X_c|^2 + |X'_c|^2)/2$ , bounds the last expression by  $C\delta^2$  times the square of a small conditional exponential-square moment. The preceding moment bounds therefore give
 
@@ -1038,13 +1033,12 @@ $$\mathbb{E}_\eta b_s b_s^* \preceq D, \quad \mathbb{E}_\eta M_s \preceq D/s. \q
 For each deterministic projection  $Q$  of rank  $l \geq 1$ , the original subgaussian assumption gives
 
 $$\log \mathbb{E}_\mu \exp \left( \frac{|QX|^2}{Ca^2} \right) \leq Cl. \quad (4.30)$$
+
 Indeed choose a  $1/2$ -net of the unit sphere in  $\text{ran } Q$  with at most  $5^l$  points. The norm  $|QX|$  is at most twice the largest absolute linear form over this net, and bounding the exponential of a maximum by the sum proves the claim.
 
 In the strict case, form the joint law by first drawing  $Y_0$  from  $\eta$  and then drawing  $X$  from the original posterior kernel. Its entropy relative to the original joint law of  $(X, X + \sqrt{s}G)$  is exactly  $H_0 = I/(2\lambda)$ . Data processing therefore bounds the entropy of its  $X$ -marginal relative to  $\mu$  by  $H_0$ . Applying the entropy variational inequality to Equation (4.30) gives
 
-$$\text{tr}(QD) \leq Ca^2(H_0 + l).$$
-
-(4.31)
+$$\text{tr}(QD) \leq Ca^2(H_0 + l). \quad (4.31)$$
 
 If the spectral subspace of  $D$  above  $\tau > 0$  has dimension  $l$ , then  $\tau l \leq Ca^2(H_0 + l)$ . For sufficiently small  $a$  this implies  $l \leq 2Ca^2H_0/\tau = O_\tau(I)$ ; the assertion is trivial when  $l = 0$ . The spectral subspace of  $\mathbb{E}ww^*$  above  $\epsilon$  has dimension at most  $I/\epsilon$ , since its trace is  $I$ . Take  $V_\epsilon$  to be the span of this subspace and the spectral subspace of  $D$  above  $s\epsilon$ . Its dimension is at most  $C_\epsilon I$ , and Equation (4.29) gives all three bounds in Equation (4.26).
 
@@ -1054,7 +1048,7 @@ In the gap case, averaging the original posterior under  $\eta = \mu_s$  gives  
 
 ## 5 A symmetric hierarchy of nearly first eigenfunctions
 
-The prediction curve from Section 4 determines much more than the norm of a conditional mean. Its Gaussian Bessel inequality is asymptotically saturated at every fixed derivative order. We use this saturation to construct symmetric tensors whose derivatives remain nearly first eigenfunctions. We then show that every tensor has negligible energy in the curvature directions of µs. Throughout this section, coefficient norms are unnormalized Euclidean norms, including for tensors of high order.
+The prediction curve from Section 4 determines much more than the norm of a conditional mean. Its Gaussian Bessel inequality is asymptotically saturated at every fixed derivative order. We use this saturation to construct symmetric tensors whose derivatives remain nearly first eigenfunctions. We then show that every tensor has negligible energy in the curvature directions of  $\mu_s$ . Throughout this section, coefficient norms are unnormalized Euclidean norms, including for tensors of high order.
 
 For a tensor field with  $d$  slots, differentiation appends a last slot. A matrix subscript, such as  $K_1$ , specifies the slot on which it acts. Write  $\|F\|_2^2 = \mathbb{E}_\eta |F|^2$  and  $\langle F, G \rangle_2 = \mathbb{E}_\eta \langle F, G \rangle$ . Every occurrence of  $A$  on a tensor means its componentwise action. The following formulation records precisely the inputs used in the construction; the dimension and  $I$  may vary along the sequence.
 
@@ -1079,7 +1073,9 @@ For every fixed  $0 < r < 1/4$ , one has  $m(r) \rightarrow e^{-r}$ .
 
 (ii) *For every fixed  $c < \infty$ ,*
 
-<span id="page-29-3"></span>Π2=Π=Π∗ deterministic sup ∥Πw∥ 2 2 = o(I). (5.2)
+<span id="page-29-3"></span>
+
+$$\sup_{\substack{\Pi^2=\Pi=\Pi^* \text{ deterministic} \\ \operatorname{rank}\Pi \leq cI}} \|\Pi w\|_2^2 = o(I). \quad (5.2)$$
 
 <span id="page-29-2"></span>For every  $\epsilon > 0$  there is a deterministic projection  $\Pi_\epsilon$  of rank at most  $C_\epsilon I$  such that
 
@@ -1091,12 +1087,17 @@ eventually along the sequence.
 <span id="page-29-6"></span><span id="page-29-0"></span>
 $$\mathbb{E} \operatorname{tr}(C_r \mathbf{1}_{\{C_r > a\}}) = o(I). \quad (5.4)$$
 
-No conditional covariance-tail assumption is made when ω = 0.
+No conditional covariance-tail assumption is made when $\omega = 0$.
 
 *Then there are totally symmetric tensor fields  $T_l$  of order  $l + 1$ , for every fixed integer  $l \geq 0$ , with  $T_0 = w$ , such that*
 
 <span id="page-29-4"></span><span id="page-29-1"></span>
-$$\begin{aligned}\|T_l\|_2^2 &= (1 + o(1))I, \quad \|(A - 1)T_l\|_2 = o(\sqrt{I}), \\ \|DT_l - T_{l+1}\|_2 &= o(\sqrt{I}). \\ \langle T_l, K_1 T_l \rangle_2 &= o(I). \\ \sup \quad \|\Pi_1 T_l\|_2^2 &= o(I) \quad \text{for every fixed } c < \infty.\end{aligned}\quad (5.5) \\ \Pi^2 = \Pi = \Pi^* \quad \text{deterministic} \\ \text{rank } \Pi &< cI \end{aligned}$$
+
+$$\begin{aligned}\|T_l\|_2^2 &= (1 + o(1))I, \qquad \|(A - 1)T_l\|_2 = o(\sqrt{I}), \\ \|DT_l - T_{l+1}\|_2 &= o(\sqrt{I}). \end{aligned} \quad (5.5)$$
+
+$$\langle T_l, K_1 T_l \rangle_2 = o(I). \quad (5.6)$$
+
+$$\sup_{\substack{\Pi^2=\Pi=\Pi^* \text{ deterministic} \\ \operatorname{rank}\Pi \leq cI}} \|\Pi_1 T_l\|_2^2 = o(I) \qquad \text{for every fixed } c < \infty. \quad (5.7)$$
 
 *Every  $T_l$  belongs componentwise to  $\text{Dom } A$ . For  $l \geq 1$  it can be chosen in  $\bigcap_{p \geq 1} \text{Dom } A^p$ . By symmetry, the specified slot in Equations (5.6) and (5.7) may be any slot. All assertions can be made simultaneous for any fixed finite collection of levels and parameters.*
 
@@ -1352,9 +1353,7 @@ Use the expansion to order  $m \geq l - 1$ , first take the sequence limit, and 
 
 <span id="page-36-0"></span>
 
-| lim inf E P(Y0)1T1(Yt)  2 − I cl,tE P(Y0)1Tl(Y0) | 2 ≥ 0. | (5.29) |
-|--------------------------------------------------|--------|--------|
-|--------------------------------------------------|--------|--------|
+$$\liminf \frac{\mathbb{E}|P(Y_0)_1 T_1(Y_t)|^2 - c_{l,t}\mathbb{E}|P(Y_0)_1 T_l(Y_0)|^2}{I} \geq 0. \quad (5.29)$$
 
 The remainder estimates are uniform over such projections, since their operator norms are at most one.
 
@@ -1365,6 +1364,7 @@ $$\mathbb{E} \operatorname{rank} P \leq \epsilon^{-2} \|T_l\|_2^2 = (1 + o(1)) \
 For every  $\delta > 0$ , let  $S_\delta$  be the singular-value clipping of  $T_1$  at  $\delta$ . Pointwise,
 
 $$|P(Y_0)S_\delta(Y_t)|_{\text{HS}}^2 \leq \delta^2 \text{rank } P(Y_0).$$
+
 Stationarity controls the  $o(I)$  clipping error for  $T_1(Y_t)$ . Hence the normalized limsup of the first expectation in Equation (5.29) is at most  $\delta^2/\epsilon^2$ . Send  $\delta \downarrow 0$  to obtain the tail claim at threshold  $\epsilon$  for  $T_l$ . No independence between  $P(Y_0)$  and  $T_1(Y_t)$  was required. Tensor symmetry supplies every other one-slot flattening.  $\square$ 
 
 ## 5.4 The curvature estimate and its domains
@@ -1461,21 +1461,23 @@ All limits in this section are along the counterexample sequence. We make the fo
 
 Regard the direct sum
 
-$$\Psi = \bigoplus_{k < l < 2k} \frac{T_l}{\sqrt{kI}}$$
+$$\Psi = \bigoplus_{k \leq l < 2k} \frac{T_l}{\sqrt{kI}}$$
 
-as a matrix by separating the first tensor index from the remaining indices and the direct-sum label. Define ρ = ΨΨ∗ , R = ρ 1/2 . (6.1)
+as a matrix by separating the first tensor index from the remaining indices and the direct-sum label. Define
+
+$$\rho = \Psi\Psi^*, \qquad R = \rho^{1/2}. \quad (6.1)$$
 
 High tensor degree provides many interchangeable slots, while averaging adjacent degrees makes each fixed shift cost only endpoint terms of order  $k^{-1}$ . These two features will force sharp energy estimates for the positive matrix field  $R$ .
 
 Here  $R$  is a positive matrix field, distinct from the scalar log-Sobolev constant  $R(\nu)$ . Write  $\|\cdot\|_2$  for the field norm formed with ordinary Hilbert–Schmidt coefficient norms. The hierarchy gives
 
-<span id="page-39-1"></span>E tr R 2 = ∥Ψ∥ 2 2 −→ 1, ∥DΨ∥ 2 2 −→ 1. (6.2)
+<span id="page-39-1"></span>$$\mathbb{E}\operatorname{tr} R^2 = \|\Psi\|_2^2 \longrightarrow 1, \qquad \|D\Psi\|_2^2 \longrightarrow 1. \quad (6.2)$$
 
-Lemma 6.1 (Centering and the square-root energy). The field R belongs to the Dirichlet form domain and satisfies
+Lemma 6.1 (Centering and the square-root energy). The field  $R$  belongs to the Dirichlet form domain and satisfies
 
 $$\|\mathbb{E}R\|_{\text{HS}} = o(1), \quad \liminf \|DR\|_2^2 \geq 1, \quad \|DR\|_2^2 = O(1).$$
 
-Proof. For rectangular matrices X, Y , the Araki–Yamagami inequality [1, Theorem 1] gives the following square-root bound. We give a finite-dimensional proof by self-adjoint dilation:
+Proof. For rectangular matrices  $X, Y$ , the Araki–Yamagami inequality [1, Theorem 1] gives the following square-root bound. We give a finite-dimensional proof by self-adjoint dilation:
 
 <span id="page-39-2"></span>
 $$\|\sqrt{XX^*} - \sqrt{YY^*}\|_{\text{HS}}^2 \leq 2\|X - Y\|_{\text{HS}}^2. \quad (6.3)$$
@@ -1487,9 +1489,9 @@ $$\mathbb{E} \operatorname{tr}((1 - M_s)R^2) = o(1).$$
 
 We also have
 
-<span id="page-39-0"></span>tr((EMs)(ER 2 )) = o(1). (6.4)
+<span id="page-39-0"></span>$$\operatorname{tr}((\mathbb{E}M_s)(\mathbb{E}R^2)) = o(1). \quad (6.4)$$
 
-To see the latter assertion in the strict branch, fix  $\delta > 0$  and let  $P_\delta$  be the spectral projection of  $\text{EM}_s$  onto  $(\delta, \infty)$ . Lemma 4.4 gives rank  $P_\delta = O_\delta(I)$ ; the deterministic-projection conclusion of
+To see the latter assertion in the strict branch, fix  $\delta > 0$  and let  $P_\delta$  be the spectral projection of  $\mathbb{E}M_s$  onto  $(\delta, \infty)$ . Lemma 4.4 gives rank  $P_\delta = O_\delta(I)$ ; the deterministic-projection conclusion of
 
 <!-- page 41 -->
 
@@ -1616,7 +1618,7 @@ $$\|XX^* - YY^*\|_1 \leq (\|X\|_{\text{HS}} + \|Y\|_{\text{HS}})\|X - Y\|_{\text
 
 By Equation (6.8), the first sum in Equation (6.10) is close in expected trace norm to the one-slot reduction of DΨ, with the derivative index included among the column indices. The derivative coupling identifies this with
 
-## $$\frac{1}{kI} \sum_{k \leq l < 2k} T_{l+1} T_{l+1}^*.$$
+$$\frac{1}{kI} \sum_{k \leq l < 2k} T_{l+1} T_{l+1}^*.$$
 
 The trace-norm error from the coupling is o(1) by Equation (6.12) and Equation (6.2). Shifting the band changes its reduction only by its two endpoints, whose expected trace-norm cost is
 
@@ -1696,11 +1698,9 @@ We have obtained a bounded column acting almost identically on the symmetric ten
 
 <span id="page-45-2"></span>**Lemma 6.6** (Spectral blocks and a bounded input map). *After enlarging the initial probability space by an independent uniform variable, there are a positive block matrix  $R_* = \bigoplus_{\beta} \beta \text{Id}_{\beta}$ , with zero on  $\ker R$ , and symmetric matrices  $H_i$  supported on entries whose row, column, and outer index belong to the same positive block, with the following properties. Their total change satisfies Equation (6.14),  $R_* \leq R \leq (1 + \epsilon)R_*$  on the positive support for  $\epsilon \rightarrow 0$ , and the column bound  $S \leq 4\text{Id}$  holds. With the positive weighted trace*
 
-$$\tau(U) = \mathbb{E} \sum_{\beta} \beta^2 \operatorname{tr}_{\beta} U_{\beta},$$
+$$\tau(U) = \mathbb{E} \sum_{\beta} \beta^2 \operatorname{tr}_{\beta} U_{\beta}, \quad (6.16)$$
 
-(6.16)
-
-where the expectation also includes any fresh noises present, we have τ (1) → 1 and
+where the expectation also includes any fresh noises present, we have  $\tau(1) \to 1$  and
 
 <span id="page-45-3"></span>
 $$\tau((S-1)^2) = o(1), \quad \sum_{i,j} \tau(|[H_i, H_j]|^2) = o(1), \quad \mathbb{E} \sum_{\beta} \beta^2 \sum_{i,a,b \in \beta} |(H_i)_{ab} - (H_a)_{ib}|^2 = o(1). \quad (6.17)$$
@@ -1708,15 +1708,13 @@ $$\tau((S-1)^2) = o(1), \quad \sum_{i,j} \tau(|[H_i, H_j]|^2) = o(1), \quad \mat
 For a vector  $v$  in a positive block define  $H[v] = \sum_{i \in \beta} v_i H_i$ . We can further impose, pointwise,
 
 <span id="page-45-1"></span>
-$$\|H[v]\|_{\text{HS}} \leq 2|v|.$$
-
-(6.18)
+$$\|H[v]\|_{\text{HS}} \leq 2|v|. \quad (6.18)$$
 
 The bound uses ordinary, unnormalized Hilbert–Schmidt norm. All the derivative-action and balance conclusions above continue to hold for these matrices in the initial coordinates.
 
 Proof. Choose an orthogonal eigenframe O for R at the initial point. Transform all three indices: in that frame the matrices are
 
-$$\hat{H}_i = \sum_{\dot{i}} O_{ji} O^* H_j O.$$
+$$\widehat{H}_i = \sum_{j} O_{ji} O^* H_j O.$$
 
 This preserves the column bound, all the summed norms, and the index-exchange estimate, since these are Euclidean tensor contractions. Finite-dimensional spectral calculus and an ordered orthonormal basis completion give measurable choices, including at repeated eigenvalues.
 
@@ -1731,7 +1729,7 @@ $$C\delta^{-2}\kappa + \frac{\delta}{h}a + \kappa. \quad (6.19)$$
 
 The final term covers a zero row and positive column directly by the commutator. A zero column has no right- $R$  cost. For example, choose  $\delta \rightarrow 0$  slowly enough that  $\kappa/\delta^2 \rightarrow 0$ , and then  $h \rightarrow 0$  slowly enough that  $\delta/h \rightarrow 0$ .
 
-Deleting entries whose outer index belongs to another block has vanishing cost as well. On the set where i and b have different block labels,
+Deleting entries whose outer index belongs to another block has vanishing cost as well. On the set where  $i$  and  $b$  have different block labels,
 
 $$|(H_i)_{ab}r_b|^2 \leq 2|(H_i)_{ab}r_b - (H_a)_{ib}r_b|^2 + 2|(H_a)_{ib}r_b|^2.$$
 
@@ -1809,7 +1807,7 @@ $$\|X_1 \cdots X_m\|_{p,\tau} \leq \prod_{j=1}^m \|X_j\|_{p_j,\tau}, \quad \sum_
 
 <!-- page 49 -->
 
-These bounds use the actual weights β 2 , with no factor depending on a block dimension. The finite-matrix Schatten inequality can itself be obtained by the same singular-value three-lines argument as in Lemma 6.2, interpolating the endpoint bounds with one trace norm and the other norms operator norms, and then applying duality.
+These bounds use the actual weights $\beta^2$, with no factor depending on a block dimension. The finite-matrix Schatten inequality can itself be obtained by the same singular-value three-lines argument as in Lemma 6.2, interpolating the endpoint bounds with one trace norm and the other norms operator norms, and then applying duality.
 
 For independent  $N_r, N_s$ ,
 
@@ -1833,7 +1831,7 @@ $$\sigma = \bigoplus \beta^2 \exp(\sqrt{8t} H[N] - 4t\text{Id}_\beta), \quad (6.
 
 *and set  $\sigma = 0$  on the omitted kernel. Then*
 
-<span id="page-48-1"></span>E∥R(Yt) − σ 1/2 ∥ 2 HS −→ 0. (6.25)
+<span id="page-48-1"></span>$$\mathbb{E}\|R(Y_t) - \sigma^{1/2}\|_{\mathrm{HS}}^2 \longrightarrow 0. \quad (6.25)$$
 
 The matrices defining σ obey the bounded-column and input-map bounds (6.11) and (6.18), the weighted defects (6.17), and the mixed moment law of Lemma 6.7.
 
@@ -2071,18 +2069,18 @@ $$D \log \frac{p_{N_u \mid Z, \mathcal{D}}}{\gamma} (N_u) = \frac{\alpha}{1 - \a
 
 <!-- page 56 -->
 
-## For every compact interval $\mathcal{J} \subset (0, \infty)$ ,
+For every compact interval $\mathcal{J} \subset (0, \infty)$ ,
 
 <span id="page-55-0"></span>
-$$I(N; Z \mid \mathcal{D}) \geq \int_{\mathcal{J}} \frac{\alpha^2}{(1 - \alpha^2)^2} \mathbb{E} [\mathbb{E}[N - \alpha N_u \mid N_u, Z, \mathcal{D}]]^2 du. \quad (7.15)$$
+$$\mathsf{I}(N; Z \mid \mathcal{D}) \geq \int_{\mathcal{J}} \frac{\alpha^2}{(1 - \alpha^2)^2} \mathbb{E} \left|\mathbb{E}[N - \alpha N_u \mid N_u, Z, \mathcal{D}]\right|^2 du. \quad (7.15)$$
 
 For the covariance observation in Equation (7.3),
 
-$$\mathbb{I}(Y_t; Z_T) \geq \mathbb{I}(N; Z_T \mid \mathcal{D}). \quad (7.16)$$
+$$\mathsf{I}(Y_t; Z_T) \geq \mathsf{I}(N; Z_T \mid \mathcal{D}). \quad (7.16)$$
 
 *Proof.* Put  $q = 1 - \alpha^2$ . Given a posterior law  $\pi(dn)$  of  $N$  at fixed  $(Z, \mathcal{D})$ , the density at  $y$  after adding the OU noise is the integral of  $(2\pi q)^{-d/2} \exp(-|y - \alpha n|^2/(2q))$  against  $\pi$ . Differentiating this kernel and dividing by its integral gives
 
-D log p(y | Z, D) = − y − αE[N | Nu = y, Z] . , D
+$$D \log p(y \mid Z, \mathcal{D}) = -\frac{y - \alpha \mathbb{E}[N \mid N_u = y, Z, \mathcal{D}]}{q}.$$
 
 The score of the standard Gaussian is −y. Subtracting it proves Equation (7.14). Kernel differentiation is justified first with N truncated; on compact positive time intervals its derivatives are bounded by Gaussian kernels times polynomials, and truncation can then be removed by conditional second moments.
 
@@ -2090,24 +2088,25 @@ The OU semigroup has generator  $\Delta - y \cdot D$ . For a positive posterior 
 
 $$\frac{d}{du} \int r_u \log r_u d\gamma = - \int \frac{|Dr_u|^2}{r_u} d\gamma.$$
 
-This is the entropy dissipation calculation of Lemma 2.3; positive-time smoothing, truncation of the density and spatial cutoffs justify it for finite-entropy posteriors. Averaging over (Z, D) and integrating over J bounds its nonnegative right side by the initial conditional information. Substitution of the score formula proves Equation (7.15).
+This is the entropy dissipation calculation of Lemma 2.3; positive-time smoothing, truncation of the density and spatial cutoffs justify it for finite-entropy posteriors. Averaging over $(Z, \mathcal{D})$ and integrating over $\mathcal{J}$ bounds its nonnegative right side by the initial conditional information. Substitution of the score formula proves Equation (7.15).
 
-For the last assertion, observation noise is independent of the initial data and diffusion path, and its law depends on them only through  $Y_t$ . Hence  $(\mathcal{D}, N) \rightarrow Y_t \rightarrow Z_T$  is a Markov chain. The chain rule and data processing give
+For the last assertion, observation noise is independent of the initial data and diffusion path, and its law depends on them only through  $Y_t$ . Hence  $(\mathcal{D}, N) \longrightarrow Y_t \longrightarrow Z_T$  is a Markov chain. The chain rule and data processing give
 
 $$\mathsf{I}(N; Z_T \mid \mathcal{D}) \leq \mathsf{I}(\mathcal{D}, N; Z_T) \leq \mathsf{I}(Y_t; Z_T).$$
 
-These informations are finite for each member of the sequence: the covariance interval  $[\text{Id}, (1+L)\text{Id}]$  bounds the output entropy from above by that of a Gaussian of covariance  $(1+L)\text{Id}$  and bounds its conditional entropy from below by that of a standard Gaussian. Thus  $\text{I}(Y_t; Z_T) \leq (d/2) \log(1+L)$  in dimension  $d$ . This finiteness assertion is used only to justify the identities.  $\square$ 
+These informations are finite for each member of the sequence: the covariance interval  $[\text{Id}, (1+L)\text{Id}]$  bounds the output entropy from above by that of a Gaussian of covariance  $(1+L)\text{Id}$  and bounds its conditional entropy from below by that of a standard Gaussian. Thus  $\mathsf{I}(Y_t; Z_T) \leq (d/2) \log(1+L)$  in dimension  $d$ . This finiteness assertion is used only to justify the identities.  $\square$ 
 
 <span id="page-55-2"></span>**Lemma 7.5** (Block tests and the scale Jacobian). *Fix compact intervals  $\mathcal{J}, \mathcal{X} \subset (0, \infty)$ , and write  $\kappa(u) = \alpha^2/(1 - \alpha^2)^2$ , where  $\alpha = e^{-u}$ . Let  $P(u, x, a, b)$  be a real polynomial, evaluated on matrices with any one fixed ordering of each monomial. On each positive block define*
 
 $$A_\beta = H_\beta[N_\beta], \quad A_{u,\beta} = H_\beta[(N_u)_\beta], \quad B_{\beta,x} = H_\beta[(Z_{x/\beta^2})_\beta],$$
 
-$$\int_0^\infty \mathbb{I}(Y_t; Z_T) \frac{dT}{T^2} \geq \int_{\mathcal{J}} \int_{\mathcal{X}} \kappa(u) \mathbb{E} \sum_{\beta} \beta^2 \operatorname{tr}_{\beta} (2(A_{\beta} - \alpha A_{u,\beta}) P_{\beta, u, x})$$
+and  $P_{\beta,u,x} = P(u, x, A_{u,\beta}, B_{\beta,x})$ . Then
 
 <span id="page-55-1"></span>
-$$- C_1 P_{\beta,u,x}^* P_{\beta,u,x} ) \frac{dx}{x^2} du. \quad (7.17)$$
 
-and  $P_{\beta,u,x} = P(u, x, A_{u,\beta}, B_{\beta,x})$ . Then
+$$\int_0^\infty \mathsf{I}(Y_t; Z_T) \frac{dT}{T^2} \geq \int_{\mathcal{J}} \int_{\mathcal{X}} \kappa(u) \mathbb{E} \sum_{\beta} \beta^2 \operatorname{tr}_{\beta} \left(2(A_{\beta} - \alpha A_{u,\beta}) P_{\beta, u, x} - C_1 P_{\beta,u,x}^* P_{\beta,u,x} \right) \frac{dx}{x^2} du. \quad (7.17)$$
+
+Here the constant $C_1$ is the absolute constant in Equation (7.12).
 
 <!-- page 57 -->
 
@@ -2191,9 +2190,9 @@ Then  $1 \leq g_x \leq \sqrt{1+L}$ . By Equation (7.11), the frozen observation 
 
 *Proof.* Suppose a continuous linear functional on  $L^p(\nu)$  annihilates all polynomials. Its representing density  $F$  belongs to  $L^{p'}(\nu)$ , where  $p' = p/(p-1)$  and  $p' = \infty$  if  $p = 1$ . Hölder and the hypothesis show that the finite signed measure  $F\,d\nu$  has exponential moments of every linear magnitude. For each  $\xi \in \mathbb{R}^k$ , the function
 
-$$z \mapsto \int e^{z\xi \cdot w} F(w) d\nu(w)$$
+$$z \longmapsto \int e^{z\xi \cdot w} F(w) d\nu(w)$$
 
-is entire: on every compact set of complex z, its derivatives are dominated by an integrable exponential. All its derivatives at zero vanish because (ξ · w) j is a polynomial. Its Taylor series and hence the entire function are zero. Evaluating at z = i proves that the Fourier transform of F dν vanishes. Fourier uniqueness for finite measures can here be seen by convolving with a centered Gaussian: the convolution has zero Fourier transform and an integrable Fourier inversion formula, so is zero for every positive Gaussian variance; letting that variance tend to zero shows the original measure is zero. Thus F = 0 almost everywhere. Duality, or equivalently separation of a proper closed subspace, proves the density assertion.
+is entire: on every compact set of complex $z$, its derivatives are dominated by an integrable exponential. All its derivatives at zero vanish because $(\xi \cdot w)^j$ is a polynomial. Its Taylor series and hence the entire function are zero. Evaluating at $z = i$ proves that the Fourier transform of $F\,d\nu$ vanishes. Fourier uniqueness for finite measures can here be seen by convolving with a centered Gaussian: the convolution has zero Fourier transform and an integrable Fourier inversion formula, so is zero for every positive Gaussian variance; letting that variance tend to zero shows the original measure is zero. Thus $F = 0$ almost everywhere. Duality, or equivalently separation of a proper closed subspace, proves the density assertion.
 
 <span id="page-58-3"></span>**Lemma 7.8** (Nonlinear mixed trace law). *Let  $n, g', g$  be independent scalar standard Gaussians and let  $n_u = \alpha n + \sqrt{1 - \alpha^2} g'$ . For every fixed mixed polynomial, the weighted trace moments of*
 
@@ -2203,15 +2202,13 @@ converge to the corresponding scalar moments of
 
 $$(n, n_u, g_x(n)g).$$
 
-The assertion holds after integration over compact positive u, x intervals against κ(u) du dx/x2 , and permits fixed polynomial dependence on u, x. Adjoints in a matrix word become the identical real scalar factors in its limit.
+The assertion holds after integration over compact positive $u, x$ intervals against $\kappa(u)\,du\,dx/x^2$, and permits fixed polynomial dependence on $u, x$. Adjoints in a matrix word become the identical real scalar factors in its limit.
 
 Proof. First we prove the matrix comparison
 
 <span id="page-58-2"></span>
-$$H[g_x(A)G] - g_x(A)H[G] \longrightarrow 0$$
- in weighted squared Hilbert–Schmidt norm.
 
-(7.22)
+$$H[g_x(A)G] - g_x(A)H[G] \longrightarrow 0 \quad \text{in weighted squared Hilbert–Schmidt norm.} \quad (7.22)$$
 
 All notation in this calculation is on one block. Define
 
@@ -2220,11 +2217,12 @@ $$J(v)_{ab} = (H_b v)_a, \quad D(v) = H[v] - J(v), \quad \Delta_{abi} = (H_i)_{a
 
 Put  $q = g_x(A)$  and  $B = H[G]$ . The exact columnwise identity is
 
-$$H[qG] - qB = D(qG) + K - qD(G), \quad K_b = [H_b, q]G. \quad (7.23)$$
+$$H[qG] - qB = D(qG) + K - qD(G), \quad K_{\cdot b} = [H_b, q]G. \quad (7.23)$$
+
 Indeed the  $b$ th column of  $J(qG) - qJ(G)$  is  $H_b qG - qH_b G$ . Conditional Gaussian averaging therefore bounds the square of the left side by
 
 <span id="page-58-1"></span>
-$$6(1+L) \sum_{a \ b \ i} |\Delta_{abi}|^2 + 3 \sum_b \|[H_b, g_x(A)]\|_{\text{HS}}^2. \quad (7.24)$$
+$$6(1+L) \sum_{a,b,i} |\Delta_{abi}|^2 + 3 \sum_b \|[H_b, g_x(A)]\|_{\text{HS}}^2. \quad (7.24)$$
 
 For the first and last terms in Equation (7.23), we used  $\|q\|_{\text{op}} \leq \sqrt{1+L}$  and the Gaussian isometry for the linear map  $D$ .
 

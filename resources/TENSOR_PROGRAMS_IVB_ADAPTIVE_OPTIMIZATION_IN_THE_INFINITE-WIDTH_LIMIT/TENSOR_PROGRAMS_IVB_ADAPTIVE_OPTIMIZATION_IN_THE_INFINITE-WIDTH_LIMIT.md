@@ -14,13 +14,7 @@ Etai Littwin Apple
 
 Going beyond stochastic gradient descent (SGD), what new phenomena emerge in wide neural networks trained by adaptive optimizers like Adam? Here we show: The same dichotomy between feature learning and kernel behaviors (as in SGD) holds for general optimizers as well, including Adam — albeit with a nonlinear notion of “kernel.” We derive the corresponding “neural tangent” and “maximal update” limits for any architecture. Two foundational advances underlie the above results: 1) A new Tensor Program language, N E ⊗OR ⊤, that can express how adaptive optimizers process gradients into updates. 2) The introduction of bra-ket notation (borrowed from quantum physics) to drastically simplify expressions and calculations in Tensor Programs. This work summarizes and generalizes all previous results in the Tensor Programs series of papers.
 
-# Space of $\infty$ -Width Neural Networks
-
-Trained by Adaptive Optimizer s
-
-Unstable Unfaithful, or Trivial
-
-ngen
+*[Diagram: "Space of $\infty$-Width Neural Networks Trained by Adaptive Optimizers". A grey square contains a shaded region labeled "Operator Regime" whose top vertex is the point "Maximal Update", whose left vertex is near the point "Standard", and whose bottom edge passes through the point "Neural Tangent". The upper-right boundary of the region is drawn thick and labeled "Feature Learning". The area to the upper left, outside the region, is labeled "Unstable, Unfaithful, or Trivial".]*
 
 <!-- page 2 -->
 
@@ -285,7 +279,7 @@ We also define  $\tilde{O}$  in a slightly nonstandard manner that is more suita
 
 <span id="page-10-0"></span>**Definition 1.2.5.** For a random sequence  $\mathbf{c} = \{c(n)\}_{n \geq 1}$  of fixed-sized vectors, we write  $\mathbf{c} = \tilde{O}(n^k)$  if  $n^{-k-\varepsilon} \mathbf{c} \xrightarrow{\text{a.s.}} 0$  for every  $\varepsilon > 0$ .
 
-Morally,  $\hat{O}(1)$  objects are those that are typically poly-logarithmic in norm, thus coinciding with the more conventional definition of  $\hat{O}(1)$  in computational complexity theory. However, technically our notion is a bit more general since they allow any growth slower than any polynomial.
+Morally,  $\tilde{O}(1)$  objects are those that are typically poly-logarithmic in norm, thus coinciding with the more conventional definition of  $\tilde{O}(1)$  in computational complexity theory. However, technically our notion is a bit more general since they allow any growth slower than any polynomial.
 
 <!-- page 12 -->
 
@@ -312,9 +306,7 @@ for some function  $Q_t : \mathbb{R}^{t+1} \rightarrow \mathbb{R}$  which we cal
 
 <span id="page-11-4"></span><span id="page-11-2"></span>
 
-| Qt(g0, . . . , gt) = √ m + 2 | (2.2) |
-|------------------------------|-------|
-|------------------------------|-------|
+$$Q_t(g_0, \dots, g_t) = \frac{m}{\sqrt{v + \epsilon^2}} \quad (2.2)$$
 
 <span id="page-11-3"></span>
 
@@ -371,8 +363,6 @@ where  $x^0(\xi) = \xi$  and the network output is  $f(\xi) = W^{L+1\top} x^L(\x
   $$w^l \leftarrow w^l - \eta n^{-c_l} Q_t^l(n^{d_l} g_0, \dots, n^{d_l} g_t) \quad (2.4)$$
   where  $g_s, s = 0, \dots, t$ , are the gradients of  $w^l$  at time  $s$  and  $Q_t^l$  is applied entrywise.
 
-(2.4)
-
 A simple example is the “standard parametrization” that is the default for, e.g., PyTorch, where nothing scales with width other than the initialization.
 
 <span id="page-13-1"></span>Example 2.2.2. The standard abcd-parametrization (SP) is defined by
@@ -392,13 +382,11 @@ In Definition 2.2.1, beyond the obvious addition of scaling exponent dl , compar
 
 <span id="page-13-3"></span><span id="page-13-2"></span>for all  $\theta \in \mathbb{R}$ , at any finite width  $n$ ,  $f_t(\xi)$  stays fixed for all  $t$  and  $\xi$  if we set
 
-$$a_l \leftarrow a_l + \theta, \quad b_l \leftarrow b_l - \theta, \quad c_l \leftarrow c_l - \theta, \quad d_l \leftarrow d_l + \theta.$$
-(2.5)
+$$a_l \leftarrow a_l + \theta, \quad b_l \leftarrow b_l - \theta, \quad c_l \leftarrow c_l - \theta, \quad d_l \leftarrow d_l + \theta. \quad (2.5)$$
 
-*Remark 2.2.4* (Reduction to abc-Parametrization for SGD). In the case of SGD (i.e., when  $Q_t^I(g_0, \dots, g_t) = g_t$ ), an abcd-parametrization reduces to an abc-parametrization with the mapping
+*Remark 2.2.4* (Reduction to abc-Parametrization for SGD). In the case of SGD (i.e., when  $Q_t^l(g_0, \dots, g_t) = g_t$ ), an abcd-parametrization reduces to an abc-parametrization with the mapping
 
 $$(a_l, b_l, c_l) \leftarrow (a_l, b_l, c_l - d_l). \quad (2.6)$$
-(2.6)
 
 Remark 2.2.5 (Omitted Constants). As in [45], our concern here is the correct way to scale with width. In practice, there should be tunable hyperparameters in front of the powers of n in Definition 2.2.1, as investigated in [47].
 
@@ -412,7 +400,7 @@ Remark 2.2.5 (Omitted Constants). As in [45], our concern here is the correct wa
 
 Here we set up the notation and conventions regarding the data, (pre)activations, and training of the network as well as the main technical assumptions for our rigorous results.
 
-**Data and (Pre)Activations** Consider a set of  $\mathcal{M}$  inputs  $\boldsymbol{\xi} \subseteq \mathbb{R}^d$  considered as a  $d \times \mathcal{M}$  matrix whose columns  $\boldsymbol{\xi}^a, a = 1, \dots, \mathcal{M}$  represent individual inputs. Then we write  $\mathbf{f}_t \in \mathbb{R}^{\mathcal{M}}$  for the function outputs on these inputs, and write  $\mathbf{h}_t^l$  and  $\mathbf{x}_t^l$  (with shape  $n \times \mathcal{M}$ ) for the pre- and post-activations of all of such inputs in layer  $l$  at time  $t$ . Similarly, let  $d\mathbf{h}_t^l$  and  $d\mathbf{x}_t^l$  (with shape  $n \times \mathcal{M}$ ).
+**Data and (Pre)Activations** Consider a set of  $\mathcal{M}$  inputs  $\boldsymbol{\xi} \subseteq \mathbb{R}^d$  considered as a  $d \times \mathcal{M}$  matrix whose columns  $\boldsymbol{\xi}^a, a = 1, \dots, \mathcal{M}$  represent individual inputs. Then we write  $\boldsymbol{f}_t \in \mathbb{R}^{\mathcal{M}}$  for the function outputs on these inputs, and write  $\boldsymbol{h}_t^l$  and  $\boldsymbol{x}_t^l$  (with shape  $n \times \mathcal{M}$ ) for the pre- and post-activations of all of such inputs in layer  $l$  at time  $t$ . Similarly, let  $d\boldsymbol{h}_t^l$  and  $d\boldsymbol{x}_t^l$  (with shape  $n \times \mathcal{M}$ ).
 
 <!-- page 15 -->
 
@@ -513,66 +501,63 @@ we write  $\|x^0\} \stackrel{\text{def}}{=} \boldsymbol{\xi} \in \mathbb{R}^{d \
 
 <!-- page 17 -->
 
-<span id="page-16-0"></span>KQ(χ) def = Diag L X +1 ⟨dh l 8dhl⟩χ⟨xl−18x l−1 ⟩ (2.8)
+<span id="page-16-0"></span>**Definition 2.4.4** (Neural Tangent Operator, Memoryless Stationary Case). For any function $Q : \mathbb{R} \rightarrow \mathbb{R}$, we define the *neural tangent $Q$-operator* $\mathcal{K}_Q : \mathbb{R}^{\mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$ by the following: for any $\boldsymbol{\chi} \in \mathbb{R}^{\mathcal{M}}$,
+
+$$\mathcal{K}_Q(\boldsymbol{\chi}) \stackrel{\text{def}}{=} \text{Diag} \sum_{l=1}^{L+1} \langle d\boldsymbol{h}^l \overline{\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}^{l-1} \|} \boldsymbol{x}^{l-1} \rangle \quad (2.8)$$
 
 where the “bar” notation abbreviates application of Q as in Eq. (1.2).
 
-Let's digest the notation a bit: In Eq. (2.8), 1) the subscript  $\chi \in \mathbb{R}^{\mathcal{M}}$  represents multiplication by  $\text{Diag}(\chi)$ , 2)  $\overline{[dh^l]_{\chi} \langle x^{l-1} \rangle}$  is a random scalar variable, and 3)  $\langle dh^l | dh^l \rangle_{\chi} \langle x^{l-1} | x^{l-1} \rangle$  is a deterministic  $\mathcal{M} \times \mathcal{M}$  matrix. The Diag in Eq. (2.8) takes its diagonal. Thus,  $\mathcal{K}_Q(\chi)$  has entries
+Let's digest the notation a bit: In Eq. (2.8), 1) the subscript  $\boldsymbol{\chi} \in \mathbb{R}^{\mathcal{M}}$  represents multiplication by  $\text{Diag}(\boldsymbol{\chi})$ , 2)  $\overline{\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}^{l-1} \|}$  is a random scalar variable, and 3)  $\langle d\boldsymbol{h}^l \overline{\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}^{l-1} \|} \boldsymbol{x}^{l-1} \rangle$  is a deterministic  $\mathcal{M} \times \mathcal{M}$  matrix. The Diag in Eq. (2.8) takes its diagonal. Thus,  $\mathcal{K}_Q(\boldsymbol{\chi})$  has entries
 
-KQ(χ) a = l=1 L X +1 ⟨dhla8dhl⟩χ⟨xl−18x l−1,a⟩
+$$\mathcal{K}_Q(\boldsymbol{\chi})^a = \sum_{l=1}^{L+1} \langle dh^{l a} \overline{\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{x}^{l-1} \|} x^{l-1,a} \rangle$$
 
 for each  $a \in [\mathcal{M}]$ .
 
-*Example 2.4.5 (SGD Example).* As an example, when  $Q$  is identity, the “bar” can be removed, and  $\mathcal{K}_Q$  reduces to the linear operator represented by the NTK:<sup>9</sup>
+*Example 2.4.5 (SGD Example).* As an example, when $Q$ is identity, the “bar” can be removed, and $\mathcal{K}_Q$ reduces to the linear operator represented by the NTK:<sup>9</sup>
 
-$$\mathcal{K}_{\text{id}}(\chi) = \chi K, \quad \text{where } K \in \mathbb{R}^{M \times M} \text{ is the NTK}$$
+$$\begin{aligned} \mathcal{K}_{\text{id}}(\boldsymbol{\chi}) &= \boldsymbol{\chi} K, \quad \text{where } K \in \mathbb{R}^{\mathcal{M} \times \mathcal{M}} \text{ is the NTK} \\ K &\stackrel{\text{def}}{=} \sum_{l=1}^{L+1} \langle d\boldsymbol{h}^l \| d\boldsymbol{h}^l \rangle \odot \langle \boldsymbol{x}^{l-1} \| \boldsymbol{x}^{l-1} \rangle. \end{aligned}$$
 
-+ K def = X ⟨dh l 8dh l ⟩ ⊙ ⟨x l−1 8x l−1 ⟩.
+*Example 2.4.6 (SignSGD Example).* As another example, consider $Q = \text{sign}$ (Eq. (SignSGD) with $\epsilon = 0$). If the batch size is 1, i.e., $\boldsymbol{\chi}$ is nonzero on exactly one input, say $\xi^b, b \in [\mathcal{M}]$, then Eq. (2.8) is linear in $\text{sign}(\boldsymbol{\chi})$ because $\text{sign}(xy) = \text{sign}(x) \text{sign}(y)$. Thus,
 
-*Example 2.4.6 (SignSGD Example).* As another example, consider  $Q = \text{sign} (\text{Eq. (SignSGD) with } \epsilon = 0)$ . If the batch size is 1, i.e.,  $\boldsymbol{\chi}$  is nonzero on exactly one input, say  $\xi^b, b \in [\mathcal{M}]$ , then Eq. (2.8) is linear in  $\text{sign}(\boldsymbol{\chi})$  because  $\text{sign}(xy) = \text{sign}(x) \text{sign}(y)$ . Thus,
+$$\begin{aligned} \mathcal{K}_Q(\boldsymbol{\chi}) &= \text{sign}(\boldsymbol{\chi}) K_{\text{sign}}, \quad \text{where } K_{\text{sign}} \in \mathbb{R}^{\mathcal{M} \times \mathcal{M}} \text{ is} \\ K_{\text{sign}} &= \sum_{l=1}^{L+1} \langle d\boldsymbol{h}^l \overline{\|d\boldsymbol{h}^l\rangle} \odot \langle \boldsymbol{x}^{l-1} \overline{\|\boldsymbol{x}^{l-1}\rangle} \end{aligned}$$
 
-$$\mathcal{K}_Q(\chi) = \text{sign}(\chi) K_{\text{sign}}, \quad \text{where } K_{\text{sign}} \in \mathbb{R}^{M \times M} \text{ is}$$
-
-Ksign = 1 ⟨dh l 8dhl⟩ ⊙ ⟨x l−1 8xl−1⟩ L X +
-
-for each  $a \in [\mathcal{M}]$ . This expression was concurrently derived in [28]. However, when batch size is larger than 1,  $\mathcal{K}_Q(\chi)$  is no longer linear in  $\text{sign}(\chi)$  generally, and there is no simplification like this. In particular, in the continuous time gradient flow setting, SignSGD with a large batch size is *not* equivalent to that with batch size 1 but very small learning rate, in contrast to SGD.
+for each  $a \in [\mathcal{M}]$ . This expression was concurrently derived in [28]. However, when batch size is larger than 1,  $\mathcal{K}_Q(\boldsymbol{\chi})$  is no longer linear in  $\text{sign}(\boldsymbol{\chi})$  generally, and there is no simplification like this. In particular, in the continuous time gradient flow setting, SignSGD with a large batch size is *not* equivalent to that with batch size 1 but very small learning rate, in contrast to SGD.
 
 We can now state the generalized Neural Tangent limit for memoryless stationary updates. In particular, this covers SGD and SignSGD (Eq. (SignSGD)).
 
-<span id="page-16-3"></span>Theorem 2.4.7 (Neural Tangent Limit, Memoryless Stationary Case). Consider any training routine (Setup 2.3.1) with memoryless stationary update function Q (Definition 2.1.1). Adopt Assumption 2.3.2. Then
+<span id="page-16-3"></span>Theorem 2.4.7 (Neural Tangent Limit, Memoryless Stationary Case). Consider any training routine (Setup 2.3.1) with memoryless stationary update function $Q$ (Definition 2.1.1). Adopt Assumption 2.3.2. Then
 
-<span id="page-16-1"></span>f0 d−→ N (0,⟨x L 8x L ⟩)
+<span id="page-16-1"></span>
+$$\boldsymbol{f}_0 \xrightarrow{\text{d}} \mathcal{N}(0, \langle \boldsymbol{x}^L \| \boldsymbol{x}^L \rangle)$$
 
-*and for every  $t$ ,  $\mathbf{f}_t$  converges almost surely to random function  $\mathring{\mathbf{f}}_t \in \mathbb{R}^M$  satisfying*
+*and for every  $t$ ,  $\boldsymbol{f}_t$  converges almost surely to random function  $\mathring{\boldsymbol{f}}_t \in \mathbb{R}^{\mathcal{M}}$  satisfying*
 
-$$\dot{\mathbf{f}}_{t+1} - \dot{\mathbf{f}}_t = -\eta \mathcal{K}_Q(\varepsilon_t(\dot{\mathbf{f}}_t)), \quad \text{for all } t. \quad (2.9)$$
+$$\mathring{\boldsymbol{f}}_{t+1} - \mathring{\boldsymbol{f}}_t = -\eta \mathcal{K}_Q(\varepsilon_t(\mathring{\boldsymbol{f}}_t)), \quad \text{for all } t. \quad (2.9)$$
 
-The proof can be found in [Section 3.3](#). Note, as in the SGD case,  $\hat{f}_t$  is deterministic conditioned on  $\hat{f}_0$ . We remind the reader that [Eq. \(2.9\)](#) simultaneously covers full batch, mini-batch, train-test split, and other schemes by changing  $\varepsilon_t$ , as discussed under [Setup 2.3.1](#). This will be the same for all theorems in this work.
+The proof can be found in [Section 3.3](#). Note, as in the SGD case,  $\mathring{\boldsymbol{f}}_t$  is deterministic conditioned on  $\mathring{\boldsymbol{f}}_0$ . We remind the reader that [Eq. \(2.9\)](#) simultaneously covers full batch, mini-batch, train-test split, and other schemes by changing  $\varepsilon_t$ , as discussed under [Setup 2.3.1](#). This will be the same for all theorems in this work.
 
 <span id="page-16-2"></span>
 
-<sup>9</sup>Again,  $\chi$  is a row vector. In prior works, it's usually treated as a column vector in which case one would write  $K\chi$  instead.
+<sup>9</sup>Again,  $\boldsymbol{\chi}$  is a row vector. In prior works, it's usually treated as a column vector in which case one would write  $K\boldsymbol{\chi}$  instead.
 
 <!-- page 18 -->
 
 Memoryful Nonstationary Case The memoryless stationary condition allowed a clean mathematical formulation of the NT limit. But we can remove it easily at the cost of some more notation.
 
-**Definition 2.4.8** (Neural Tangent Operator, Memoryful Nonstationary Case). For memoryless but nonstationary update functions  $\mathbf{Q}_t = \{Q_t^l: \mathbb{R} \rightarrow \mathbb{R}\}_l$ , we define  $\mathcal{K}_{\mathbf{Q}_t}: \mathbb{R}^{\mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$  with the same equation as Eq. (2.8), except the bar notation abbreviates  $Q_t^l$  where  $l$  is the same as in the  $d\mathbf{h}^l$  under the bar.
+**Definition 2.4.8** (Neural Tangent Operator, Memoryful Nonstationary Case). For memoryless but nonstationary update functions  $\boldsymbol{Q}_t = \{Q_t^l: \mathbb{R} \rightarrow \mathbb{R}\}_l$ , we define  $\mathcal{K}_{\boldsymbol{Q}_t}: \mathbb{R}^{\mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$  with the same equation as Eq. (2.8), except the bar notation abbreviates  $Q_t^l$  where  $l$  is the same as in the  $d\boldsymbol{h}^l$  under the bar.
 
-For general update functions  $\mathbf{Q}_t = \{Q_t^l : \mathbb{R}^{t+1} \rightarrow \mathbb{R}\}_l$ , we define  $\mathcal{K}_{\mathbf{Q}_t} : \mathbb{R}^{(t+1) \times \mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$ ,
+For general update functions  $\boldsymbol{Q}_t = \{Q_t^l : \mathbb{R}^{t+1} \rightarrow \mathbb{R}\}_l$ , we define  $\mathcal{K}_{\boldsymbol{Q}_t} : \mathbb{R}^{(t+1) \times \mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$ ,
 
-| KQt (χ0, . . . , χt) def = Diag X ⟨dh l 8dhl⟩χ≤t ⟨xl−18x l−1 ⟩ | (2.10) |
-|----------------------------------------------------------------|--------|
-|----------------------------------------------------------------|--------|
+$$\mathcal{K}_{\boldsymbol{Q}_t}(\boldsymbol{\chi}_0, \dots, \boldsymbol{\chi}_t) \stackrel{\text{def}}{=} \text{Diag} \sum_{l=1}^{L+1} \langle d\boldsymbol{h}^l \overline{\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}_{\leq t}} \langle \boldsymbol{x}^{l-1} \|} \boldsymbol{x}^{l-1} \rangle \quad (2.10)$$
 
-where  $\overline{\llbracket dh^l \rangle_{\chi_{\leq t}} \langle x^{l-1} \rrbracket}$  is shorthand for  $Q_t^l (\|dh^l\|_{\chi_0} \langle x^{l-1} \|, \dots, \|dh^l\|_{\chi_t} \langle x^{l-1} \|)$ .
+where  $\overline{\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}_{\leq t}} \langle \boldsymbol{x}^{l-1} \|}$  is shorthand for  $Q_t^l \left(\|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}_0} \langle \boldsymbol{x}^{l-1} \|, \dots, \|d\boldsymbol{h}^l\rangle_{\boldsymbol{\chi}_t} \langle \boldsymbol{x}^{l-1} \|\right)$ .
 
-<span id="page-17-3"></span>With this in mind, the following theorem yields the NT limit of Adam (Eq. (Adam)) as a corollary. **Theorem 2.4.9** (Neural Tangent Limit, Memoryful Nonstationary Case). *If the update functions  $\mathbf{Q}$  are memoryless but not necessarily stationary, then Theorem 2.4.7 holds with Eq. (2.9) replaced by*
+<span id="page-17-3"></span>With this in mind, the following theorem yields the NT limit of Adam (Eq. (Adam)) as a corollary. **Theorem 2.4.9** (Neural Tangent Limit, Memoryful Nonstationary Case). *If the update functions  $\boldsymbol{Q}$  are memoryless but not necessarily stationary, then Theorem 2.4.7 holds with Eq. (2.9) replaced by*
 
-$$\dot{\mathbf{f}}_{t+1} - \dot{\mathbf{f}}_t = -\eta \mathcal{K}_{Q_t}(\varepsilon_t(\dot{\mathbf{f}}_t)), \quad \text{for all } t. \quad (2.11)$$
-For general  $\mathbf{Q}$ , not necessarily memoryless, *Theorem 2.4.7* holds with *Eq. (2.9)* replaced by
+$$\mathring{\boldsymbol{f}}_{t+1} - \mathring{\boldsymbol{f}}_t = -\eta \mathcal{K}_{\boldsymbol{Q}_t}(\varepsilon_t(\mathring{\boldsymbol{f}}_t)), \quad \text{for all } t. \quad (2.11)$$
+For general $\boldsymbol{Q}$, not necessarily memoryless, *Theorem 2.4.7* holds with *Eq. (2.9)* replaced by
 
-$$\dot{\mathbf{f}}_{t+1} - \dot{\mathbf{f}}_t = -\eta \mathcal{K}_{\mathbf{Q}_t}(\varepsilon_0(\dot{\mathbf{f}}_0), \dots, \varepsilon_t(\dot{\mathbf{f}}_t)), \quad \text{for all } t. \quad (2.12)$$
+$$\mathring{\boldsymbol{f}}_{t+1} - \mathring{\boldsymbol{f}}_t = -\eta \mathcal{K}_{\boldsymbol{Q}_t}(\varepsilon_0(\mathring{\boldsymbol{f}}_0), \dots, \varepsilon_t(\mathring{\boldsymbol{f}}_t)), \quad \text{for all } t. \quad (2.12)$$
 The proof is a straightforward adaptation of the proof of Theorem 2.4.7 in Section 3.3.
 
 <span id="page-17-0"></span>
@@ -613,17 +598,17 @@ for trainable parameters  $u \in \mathbb{R}^{n \times d}, v \in \mathbb{R}^{n \t
 
 The following general theorem covers the  $\mu$ -limit for SGD ( $Q = \text{id}$ ) and SignSGD (Eq. (SignSGD)).
 
-<span id="page-18-4"></span>**Theorem 2.5.2** (Shallow  $\mu$ -Limit, Memoryless Stationary Case). *Consider any training routine (Setup 2.3.1) with memoryless stationary update function  $Q$  (Definition 2.1.1). Adopt Assumption 2.3.2. As  $n \rightarrow \infty$ ,  $\mathbf{f}_t$  for the network in Eq. (2.13) converges almost surely to some  $\hat{\mathbf{f}}_t$  for every  $t$ , which is recursively defined from  $t = 0$  by the following dynamics:*
+<span id="page-18-4"></span>**Theorem 2.5.2** (Shallow  $\mu$ -Limit, Memoryless Stationary Case). *Consider any training routine (Setup 2.3.1) with memoryless stationary update function  $Q$  (Definition 2.1.1). Adopt Assumption 2.3.2. As  $n \rightarrow \infty$ ,  $\mathbf{f}_t$  for the network in Eq. (2.13) converges almost surely to some  $\mathring{\mathbf{f}}_t$  for every  $t$ , which is recursively defined from  $t = 0$  by the following dynamics:*
 
 #### 1. (Forward and Backward Propagation)
 
-$$\hat{\chi}_t = \varepsilon_t(\hat{\mathbf{f}}_t) \in \mathbb{R}^{\mathcal{M}}, \quad \hat{\mathbf{f}}_t = \langle v_t | \mathbf{x}_t \rangle \in \mathbb{R}^{\mathcal{M}}, \quad \|\mathbf{x}_t\| = \phi(\|\mathbf{h}_t\|) \in \mathbb{R}^{\mathcal{M}}, \quad \|\mathbf{h}_t\| = \|u_t\| \xi \in \mathbb{R}^{\mathcal{M}}$$
+$$\mathring{\chi}_t = \varepsilon_t(\mathring{\mathbf{f}}_t) \in \mathbb{R}^{\mathcal{M}}, \quad \mathring{\mathbf{f}}_t = \langle v_t | \mathbf{x}_t \rangle \in \mathbb{R}^{\mathcal{M}}, \quad \|\mathbf{x}_t\| = \phi(\|\mathbf{h}_t\|) \in \mathbb{R}^{\mathcal{M}}, \quad \|\mathbf{h}_t\| = \|u_t\| \xi \in \mathbb{R}^{\mathcal{M}}$$
 
 #### 2. (Parameter Updates)
 
-$$\|u_{t+1}\| = \|u_t\| - \eta \overline{\|v_t\| \phi'(\|\mathbf{h}_t\|)_{\hat{\chi}_t} \xi^\top} \in \mathbb{R}^d \quad (2.14)$$
+$$\|u_{t+1}\| = \|u_t\| - \eta \overline{\|v_t\| \phi'(\|\mathbf{h}_t\|)_{\mathring{\chi}_t} \xi^\top} \in \mathbb{R}^d \quad (2.14)$$
 
-$$\|v_{t+1}\| = \|v_t\| - \eta \overline{\|\mathbf{x}_t\| \cdot \hat{\chi}_t} \in \mathbb{R} \quad (2.15)$$
+$$\|v_{t+1}\| = \|v_t\| - \eta \overline{\|\mathbf{x}_t\| \cdot \mathring{\chi}_t} \in \mathbb{R} \quad (2.15)$$
 
 where the bar notation (Eq. (1.2)) abbreviates application of  $Q$  and  $\cdot$  denotes dot product.
 
@@ -640,11 +625,11 @@ The proof of [Theorem 2.5.2](#) is given in [Section 3.2](#). This can be adapte
 
 If  $Q$  is not memoryless, then [Theorem 2.5.2](#) holds if Eqs. (2.14) and (2.15) are replaced with
 
-$$\begin{aligned} \|u_{t+1}\| &= \|u_t\| - \eta \overline{\|v_{\leq t}\| \phi'(\|\mathbf{h}_{\leq t}\|)_{\hat{\chi}_{\leq t} \xi^\top} \xi^\top} \in \mathbb{R} \\ \|v_{t+1}\| &= \|v_t\| - \eta \overline{\|\mathbf{x}_{\leq t}\| \cdot \hat{\chi}_{\leq t} \xi^\top} \in \mathbb{R} \end{aligned}$$
+$$\begin{aligned} \|u_{t+1}\| &= \|u_t\| - \eta \overline{\|v_{\leq t}\| \phi'(\|\mathbf{h}_{\leq t}\|)_{\mathring{\chi}_{\leq t} \xi^\top} \xi^\top} \in \mathbb{R} \\ \|v_{t+1}\| &= \|v_t\| - \eta \overline{\|\mathbf{x}_{\leq t}\| \cdot \mathring{\chi}_{\leq t} \xi^\top} \in \mathbb{R} \end{aligned}$$
 
 where the bar notations abbreviate
 
-$$\begin{aligned} \overline{\|v_{\leq t}\| \phi'(\|\mathbf{h}_{\leq t}\|)_{\hat{\chi}_{\leq t} \xi^\top} \xi^\top} &= Q_t^1 (\|v_0\| \phi'(\|\mathbf{h}_0\|)_{\hat{\chi}_0} \xi_0^\top, \dots, \|v_t\| \phi'(\|\mathbf{h}_t\|)_{\hat{\chi}_t} \xi_t^\top) \\ \overline{\|\mathbf{x}_{\leq t}\| \cdot \hat{\chi}_{\leq t} \xi^\top} &= Q_t^2 (\|\mathbf{x}_0\| \cdot \hat{\chi}_0, \dots, \|\mathbf{x}_t\| \cdot \hat{\chi}_t) \end{aligned}$$
+$$\begin{aligned} \overline{\|v_{\leq t}\| \phi'(\|\mathbf{h}_{\leq t}\|)_{\mathring{\chi}_{\leq t} \xi^\top} \xi^\top} &= Q_t^1 (\|v_0\| \phi'(\|\mathbf{h}_0\|)_{\mathring{\chi}_0} \xi_0^\top, \dots, \|v_t\| \phi'(\|\mathbf{h}_t\|)_{\mathring{\chi}_t} \xi_t^\top) \\ \overline{\|\mathbf{x}_{\leq t}\| \cdot \mathring{\chi}_{\leq t} \xi^\top} &= Q_t^2 (\|\mathbf{x}_0\| \cdot \mathring{\chi}_0, \dots, \|\mathbf{x}_t\| \cdot \mathring{\chi}_t) \end{aligned}$$
 
 *Remark 2.5.4.* [Theorem 2.5.2](#) and 2.5.3 also hold if the output dimension is greater than 1, in which case the equations should be interpreted slightly differently; see Eq. (2.35).
 
@@ -696,10 +681,10 @@ We are interested in the behavior of  $\text{NE} \otimes \text{OR} \top$  progra
 
 <span id="page-19-10"></span>**Setup 2.6.3** (Gaussian). *Assume<sup>14</sup>*
 
-1. 1. *Every entry of every  $W \in \mathcal{W}$  is sampled iid from  $\mathcal{N}(0, 1/n)$ .*
-2. 2. *Every entry of every initial vector  $\mathbf{x} \in \mathbf{x}^0$  is sampled iid from  $\mathcal{N}(0, 1)$ .*
-3. 3. *The initial scalars  $\mathbf{c}^0$  converge almost surely to 0.*
-4. 4. *All functions  $\psi$  used in [OUTERNONLIN](#) are pseudo-Lipschitz.*
+1. *Every entry of every  $W \in \mathcal{W}$  is sampled iid from  $\mathcal{N}(0, 1/n)$ .*
+2. *Every entry of every initial vector  $\mathbf{x} \in \mathbf{x}^0$  is sampled iid from  $\mathcal{N}(0, 1)$ .*
+3. *The initial scalars  $\mathbf{c}^0$  converge almost surely to 0.*
+4. *All functions  $\psi$  used in [OUTERNONLIN](#) are pseudo-Lipschitz.*
 
 <span id="page-19-11"></span>**Setup 2.6.4** (Non-Gaussian). *Assume the same as [Setup 2.6.3](#) but replace 1) and 4) with*
 
@@ -715,7 +700,7 @@ We are interested in the behavior of  $\text{NE} \otimes \text{OR} \top$  progra
 
 <span id="page-19-9"></span>
 
-<sup>14</sup>Compared to [44], we have WLOG simplified the setup by assuming 1)  $\sigma_W = 1$  for every  $W$ , 2)  $Z^{\mathbf{x}^0} = \|\mathbf{x}^0\} = \mathcal{N}(0, I)$ , and 3)  $\hat{\theta} = 0$  for every  $\theta \in \mathbf{c}^0$ . This is WLOG because  $\sigma_W$ ,  $\hat{\theta}$ , and the mean and covariance of  $\|\mathbf{x}^0\}$  can all be absorbed into [OUTERNONLIN](#) via the appropriate linear functions.
+<sup>14</sup>Compared to [44], we have WLOG simplified the setup by assuming 1)  $\sigma_W = 1$  for every  $W$ , 2)  $Z^{\mathbf{x}^0} = \|\mathbf{x}^0\} = \mathcal{N}(0, I)$ , and 3)  $\mathring{\theta} = 0$  for every  $\theta \in \mathbf{c}^0$ . This is WLOG because  $\sigma_W$ ,  $\mathring{\theta}$ , and the mean and covariance of  $\|\mathbf{x}^0\}$  can all be absorbed into [OUTERNONLIN](#) via the appropriate linear functions.
 
 <!-- page 21 -->
 
@@ -733,15 +718,15 @@ While **Setup 2.6.4** allows more general distributions for matrix entries, its 
 
 As before, when the width  $n$  of the program goes to infinity, one can infer how the program behaves via a calculus of random variables. We define them below via the new ket notation instead of the earlier  $Z$  notation.
 
-<span id="page-20-10"></span>**Definition 2.6.5** (Ket Construction). We recursively define the random variable  $\|x\rangle$  (called a *ket*) for each vector  $x$  and deterministic number  $\hat{\theta}$  for each scalar  $\theta$  in the program. For a vector  $Wx$  produced by **MATMUL**, we also define random variables  $\|Wx\hat{\cdot}\rangle$  and  $\|Wx\hat{\cdot}\rangle$  (called *hat-ket* and *dot-ket* respectively) such that  $\|Wx\hat{\cdot}\rangle = \|Wx\hat{\cdot}\rangle + \|Wx\hat{\cdot}\rangle$ . Their recursive definitions are given below.
+<span id="page-20-10"></span>**Definition 2.6.5** (Ket Construction). We recursively define the random variable  $\|x\rangle$  (called a *ket*) for each vector  $x$  and deterministic number  $\mathring{\theta}$  for each scalar  $\theta$  in the program. For a vector  $Wx$  produced by **MATMUL**, we also define random variables  $\|Wx\hat{\cdot}\rangle$  and  $\|Wx\hat{\cdot}\rangle$  (called *hat-ket* and *dot-ket* respectively) such that  $\|Wx\hat{\cdot}\rangle = \|Wx\hat{\cdot}\rangle + \|Wx\hat{\cdot}\rangle$ . Their recursive definitions are given below.
 
-Init  $\|x^0\rangle \stackrel{\text{def}}{=} \mathcal{N}(0, I) \in \mathbb{R}^{|x^0|}$  and  $\hat{c} \stackrel{\text{def}}{=} 0 \in \mathbb{R}^{|c^0|}$ .<sup>19</sup>
+Init  $\|x^0\rangle \stackrel{\text{def}}{=} \mathcal{N}(0, I) \in \mathbb{R}^{|x^0|}$  and  $\mathring{c} \stackrel{\text{def}}{=} 0 \in \mathbb{R}^{|c^0|}$ .<sup>19</sup>
 
-Avg If  $\theta$  is generated by **Avg** as in **Eq. (2.16)**, then  $\hat{\theta} \stackrel{\text{def}}{=} \mathbb{E} \|x\rangle = \langle 1\|x\rangle$ .
+Avg If  $\theta$  is generated by **Avg** as in **Eq. (2.16)**, then  $\mathring{\theta} \stackrel{\text{def}}{=} \mathbb{E} \|x\rangle = \langle 1\|x\rangle$ .
 
 OuterNonlin If  $x$  is generated by **OUTERNONLIN** as in **Eq. (2.17)**, then
 
-$$\|x\rangle \stackrel{\text{def}}{=} f(\|x\rangle) \quad \text{where} \quad f : \mathbb{R}^{|x|} \rightarrow \mathbb{R}, f(\mathbf{y}) \stackrel{\text{def}}{=} \mathbb{E} \psi(\mathbf{y}; \|x\rangle^{\square}; \dots; \|x\rangle^{\square}; \hat{c}).<sup>20</sup>$$
+$$\|x\rangle \stackrel{\text{def}}{=} f(\|x\rangle) \quad \text{where} \quad f : \mathbb{R}^{|x|} \rightarrow \mathbb{R}, f(\mathbf{y}) \stackrel{\text{def}}{=} \mathbb{E} \psi(\mathbf{y}; \|x\rangle^{\square}; \dots; \|x\rangle^{\square}; \mathring{c}).<sup>20</sup>$$
 
 Hat All hat-kets are jointly Gaussian with zero-mean and covariance<sup>21</sup>
 
@@ -782,64 +767,68 @@ $$\text{or, in scalar ket notation,} \quad \|Wx\hat{\cdot}\rangle = \sum_{y \in 
 
 <!-- page 22 -->
 
-To arrive at the presentation Eq. (2.19), we think of  $\mathbb{E} \frac{\partial \|x\|}{\partial \|W^\top y\|}$  as  $\langle \partial_{\|W^\top y\|} \|x\|$  for a “generalized bra”  $\langle \partial_{\|W^\top y\|} \|$ , and group together 1) all kets  $\|y\|$  as  $\|x\|$  and 2) all the bras  $\langle \partial_{\|W^\top y\|} \|$  (over all  $y \in x$ ) as a multidimensional bra written simply as  $\langle \nabla_{W^\top x} \|$ . Then the sum  $\sum_y$  can be straightforwardly rewritten as the “ket outer product” described in Section 1.2.1.
+To arrive at the presentation Eq. (2.19), we think of  $\mathbb{E} \frac{\partial \|x\rangle}{\partial \|W^\top y \hat{\rangle}}$  as  $\langle \partial_{\|W^\top y \hat{\rangle}} \| x \rangle$  for a “generalized bra”  $\langle \partial_{\|W^\top y \hat{\rangle}} \|$ , and group together 1) all kets  $\|y\rangle$  as  $\|\boldsymbol{x}\rangle$  and 2) all the bras  $\langle \partial_{\|W^\top y \hat{\rangle}} \|$  (over all  $y \in \boldsymbol{x}$ ) as a multidimensional bra written simply as  $\langle \nabla_{W^\top \boldsymbol{x}} \|$ . Then the sum  $\sum_y$  can be straightforwardly rewritten as the “ket outer product” described in Section 1.2.1.
 
-**Remark 2.6.6 (Alternative Notation).** The bra  $\langle \nabla_{W^\top} \mathbf{x} \|$  is really the “dual” of  $\hat{W}^\top \mathbf{x} \|$  in the sense that<sup>22</sup>
+**Remark 2.6.6 (Alternative Notation).** The bra  $\langle \nabla_{W^\top \boldsymbol{x}} \|$  is really the “dual” of  $\hat{\langle} W^\top \boldsymbol{x} \|$  in the sense that<sup>22</sup>
 
-$$\begin{aligned} \text{for any ket } \|y\rangle, \quad \langle \mathbf{x} \| \mathbf{x} \rangle \langle \nabla_{W^\top} \mathbf{x} \| y \rangle &= \hat{W}^\top \mathbf{x} \| y \rangle, \\ \text{or, in short,} \quad \langle \mathbf{x} \| \mathbf{x} \rangle \langle \nabla_{W^\top} \mathbf{x} \| &= \hat{W}^\top \mathbf{x} \| \end{aligned}$$
-This follows from Stein's lemma.<sup>23</sup> Thus, a more appropriate notation for  $\langle \nabla_{W^\top x} \mathbb{1} \rangle$  is perhaps
+$$\begin{aligned} \text{for any ket } \|y\rangle, \quad \langle \boldsymbol{x} \| \boldsymbol{x} \rangle \langle \nabla_{W^\top \boldsymbol{x}} \| y \rangle &= \hat{\langle} W^\top \boldsymbol{x} \| y \rangle, \\ \text{or, in short,} \quad \langle \boldsymbol{x} \| \boldsymbol{x} \rangle \langle \nabla_{W^\top \boldsymbol{x}} \| &= \hat{\langle} W^\top \boldsymbol{x} \| \end{aligned}$$
+This follows from Stein's lemma.<sup>23</sup> Thus, a more appropriate notation for  $\langle \nabla_{W^\top \boldsymbol{x}} \|$  is perhaps
 
-so that and Eq. (2.19) reads
+$$\check{\langle} W^\top \boldsymbol{x} \| \stackrel{\text{def}}{=} \langle \nabla_{W^\top \boldsymbol{x}} \|,$$
 
-$$\begin{aligned} \langle \dot{W}^\top \mathbf{x} \| &\stackrel{\text{def}}{=} \langle \nabla_{W^\top} \mathbf{x} \|, \\ \langle \mathbf{x} \| \mathbf{x} \rangle \langle \dot{W}^\top \mathbf{x} \| &= \langle \dot{W}^\top \mathbf{x} \| \end{aligned}$$
+so that
 
-8W x˙ ⟩ def = 8x⟩ ˇ⟨W⊤x8x⟩ = 8x⟩⟨x8x⟩ +ˆ⟨W⊤x8x⟩.
+$$\langle \boldsymbol{x} \| \boldsymbol{x} \rangle \check{\langle} W^\top \boldsymbol{x} \| = \hat{\langle} W^\top \boldsymbol{x} \|$$
 
-However, this “duality” is not essential for understanding this paper, so we keep the more intuitive notation  $\langle \nabla_{W^\top \mathbf{x}} \|$  instead.
+and Eq. (2.19) reads
+
+$$\|W x \dot{\rangle} \stackrel{\text{def}}{=} \|\boldsymbol{x}\rangle \check{\langle} W^\top \boldsymbol{x} \| x \rangle = \|\boldsymbol{x}\rangle \langle \boldsymbol{x} \| \boldsymbol{x} \rangle^+ \hat{\langle} W^\top \boldsymbol{x} \| x \rangle.$$
+
+However, this “duality” is not essential for understanding this paper, so we keep the more intuitive notation  $\langle \nabla_{W^\top \boldsymbol{x}} \|$  instead.
 
 <span id="page-21-0"></span>**Definition 2.6.7.** Let  $W$  be an initial matrix in a  $\text{NE} \otimes \text{OR} \top$  program. We define  $\llbracket W \rrbracket$  to be the linear operator on kets<sup>24</sup> that acts by
 
-8W8x⟩ def = 8W x⟩ = 8W xˆ⟩ + 8W x˙ ⟩.
+$$\llbracket W \rrbracket \|x\rangle \stackrel{\text{def}}{=} \|W x\rangle = \|W x \hat{\rangle} + \|W x \dot{\rangle}.$$
 
-Any linear operator that is equal to |W| for some initial matrix W is called an initial operator. A set of initial operators is called independent if their corresponding initial matrices are distinct.25
+Any linear operator that is equal to  $\llbracket W \rrbracket$  for some initial matrix  $W$  is called an *initial operator*. A set of initial operators is called *independent* if their corresponding initial matrices are distinct.25
 
-We have already seen an example of a linear operator on kets: expressions like 8y⟩χ⟨z8.
+We have already seen an example of a linear operator on kets: expressions like  $\overline{\|y\rangle_\chi \langle z \|}$ .
 
-**Definition 2.6.7** puts  $\|W\|$  in the same space as  $\langle y \rangle_{\chi} \langle z \|$ . This allows us to add them in the sequel, which simplifies the presentation of the  $\mu$ -limit.
+**Definition 2.6.7** puts  $\llbracket W \rrbracket$  in the same space as  $\overline{\|y\rangle_\chi \langle z \|}$ . This allows us to add them in the sequel, which simplifies the presentation of the  $\mu$ -limit.
 
-We can immediately see a few properties of  $\|W\|$  by considering the counterpart when  $n$  is finite.
+We can immediately see a few properties of  $\llbracket W \rrbracket$  by considering the counterpart when  $n$  is finite.
 
-Proposition 2.6.8. For any initial matrix W, the operator 8W8 is bounded.26
+**Proposition 2.6.8.** *For any initial matrix $W$, the operator $\llbracket W \rrbracket$ is bounded.*<sup>26</sup>
 
-Proof. This follows from the classical operator norm tail bounds on iid random matrices (see, e.g., [38]), which passes to the limit via Theorem 2.6.10 below.
+*Proof.* This follows from the classical operator norm tail bounds on iid random matrices (see, e.g., [38]), which passes to the limit via Theorem 2.6.10 below.
 
-Proposition 2.6.9. For any initial matrix, the operator |W⊤8 is the adjoint27 of the operator |W|.
+**Proposition 2.6.9.** *For any initial matrix, the operator $\llbracket W^\top \rrbracket$ is the adjoint*<sup>27</sup> *of the operator $\llbracket W \rrbracket$.*
 
-*Proof.* By [Theorem 2.6.10](#) below,  $\frac{1}{n} \langle x, Wy \rangle \xrightarrow{\text{a.s.}} \langle x \| Wy \rangle$  and  $\frac{1}{n} \langle W^\top x, y \rangle \xrightarrow{\text{a.s.}} \langle W^\top x \| y \rangle$ . Since  $\langle x, Wy \rangle = \langle W^\top x, y \rangle$  for any  $n$ , we have
+*Proof.* By Theorem 2.6.10 below, $\frac{1}{n} \langle x, Wy \rangle \xrightarrow{\text{a.s.}} \langle x \| Wy \rangle$ and $\frac{1}{n} \langle W^\top x, y \rangle \xrightarrow{\text{a.s.}} \langle W^\top x \| y \rangle$. Since $\langle x, Wy \rangle = \langle W^\top x, y \rangle$ for any $n$, we have
 
-## ⟨x8W y⟩ = ⟨W⊤x8y⟩,
-
-<span id="page-21-3"></span><sup>23</sup>In the language of Riemannian geometry, if we think of  $\langle \mathbf{x} | \mathbf{x} \rangle$  as a metric tensor in a Riemannian manifold, then  $\langle \nabla_{W^\top} \mathbf{x} \rangle$  is obtained from  $\langle W^\top \mathbf{x} \rangle$  by “lowering the index.”
-
-<sup>24</sup>To be rigorous, we need to specify the “Hilbert space” of kets. This is somewhat pedantic and not crucial to the key points of this paper, but the Hilbert space can be constructed as follows: Let  $\sigma(\pi)$  be the  $\sigma$ -algebra generated by the kets of the program  $\pi$ . Let  $\Sigma(\pi) \stackrel{\text{def}}{=} \bigcup_{\pi' \supset \pi} \sigma(\pi)$  be the union (more precisely, the direct limit) of  $\sigma(\pi')$  over all programs  $\pi'$  extending  $\pi$ . Then the Hilbert space in question is the  $L^2$  space of random variables over the  $\Sigma$  of our program.
+$$\langle x \| W y \rangle = \langle W^\top x \| y \rangle,$$
 
 i.e.,  $\llbracket W^\top \rrbracket$  is the adjoint of  $\llbracket W \rrbracket$ .
 
+<span id="page-21-3"></span><sup>23</sup>In the language of Riemannian geometry, if we think of  $\langle \boldsymbol{x} \| \boldsymbol{x} \rangle$  as a metric tensor in a Riemannian manifold, then  $\langle \nabla_{W^\top \boldsymbol{x}} \|$  is obtained from  $\hat{\langle} W^\top \boldsymbol{x} \|$  by “lowering the index.”
+
+<sup>24</sup>To be rigorous, we need to specify the “Hilbert space” of kets. This is somewhat pedantic and not crucial to the key points of this paper, but the Hilbert space can be constructed as follows: Let  $\sigma(\pi)$  be the  $\sigma$ -algebra generated by the kets of the program  $\pi$ . Let  $\Sigma(\pi) \stackrel{\text{def}}{=} \bigcup_{\pi' \supseteq \pi} \sigma(\pi)$  be the union (more precisely, the direct limit) of  $\sigma(\pi')$  over all programs  $\pi'$  extending  $\pi$ . Then the Hilbert space in question is the  $L^2$  space of random variables over the  $\Sigma$  of our program.
+
 <span id="page-21-2"></span><span id="page-21-1"></span>
 
-<sup>22</sup> But note this identity only holds when  $\mathbf{x}$  contains all vectors  $z$  where  $\langle y \rangle$  depends on  $\|W^\top z\|$ .
+<sup>22</sup> But note this identity only holds when  $\boldsymbol{x}$  contains all vectors  $z$  where  $\|y\rangle$  depends on  $\|W^\top z \hat{\rangle}$ .
 
 <span id="page-21-4"></span>
 
-25i.e., independently sampled in Setup 2.6.3 or Setup 2.6.4.
+<sup>25</sup>i.e., independently sampled in Setup 2.6.3 or Setup 2.6.4.
 
 <span id="page-21-5"></span>
 
-<sup>26</sup>i.e., there exists real number  $L > 0$  such that for any  $\text{ket } \|x\rangle, \langle Wx\|Wx\rangle \leq L\langle x\|x\rangle$ .
+<sup>26</sup>i.e., there exists real number  $L > 0$  such that for any ket  $\|x\rangle$ ,  $\langle W x \| W x \rangle \leq L \langle x \| x \rangle$ .
 
 <span id="page-21-6"></span>
 
-27“adjoint” in the sense of Hilbert space operators; see Footnote 24.
+<sup>27</sup>“adjoint” in the sense of Hilbert space operators; see Footnote 24.
 
 <!-- page 23 -->
 
@@ -849,54 +838,50 @@ i.e.,  $\llbracket W^\top \rrbracket$  is the adjoint of  $\llbracket W \rrbrack
 
 Our key foundational result is that the Master Theorem of earlier Tensor Programs generalizes to NE⊗OR⊤ programs. This underlies all of our theorems about adaptive optimization.
 
-<span id="page-22-2"></span>**Theorem 2.6.10** (NE $\otimes$ OR $\top$  Master Theorem). *Consider a NE $\otimes$ OR $\top$  program with (Gaussian) Setup 2.6.3 or (non-Gaussian) Setup 2.6.4. Then, as  $n \rightarrow \infty$ , its scalars  $\mathbf{c}$  satisfy*
+<span id="page-22-2"></span>**Theorem 2.6.10** (NE $\otimes$ OR $\top$  Master Theorem). *Consider a NE $\otimes$ OR $\top$  program with (Gaussian) Setup 2.6.3 or (non-Gaussian) Setup 2.6.4. Then, as  $n \rightarrow \infty$ , its scalars  $\boldsymbol{c}$  satisfy*
 
-c a.s. −−→ ˚c.
+$$\boldsymbol{c} \xrightarrow{\text{a.s.}} \mathring{\boldsymbol{c}}.$$
 
-In **Setup 2.6.4**, this convergence also happens in  $L^p$  for every  $p \in [1, \infty)$ . In either setup, if the initial scalars are all  $\hat{O}(n^{-1/2})$  (**Definition 1.2.5**), then
+In **Setup 2.6.4**, this convergence also happens in  $L^p$  for every  $p \in [1, \infty)$ . In either setup, if the initial scalars are all  $\tilde{O}(n^{-1/2})$  (**Definition 1.2.5**), then
 
-$$\mathbf{c} - \dot{\mathbf{c}} = \tilde{O}(n^{-1/2})$$
+$$\boldsymbol{c} - \mathring{\boldsymbol{c}} = \tilde{O}(n^{-1/2})$$
 
 as well.
 
-*Remark 2.6.11.* If the initial scalars are  $\tilde{O}(n^{-1/2})$ , then we can *almost* say that the distribution of  $c$  converge to the delta distribution on  $\hat{c}$  in Wasserstein distance, at a rate of  $\tilde{O}(n^{-1/2})$ . See [Section 4.3.4](#). An analogous  $\tilde{O}(n^{-1/2})$ -convergence result also holds for vectors converging to their kets (in a suitable sense). See [Lemma 4.8.2](#).
+*Remark 2.6.11.* If the initial scalars are  $\tilde{O}(n^{-1/2})$ , then we can *almost* say that the distribution of  $\boldsymbol{c}$  converge to the delta distribution on  $\mathring{\boldsymbol{c}}$  in Wasserstein distance, at a rate of  $\tilde{O}(n^{-1/2})$ . See [Section 4.3.4](#). An analogous  $\tilde{O}(n^{-1/2})$ -convergence result also holds for vectors converging to their kets (in a suitable sense). See [Lemma 4.8.2](#).
 
 <span id="page-22-1"></span>
 
 ## 2.7 Maximal Update for Deep MLP
 
-In this section we describe the infinite-width limit of µP for arbitrarily deep MLP. The main difference here compared to the shallow case (Section 2.5.1) is the presence of n × n iid matrices in the middle of the network, which behaves like initial operators (Definition 2.6.7) in the limit.
+In this section we describe the infinite-width limit of $\mu$P for arbitrarily deep MLP. The main difference here compared to the shallow case (Section 2.5.1) is the presence of $n \times n$ iid matrices in the middle of the network, which behaves like initial operators (Definition 2.6.7) in the limit.
 
-<span id="page-22-5"></span>**Theorem 2.7.1** (Deep  $\mu$ -Limit, Memoryless Stationary Case). *Consider any training routine (Setup 2.3.1) with memoryless stationary update function  $Q$  (Definition 2.1.1). Adopt Assumption 2.3.2. As  $n \rightarrow \infty$ ,  $\mathbf{f}_t$  converges almost surely to some  $\hat{\mathbf{f}}_t$  for every  $t$ , which is recursively defined from  $t = 0$  by the following dynamics:<sup>28</sup>*
+<span id="page-22-5"></span>**Theorem 2.7.1** (Deep  $\mu$ -Limit, Memoryless Stationary Case). *Consider any training routine (Setup 2.3.1) with memoryless stationary update function  $Q$  (Definition 2.1.1). Adopt Assumption 2.3.2. As  $n \rightarrow \infty$ ,  $\boldsymbol{f}_t$  converges almost surely to some  $\mathring{\boldsymbol{f}}_t$  for every  $t$ , which is recursively defined from  $t = 0$  by the following dynamics:<sup>28</sup>*
 
 1. (Forward and Backward Propagation)
 
 <span id="page-22-6"></span><span id="page-22-4"></span>
-$$\mathring{f}_t = \langle w_t^{L+1} | x_t^L \rangle, \quad \mathring{\chi}_t = \varepsilon_t(\mathring{f}_t)$$
+$$\mathring{\boldsymbol{f}}_t = \langle w_t^{L+1} \| \boldsymbol{x}_t^L \rangle, \quad \mathring{\boldsymbol{\chi}}_t = \varepsilon_t(\mathring{\boldsymbol{f}}_t)$$
 
-d 8h L t ⟩ = 8w t L+1 ⟩ξ, 8h 1 d l−1 t ⟩ = 8W Wl⊤ t 8x t dh l ⟩, 8x dh l t ⟩ = ϕ(8h d l t ⟩), ′ h l
+$$\begin{aligned} &\|\boldsymbol{h}_t^1\rangle = \|w_t^1\rangle \boldsymbol{\xi}, \qquad \|\boldsymbol{h}_t^l\rangle = \llbracket W_t^l \rrbracket \|\boldsymbol{x}_t^{l-1}\rangle, \qquad \|\boldsymbol{x}_t^l\rangle = \phi(\|\boldsymbol{h}_t^l\rangle), \\ &\|d\boldsymbol{x}_t^L\rangle = \|w_t^{L+1}\rangle \otimes \mathbf{1}_{\mathcal{M}}, \qquad \|d\boldsymbol{x}_t^{l-1}\rangle = \llbracket W_t^{l\top} \rrbracket \|d\boldsymbol{h}_t^l\rangle, \qquad \|d\boldsymbol{h}_t^l\rangle = \|d\boldsymbol{x}_t^l\rangle \odot \phi'(\|\boldsymbol{h}_t^l\rangle). \end{aligned}$$
 
 2. (Parameter Updates)
 
 <span id="page-22-7"></span>
+$$\begin{aligned} \|w_{t+1}^1\rangle &= \|w_t^1\rangle - \eta \overline{\|d\boldsymbol{h}_t^1\rangle_{\mathring{\boldsymbol{\chi}}_t} \boldsymbol{\xi}^\top} && (2.20) \\ \llbracket W_{t+1}^l \rrbracket &= \llbracket W_t^l \rrbracket - \eta \overline{\|d\boldsymbol{h}_t^l\rangle_{\mathring{\boldsymbol{\chi}}_t} \langle \boldsymbol{x}_t^{l-1} \|}, \quad \forall l \in [2, L] && (2.21) \\ \|w_{t+1}^{L+1}\rangle &= \|w_t^{L+1}\rangle - \eta \overline{\|\boldsymbol{x}_t^L\rangle \cdot \mathring{\boldsymbol{\chi}}_t}. && (2.22) \end{aligned}$$
 
-| 8w t+1⟩ 1 = 8w t 1 ⟩ − η8dh t 1 ⟩χ˚t ξ⊤                    | (2.20) |
-|------------------------------------------------------------|--------|
-| 8Wl t+18 = 8Wl t 8 − η8dh l t ⟩χ˚t ⟨x l−1 t 8, ∀l ∈ [2, L] | (2.21) |
-| 8w t+1 L+1 ⟩ = 8w t L+1 ⟩ − η8x t L ⟩ · χ˚t.               | (2.22) |
-
-3. (Initialization)  $\|W_0^2\|, \dots, \|W_0^L\|$  are independent initial operators (Definition 2.6.7), and
+3. (Initialization)  $\llbracket W_0^2 \rrbracket, \dots, \llbracket W_0^L \rrbracket$  are independent initial operators (Definition 2.6.7), and
 
 $$(\|w_0^1\rangle, \|w_0^{L+1}\rangle) = \mathcal{N}(0, I).$$
-One can check that when L = 1, we recover Theorem 2.5.2.
+One can check that when $L = 1$, we recover Theorem 2.5.2.
 
-<span id="page-22-3"></span><sup>28</sup>We remind the reader that, in  $\mu$ P (Definition 2.5.1),  $w_t^{L+1}$  is the output layer weights normalized so that  $w_t^{L+1}$  has  $\Theta(1)$ -sized entries (whereas  $W_t^{L+1} = \frac{1}{n} w_t^{L+1}$ ). The same point applies to  $w_1^t$  (but  $W_1^t = w_1^t$ ). We use lower case  $w$  for input and output weights while upper case  $W$  for other layers to emphasize that the former are *vector-like* parameters (one dimension going to  $\infty$ ) while others are *matrix-like* (two dimensions going to  $\infty$ ).
+<span id="page-22-3"></span><sup>28</sup>We remind the reader that, in  $\mu$ P (Definition 2.5.1),  $w_t^{L+1}$  is the output layer weights normalized so that  $w_t^{L+1}$  has  $\Theta(1)$ -sized entries (whereas  $W_t^{L+1} = \frac{1}{n} w_t^{L+1}$ ). The same point applies to  $w_t^1$  (but  $W_t^1 = w_t^1$ ). We use lower case  $w$  for input and output weights while upper case  $W$  for other layers to emphasize that the former are *vector-like* parameters (one dimension going to  $\infty$ ) while others are *matrix-like* (two dimensions going to  $\infty$ ).
 
 <!-- page 24 -->
 
 Here, Eq. (2.21) uses the operator semantics discussed in and below Definition 2.6.7 to cleanly express the parameter update. When unwinded, Eq. (2.21) is equivalent to
 
-8h l t ⟩ = 8Wl 0x l−1 t ⟩ − η Xt−1 8dhl s ⟩χ˚s ⟨x l−1 s 8x l−1 t ⟩ 8dx l−1 t ⟩ = 8Wl⊤ 0 dh l t ⟩ − η Xt−1 0 8x l−1 s ⟩χ˚s ⟨dhl s8dh l t ⟩.
+$$\begin{aligned} \|\boldsymbol{h}_t^l\rangle &= \|W_0^l \boldsymbol{x}_t^{l-1}\rangle - \eta \sum_{s=0}^{t-1} \overline{\|d\boldsymbol{h}_s^l\rangle_{\mathring{\boldsymbol{\chi}}_s} \langle \boldsymbol{x}_s^{l-1} \|} \boldsymbol{x}_t^{l-1}\rangle \\ \|d\boldsymbol{x}_t^{l-1}\rangle &= \|W_0^{l\top} d\boldsymbol{h}_t^l\rangle - \eta \sum_{s=0}^{t-1} \overline{\|\boldsymbol{x}_s^{l-1}\rangle_{\mathring{\boldsymbol{\chi}}_s} \langle d\boldsymbol{h}_s^l \|} d\boldsymbol{h}_t^l\rangle. \end{aligned}$$
 
 The proof of Theorem 2.7.1 and Theorem 2.5.2 can be found in Section 3.2.
 
@@ -904,15 +889,15 @@ The proof of Theorem 2.7.1 and Theorem 2.5.2 can be found in Section 3.2.
 
 As before, the general case without stationarity or memorylessness is straightforward given Theorem 2.7.1, albeit with some more notation.
 
-<span id="page-23-3"></span>Theorem 2.7.3 (Deep µ-Limit, Memoryful Nonstationary Case). If Q is memoryless but not stationary, then Theorem 2.7.1 holds if the bars in Eqs. (2.20) to (2.22) are interpreted as Ql t (where l is the same as the layer index appearing in Wl t+1 or w t+1 on the LHS). l
+<span id="page-23-3"></span>Theorem 2.7.3 (Deep $\mu$-Limit, Memoryful Nonstationary Case). If $\boldsymbol{Q}$ is memoryless but not stationary, then Theorem 2.7.1 holds if the bars in Eqs. (2.20) to (2.22) are interpreted as $Q_t^l$ (where $l$ is the same as the layer index appearing in $W_{t+1}^l$ or $w_{t+1}^l$ on the LHS).
 
-If Q is not memoryless, then Theorem 2.7.1 holds if Eqs. (2.20) to (2.22) are replaced with
+If $\boldsymbol{Q}$ is not memoryless, then Theorem 2.7.1 holds if Eqs. (2.20) to (2.22) are replaced with
 
-$$\begin{aligned} \|w_{t+1}^1\} &= \|w_t^1\} - \eta \|d\mathbf{h}_{\leq t}^1\}_{\tilde{\mathbf{x}} \leq t} \mathbf{\xi}^\top \\ \|W_{t+1}^l\| &= \|W_t^l\| - \eta \|d\mathbf{h}_{\leq t}^l\}_{\tilde{\mathbf{x}} \leq t} \langle \mathbf{x}_{\leq t}^{l-1} \rangle, \quad \forall l \in [2, L] \\ \|w_{t+1}^{L+1\} &= \|w_t^{L+1}\} - \eta \|\mathbf{x}_{\leq t}^L\} \cdot \tilde{\mathbf{x}}_{\leq t} \end{aligned}$$
+$$\begin{aligned} \|w_{t+1}^1\rangle &= \|w_t^1\rangle - \eta \overline{\|d\boldsymbol{h}_{\leq t}^1\rangle_{\mathring{\boldsymbol{\chi}}_{\leq t}} \boldsymbol{\xi}^\top} \\ \llbracket W_{t+1}^l \rrbracket &= \llbracket W_t^l \rrbracket - \eta \overline{\|d\boldsymbol{h}_{\leq t}^l\rangle_{\mathring{\boldsymbol{\chi}}_{\leq t}} \langle \boldsymbol{x}_{\leq t}^{l-1} \|}, \quad \forall l \in [2, L] \\ \|w_{t+1}^{L+1}\rangle &= \|w_t^{L+1}\rangle - \eta \overline{\|\boldsymbol{x}_{\leq t}^L\rangle \cdot \mathring{\boldsymbol{\chi}}_{\leq t}} \end{aligned}$$
 
 where the bar notations abbreviate
 
-$$\begin{aligned}\overline{\|dh_{\leq t}^1\|_{\dot{\mathcal{X}}_{\leq t}} \xi^\top} &= Q_1^1 (\|dh_0^1\|_{\dot{\mathcal{X}}_0} \xi^\top, \dots, \|dh_t^1\|_{\dot{\mathcal{X}}_t} \xi^\top) \\ \overline{\|dh_{\leq t}^l\|_{\dot{\mathcal{X}}_{\leq t}} \langle x_{\leq t}^{l-1} \rangle} &= Q_1^l (\|dh_0^l\|_{\dot{\mathcal{X}}_0} \langle x_0^{l-1} \rangle, \dots, \|dh_t^l\|_{\dot{\mathcal{X}}_t} \langle x_t^{l-1} \rangle) \\ \|x_{< t}^L\|_{\dot{\mathcal{X}}_{\leq t}} &= Q_1^{L+1} (\|x_0^L\|_{\dot{\mathcal{X}}_0} \cdot \dot{\chi}_0, \dots, \|x_t^L\|_{\dot{\mathcal{X}}_t} \cdot \dot{\chi}_t).\end{aligned}$$
+$$\begin{aligned}\overline{\|d\boldsymbol{h}_{\leq t}^1\rangle_{\mathring{\boldsymbol{\chi}}_{\leq t}} \boldsymbol{\xi}^\top} &= Q_t^1 \left(\|d\boldsymbol{h}_0^1\rangle_{\mathring{\boldsymbol{\chi}}_0} \boldsymbol{\xi}^\top, \dots, \|d\boldsymbol{h}_t^1\rangle_{\mathring{\boldsymbol{\chi}}_t} \boldsymbol{\xi}^\top\right) \\ \overline{\|d\boldsymbol{h}_{\leq t}^l\rangle_{\mathring{\boldsymbol{\chi}}_{\leq t}} \langle \boldsymbol{x}_{\leq t}^{l-1} \|} &= Q_t^l \left(\|d\boldsymbol{h}_0^l\rangle_{\mathring{\boldsymbol{\chi}}_0} \langle \boldsymbol{x}_0^{l-1} \|, \dots, \|d\boldsymbol{h}_t^l\rangle_{\mathring{\boldsymbol{\chi}}_t} \langle \boldsymbol{x}_t^{l-1} \|\right) \\ \overline{\|\boldsymbol{x}_{\leq t}^L\rangle \cdot \mathring{\boldsymbol{\chi}}_{\leq t}} &= Q_t^{L+1} \left(\|\boldsymbol{x}_0^L\rangle \cdot \mathring{\boldsymbol{\chi}}_0, \dots, \|\boldsymbol{x}_t^L\rangle \cdot \mathring{\boldsymbol{\chi}}_t\right).\end{aligned}$$
 
 Remark 2.7.4. Theorem 2.5.2 and 2.5.3 also hold if the output dimension is greater than 1, but the equations need to be interpreted slightly differently. See Eq. (2.35).
 
@@ -938,10 +923,10 @@ For proving the Dynamical Dichotomy Theorem for entrywise updates, we will make 
 
 ## Assumption 2.8.2. Suppose
 
-1. 1.  $\phi$  and  $\phi'$  are nonnegative and pseudo-Lipschitz.
-2. 2.  $\phi$  preserves positivity.
-3. 3. There exists  $\delta > 0$  such that  $t^\delta \phi(x/t)$  converges uniformly (as a function in  $x \in \mathbb{R}$ ) to  $\operatorname{relu}(x)^\delta$  as  $t \rightarrow 0$ .
-4. 4.  $Q_t^l$  is pseudo-Lipschitz for all  $l, t$ , and  $Q_0^l$  preserves sign for all  $l$ .
+1.  $\phi$  and  $\phi'$  are nonnegative and pseudo-Lipschitz.
+2.  $\phi$  preserves positivity.
+3. There exists  $\delta > 0$  such that  $t^\delta \phi(x/t)$  converges uniformly (as a function in  $x \in \mathbb{R}$ ) to  $\operatorname{relu}(x)^\delta$  as  $t \rightarrow 0$ .
+4.  $Q_t^l$  is pseudo-Lipschitz for all  $l, t$ , and  $Q_0^l$  preserves sign for all  $l$ .
 
 **Remark 2.8.3 (Sufficiency).** As in [45], the pseudo-Lipschitzness of  $\phi, \phi', Q_t^l$  are sufficient for letting us use our new Master Theorem (Theorem 2.6.10) to take the limits of any parametrization, get the operator limits, and prove their properties. Any assumptions beyond such is required only for proving that  $r = 0$  implies feature learning (Theorem 3.1.3). In particular, the reason we only require  $Q_0^l$  to preserve signs (instead of for all  $t$ ) is because we will only need to show that features evolve in the first step.
 
@@ -978,12 +963,12 @@ Recall from [Section 1.2.3](#) the *entry-wise semantics* of big-O notation. We 
 
 <span id="page-25-3"></span>**Definition 2.8.7** (Stability). We say an abcd-parametrization of an  $L$ -hidden layer MLP is
 
-1. 1. *stable at initialization* if
+1. *stable at initialization* if
 
 <span id="page-25-4"></span>
 $$\mathbf{h}_0^l, \mathbf{x}_0^l = \Theta(1), \forall l \in [L], \quad \text{and} \quad \mathbf{f}_0 = O(1). \quad (2.24)$$
 
-1. 2. *stable during training* if for any training routine, any time  $t \geq 0, l \in [L]$ , we have
+2. *stable during training* if for any training routine, any time  $t \geq 0, l \in [L]$ , we have
 
 $$\Delta \mathbf{h}_t^l, \Delta \mathbf{x}_t^l = O(1), \forall l \in [L], \quad \text{and} \quad \Delta \mathbf{f}_t = O(1).$$
 
@@ -1028,9 +1013,9 @@ In words: 1)  $r_l \geq 0$  for all  $l \in [L]$  ensures the features do not bl
 
 Even among stable and faithful parametrizations, we are only interested in nontrivial parametrizations (as in [45]), where in the infinite width limit the network will not be stuck at initialization during training.
 
-**Definition 2.8.14** (Nontrivality). We say an abcd-parametrization of an  $L$ -hidden layer MLP is *trivial* if for every training routine and any time  $t \geq 1$ ,  $f_t - f_0 \xrightarrow{\text{a.s.}} 0$  as  $n \rightarrow \infty$  (i.e., the function does not evolve in the infinite-width limit). We say the parametrization is *nontrivial* otherwise.
+**Definition 2.8.14** (Nontrivality). We say an abcd-parametrization of an  $L$ -hidden layer MLP is *trivial* if for every training routine and any time  $t \geq 1$ ,  $\boldsymbol{f}_t - \boldsymbol{f}_0 \xrightarrow{\text{a.s.}} 0$  as  $n \rightarrow \infty$  (i.e., the function does not evolve in the infinite-width limit). We say the parametrization is *nontrivial* otherwise.
 
-Nontriviality is characterized by a disjunction of equations in al , bl , cl , just as for SGD in [45].
+Nontriviality is characterized by a disjunction of equations in $a_l, b_l, c_l$, just as for SGD in [45].
 
 <span id="page-26-4"></span><span id="page-26-3"></span>**Theorem 2.8.15.** Adopt [Assumption 2.8.2](#). A stable and faithful abcd-parametrization is nontrivial iff
 
@@ -1045,14 +1030,14 @@ Finally, we ask: what are the different possible behaviors among the nontrivial,
 
 **Definition 2.8.16** (The Operator Regime). For memoryless stationary updates, we say an abcd-parametrization of an  $L$ -hidden layer MLP *is in the operator regime* if there exists a function  $\mathcal{K}: \mathbb{R}^{\mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$ , which we call an *operator*, such that for all training routines and every  $t \geq 0$ , as width  $n \rightarrow \infty$ ,
 
-$$f_{t+1} - f_t - \eta \mathcal{K}(f_t) \xrightarrow{\text{a.s.}} 0. \quad (2.29)$$
-For memoryless, nonstationary updates, we allow K to depend on t. For general entrywise updates, we make the same definition if for all t,
+$$\boldsymbol{f}_{t+1} - \boldsymbol{f}_t - \eta \mathcal{K}(\boldsymbol{f}_t) \xrightarrow{\text{a.s.}} 0. \quad (2.29)$$
+For memoryless, nonstationary updates, we allow $\mathcal{K}$ to depend on $t$. For general entrywise updates, we make the same definition if for all t,
 
 <span id="page-26-5"></span>
 
-| ft+1 − ft − ηKt(f0, . . . , ft) −−→ .. 0. | (2.30) |
-|-------------------------------------------|--------|
-|-------------------------------------------|--------|
+$$\boldsymbol{f}_{t+1} - \boldsymbol{f}_t - \eta \mathcal{K}_t(\boldsymbol{f}_0, \dots, \boldsymbol{f}_t) \xrightarrow{\text{a.s.}} 0. \quad (2.30)$$
+
+for some $\mathcal{K}_t : \mathbb{R}^{(t+1) \times \mathcal{M}} \rightarrow \mathbb{R}^{\mathcal{M}}$.
 
 Notice that the operator regime is defined solely in the function space, without talking about the internals of the network, in contrast to feature learning.
 
@@ -1080,20 +1065,39 @@ for all  $t \geq 0$ . We say the parametrization *fixes all feature kernels* if 
 
 <span id="page-26-2"></span>We make similar definitions as above replacing *feature* with *prefeature* and  $x^l$  with  $h^l$ .
 
+## 2.8.6 Classification of abcd-Parametrizations
+
 <!-- page 28 -->
 
 <span id="page-27-6"></span><span id="page-27-5"></span><span id="page-27-1"></span>
 
-| The classification of abcd-parametrizations is similar to that of abc-parametrizations [45, Thm H.13]. We remind the reader that this holds for not only memoryless stationary but more generally memoryful nonstationary updates.                                                                                                                 | Space of abcd-Parametrizations                                                                                                                                                       |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Theorem 2.8.19. Adopt Assumption 2.8.2. Consider a nontrivial, stable, and faithful abcd-parametrization of an L- hidden layer MLP. Then                                                                                                                                                                                                           | pd Unstable, Unfaithful, o Trivial                                                                                                                                                   |
-| 1. The following are equivalent to r = 0                                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                      |
-| (a) feature learning                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                      |
-| (b) feature learning in the Lth layer (c) feature kernels evolution                                                                                                                                                                                                                                                                                | eura                                                                                                                                                                                 |
-| (d) feature kernel evolution in the Lth layer (e) prefeature learning (f) prefeature learning in the Lth layer (g) prefeature kernels evolution (h) prefeature kernel evolution in the Lth layer                                                                                                                                                   | Figure 2.1: A Caricature of abcd-Parametrizations. The nontrivial stable faithful parametrizations form a high dimensional polyhedron. Those on a part of its boundary admit feature |
-| 2. The following are equivalent to r > 0 (a) the operator regime (b) fixes all features (c) fixes features in the Lth layer (d) fixes all feature kernels (e) fixes feature kernel in the Lth layer (f) fixes all prefeatures (g) fixes prefeatures in the Lth layer (h) fixes all prefeature kernels (i) fixes prefeature kernel in the Lth layer | learning, while all others are in the operator regime. µP is a vertex in the former, while NTP, latter. The overall shape is similar to [45, Fig. 2]                                 |
-| 3. If there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer l, then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers l, . . . , L.                                                                          |                                                                                                                                                                                      |
-| 4. If r = 0, then f0 −−→ a.s. 0 and ft −−→ a.s. ft for some deterministic ft. However, the converse is not true.                                                                                                                                                                                                                                   |                                                                                                                                                                                      |
+The classification of abcd-parametrizations is similar to that of abc-parametrizations [45, Thm H.13]. We remind the reader that this holds for not only memoryless stationary but more generally memoryful nonstationary updates.
+
+Theorem 2.8.19. *Adopt Assumption 2.8.2. Consider a nontrivial, stable, and faithful abcd-parametrization of an $L$-hidden layer MLP. Then*
+
+1. *The following are equivalent to $r = 0$*
+   - *(a) feature learning*
+   - *(b) feature learning in the $L$th layer*
+   - *(c) feature kernels evolution*
+   - *(d) feature kernel evolution in the $L$th layer*
+   - *(e) prefeature learning*
+   - *(f) prefeature learning in the $L$th layer*
+   - *(g) prefeature kernels evolution*
+   - *(h) prefeature kernel evolution in the $L$th layer*
+2. *The following are equivalent to $r > 0$*
+   - *(a) the operator regime*
+   - *(b) fixes all features*
+   - *(c) fixes features in the $L$th layer*
+   - *(d) fixes all feature kernels*
+   - *(e) fixes feature kernel in the $L$th layer*
+   - *(f) fixes all prefeatures*
+   - *(g) fixes prefeatures in the $L$th layer*
+   - *(h) fixes all prefeature kernels*
+   - *(i) fixes prefeature kernel in the $L$th layer*
+3. *If there is feature learning or feature kernel evolution or prefeature learning or prefeature kernel evolution in layer $l$, then there is feature learning and feature kernel evolution and prefeature learning and prefeature kernel evolution in layers $l, \dots, L$.*
+4. *If $r = 0$, then $\boldsymbol{f}_0 \xrightarrow{\text{a.s.}} 0$ and $\boldsymbol{f}_t \xrightarrow{\text{a.s.}} \mathring{\boldsymbol{f}}_t$ for some deterministic $\mathring{\boldsymbol{f}}_t$. However, the converse is not true.*
+
+*[Diagram: Figure 2.1, "A Caricature of abcd-Parametrizations", titled "Space of abcd-Parametrizations". A grey region labelled "Unstable, Unfaithful, or Trivial" contains a pentagon-like polygon labelled "Operator Regime". Its upper-right edge, from the vertex "Maximal Update" down to the right vertex, is drawn thick and labelled "Feature Learning". A dot "Neural Tangent" lies at the bottom edge and a dot "Standard" lies outside the polygon to the lower left.]* Figure 2.1: **A Caricature of abcd-Parametrizations.** The nontrivial stable faithful parametrizations form a high dimensional polyhedron. Those on a part of its boundary admit feature learning, while all others are in the operator regime. $\mu$P is a vertex in the former, while NTP, latter. The overall shape is similar to [45, Fig. 2]
 
 Consequently, we can generalize Dynamical Dichotomy to (nonlinear) entrywise updates.
 
@@ -1147,9 +1151,7 @@ Remark 2.9.5. [46] also defined a notion of representable functions using NETSOR
 
 <span id="page-29-0"></span>
 
-## 2.9.2
-
-## abcd-Parametrization for Any Architecture
+## 2.9.2 abcd-Parametrization for Any Architecture
 
 <span id="page-29-3"></span>**Definition 2.9.7** (abcd-Parametrization for Representable Architectures). Consider a representable architecture with representation program  $\pi$ . Fix a set of update functions  $\mathcal{Q} = \{\mathcal{Q}_t^W : \mathbb{R}^{t+1} \rightarrow \mathbb{R}\}_{t \geq 0, W}$  where  $W$  ranges over every matrix, vector, and scalar parameters. An *abcd-parametrization* of this architecture is specified by  $a_W, b_W, c_W, d_W$  for each such  $W$ , along with an additional number  $a_{\text{out}}$ , such that
 
@@ -1244,35 +1246,33 @@ where  $u$  ranges over all vector or scalar in  $\pi$  whose construction used 
 
 <!-- page 32 -->
 
-The subprogram<sup>36</sup> constructing all of these new objects is denoted  $d^x \pi$  (so that the backpropagation program is  $\pi|d^x \pi$ ).
+The subprogram<sup>36</sup> constructing all of these new objects is denoted  $d^x \pi$  (so that the backpropagation program is  $\pi | d^x \pi$ ).
 
-Recall ([44, Defn I.1]) that “|” (as in “π|π ′ ”) signifies the concatenation of programs.
+Recall ([44, Defn I.1]) that “$|$” (as in “$\pi | \pi'$”) signifies the concatenation of programs.
 
-Remark 2.9.15. If r = 0 in OuterNonlin (i.e., we just have a Nonlin+ instruction), then the formulas simplify to
+Remark 2.9.15. If $r = 0$ in OuterNonlin (i.e., we just have a `Nonlin+` instruction), then the formulas simplify to
 
-$$d^x | y \mathbf{c} := \langle d^x y_\alpha \psi_1(\mathbf{x}_\alpha; \mathbf{c}) \rangle_\alpha$$
+$$\begin{aligned} d^{x|y}\boldsymbol{c} &:= \langle d^x y_\alpha \boldsymbol{\psi}_1(\boldsymbol{x}_\alpha; \boldsymbol{c}) \rangle_\alpha \\ d^{x|y}\boldsymbol{x}_\alpha &:= y_\alpha \boldsymbol{\psi}_0(\boldsymbol{x}_\alpha; \boldsymbol{c}). \end{aligned}$$
 
-## d x|yxα := yαψ0(xα; c).
+<span id="page-31-3"></span>**Definition 2.9.16** (Total Program  $\boldsymbol{d\pi}$ ). Consider a representable architecture  $f$  with representation  $(\pi, x^1, \dots, x^e)$ . Gather all of  $\pi$ 's backpropagation programs wrt  $x^i$  into a single (large) program:
 
-<span id="page-31-3"></span>**Definition 2.9.16** (Total Program  $d\pi$ ). Consider a representable architecture  $f$  with representation  $(\pi, x^1, \dots, x^e)$ . Gather all of  $\pi$ 's backpropagation programs wrt  $x^i$  into a single (large) program:
+$$\boldsymbol{d}\pi \stackrel{\text{def}}{=} \pi | d^{x^1} \pi | \cdots | d^{x^e} \pi.$$
 
-dπ def = π|d x 1 π| · · · |d x e π.
+Let  $\xi \in \mathbb{R}^d$  be an input to  $f$ . Then  $\boldsymbol{d}\pi(\xi)$  will denote the program  $\boldsymbol{d}\pi$  with  $\xi$  inserted as the appropriate initial scalars. (c.f. [Definition 2.9.1](#)). As in [Section 2.3](#), we consider a set of  $\mathcal{M}$  inputs  $\boldsymbol{\xi} = \{\xi^1, \dots, \xi^{\mathcal{M}}\} \subseteq \mathbb{R}^d$ . Then we set
 
-Let  $\xi \in \mathbb{R}^d$  be an input to  $f$ . Then  $d\pi(\xi)$  will denote the program  $d\pi$  with  $\xi$  inserted as the appropriate initial scalars. (c.f. [Definition 2.9.1](#)). As in [Section 2.3](#), we consider a set of  $\mathcal{M}$  inputs  $\xi = \{\xi^1, \dots, \xi^M\} \subseteq \mathbb{R}^d$ . Then we set
+$$\boldsymbol{d\pi} \stackrel{\text{def}}{=} \boldsymbol{d}\pi(\xi^1) | \cdots | \boldsymbol{d}\pi(\xi^{\mathcal{M}}),$$
 
-$$d\pi \stackrel{\text{def}}{=} d\pi(\xi^1) | \cdots | d\pi(\xi^{\mathcal{M}}),$$
+whose initial data are the  $j$  scalars,  $k$  vectors, and  $l$  matrices corresponding to  $\mathcal{T}_n$  in [Definition 2.9.1](#); they are shared among all subprograms  $\boldsymbol{d}\pi(\xi^i)$ . We call  $\boldsymbol{d\pi}$  the *total program* of  $f$ .
 
-whose initial data are the  $j$  scalars,  $k$  vectors, and  $l$  matrices corresponding to  $\mathcal{T}_n$  in [Definition 2.9.1](#); they are shared among all subprograms  $d\pi(\xi^i)$ . We call  $d\pi$  the *total program* of  $f$ .
-
-For any vector  $y$  in  $\pi$ , we write  $\mathbf{y} = (y(\xi^1), \dots, y(\xi^M)) \in \mathbb{R}^{n \times M}$  to denote the multi-vector of its counterparts in  $d\pi$ . We also write  $\mathbf{dy} = (d^{x^j} y(\xi^a))_{j \in [e], a \in [M]} \in \mathbb{R}^{n \times e \times M}$  for the multi-vector in  $d\pi$  of its error signals.
+For any vector  $y$  in  $\pi$ , we write  $\boldsymbol{y} = (y(\xi^1), \dots, y(\xi^{\mathcal{M}})) \in \mathbb{R}^{n \times \mathcal{M}}$  to denote the multi-vector of its counterparts in  $\boldsymbol{d\pi}$ . We also write  $\boldsymbol{dy} = (d^{x^j} y(\xi^a))_{j \in [e], a \in [\mathcal{M}]} \in \mathbb{R}^{n \times e \times \mathcal{M}}$  for the multi-vector in  $\boldsymbol{d\pi}$  of its error signals.
 
 <span id="page-31-0"></span>
 
 ## 2.9.4 Training Setup
 
-The setup in [Section 2.3](#) is defined with the MLP in mind, but can be generalized easily to deal with general architectures, as we do here for clariy: 1) Because we consider multi-dimensional outputs here the error signal functions  $\epsilon_t$  obviously need to take the more general signature  $\epsilon_t : \mathbb{R}^{e \times \mathcal{M}} \rightarrow \mathbb{R}^{e \times \mathcal{M}}$ . 2) The update functions  $\mathbf{Q}$  now contain a  $Q_t^\Theta : \mathbb{R}^{t+1} \rightarrow \mathbb{R}$  for every matrix, vector, and scalar parameter  $\Theta$ . *Memoryless* still means  $Q_t^\Theta$  only depends on its last argument, and *stationary* still means  $Q_t^\Theta$  is the same regardless of  $\Theta$  and  $t$ . 3) The smoothness assumption we require is the natural adaptation of [Assumption 2.3.2](#):
+The setup in [Section 2.3](#) is defined with the MLP in mind, but can be generalized easily to deal with general architectures, as we do here for clariy: 1) Because we consider multi-dimensional outputs here the error signal functions  $\varepsilon_t$  obviously need to take the more general signature  $\varepsilon_t : \mathbb{R}^{e \times \mathcal{M}} \rightarrow \mathbb{R}^{e \times \mathcal{M}}$ . 2) The update functions  $\boldsymbol{Q}$  now contain a  $Q_t^\Theta : \mathbb{R}^{t+1} \rightarrow \mathbb{R}$  for every matrix, vector, and scalar parameter  $\Theta$ . *Memoryless* still means  $Q^{\Theta_t}$  only depends on its last argument, and *stationary* still means  $Q_t^\Theta$  is the same regardless of  $\Theta$  and  $t$ . 3) The smoothness assumption we require is the natural adaptation of [Assumption 2.3.2](#):
 
-<span id="page-31-6"></span>Assumption 2.9.17 (Smoothness). Assume εt and QΘ t for all Θ, t are pseudo-Lipschitz and all nonlinearities used in the representing program has pseudo-Lipschitz derivatives.
+<span id="page-31-6"></span>Assumption 2.9.17 (Smoothness). Assume $\varepsilon_t$ and $Q_t^\Theta$ for all $\Theta, t$ are pseudo-Lipschitz and all nonlinearities used in the representing program has pseudo-Lipschitz derivatives.
 
 <span id="page-31-1"></span>
 
@@ -1282,15 +1282,16 @@ The setup in [Section 2.3](#) is defined with the MLP in mind, but can be genera
 
 <span id="page-31-8"></span><span id="page-31-4"></span>
 
-| Definition 2.9.18 (Neural       |                                                                | Tangent Operator for General Architecture). Fix a representable |                       |
-|---------------------------------|----------------------------------------------------------------|-----------------------------------------------------------------|-----------------------|
-| arctecture f wtrepresentaton KR | ( e×M ,                                                        | π, x R e×M bhfllif . . . , x ). or any uncton Q : e×M           | → R , we ene te neura |
-|                                 | K Q W (χ) def = DiagM X ⟨dg8dh⟩χ⟨z8y⟩ y z                      |                                                                 | (2.32)                |
-|                                 | K v Q(χ) def = ⟨dv8dv⟩ · χ KQ(χ) def = X K Q W (χ) +X K v Q(χ) |                                                                 | (2.34)                |
+Definition 2.9.18 (Neural Tangent Operator for General Architecture). Fix a representable architecture $f$ with representation $(\pi, x^1, \dots, x^e)$. For any function $Q : \mathbb{R} \rightarrow \mathbb{R}$, we define the *neural tangent $Q$-operator* $\mathcal{K}_Q : \mathbb{R}^{e \times \mathcal{M}} \rightarrow \mathbb{R}^{e \times \mathcal{M}}$ by the following: for any $\boldsymbol{\chi} \in \mathbb{R}^{e \times \mathcal{M}}$,
 
+$$\mathcal{K}_Q^W(\boldsymbol{\chi}) \stackrel{\text{def}}{=} \text{Diag}_{\mathcal{M}} \sum_{\substack{h = Wz \\ g = Wy}} \left\langle d\boldsymbol{g} \overline{\|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{z} \|} \boldsymbol{y} \right\rangle \quad (2.32)$$
+
+$$\mathcal{K}_Q^v(\boldsymbol{\chi}) \stackrel{\text{def}}{=} \langle d\boldsymbol{v} \overline{\| d\boldsymbol{v} \rangle \cdot \boldsymbol{\chi}} \quad (2.33)$$
+
+$$\mathcal{K}_Q(\boldsymbol{\chi}) \stackrel{\text{def}}{=} \sum_W \mathcal{K}_Q^W(\boldsymbol{\chi}) + \sum_v \mathcal{K}_Q^v(\boldsymbol{\chi}) \quad (2.34)$$
 <span id="page-31-7"></span><span id="page-31-5"></span>
 
-where the “bar” notation abbreviates application of Q as in Eq. (1.2) and all kets and bras are evaluated in dπ (Definition 2.9.16) via Definition 2.6.5. To interpret these formulas, we need to tell you two things:
+where the “bar” notation abbreviates application of Q as in Eq. (1.2) and all kets and bras are evaluated in $\boldsymbol{d\pi}$ (Definition 2.9.16) via Definition 2.6.5. To interpret these formulas, we need to tell you two things:
 
 <span id="page-31-2"></span>
 
@@ -1298,35 +1299,35 @@ where the “bar” notation abbreviates application of Q as in Eq. (1.2) and al
 
 <!-- page 33 -->
 
-*I) Ranges of arguments.* Here,  $W$  ranges over all matrix parameters and  $v$  over all vector parameters of  $f$ , and all kets are calculated from  $\mathbf{d}\pi$  by sampling matrix parameters from  $\mathcal{N}(0,1/n)$  and vector parameters from  $\mathcal{N}(0,1)$ .<sup>37</sup> The sum in Eq. (2.32) sums over all vectors  $h, z, g, y$  in  $\pi$  satisfying  $h = Wz$  and  $g = Wy$  (potentially  $h = g$  and  $z = y$ ).
+*I) Ranges of arguments.* Here,  $W$  ranges over all matrix parameters and  $v$  over all vector parameters of  $f$ , and all kets are calculated from  $\boldsymbol{d\pi}$  by sampling matrix parameters from  $\mathcal{N}(0,1/n)$  and vector parameters from  $\mathcal{N}(0,1)$ .<sup>37</sup> The sum in Eq. (2.32) sums over all vectors  $h, z, g, y$  in  $\pi$  satisfying  $h = Wz$  and  $g = Wy$  (potentially  $h = g$  and  $z = y$ ).
 
-2) *Tensor operations.* Here  $\|dg\}, \|dh\}, \chi \in \mathbb{R}^{e \times \mathcal{M}}$  while  $\|z\}, \|y\} \in \mathbb{R}^{\mathcal{M}}$ . First, we take the convention that each bra has the same shape as the corresponding ket:<sup>38</sup>  $\langle dg\|, \langle dh\| \in \mathbb{R}^{e \times \mathcal{M}}$ . Second, the meaning of  $\|dh\}_{\chi} \langle z\|$  is
+2) *Tensor operations.* Here  $\|d\boldsymbol{g}\rangle, \|d\boldsymbol{h}\rangle, \boldsymbol{\chi} \in \mathbb{R}^{e \times \mathcal{M}}$  while  $\|\boldsymbol{z}\rangle, \|\boldsymbol{y}\rangle \in \mathbb{R}^{\mathcal{M}}$ . First, we take the convention that each bra has the same shape as the corresponding ket:<sup>38</sup>  $\langle d\boldsymbol{g}\|, \langle d\boldsymbol{h}\| \in \mathbb{R}^{e \times \mathcal{M}}$ . Second, the meaning of  $\|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{z}\|$  is
 
-<span id="page-32-1"></span>8dh⟩χ⟨z8 = X χ ai8d x i h(ξ a )⟩⟨z(ξ a )8 (2.35)
+<span id="page-32-1"></span>
+$$\|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}} \langle \boldsymbol{z}\| = \sum_{a \in [\mathcal{M}], i \in [e]} \chi^{ai} \|d^{x^i} h(\xi^a)\rangle \langle z(\xi^a)\| \quad (2.35)$$
 
 (i.e., contraction of all matching indices), which generalizes the case of e = 1 in Theorem 2.9.19.
 
-Likewise, in Eq. (2.33),  $\|dv\} \cdot \chi \in \mathbb{R}$  contracts all indices. Finally,  $\text{Diag}_{\mathcal{M}}$  in Eq. (2.32) takes its argument tensor of shape  $e \times \mathcal{M} \times \mathcal{M}$  and returns a tensor of shape  $e \times \mathcal{M}$  by “taking the diagonal over the  $\mathcal{M}$  dimension.”
+Likewise, in Eq. (2.33),  $\|d\boldsymbol{v}\rangle \cdot \boldsymbol{\chi} \in \mathbb{R}$  contracts all indices. Finally,  $\text{Diag}_{\mathcal{M}}$  in Eq. (2.32) takes its argument tensor of shape  $e \times \mathcal{M} \times \mathcal{M}$  and returns a tensor of shape  $e \times \mathcal{M}$  by “taking the diagonal over the  $\mathcal{M}$  dimension.”
 
-<span id="page-32-6"></span><span id="page-32-0"></span>Theorem 2.9.19 (Neural Tangent Limit for General Architecture). Consider a representable architecture f with representation (π, x1 , . . . , xe ) and any training routine in NTP (Definition 2.9.11) with memoryless stationary update function Q. Adopt Assumption 2.9.17. Further assume
+<span id="page-32-6"></span><span id="page-32-0"></span>Theorem 2.9.19 (Neural Tangent Limit for General Architecture). Consider a representable architecture $f$ with representation $(\pi, x^1, \dots, x^e)$ and any training routine in NTP (Definition 2.9.11) with memoryless stationary update function $Q$. Adopt Assumption 2.9.17. Further assume
 
 1. f has no scalar parameters, and
 
-<span id="page-32-5"></span>2.  $\langle 1\|x^i(\xi)\rangle = 0$  for every input  $\xi$  and output index  $i \in [e]$  at initialization.<<sup>39</sup>
+<span id="page-32-5"></span>2.  $\langle 1 \| x^i(\xi) \rangle = 0$  for every input  $\xi$  and output index  $i \in [e]$  at initialization.<sup>39</sup>
 
-Recall ft denotes the function after t steps of updates from random initialization. Then
+Recall  $\boldsymbol{f}_t$  denotes the function after  $t$  steps of updates from random initialization. Then
 
-f0 d−→ N (0,⟨x8x⟩)
+$$\boldsymbol{f}_0 \xrightarrow{\text{d}} \mathcal{N}(0, \langle \boldsymbol{x} \| \boldsymbol{x} \rangle)$$
 
-where  $\mathbf{x}$  is the multi-vector consisting of  $x^1, \dots, x^e$  evaluated on all  $\mathcal{M}$  inputs. Additionally, for every  $t \geq 0$ ,  $\mathbf{f}_t$  converges almost surely to a random function  $\hat{\mathbf{f}}_t \in \mathbb{R}^{e \times \mathcal{M}}$  satisfying
+where  $\boldsymbol{x}$  is the multi-vector consisting of  $x^1, \dots, x^e$  evaluated on all  $\mathcal{M}$  inputs. Additionally, for every  $t \geq 0$ ,  $\boldsymbol{f}_t$  converges almost surely to a random function  $\mathring{\boldsymbol{f}}_t \in \mathbb{R}^{e \times \mathcal{M}}$  satisfying
 
-$$\dot{\mathbf{f}}_{s+1} - \dot{\mathbf{f}}_s = -\eta \mathcal{K}_Q(\varepsilon_s(\dot{\mathbf{f}}_s)), \quad \text{for all } s.$$
+<span id="page-32-7"></span>
+$$\mathring{\boldsymbol{f}}_{s+1} - \mathring{\boldsymbol{f}}_s = -\eta \mathcal{K}_Q(\varepsilon_s(\mathring{\boldsymbol{f}}_s)), \quad \text{for all } s. \quad (2.36)$$
 
-<span id="page-32-7"></span>(2.36)
+<span id="page-32-8"></span>*Remark 2.9.20.* Note Simple GIA Check [43] may not be satisfied in general architectures, so that we cannot necessarily calculate kets like  $\|d\boldsymbol{h}\rangle$  by assuming matrix parameters and their transposes are independent (even if no transposes occur in  $\pi$ ), e.g., ignoring  $\|d\boldsymbol{h}\dot{\rangle}$  in our calculations. Nevertheless **Theorem 2.9.19** still holds if one calculates  $\|d\boldsymbol{h}\rangle$  correctly using the rules of **Definition 2.6.5**.
 
-<span id="page-32-8"></span>*Remark 2.9.20.* Note Simple GIA Check [43] may not be satisfied in general architectures, so that we cannot necessarily calculate kets like  $\|dh\rangle$  by assuming matrix parameters and their transposes are independent (even if no transposes occur in  $\pi$ ), e.g., ignoring  $\|dh\rangle$  in our calculations. Nevertheless **Theorem 2.9.19** still holds if one calculates  $\|dh\rangle$  correctly using the rules of **Definition 2.6.5**.
-
-*Remark 2.9.21.* Assumption 2 ( $\alpha$  being mean zero) in **Theorem 2.9.19** is obviously necessary for us to arrive at a Gaussian Process limit at initialization. Assumption 1 is also necessary for two reasons: 1) at initialization, random initialization of scalar parameters would make the initial process a mixture of Gaussian processes (or a GP conditioned on the values of scalar parameters). Even if the scalar parameters are deterministic, the gradient wrt scalar parameters will also be a random process (possibly correlated to the process of the function) at initialization. 2) Function space picture (c.f. **Remark 2.8.23** and [45, Remark 3.11]) would no longer hold: One cannot track the evolution of the  $\hat{f}_t$  solely by knowing what it is at time  $t = 0$ . Instead, one would need to track the values of the scalar parameters and their gradients as well. So in a sense we will have a “function space + scalar parameters” picture. The complete evolution of  $\hat{f}_t$  can then be described by a) the joint process of the function output, scalar parameters, and their gradients at initialization, together with b) an evolution equation involving how they evolve given their previous values in time. This is similar to [24].
+*Remark 2.9.21.* Assumption 2 ( $\boldsymbol{x}$  being mean zero) in **Theorem 2.9.19** is obviously necessary for us to arrive at a Gaussian Process limit at initialization. Assumption 1 is also necessary for two reasons: 1) at initialization, random initialization of scalar parameters would make the initial process a mixture of Gaussian processes (or a GP conditioned on the values of scalar parameters). Even if the scalar parameters are deterministic, the gradient wrt scalar parameters will also be a random process (possibly correlated to the process of the function) at initialization. 2) Function space picture (c.f. **Remark 2.8.23** and [45, Remark 3.11]) would no longer hold: One cannot track the evolution of the  $\mathring{f}_t$  solely by knowing what it is at time  $t = 0$ . Instead, one would need to track the values of the scalar parameters and their gradients as well. So in a sense we will have a “function space + scalar parameters” picture. The complete evolution of  $\mathring{f}_t$  can then be described by a) the joint process of the function output, scalar parameters, and their gradients at initialization, together with b) an evolution equation involving how they evolve given their previous values in time. This is similar to [24].
 
 ## Memoryful Nonstationary Case
 
@@ -1336,21 +1337,21 @@ Definition 2.9.22 (Neural Tangent Operator, Memoryful Nonstationary Case). For m
 
 <span id="page-32-2"></span>
 
-nonstationary update functions  $Q_t = \{Q_t^\theta : \mathbb{R} \rightarrow \mathbb{R} : \text{parameter } \theta\}$ , we define  $\mathcal{K}_{Q_t} : \mathbb{R}^{e \times \mathcal{M}} \rightarrow$ 
+nonstationary update functions  $\boldsymbol{Q}_t = \{Q_t^\theta : \mathbb{R} \rightarrow \mathbb{R} : \text{parameter } \theta\}$ , we define  $\mathcal{K}_{\boldsymbol{Q}_t} : \mathbb{R}^{e \times \mathcal{M}} \rightarrow$ 
 
 ---
 
 <sup>37</sup>Again, we can insert hyperparameters like  $\sigma_W$  and  $\sigma_v$ , but for simplicity we omit them here.
 
-<sup>38</sup>Intuitively,  $\|dg\rangle$  corresponds to  $dg \in \mathbb{R}^{n \times e \times \mathcal{M}}$  while  $\langle dg \|$  corresponds to  $dg$ 's "transpose" with shape
+<sup>38</sup>Intuitively,  $\|d\boldsymbol{g}\rangle$  corresponds to  $d\boldsymbol{g} \in \mathbb{R}^{n \times e \times \mathcal{M}}$  while  $\langle d\boldsymbol{g} \|$  corresponds to  $d\boldsymbol{g}$ 's “transpose” with shape
 
 <span id="page-32-3"></span>
 
-R e×M×n
+$\mathbb{R}^{e \times \mathcal{M} \times n}$.
 
 <span id="page-32-4"></span>
 
-<sup>39</sup>More precisely, the ket  $\llbracket x^i(\xi) \rrbracket$  is evaluated in  $d\pi$  (Definition 2.9.16) via Definition 2.6.5.
+<sup>39</sup>More precisely, the ket  $\|x^i(\xi)\rangle$  is evaluated in  $\boldsymbol{d\pi}$  (Definition 2.9.16) via Definition 2.6.5.
 
 <!-- page 34 -->
 
@@ -1358,23 +1359,23 @@ R e×M×n
 
 For general update functions  $\mathbf{Q}_t = \{Q_t^\theta : \mathbb{R}^{t+1} \rightarrow \mathbb{R}\}_\theta$ , we define  $\mathcal{K}_{\mathbf{Q}_t} : \mathbb{R}^{(t+1) \times e \times \mathcal{M}} \rightarrow \mathbb{R}^{e \times \mathcal{M}}$ ,
 
-$$\mathcal{K}_{\mathbf{Q}_t}^W(\chi_0, \dots, \chi_t) \stackrel{\text{def}}{=} \text{Diag}_{\mathcal{M}} \sum_{\substack{h=Wz \\ g=Wy}} \langle dg \| dh \rangle_{\chi \leq t} \langle z \| y \rangle \quad (2.37)$$
+$$\mathcal{K}_{\boldsymbol{Q}_t}^W(\boldsymbol{\chi}_0, \dots, \boldsymbol{\chi}_t) \stackrel{\text{def}}{=} \text{Diag}_{\mathcal{M}} \sum_{\substack{h=Wz \\ g=Wy}} \langle d\boldsymbol{g} \overline{\|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}_{\leq t}} \langle \boldsymbol{z} \|} \boldsymbol{y} \rangle \quad (2.37)$$
 
-$$\mathcal{K}_{\mathbf{Q}_t}^v(\chi_0, \dots, \chi_t) \stackrel{\text{def}}{=} \langle dv \| dv \rangle \cdot \chi \leq t \quad (2.38)$$
+$$\mathcal{K}_{\boldsymbol{Q}_t}^v(\boldsymbol{\chi}_0, \dots, \boldsymbol{\chi}_t) \stackrel{\text{def}}{=} \langle d\boldsymbol{v} \overline{\|d\boldsymbol{v}\rangle \cdot \boldsymbol{\chi}_{\leq t}} \quad (2.38)$$
 
-$$\mathcal{K}_{\mathbf{Q}_t}(\chi_0, \dots, \chi_t) \stackrel{\text{def}}{=} \sum_W \mathcal{K}_{\mathbf{Q}_t}^W(\chi_0, \dots, \chi_t) + \sum_v \mathcal{K}_{\mathbf{Q}_t}^v(\chi_0, \dots, \chi_t) \quad (2.39)$$
+$$\mathcal{K}_{\boldsymbol{Q}_t}(\boldsymbol{\chi}_0, \dots, \boldsymbol{\chi}_t) \stackrel{\text{def}}{=} \sum_W \mathcal{K}_{\boldsymbol{Q}_t}^W(\boldsymbol{\chi}_0, \dots, \boldsymbol{\chi}_t) + \sum_v \mathcal{K}_{\boldsymbol{Q}_t}^v(\boldsymbol{\chi}_0, \dots, \boldsymbol{\chi}_t) \quad (2.39)$$
 
-where  $\overline{\| dh \rangle_{\chi \leq t} \langle z \|}$  is shorthand for  $Q_t^W (\| dh \rangle_{\chi_0} \langle z \|, \dots, \| dh \rangle_{\chi_t} \langle z \|)$  and  $\overline{\| dv \rangle \cdot \chi \leq t}$  is shorthand for  $Q_t^v (\| dv \rangle \cdot \chi_0, \dots, \| dv \rangle \cdot \chi_t)$ 
+where  $\overline{\|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}_{\leq t}} \langle \boldsymbol{z} \|}$  is shorthand for  $Q_t^W \left(\|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}_0} \langle \boldsymbol{z} \|, \dots, \|d\boldsymbol{h}\rangle_{\boldsymbol{\chi}_t} \langle \boldsymbol{z} \|\right)$  and  $\overline{\|d\boldsymbol{v}\rangle \cdot \boldsymbol{\chi}_{\leq t}}$  is shorthand for  $Q_t^v \left(\|d\boldsymbol{v}\rangle \cdot \boldsymbol{\chi}_0, \dots, \|d\boldsymbol{v}\rangle \cdot \boldsymbol{\chi}_t\right)$
 
 With this in mind, the following theorem yields the NT limit of Adam (Eq. (Adam)) as a corollary.
 
 <span id="page-33-3"></span>**Theorem 2.9.23** (Neural Tangent Limit, Memoryful Nonstationary Case). *If the update functions  $\mathbf{Q}$  are memoryless but not necessarily stationary, then Theorem 2.9.19 holds with Eq. (2.36) replaced by*
 
-$$\hat{\mathbf{f}}_{t+1} - \hat{\mathbf{f}}_t = -\eta \mathcal{K}_{\mathbf{Q}_t}(\varepsilon_t(\hat{\mathbf{f}}_t)), \quad \text{for all } t. \quad (2.40)$$
+$$\mathring{\boldsymbol{f}}_{t+1} - \mathring{\boldsymbol{f}}_t = -\eta \mathcal{K}_{\boldsymbol{Q}_t}(\varepsilon_t(\mathring{\boldsymbol{f}}_t)), \quad \text{for all } t. \quad (2.40)$$
 
 For general  $\mathbf{Q}$ , not necessarily memoryless, Theorem 2.9.19 holds with Eq. (2.36) replaced by
 
-$$\hat{\mathbf{f}}_{t+1} - \hat{\mathbf{f}}_t = -\eta \mathcal{K}_{\mathbf{Q}_t}(\varepsilon_0(\hat{\mathbf{f}}_0), \dots, \varepsilon_t(\hat{\mathbf{f}}_t)), \quad \text{for all } t. \quad (2.41)$$
+$$\mathring{\boldsymbol{f}}_{t+1} - \mathring{\boldsymbol{f}}_t = -\eta \mathcal{K}_{\boldsymbol{Q}_t}(\varepsilon_0(\mathring{\boldsymbol{f}}_0), \dots, \varepsilon_t(\mathring{\boldsymbol{f}}_t)), \quad \text{for all } t. \quad (2.41)$$
 
 <span id="page-33-0"></span>
 
@@ -1382,21 +1383,21 @@ $$\hat{\mathbf{f}}_{t+1} - \hat{\mathbf{f}}_t = -\eta \mathcal{K}_{\mathbf{Q}_t}
 
 Given a representable architecture, the representing program describes the symbolic procedure for computing the output of the network given an *assignment of* the input and parameters to concrete values. This procedure is well defined for any network width (by construction). Naturally, it remains well defined as explicitly spelled out below even when we “pass to the infinite-width limit.” In short, Definition 2.9.24 specifies what it means for a program to compute something given *an assignment of* the input and parameters to concrete infinite-width limits (e.g., kets and operators).
 
-<span id="page-33-1"></span>**Definition 2.9.24.** For any program  $\pi$  and a vector  $y$  in  $\pi$ ,  $\|y\rangle$  can be thought of as a function, defined via Definition 2.6.5, of  $\{\|W\|\}_W$ ,  $\{\|v\}_v$ ,  $\{\hat{c}\}_c$  where  $W, v, c$  range over the initial matrices, vectors, and scalars respectively. Consider an assignment  $\Theta$  that assigns an operator  $\Theta\{W\}$  to each initial matrix  $W$ , ket  $\Theta\{v\}$  to each initial vector  $v$ , and a deterministic number  $\Theta\{c\}$  to each initial scalar  $c$ . Then we write
+<span id="page-33-1"></span>**Definition 2.9.24.** For any program  $\pi$  and a vector  $y$  in  $\pi$ ,  $\|y\rangle$  can be thought of as a function, defined via Definition 2.6.5, of  $\{\|W\|\}_W$ ,  $\{\|v\rangle\}_v$ ,  $\{\mathring{c}\}_c$  where  $W, v, c$  range over the initial matrices, vectors, and scalars respectively. Consider an assignment  $\Theta$  that assigns an operator  $\Theta\{W\}$  to each initial matrix  $W$ , ket  $\Theta\{v\}$  to each initial vector  $v$ , and a deterministic number  $\Theta\{c\}$  to each initial scalar  $c$ . Then we write
 
-$$\Theta\{\|x\}_{\tilde{\chi}} \langle y \|\}, \quad \Theta\{\|y\}\}, \quad \Theta\{\langle y \| z \rangle\}, \quad \Theta\{\hat{\theta}\}$$
+$$\Theta\{\|x\rangle_{\mathring{\boldsymbol{\chi}}} \langle y \|\}, \quad \Theta\{\|y\rangle\}, \quad \Theta\{\langle y \| z \rangle\}, \quad \Theta\{\mathring{\theta}\}$$
 
-for  $\|x\}_{\tilde{\chi}} \langle y \|, \|y\rangle$ ,  $\langle y \| z \rangle$  and  $\hat{\theta}$  computed using this assignment (i.e., swapping out  $\|W\|$  for  $\Theta\{W\}$ ,  $\|v\}$  for  $\Theta\{v\}$ , and  $\hat{c}$  for  $\Theta\{c\}$ ).
+for  $\|x\rangle_{\mathring{\boldsymbol{\chi}}} \langle y \|$ ,  $\|y\rangle$ ,  $\langle y \| z \rangle$  and  $\mathring{\theta}$  computed using this assignment (i.e., swapping out  $\|W\|$  for  $\Theta\{W\}$ ,  $\|v\rangle$  for  $\Theta\{v\}$ , and  $\mathring{c}$  for  $\Theta\{c\}$ ).
 
 More precisely, we recursively define
 
-$$\begin{aligned} & \|\Theta\{x\}\} \stackrel{\text{def}}{=} \Theta\{\|x\}\} \\ & \Theta\{\langle x \| y \rangle\} \stackrel{\text{def}}{=} \langle \Theta\{x\} \| \Theta\{y\} \rangle \\ & \Theta\{\|x\}_{\tilde{\chi}} \langle y \|\} \stackrel{\text{def}}{=} \|\Theta\{x\}\}_{\Theta\{\tilde{\chi}\}} \langle \Theta\{y\} \| \\ & \Theta\{\|W\| x\}\} \stackrel{\text{def}}{=} \|\Theta\{W\} \| \Theta\{x\}\} \\ & \Theta \left\{ \mathbb{E}_{\mathbb{1} \dots \mathbb{Q}} \psi(\|x\}; \|x\}^{\mathbb{1}}; \dots; \|x\}^{\mathbb{Q}}; \hat{c} \right\} \stackrel{\text{def}}{=} \mathbb{E}_{\mathbb{1} \dots \mathbb{Q}} \psi(\|\tilde{x\}; \|\tilde{x\}^{\mathbb{1}}; \dots; \|\tilde{x\}^{\mathbb{Q}}; \Theta\{\hat{c}\}) \quad \text{where } \tilde{x} = \Theta\{x\} \end{aligned}$$
+$$\begin{aligned} \|\Theta\{x\}\rangle &\stackrel{\text{def}}{=} \Theta\{\|x\rangle\} \\ \Theta\{\langle x \| y \rangle\} &\stackrel{\text{def}}{=} \langle \Theta\{x\} \| \Theta\{y\} \rangle \\ \Theta\{\|x\rangle_{\mathring{\boldsymbol{\chi}}} \langle y \|\} &\stackrel{\text{def}}{=} \|\Theta\{x\}\rangle_{\Theta\{\mathring{\boldsymbol{\chi}}\}} \langle \Theta\{y\} \| \\ \Theta\{\|W\| x\rangle\} &\stackrel{\text{def}}{=} \|\Theta\{W\}\| \Theta\{x\}\rangle \\ \Theta \left\{ \mathbb{E}_{\boxed{1} \cdots \boxed{r}} \psi(\|\boldsymbol{x}\rangle; \|\boldsymbol{x}\rangle^{\boxed{1}}; \cdots; \|\boldsymbol{x}\rangle^{\boxed{r}}; \mathring{\boldsymbol{c}}) \right\} &\stackrel{\text{def}}{=} \mathbb{E}_{\boxed{1} \cdots \boxed{r}} \psi(\|\tilde{\boldsymbol{x}}\rangle; \|\tilde{\boldsymbol{x}}\rangle^{\boxed{1}}; \cdots; \|\tilde{\boldsymbol{x}}\rangle^{\boxed{r}}; \Theta\{\mathring{\boldsymbol{c}}\}) \quad \text{where } \tilde{\boldsymbol{x}} = \Theta\{\boldsymbol{x}\} \end{aligned}$$
 
-where we write  $\|\Theta\{W\}\| = \Theta\{W\}$  for each initial matrix  $W$ ,  $\|\Theta\{v\}\} = \Theta\{v\}$  for each initial vector  $v$ , and  $\Theta\{\hat{c}\} = \Theta\{c\}$  for each initial scalar  $c$ .<sup>40</sup>
+where we write  $\|\Theta\{W\}\| = \Theta\{W\}$  for each initial matrix  $W$ ,  $\|\Theta\{v\}\rangle = \Theta\{v\}$  for each initial vector  $v$ , and  $\Theta\{\mathring{c}\} = \Theta\{c\}$  for each initial scalar  $c$ .<sup>40</sup>
 
 <span id="page-33-2"></span>
 
-<sup>40</sup>so that  $\|\Theta\{\bullet\}\|$  and  $\|\Theta\{\bullet\}\}$  are just redundant affirmations of the “shape” of  $\Theta\{\bullet\}$ , rather than saying  $\Theta\{\bullet\}$  is some object in some program and  $\|\Theta\{\bullet\}\|$  or  $\|\Theta\{\bullet\}\}$  are their “limits.”
+<sup>40</sup>so that  $\|\Theta\{\bullet\}\|$  and  $\|\Theta\{\bullet\}\rangle$  are just redundant affirmations of the “shape” of  $\Theta\{\bullet\}$ , rather than saying  $\Theta\{\bullet\}$  is some object in some program and  $\|\Theta\{\bullet\}\|$  or  $\|\Theta\{\bullet\}\rangle$  are their “limits.”
 
 <!-- page 35 -->
 
@@ -1404,27 +1405,27 @@ where we write  $\|\Theta\{W\}\| = \Theta\{W\}$  for each initial matrix  $W$ , 
 
 <span id="page-34-0"></span>**Theorem 2.9.25** ( $\mu$ -Limit for General Architecture). *Consider a representable architecture  $f$  with representation  $(\pi, x^1, \dots, x^e)$  and any training routine in  $\mu$ P (Definition 2.9.12) with memoryless stationary update function  $Q$ . Adopt Assumption 2.9.17.*
 
-Then for each  $t \geq 0$ ,  $\mathbf{f}_t$  converges almost surely to  $\hat{\mathbf{f}}_t$  computed from the following.
+Then for each  $t \geq 0$ ,  $\mathbf{f}_t$  converges almost surely to  $\mathring{\mathbf{f}}_t$  computed from the following.
 
-1. (Forward and Backward Propagation) Let  $\Theta_t$  be the assignment that assigns  $\|W_t\|$  to each matrix parameter  $W$ ,  $\|v\rangle$  to each vector parameter  $v$ , and  $\hat{c}_t$  to each scalar parameter  $c$ .
+1. (Forward and Backward Propagation) Let  $\Theta_t$  be the assignment that assigns  $\|W_t\|$  to each matrix parameter  $W$ ,  $\|v\rangle$  to each vector parameter  $v$ , and  $\mathring{c}_t$  to each scalar parameter  $c$ .
 
 <span id="page-34-3"></span><span id="page-34-2"></span>
-$$\hat{\mathbf{f}}_t = \Theta_t\{\langle 1\|\mathbf{x}\rangle\} \in \mathbb{R}^{e \times \mathcal{M}} \quad \hat{\chi}_t = \varepsilon_t(\hat{\mathbf{f}}_t) \in \mathbb{R}^{e \times \mathcal{M}} \quad (2.42)$$
+$$\mathring{\mathbf{f}}_t = \Theta_t\{\langle 1\|\mathbf{x}\rangle\} \in \mathbb{R}^{e \times \mathcal{M}} \quad \mathring{\chi}_t = \varepsilon_t(\mathring{\mathbf{f}}_t) \in \mathbb{R}^{e \times \mathcal{M}} \quad (2.42)$$
 
 $$\|\mathbf{y}_t\rangle = \Theta_t\{\|\mathbf{y}\rangle\} \in \mathbb{R}^{\mathcal{M}} \quad \|\mathbf{d}\mathbf{y}_t\rangle = \Theta_t\{\|\mathbf{d}\mathbf{y}\rangle\} \in \mathbb{R}^{e \times \mathcal{M}} \quad \text{for any vector } y \text{ in } \pi \quad (2.43)$$
 
 <span id="page-34-1"></span>
-$$\hat{\mathbf{a}}_t = \Theta_t\{\hat{\mathbf{a}}\} \in \mathbb{R}^{\mathcal{M}} \quad \mathbf{d}\hat{\mathbf{a}}_t = \Theta_t\{\mathbf{d}\hat{\mathbf{a}}\} \in \mathbb{R}^{e \times \mathcal{M}} \quad \text{for any scalar } a \text{ in } \pi \quad (2.44)$$
+$$\mathring{\mathbf{a}}_t = \Theta_t\{\mathring{\mathbf{a}}\} \in \mathbb{R}^{\mathcal{M}} \quad \mathbf{d}\mathring{\mathbf{a}}_t = \Theta_t\{\mathbf{d}\mathring{\mathbf{a}}\} \in \mathbb{R}^{e \times \mathcal{M}} \quad \text{for any scalar } a \text{ in } \pi \quad (2.44)$$
 
 Here  $\mathbf{x}$  is the multi-vector consisting of  $x^1, \dots, x^e$  evaluated on all  $\mathcal{M}$  inputs, and all kets and limits are calculated in  $\mathbf{d}\pi$  via Definition 2.6.5.
 
 1. (Parameter Updates)
 
-$$\|W_{t+1}\| = \|W_t\| - \eta \overline{\sum_{h=Wx} \|d\mathbf{h}_t\rangle_{\hat{\chi}_t} \langle \mathbf{x}_t\|} \quad \text{for every matrix parameter } W \quad (2.45)$$
+$$\|W_{t+1}\| = \|W_t\| - \eta \overline{\sum_{h=Wx} \|d\mathbf{h}_t\rangle_{\mathring{\chi}_t} \langle \mathbf{x}_t\|} \quad \text{for every matrix parameter } W \quad (2.45)$$
 
-$$\|v_{t+1}\rangle = \|v_t\rangle - \eta \|d\mathbf{v}_t\rangle \cdot \hat{\chi}_t \quad \text{for every vector parameter } v \quad (2.46)$$
+$$\|v_{t+1}\rangle = \|v_t\rangle - \eta \|d\mathbf{v}_t\rangle \cdot \mathring{\chi}_t \quad \text{for every vector parameter } v \quad (2.46)$$
 
-$$\hat{c}_{t+1} = \hat{c}_t - \eta \overline{d\hat{c}_t} \quad \text{for every scalar parameter } c \quad (2.47)$$
+$$\mathring{c}_{t+1} = \mathring{c}_t - \eta \overline{d\mathring{c}_t} \quad \text{for every scalar parameter } c \quad (2.47)$$
 
 where the tensor operations and summation over  $h = Wx$  should be interpreted as in Definition 2.9.18.
 
@@ -1433,19 +1434,19 @@ where the tensor operations and summation over  $h = Wx$  should be interpreted 
 $$\|v_0\rangle = \mathcal{N}(0, 1) \quad \text{for every vector parameter } v \quad (2.48)$$
 
 <span id="page-34-6"></span><span id="page-34-5"></span><span id="page-34-4"></span>
-$$\hat{c}_0 \sim \mathcal{N}(0, 1) \quad \text{for every scalar parameter } c \quad (2.49)$$
+$$\mathring{c}_0 \sim \mathcal{N}(0, 1) \quad \text{for every scalar parameter } c \quad (2.49)$$
 
 all independent from one another.
 
 Here, we used the notation  $W, v, c$  for matrix, vector, and scalar parameters, in contrast to  $y$  and  $a$  for vector and scalar generated by the program  $\pi$ . The former are exemplified by weights while the latter by (pre)activations.
 
-*Example 2.9.26.* In the MLP case with program  $\pi$  given in Eq. (2.3), there are no generated scalars, so we can ignore Eq. (2.44). The generated vectors (in  $\mathbf{d}\pi$ ) are  $\mathbf{h}^1, \dots, \mathbf{h}^L$  and  $\mathbf{x}^1, \dots, \mathbf{x}^L$  as well as their error signals  $d\mathbf{h}^l, dx^l$ . So Eq. (2.43) reduces to the 2nd and 3rd rows in Theorem 2.7.1(1). Finally, the function output is given by averaging  $w^{L+1} \odot x^L$ , so the  $\hat{\mathbf{f}}_t = \Theta_t\{\langle 1\|\mathbf{x}\rangle\}$  in Eq. (2.42) reduces to  $\hat{\mathbf{f}}_t = \langle w_t^{L+1} \|x_t^L\rangle$  in Theorem 2.7.1(1).
+*Example 2.9.26.* In the MLP case with program  $\pi$  given in Eq. (2.3), there are no generated scalars, so we can ignore Eq. (2.44). The generated vectors (in  $\mathbf{d}\pi$ ) are  $\mathbf{h}^1, \dots, \mathbf{h}^L$  and  $\mathbf{x}^1, \dots, \mathbf{x}^L$  as well as their error signals  $d\mathbf{h}^l, dx^l$ . So Eq. (2.43) reduces to the 2nd and 3rd rows in Theorem 2.7.1(1). Finally, the function output is given by averaging  $w^{L+1} \odot x^L$ , so the  $\mathring{\mathbf{f}}_t = \Theta_t\{\langle 1\|\mathbf{x}\rangle\}$  in Eq. (2.42) reduces to  $\mathring{\mathbf{f}}_t = \langle w_t^{L+1} \|x_t^L\rangle$  in Theorem 2.7.1(1).
 
-*Remark 2.9.27* (Scalar Parameters). In contrast to the NT limit (Theorem 2.9.19), here we allow scalar parameters. The sampling of  $\hat{c}_0 \sim \mathcal{N}(0, 1)$  in Eq. (2.49) for every scalar parameter  $c$  is just a consequence of the sampling in Definition 2.9.7. But in fact for any deterministic initialization  $C \in \mathbb{R}$  of  $c$ , we can set  $\hat{c}_0 = C$  in Eq. (2.49), and Theorem 2.9.25 still holds. Indeed, for scalar parameters, the most natural initialization is probably either 0 (for additive parameters like bias) or 1 (for multiplicative parameters like layernorm weights). When scalar parameters have deterministic initializations,  $\hat{\mathbf{f}}_t$  is always deterministic as well; however, in Theorem 2.9.25, as written,  $\hat{\mathbf{f}}_t$  is only deterministic conditioned on  $\hat{c}_0$  for every scalar parameter  $c$ .
+*Remark 2.9.27* (Scalar Parameters). In contrast to the NT limit (Theorem 2.9.19), here we allow scalar parameters. The sampling of  $\mathring{c}_0 \sim \mathcal{N}(0, 1)$  in Eq. (2.49) for every scalar parameter  $c$  is just a consequence of the sampling in Definition 2.9.7. But in fact for any deterministic initialization  $C \in \mathbb{R}$  of  $c$ , we can set  $\mathring{c}_0 = C$  in Eq. (2.49), and Theorem 2.9.25 still holds. Indeed, for scalar parameters, the most natural initialization is probably either 0 (for additive parameters like bias) or 1 (for multiplicative parameters like layernorm weights). When scalar parameters have deterministic initializations,  $\mathring{\mathbf{f}}_t$  is always deterministic as well; however, in Theorem 2.9.25, as written,  $\mathring{\mathbf{f}}_t$  is only deterministic conditioned on  $\mathring{c}_0$  for every scalar parameter  $c$ .
 
 *Remark 2.9.28* ( $\mu$ P is Most Natural). As discussed in Remark 2.7.2,  $\mu$ P is in a sense the most natural parametrization because its infinite-width limit is just a direct “ket-translation” of the finite-width computations, no matter the architecture. Compare this with NTP, where the Gaussian process and kernel behaviors can only happen under some relative restrictive conditions, like “no scalar parameters” (Theorem 2.9.19 and Remark 2.9.21).
 
-*Remark 2.9.29.* In the  $\mu$ -limit for a general architecture,  $\hat{\mathbf{f}}_0$  no longer needs to be 0, unlike Theorem 2.7.1. For example, if in an MLP with relu activation, the output is given by the average entry of the last layer activation vector, then obviously  $\hat{\mathbf{f}}_0$  will always be positive.
+*Remark 2.9.29.* In the  $\mu$ -limit for a general architecture,  $\mathring{\mathbf{f}}_0$  no longer needs to be 0, unlike Theorem 2.7.1. For example, if in an MLP with relu activation, the output is given by the average entry of the last layer activation vector, then obviously  $\mathring{\mathbf{f}}_0$  will always be positive.
 
 <!-- page 36 -->
 
@@ -1455,11 +1456,11 @@ Here, we used the notation  $W, v, c$  for matrix, vector, and scalar parameters
 
 *If  $\mathbf{Q}$  is not memoryless, then Theorem 2.9.25 holds if Eqs. (2.45) to (2.47) are replaced with*
 
-$$\begin{aligned}\|W_{t+1}\| &= \|W_t\| - \eta \sum_{h=Wx} \|dh_{\leq t} \rangle_{\hat{\mathbf{x}}_{\leq t}} \langle \mathbf{x}_{\leq t} \| & \text{for every matrix parameter } W \\ \|v_{t+1} \rangle &= \|v_t\rangle - \eta \overline{\|dv_{\leq t} \rangle \cdot \hat{\mathbf{x}}_{\leq t}} & \text{for every vector parameter } v \\ \dot{c}_{t+1} &= \dot{c}_t - \eta \overline{\dot{c}_{\leq t}} & \text{for every scalar parameter } c\end{aligned}$$
+$$\begin{aligned}\|W_{t+1}\| &= \|W_t\| - \eta \sum_{h=Wx} \|dh_{\leq t} \rangle_{\mathring{\boldsymbol{\chi}}_{\leq t}} \langle \mathbf{x}_{\leq t} \| & \text{for every matrix parameter } W \\ \|v_{t+1} \rangle &= \|v_t\rangle - \eta \overline{\|dv_{\leq t} \rangle \cdot \mathring{\boldsymbol{\chi}}_{\leq t}} & \text{for every vector parameter } v \\ \mathring{c}_{t+1} &= \mathring{c}_t - \eta \overline{\mathring{c}_{\leq t}} & \text{for every scalar parameter } c\end{aligned}$$
 
 where the bar notations abbreviate
 
-$$\begin{aligned}\overline{\sum_{h=Wx} \|dh_{\leq t} \rangle_{\hat{\mathbf{x}}_{\leq t}} \langle \mathbf{x}_{\leq t} \|} &= Q_t^W \left( \sum_{h=Wx} \|dh_0 \rangle_{\hat{\mathbf{x}}_0} \langle \mathbf{x}_0 \|, \dots, \sum_{h=Wx} \|dh_t \rangle_{\hat{\mathbf{x}}_t} \langle \mathbf{x}_t \| \right) \\ \overline{\|dv_{\leq t} \rangle \cdot \hat{\mathbf{x}}_{\leq t}} &= Q_t^v (\|dv_0 \rangle \cdot \hat{\mathbf{x}}_0, \dots, \|dv_t \rangle \cdot \hat{\mathbf{x}}_t) \\ \overline{\dot{c}_{\leq t}} &= Q_t^c (\dot{c}_0, \dots, \dot{c}_t).\end{aligned}$$
+$$\begin{aligned}\overline{\sum_{h=Wx} \|dh_{\leq t} \rangle_{\mathring{\boldsymbol{\chi}}_{\leq t}} \langle \mathbf{x}_{\leq t} \|} &= Q_t^W \left( \sum_{h=Wx} \|dh_0 \rangle_{\mathring{\boldsymbol{\chi}}_0} \langle \mathbf{x}_0 \|, \dots, \sum_{h=Wx} \|dh_t \rangle_{\mathring{\boldsymbol{\chi}}_t} \langle \mathbf{x}_t \| \right) \\ \overline{\|dv_{\leq t} \rangle \cdot \mathring{\boldsymbol{\chi}}_{\leq t}} &= Q_t^v (\|dv_0 \rangle \cdot \mathring{\boldsymbol{\chi}}_0, \dots, \|dv_t \rangle \cdot \mathring{\boldsymbol{\chi}}_t) \\ \overline{\mathring{c}_{\leq t}} &= Q_t^c (\mathring{c}_0, \dots, \mathring{c}_t).\end{aligned}$$
 
 <span id="page-35-0"></span>
 
@@ -1483,12 +1484,12 @@ The theory in this section covers AdamW [27], SGD with weight decay, and so on.
 Theorem 2.7.1 holds with Eqs. (2.20) to (2.22) replaced with
 
 <span id="page-35-4"></span>
-$$\|w_{t+1}^1 \rangle = (1 - \lambda) \|w_t^1 \rangle - \eta \overline{\|dh_t^1 \rangle_{\hat{\mathbf{x}}_t} \xi^\top} \quad (2.51)$$
+$$\|w_{t+1}^1 \rangle = (1 - \lambda) \|w_t^1 \rangle - \eta \overline{\|dh_t^1 \rangle_{\mathring{\boldsymbol{\chi}}_t} \xi^\top} \quad (2.51)$$
 
 <span id="page-35-5"></span>
-$$\|W_{t+1}^l\| = (1 - \lambda) \|W_t^l\| - \eta \overline{\|dh_t^l \rangle_{\hat{\mathbf{x}}_t} \langle \mathbf{x}_t^{l-1} \|}, \quad \forall l \in [2, L] \quad (2.52)$$
+$$\|W_{t+1}^l\| = (1 - \lambda) \|W_t^l\| - \eta \overline{\|dh_t^l \rangle_{\mathring{\boldsymbol{\chi}}_t} \langle \mathbf{x}_t^{l-1} \|}, \quad \forall l \in [2, L] \quad (2.52)$$
 
-$$\|w_{t+1}^{L+1} \rangle = (1 - \lambda) \|w_t^{L+1} \rangle - \eta \overline{\|x_t^L \rangle \cdot \hat{\mathbf{x}}_t}. \quad (2.53)$$
+$$\|w_{t+1}^{L+1} \rangle = (1 - \lambda) \|w_t^{L+1} \rangle - \eta \overline{\|x_t^L \rangle \cdot \mathring{\boldsymbol{\chi}}_t}. \quad (2.53)$$
 
 All other  $\mu$ -limit theorems (Theorem 2.5.2, 2.5.3, 2.7.3, and 2.9.30) hold with similar modifications. In particular, if we interpret the bars in Eqs. (2.45), (2.51) and (2.53) as Eq. (Adam) and replace the  $\bullet_t$  subscripts under the bars to  $\bullet_{\leq t}$  (c.f. the notation in Theorem 2.7.3), then we get the equations for AdamW's  $\mu$ -limit.
 
@@ -1504,15 +1505,15 @@ Fix decoupled weight decay  $\lambda$ .
 
 <!-- page 37 -->
 
-**Definition 2.10.2.** For each  $l = L, \dots, 1$  and  $s = 0, 1, \dots$ , the ket  $\|dx_s^l\| \in \mathbb{R}^{\mathcal{M}}$  is independent from  $\{\|x_t^l\|, \|h_t^l\|\}_{l=1}^L$  for any  $t$  and is a mean-zero Gaussian vector with covariance matrix  $(1 - \lambda)^{2s} \langle dh_s^{l+1} \|dh_s^{l+1} \rangle$  when  $l < L$  or the all-1s matrix when  $l = L$ . Simultaneously,  $\|dh_s^l\| \stackrel{\text{def}}{=} \phi'(\|h_s^l\|) \odot \|dx_s^l\| \in \mathbb{R}^{\mathcal{M}}$  for all  $l$ . Furthermore, for any  $s, t \geq 0$ ,  $\|dx_s^l\|$  and  $\|dx_t^l\|$  are jointly Gaussian with covariance  $(1 - \lambda)^{s+t} \langle dh_s^{l+1} \|dh_t^{l+1} \rangle$ .
+**Definition 2.10.2.** For each  $l = L, \dots, 1$  and  $s = 0, 1, \dots$ , the ket  $\|d\boldsymbol{x}_s^l\rangle \in \mathbb{R}^{\mathcal{M}}$  is independent from  $\{\|\boldsymbol{x}_t^l\rangle, \|\boldsymbol{h}_t^l\rangle\}_{l=1}^L$  for any  $t$  and is a mean-zero Gaussian vector with covariance matrix  $(1 - \lambda)^{2s} \langle d\boldsymbol{h}_s^{l+1} \| d\boldsymbol{h}_s^{l+1} \rangle$  when  $l < L$  or the all-1s matrix when  $l = L$ . Simultaneously,  $\|d\boldsymbol{h}_s^l\rangle \stackrel{\text{def}}{=} \phi'(\|\boldsymbol{h}_s^l\rangle) \odot \|d\boldsymbol{x}_s^l\rangle \in \mathbb{R}^{\mathcal{M}}$  for all  $l$ . Furthermore, for any  $s, t \geq 0$ ,  $\|d\boldsymbol{x}_s^l\rangle$  and  $\|d\boldsymbol{x}_t^l\rangle$  are jointly Gaussian with covariance  $(1 - \lambda)^{s+t} \langle d\boldsymbol{h}_s^{l+1} \| d\boldsymbol{h}_t^{l+1} \rangle$ .
 
-<span id="page-36-1"></span>Theorem 2.10.3. With decoupled weight decay λ, Theorem 2.4.7 holds with the update equation Eq. (2.9) replaced by
+<span id="page-36-1"></span>Theorem 2.10.3. With decoupled weight decay $\lambda$, Theorem 2.4.7 holds with the update equation Eq. (2.9) replaced by
 
-f˚t+1 − f˚0 = −η Xt 0 (1 − λ) t−sDiag l1 L X +1 ⟨dh l t+18dhl s ⟩χs ⟨x l−1 s 8x l−1 t+1⟩.
+$$\mathring{\boldsymbol{f}}_{t+1} - \mathring{\boldsymbol{f}}_0 = -\eta \sum_{s=0}^t (1 - \lambda)^{t-s} \text{Diag} \sum_{l=1}^{L+1} \left\langle d\boldsymbol{h}_{t+1}^l \overline{\|d\boldsymbol{h}_s^l\rangle_{\boldsymbol{\chi}_s} \langle \boldsymbol{x}_s^{l-1} \|} \boldsymbol{x}_{t+1}^{l-1} \right\rangle.$$
 
-For memoryless nonstationary updates, interpret the bar as  $Q_t^l$ . For memoryful nonstationary updates, replace the nonlinear outer product with  $\overline{\|dh_{<s}^l\}_{X \leq s} \langle x_{<s}^{l-1} \|}$  (c.f. [Theorem 2.7.3](#) for the notation).
+For memoryless nonstationary updates, interpret the bar as  $Q_t^l$ . For memoryful nonstationary updates, replace the nonlinear outer product with  $\overline{\|d\boldsymbol{h}_{\leq s}^l\rangle_{\boldsymbol{\chi}_{\leq s}} \langle \boldsymbol{x}_{\leq s}^{l-1} \|}$  (c.f. [Theorem 2.7.3](#) for the notation).
 
-Note that when  $\lambda = 0$ ,  $\mathbf{h}_s^l$  is invariant to  $s$  as are  $\mathbf{x}_s^l$ ,  $d\mathbf{h}_s^l$ ,  $d\mathbf{x}_s^l$ , and this exponentially weighted sum just reduces to a simple sum and thus to Eq. (2.9).
+Note that when  $\lambda = 0$ ,  $\boldsymbol{h}_s^l$  is invariant to  $s$  as are  $\boldsymbol{x}_s^l$ ,  $d\boldsymbol{h}_s^l$ ,  $d\boldsymbol{x}_s^l$ , and this exponentially weighted sum just reduces to a simple sum and thus to Eq. (2.9).
 
 In the memoryful case, interpreting the bar in Theorem 2.10.3 as Eq. (Adam) yields the NT limit of AdamW. The limit theorems (Theorem 2.9.19 and Theorem 2.9.23) for general architecture also hold with analogous modifications.
 
@@ -1533,13 +1534,14 @@ Some recent works [5, 6, 26, 35, 49, 50] normalize the update by the current wei
 
 The key questions we explore here are:
 
-1. 1. How should the abcd values adjust to update clipping and normalization?
-2. 2. What do the neural tangent and maximal update limits look like?
-3. 3. How should the threshold hyperparameter  $\theta^l$  scale with width  $n$ ?
+1. How should the abcd values adjust to update clipping and normalization?
+2. What do the neural tangent and maximal update limits look like?
+3. How should the threshold hyperparameter  $\theta^l$  scale with width  $n$ ?
 
-The key intuition is as follows: In all “reasonable” parametrizations (more precisely, **faithful ones** (Definition 2.8.8),  $Q_t^1(n^{d_1}g_0, \dots, n^{d_1}g_t)$  is entrywise  $\Theta(1)$ . Thus, its norm  $\nu$  scales like  $\sqrt{\#\text{entries}}$ , as can be verified via the Master Theorem (Theorem 2.6.10). For example, for the input and output weights of the MLP (Eq. (2.3)), this is  $\sqrt{n}$ , while for the hidden weights, this is  $n$ . Therefore, for update clipping, the threshold should be
+The key intuition is as follows: In all “reasonable” parametrizations (more precisely, **faithful ones** (Definition 2.8.8)),  $Q_t^l(n^{d_l}g_0, \dots, n^{d_l}g_t)$  is entrywise  $\Theta(1)$ . Thus, its norm  $\nu$  scales like  $\sqrt{\#\text{entries}}$ , as can be verified via the Master Theorem (Theorem 2.6.10). For example, for the input and output weights of the MLP (Eq. (2.3)), this is  $\sqrt{n}$ , while for the hidden weights, this is  $n$ . Therefore, for update clipping, the threshold should be
 
-<span id="page-36-3"></span>θ l = θ l 0n el where el = 1/2 if l = 1, L + 1 1 otherwise, (2.55)
+<span id="page-36-3"></span>
+$$\theta^l = \theta_0^l n^{e_l} \quad \text{where} \quad e_l = \begin{cases} 1/2 & \text{if } l = 1, L+1 \\ 1 & \text{otherwise,} \end{cases} \quad (2.55)$$
 
 for some tunable hyperparameter  $\theta_0^l$  independent of width. Otherwise, either the clipping has no effect (if  $\theta^l$  is larger than this) or  $\nu$  after update clipping is always equal to the threshold  $\theta^l$  (if  $\theta^l$  is smaller than this).
 
@@ -1588,14 +1590,14 @@ Then  $\mathbf{x}_t^L - \mathbf{x}_0^L = \Theta(n^{-r})$  still and it remains t
 Then Theorem 2.7.1 holds with Eqs. (2.20) to (2.22) replaced with (essentially, compared to Eqs. (2.51) to (2.53) we added a tilde  $\tilde{\cdot}$  to all bars.)<sup>43</sup>
 
 <span id="page-37-3"></span>
-$$\|w_{t+1}^1\rangle = (1 - \lambda) \|w_t^1\rangle - \eta \overline{\|d\mathbf{h}_t^1\rangle_{\chi_t} \tilde{\mathbf{\xi}}^\top} \quad (2.56)$$
+$$\|w_{t+1}^1\rangle = (1 - \lambda) \|w_t^1\rangle - \eta \overset{\sim}{\overline{\|d\boldsymbol{h}_t^1\rangle_{\boldsymbol{\chi}_t} \boldsymbol{\xi}^\top}} \quad (2.56)$$
 
 <span id="page-37-4"></span>
-$$\|W_{t+1}^l\| = (1 - \lambda) \|W_t^l\| - \eta \overline{\|d\mathbf{h}_t^l\rangle_{\chi_t} \langle \mathbf{x}_t^{l-1} \|}, \quad \forall l \in [2, L] \quad (2.57)$$
+$$\|W_{t+1}^l\| = (1 - \lambda) \|W_t^l\| - \eta \overset{\sim}{\overline{\|d\boldsymbol{h}_t^l\rangle_{\boldsymbol{\chi}_t} \langle \boldsymbol{x}_t^{l-1} \|}}, \quad \forall l \in [2, L] \quad (2.57)$$
 
-$$\|w_{t+1}^{L+1}\rangle = (1 - \lambda) \|w_t^{L+1}\rangle - \eta \overline{\|\mathbf{x}_t^L\} \cdot \chi_t. \quad (2.58)$$
+$$\|w_{t+1}^{L+1}\rangle = (1 - \lambda) \|w_t^{L+1}\rangle - \eta \overset{\sim}{\overline{\|\boldsymbol{x}_t^L\rangle \cdot \boldsymbol{\chi}_t}}. \quad (2.58)$$
 
-Here, we think of  $\|h_t^l\rangle_{\chi_t} \langle \mathbf{x}_t^{l-1} \|$  as a scalar random variable with the same distribution as  $\sum_{i=1}^{\mathcal{M}} \hat{\chi}_t(\xi_i) \|h_t^l(\xi_i)\rangle \|x_t^{l-1}(\xi_i)\|^{\square} \in \mathbb{R}$ .
+Here, we think of  $\|\boldsymbol{h}_t^l\rangle_{\mathring{\chi}_t} \langle \boldsymbol{x}_t^{l-1} \|$  as a scalar random variable with the same distribution as  $\sum_{i=1}^{\mathcal{M}} \mathring{\chi}_t(\xi_i) \|h_t^l(\xi_i)\rangle \|x_t^{l-1}(\xi_i)\rangle^{\boxed{1}} \in \mathbb{R}$ .
 
 If doing update clipping, then interpret  $\tilde{\mathbf{X}} \stackrel{\text{def}}{=} \mathbf{X} / \min(\theta_0, |\mathbf{X}|)$  for  $\theta_0$  being the  $\theta_0^l$  (Eq. (2.55)) for appropriate layer  $l$ .
 
@@ -1603,7 +1605,7 @@ Similar statements hold for other  $\mu$ -limit theorems, including those in gen
 
 <span id="page-37-2"></span>
 
-<sup>43</sup>Unfortunately, LaTeX breaks  $\hat{\chi}_t$  in the subscripts, so here we just write  $\chi_t$  instead.
+<sup>43</sup>Unfortunately, LaTeX breaks  $\mathring{\chi}_t$  in the subscripts, so here we just write  $\chi_t$  instead.
 
 <!-- page 39 -->
 
@@ -1615,7 +1617,7 @@ Similar statements hold for other  $\mu$ -limit theorems, including those in gen
 
 Now suppose in Eq. (2.54), we normalizd by the current weight norm instead, i.e.,
 
-ν ← ∥w t−1∥F . l
+$$\nu \leftarrow \|w_{t-1}^l\|_F.$$
 
 For simpicity, assume the weight decay λ is zero; our conclusion will turn out to hold even when this is not the case.
 
@@ -1625,11 +1627,11 @@ $$\frac{\|\delta W_t^l\|_F}{\|W_0^l\|_F} = \frac{\|\delta w_t^l\|_F}{\|w_0^l\|_F
 
 Therefore,
 
-∥Wl 0 + δWl ∥Wl 1 + · · · + δWl ∥F t ∥F ∥Wl ∥Wl t ∥F ∥F = ∥wl ∥w t∥F l ∥F → 1
+$$\frac{\|W_0^l + \delta W_1^l + \cdots + \delta W_t^l\|_F}{\|W_0^l\|_F} = \frac{\|W_t^l\|_F}{\|W_0^l\|_F} = \frac{\|w_t^l\|_F}{\|w_0^l\|_F} \rightarrow 1$$
 
-for any  $t$  as  $n \rightarrow \infty$ .<<sup>44</sup> So  $\nu = \|w_{t-1}^l\|_F = \Theta(\|w_0^l\|_F) = \Theta(n^{1-b_l})$  (in fact,  $\nu/n^{-b_l} \rightarrow 1$ ).
+for any  $t$  as  $n \rightarrow \infty$ .<sup>44</sup> So  $\nu = \|w_{t-1}^l\|_F = \Theta(\|w_0^l\|_F) = \Theta(n^{1-b_l})$  (in fact,  $\nu/n^{-b_l} \rightarrow 1$ ).
 
-In contrast, for the input layer weight  $W = W^1$ , we have  $\Delta W_t = O(W_0)$  (entrywise and in Frobenius norm) in a stable parametrization. If the parametrization is furthermore faithful (Definition 2.8.8), then for  $W = W^{L+1}$ , this is true as well (c.f. Remark 2.8.13). So  $\|w_t^1\|_F / \|w_0^1\|_F$  and  $\|w_t^{L+1}\|_F / \|w_0^{L+1}\|_F$  are both  $\Theta(1)$  (but  $\neq 1$  generally) and  $\nu = \Theta(n^{1/2-b_l})$  in both cases.
+In contrast, for the input layer weight  $W = W^1$ , we have  $\Delta W_t = O(W_0)$  (entrywise and in Frobenius norm) in a stable parametrization. If the parametrization is furthermore faithful (Definition 2.8.8), then for  $W = W^{L+1}$ , this is true as well (c.f. Remark 2.8.13). So  $\|w_t^1\|_F / \|w_0^1\|_F$  and  $\|w_t^{L+1}\|_F / \|w_0^{L+1}\|_F$  are both  $\Theta(1)$  (but  $\not\to 1$  generally) and  $\nu = \Theta(n^{1/2-b_l})$  in both cases.
 
 Therefore, if we subtract  $b_l$  from  $e_l$  in [Eq. \(2.55\)](#), then all discussion above applies. For example, the parametrizations for current weight norm can be obtained by adding the  $b_l$  row to the  $c_l$  row.
 
@@ -1637,16 +1639,16 @@ Therefore, if we subtract  $b_l$  from  $e_l$  in [Eq. \(2.55\)](#), then all di
 
 Definition 2.10.9. The µP with update normalization or clipping with current weight norm is
 
-| l  | [2, L] | 1    | L + 1 |
+| $l$ | $[2, L]$ | $1$ | $L + 1$ |
 |----|--------|------|-------|
-| al | 0      | 0    | 1     |
-| bl | 1/2    | 0    | 0     |
-| cl | 1/2    | −1/2 | −1/2  |
-| dl | 1      | 1    | 1     |
+| $a_l$ | $0$ | $0$ | $1$ |
+| $b_l$ | $1/2$ | $0$ | $0$ |
+| $c_l$ | $1/2$ | $-1/2$ | $-1/2$ |
+| $d_l$ | $1$ | $1$ | $1$ |
 
 where the clipping thresholds  $\theta^l$  scale as  $n^{1/2}$ .
 
-The limit equations for µP in this case is just Eqs. (2.56) to (2.58) but with the tilde interpreted as dividing by p ⟨w1 t 8w1 t ⟩, 1, and q ⟨w t 8w L+1 t L+1 ⟩ respectively. Similar modifications apply to the NT limits.
+The limit equations for $\mu$P in this case is just Eqs. (2.56) to (2.58) but with the tilde interpreted as dividing by $\sqrt{\langle w_t^1 \| w_t^1 \rangle}$, $1$, and $\sqrt{\langle w_t^{L+1} \| w_t^{L+1} \rangle}$ respectively. Similar modifications apply to the NT limits.
 
 Likewise, the classification of parametrizations hold if we replace each  $c_l$  with  $c_l + e_l - b_l$ .
 
@@ -1716,10 +1718,10 @@ On the other hand, the implication of Item 2 in Theorem 2.8.19 by r > 0 is simil
 
 4. Otherwise  $b_{L+1} \leq c_{L+1}$ .
 
-1. 1. The characterization of stability at initialization (Lemma 2.8.10) is already proven in [45, Thm H.19]. So assume stability at initialization from here on.
-2. 2. Some simple calculations then verifies the characterization of faithfulness at initialization (Lemma 2.8.11). So assume faithfulness at initialization from here on.<sup>1</sup>
-3. 3. If  $b_{L+1} > c_{L+1}$ , then it's easy to see that we lose faithfulness after 1 step of update (because the input to  $Q_t^l$  is  $\omega(1)$ ).
-4. 4. Otherwise  $b_{L+1} \leq c_{L+1}$ .
+1. The characterization of stability at initialization (Lemma 2.8.10) is already proven in [45, Thm H.19]. So assume stability at initialization from here on.
+2. Some simple calculations then verifies the characterization of faithfulness at initialization (Lemma 2.8.11). So assume faithfulness at initialization from here on.<sup>1</sup>
+3. If  $b_{L+1} > c_{L+1}$ , then it's easy to see that we lose faithfulness after 1 step of update (because the input to  $Q_t^l$  is  $\omega(1)$ ).
+4. Otherwise  $b_{L+1} \leq c_{L+1}$ .
    1. (a) First, assume that  $r_l \geq 0$  for all  $l \in [L+1]$  and  $a_{L+1} + b_{L+1} + r \geq 1$ . (i.e., we assume Eq. (2.27))
       1. i. Then we can build a  $\text{NE} \otimes \text{OR} \top$  program computing the network evolution (which we do in Sections 3.1.1 and 3.1.2). The Master Theorem yields its infinite-width limit, described in Section 3.1.3, which will be obviously stable and faithful (Lemma 3.1.2).
       2. ii. If  $r > 0$ , then, by adapting the corresponding reasoning in [45], it's easy to derive all properties in Theorem 2.8.19(2), as well as the validity of Theorem 2.8.15 (assuming  $r > 0$ ). We derive the NT limit in Section 3.3 as an example.
@@ -1732,7 +1734,7 @@ On the other hand, the implication of Item 2 in Theorem 2.8.19 by r > 0 is simil
 
 iii. If  $r = 0$ , then the reasoning in [45] cannot be straightforwardly adapted. In [Section 3.1.4](#), using a different method based on “asymptotic relu-ness” of the nonlinearity  $\phi$  ([Assumption 2.8.2](#)), we prove all properties in [Theorem 2.8.19](#)(1,3,4), the validity of [Theorem 2.8.15](#) (assuming  $r = 0$ ), and the fact that we are not in operator regime.
 
-(b) Suppose  $r_l < 0$  for some  $l \in [L]$ , and  $l^*$  is the smallest such  $l$ . Then the infinite-width limit derived above up to time 1, layer  $l^*$  shows that  $\Delta \mathbf{x}_1^l = \omega(1)$  for some choice of  $\boldsymbol{\zeta}$  and training routine, so we lose stability.
+(b) Suppose  $r_l < 0$  for some  $l \in [L]$ , and  $l^*$  is the smallest such  $l$ . Then the infinite-width limit derived above up to time 1, layer  $l^*$  shows that  $\Delta \mathbf{x}_1^l = \omega(1)$  for some choice of  $\boldsymbol{\xi}$  and training routine, so we lose stability.
 
 (c) Otherwise, if  $a_{L+1} + b_{L+1} + r < 1$  or  $r_{L+1} < 0$ , then the infinite-width limit derived above up to time 1 shows that  $\Delta \mathbf{f}_1 = \omega(1)$ , so we lose stability as well.
 
@@ -1742,18 +1744,20 @@ iii. If  $r = 0$ , then the reasoning in [45] cannot be straightforwardly adapte
 
 ## 3.1.1 Program Setup
 
-In Sections 3.1.1 to 3.1.3, we implement Item 4(a)i: we construct the Tensor Program that encodes the training of an L-hidden layer MLP under an abcd-parametrization satisfying Eqs. (2.25) to (2.27) and take its infinite-width limit. For the most part, they are straightforward adaptations of [45, Sec. H.3-H.5]; nevertheless, we show full details to demonstrate the usage of the new NE⊗OR⊤ language and its Master Theorem (Theorem 2.6.10).
+In Sections 3.1.1 to 3.1.3, we implement Item 4(a)i: we construct the Tensor Program that encodes the training of an $L$-hidden layer MLP under an abcd-parametrization satisfying Eqs. (2.25) to (2.27) and take its infinite-width limit. For the most part, they are straightforward adaptations of [45, Sec. H.3-H.5]; nevertheless, we show full details to demonstrate the usage of the new NE⊗OR⊤ language and its Master Theorem (Theorem 2.6.10).
 
 In this section, we first describe the initial matrices, vectors, and scalars of the program, along with necessary notations.
 
-For ease of presentation, we assume the input dimension d = 1. The general d case is a trivial adaptation.
+For ease of presentation, we assume the input dimension $d = 1$. The general $d$ case is a trivial adaptation.
 
 ## Initial Matrices, Vectors, Scalars
 
-1. 1. Initial matrices:  $W_0^2, \dots, W_0^L$ , sampled like  $(W_0^l)_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ .
-2. 2. Initial vectors: input layer matrix  $W_0^1 \in \mathbb{R}^{n \times 1}$  and *normalized* output layer matrix  $\widehat{W}_0^{L+1} \stackrel{\text{def}}{=} W_0^{L+1} n^{A_{L+1} + B_{L+1}} \in \mathbb{R}^{n \times 1}$ , sampled like  $(W_0^1)_{\alpha}, (\widehat{W}_0^{L+1})_{\alpha} \sim \mathcal{N}(0, 1)$ .
-3. 3. Initial scalars: We define the following scalars (where we explain the intuition in parenthesis). The reader can skip this part on a first read but come back when referred to.
+1. Initial matrices:  $W_0^2, \dots, W_0^L$ , sampled like  $(W_0^l)_{\alpha\beta} \sim \mathcal{N}(0, 1/n)$ .
+2. Initial vectors: input layer matrix  $W_0^1 \in \mathbb{R}^{n \times 1}$  and *normalized* output layer matrix  $\widehat{W}_0^{L+1} \stackrel{\text{def}}{=} W_0^{L+1} n^{a_{L+1} + b_{L+1}} \in \mathbb{R}^{n \times 1}$ , sampled like  $(W_0^1)_{\alpha}, (\widehat{W}_0^{L+1})_{\alpha} \sim \mathcal{N}(0, 1)$ .
+3. Initial scalars: We define the following scalars (where we explain the intuition in parenthesis). The reader can skip this part on a first read but come back when referred to.
    1. (a) ( $n$  times the scale of coordinates of  $\Delta W_t^l$ ) For  $l \geq 2$ , define
+
+$$\theta_{W^l} \stackrel{\text{def}}{=} n^{-r_l} = n^{1-c_l-a_l}$$
 
 (b) (scale of coordinates of  $\Delta W_t^1$  and  $\Delta h_t^1$ ) Define
 
@@ -1772,53 +1776,47 @@ Note that  $\theta_L = n^{-r}$  with  $r$  defined in [Definition 2.8.5](#).
 (e) (scale of  $W_t^{L+1}$ )
 
 <span id="page-42-2"></span>
-
-| θf def = n −(aL+1+bL+1) | (3.2) |
-|-------------------------|-------|
-|-------------------------|-------|
+$$\theta_f \stackrel{\text{def}}{=} n^{-(a_{L+1}+b_{L+1})} \quad (3.2)$$
 
 <!-- page 44 -->
 
 (f) (convenience scalars)
 
-$$\theta_{W^l/h^l} = \theta_{W^l}/\theta_{h^l} = n^{r \leq l - r_l}$$
-
-$$\begin{aligned}\theta_{x^{l-1}/h^l} &= \theta_{x^{l-1}}/\theta_{h^l} = n^{r \leq l-r \leq l-1} \\ \theta_{W^l/h^l} &= \theta_{W^l}/\theta_{h^l} = n^{r \leq l-r^l} \\ \theta_{W^l x^{l-1}/h^l} &= \theta_{W^l} \theta_{x^{l-1}}/\theta_{h^l} = n^{r \leq l-r^l-r \leq l-1} \\ \theta_{L+1/f} &= \theta_{L+1}/\theta_f = n^{b_{L+1}-c_{L+1}} \\ \theta'_{L+1} &= n\theta_{L+1} = n^{1-a_{L+1}-c_{L+1}} \\ \theta'_{Lf} &= n\theta_L\theta_f = n^{1-(r+a_{L+1}+b_{L+1})}\end{aligned}$$
+$$\begin{aligned}\theta_{x^{l-1}/h^l} &= \theta_{x^{l-1}}/\theta_{h^l} = n^{r_{\leq l}-r_{\leq l-1}} \\ \theta_{W^l/h^l} &= \theta_{W^l}/\theta_{h^l} = n^{r_{\leq l}-r_l} \\ \theta_{W^l x^{l-1}/h^l} &= \theta_{W^l} \theta_{x^{l-1}}/\theta_{h^l} = n^{r_{\leq l}-r_l-r_{\leq l-1}} \\ \theta_{L+1/f} &= \theta_{L+1}/\theta_f = n^{b_{L+1}-c_{L+1}} \\ \theta'_{L+1} &= n\theta_{L+1} = n^{1-a_{L+1}-c_{L+1}} \\ \theta'_{Lf} &= n\theta_L\theta_f = n^{1-(r+a_{L+1}+b_{L+1})}\end{aligned}$$
 (g) Depending on the the value of  $a_{L+1} + b_{L+1}$ , we will also construct the values of  $f$  at initialization as initial scalars. See [Section 3.1.2](#) for an explanation.
 
 Eq. (2.27) implies all of these  $\theta s$  either converge to 0 or stay constant at 1. This means that, assuming appropriate regularity conditions on the nonlinearities and rank stability, we can apply the Master Theorem (if  $\theta$  blows up to  $\infty$  then we can't do that).
 
-Notations We use := to more clearly denote assignment happening in the program, as opposed to mathematical equality. To clearly demonstrate the application of OuterNonlin, we will rewrite expressions in the form
+Notations We use $:=$ to more clearly denote assignment happening in the program, as opposed to mathematical equality. To clearly demonstrate the application of OuterNonlin, we will rewrite expressions in the form
 
- $y = \text{Nonlin}^2(x; z; c)$   
-for vector  $y \in \mathbb{R}^n$ , multi-vectors  $x \in \mathbb{R}^{n \times k}$ ,  $z \in \mathbb{R}^{n \times j}$ , and multi-scalar  $c \in \mathbb{R}^l$  if there exists a function  $\psi : \mathbb{R}^{k+j+l} \rightarrow \mathbb{R}$  such that
+$$y = \texttt{Nonlin}^2(\boldsymbol{x}; \boldsymbol{z}; \boldsymbol{c})$$
+for vector  $y \in \mathbb{R}^n$ , multi-vectors  $\boldsymbol{x} \in \mathbb{R}^{n \times k}$ ,  $\boldsymbol{z} \in \mathbb{R}^{n \times j}$ , and multi-scalar  $\boldsymbol{c} \in \mathbb{R}^l$  if there exists a function  $\psi : \mathbb{R}^{k+j+l} \rightarrow \mathbb{R}$  such that
 
 <span id="page-43-1"></span><span id="page-43-0"></span>
-$$y_\alpha = \frac{1}{n} \sum_{\beta=1}^n \psi(\mathbf{x}_\alpha; \mathbf{z}_\beta; \mathbf{c}). \quad (3.3)$$
+$$y_\alpha = \frac{1}{n} \sum_{\beta=1}^n \psi(\boldsymbol{x}_\alpha; \boldsymbol{z}_\beta; \boldsymbol{c}). \quad (3.3)$$
 
 This is the order-2 form of Eq. (2.17). We also write
 
-$$y = \mathbf{Nonlin}^1(x; c)$$
+$$y = \texttt{Nonlin}^1(\boldsymbol{x}; \boldsymbol{c})$$
 if there exists a function  $\psi : \mathbb{R}^{k+l} \rightarrow \mathbb{R}$  such that
 
-$$y_\alpha = \psi(x_\alpha; c).$$
-
-(3.4)
+$$y_\alpha = \psi(\boldsymbol{x}_\alpha; \boldsymbol{c}). \quad (3.4)$$
 
 This is the order-1 form of Eq. (2.17). All usages of OuterNonlin in the program below will be through Nonlin1 (majority of cases) and Nonlin2 (only when weight updates are involved). This program will not use OuterNonlin order higher than 2.
 
-<span id="page-43-2"></span>**Preview of Names for Vectors** In the program, for each  $z \in \{x^l, h^l\}_l$ , we will construct vectors  $\delta z_t$  to mathematically represent  $\theta_z^{-1}(z_t - z_{t-1})$  (intuition: change in  $z$  scaled to have  $\Theta(1)$  coordinates). Similarly, for  $w \in \{W^{L+1}, W^1\}$ , we will construct  $\delta w_t$  to mathematically represent  $\theta_w^{-1}(w_t - w_{t-1})$  (intuition: change in  $w$  scaled to have  $\Theta(1)$  coordinates). Then, mathematically,  $z_t = z_{t-1} + \theta_z \delta z_t, w_t = w_{t-1} + \theta_w \delta w_t$ .
+<span id="page-43-2"></span>**Preview of Names for Vectors** In the program, for each  $\boldsymbol{z} \in \{\boldsymbol{x}^l, \boldsymbol{h}^l\}_l$ , we will construct vectors  $\delta\boldsymbol{z}_t$  to mathematically represent  $\theta_z^{-1}(\boldsymbol{z}_t - \boldsymbol{z}_{t-1})$  (intuition: change in  $z$  scaled to have  $\Theta(1)$  coordinates). Similarly, for  $w \in \{W^{L+1}, W^1\}$ , we will construct  $\delta w_t$  to mathematically represent  $\theta_w^{-1}(w_t - w_{t-1})$  (intuition: change in  $w$  scaled to have  $\Theta(1)$  coordinates). Then, mathematically,  $\boldsymbol{z}_t = \boldsymbol{z}_{t-1} + \theta_z \delta\boldsymbol{z}_t, w_t = w_{t-1} + \theta_w \delta w_t$ .
 
-We will also construct  $dz$  to mathematically represent  $\theta_f^{-1} \nabla_z \mathbf{f}$  (intuition: gradient  $\nabla_z \mathbf{f}$  scaled to have  $\Theta(1)$  coordinates). For weight changes, we have the following identity
+We will also construct  $dz$  to mathematically represent  $\theta_f^{-1} \nabla_{\boldsymbol{z}} \boldsymbol{f}$  (intuition: gradient  $\nabla_{\boldsymbol{z}} \boldsymbol{f}$  scaled to have  $\Theta(1)$  coordinates). For weight changes, we have the following identity
 
-$$W_t^l - W_{t-1}^l = -\eta \theta_{W^l} \frac{1}{n} Q_t^l (n^{d_t-a_t} \chi_{t-1} \mathbf{x}_{t-1}^{l-1\top})$$
-for l = L + 1, = −ηθWl n 1 Q l t (χt−1x l−1⊤ t−1 ) (3.5)
+$$\begin{aligned} W_t^l - W_{t-1}^l &= -\eta \theta_{W^l} \frac{1}{n} Q_t^l (n^{d_l-a_l} \boldsymbol{\chi}_{t-1} \boldsymbol{x}_{t-1}^{l-1\top}) \\ &= -\eta \theta_{W^l} \frac{1}{n} Q_t^l (\boldsymbol{\chi}_{t-1} \boldsymbol{x}_{t-1}^{l-1\top}) \end{aligned} \quad (3.5)$$
 
-$$\begin{aligned} W_t^l - W_{t-1}^l &= -\eta \theta_{W^l} \frac{1}{n} Q_t^l (n^{d_t-a_t} \theta_f d \mathbf{h}_{t-1}^l \text{Diag}(\boldsymbol{\chi}_{t-1}) \mathbf{x}_{t-1}^{l-1\top}) \\ &= -\eta \theta_{W^l} \frac{1}{n} Q_t^l (d \mathbf{h}_{t-1}^l \text{Diag}(\boldsymbol{\chi}_{t-1}) \mathbf{x}_{t-1}^{l-1\top}) \end{aligned} \quad (3.6)$$
+for $l = L + 1$,
+
+$$\begin{aligned} W_t^l - W_{t-1}^l &= -\eta \theta_{W^l} \frac{1}{n} Q_t^l (n^{d_l-a_l} \theta_f d\boldsymbol{h}_{t-1}^l \text{Diag}(\boldsymbol{\chi}_{t-1}) \boldsymbol{x}_{t-1}^{l-1\top}) \\ &= -\eta \theta_{W^l} \frac{1}{n} Q_t^l (d\boldsymbol{h}_{t-1}^l \text{Diag}(\boldsymbol{\chi}_{t-1}) \boldsymbol{x}_{t-1}^{l-1\top}) \end{aligned} \quad (3.6)$$
 
 for  $l \in [2, L]$ , and for  $l = 1$ ,
 
-Wl t − Wl t−1 = −ηθWlQ l t (n dl−al θf dh l t−1Diag(χt−1)ξ t−1 ⊤ ) = −ηθWlQ l t (dh l t−1Diag(χt−1)ξ t−1 ⊤ ).
+$$\begin{aligned} W_t^l - W_{t-1}^l &= -\eta \theta_{W^l} Q_t^l (n^{d_l-a_l} \theta_f d\boldsymbol{h}_{t-1}^l \text{Diag}(\boldsymbol{\chi}_{t-1}) \boldsymbol{\xi}_{t-1}^\top) \\ &= -\eta \theta_{W^l} Q_t^l (d\boldsymbol{h}_{t-1}^l \text{Diag}(\boldsymbol{\chi}_{t-1}) \boldsymbol{\xi}_{t-1}^\top). \end{aligned} \quad (3.7)$$
 
 Here, the 2nd equality of each block is due to our assumption of Eqs. (2.25) to (2.27) (see discussion at the start of this section), which means  $n^{d_l - a_l} \theta_f = 1$  for all  $l \leq L$  above and  $n^{d_{L+1} - a_{L+1}} = 1$ .
 
@@ -1861,10 +1859,10 @@ By the Master Theorem,  $\gamma \xrightarrow{\text{a.s.}} 0$  because  $\widehat
 $$\frac{c}{\sqrt{n}}, \gamma \xrightarrow{\text{a.s.}} 0 \implies \Sigma^+ \frac{c}{\sqrt{n}}, \Sigma^+ \gamma \xrightarrow{\text{a.s.}} 0.$$
 Thus, the mathematical conditioning done in Eq. (3.9) is achieved programmatically as follows:
 
-1. 1. We introduce  $\widehat{W}_0^{L+1}$  as an initial vector and  $\mathbf{c}$  (the value of  $\mathbf{f}_0$ ) as initial scalars
-2. 2. We introduce  $\Sigma$  as a multi-scalar via  $\Sigma := \mathbf{x}^\top \mathbf{x} / n$  (Nonlin<sup>1</sup> followed by Avg)
-3. 3. We introduce  $\gamma$  as a multi-scalar via  $\gamma := \mathbf{x}^\top \widehat{W}_0^{L+1} / n$  (Nonlin<sup>1</sup> followed by Avg)
-4. 4. We replace  $\widehat{W}_0^{L+1}$  (an initial vector) in the program with (the non-initial vector)
+1. We introduce  $\widehat{W}_0^{L+1}$  as an initial vector and  $\mathbf{c}$  (the value of  $\mathbf{f}_0$ ) as initial scalars
+2. We introduce  $\Sigma$  as a multi-scalar via  $\Sigma := \mathbf{x}^\top \mathbf{x} / n$  (Nonlin<sup>1</sup> followed by Avg)
+3. We introduce  $\gamma$  as a multi-scalar via  $\gamma := \mathbf{x}^\top \widehat{W}_0^{L+1} / n$  (Nonlin<sup>1</sup> followed by Avg)
+4. We replace  $\widehat{W}_0^{L+1}$  (an initial vector) in the program with (the non-initial vector)
    $$\widehat{W}_\mathcal{E}^{L+1} := \mathbf{x} \Sigma^+ \frac{\mathbf{c}}{\sqrt{n}} + \widehat{W}_0^{L+1} - \mathbf{x} \Sigma^+ \gamma$$
    constructed using Nonlin<sup>1</sup>( $\mathbf{x}, \widehat{W}_0^{L+1}; \Sigma, \gamma, \mathbf{c}, \theta_f = \frac{1}{\sqrt{n}}$ ).<sup>3</sup>
 
@@ -1876,7 +1874,7 @@ Thus, the mathematical conditioning done in Eq. (3.9) is achieved programmatical
 
 <!-- page 46 -->
 
-Since  $\Sigma^+ \frac{c}{\sqrt{n}}, \Sigma^+ \gamma \xrightarrow{\text{a.s.}} 0$  as above, we have  $\|\widehat{W}_\mathcal{E}^{L+1}\} = \|\widehat{W}_0^{L+1}\}$ . Intuitively, this means that even after conditioning on  $f_0 = c$ , the conditional distribution of  $\widehat{W}_0^{L+1}$  is practically the same as the original distribution. We can then proceed exactly as in the case when  $a_{L+1} + b_{L+1} > 1/2$ , with  $\widehat{W}_\mathcal{E}^{L+1}$  taking the role of  $\widehat{W}_0^{L+1}$ . The program then encodes the evolution of  $\mathbf{f}$  *conditioned on*  $f_0 = c$ .<sup>4</sup>
+Since  $\boldsymbol{\Sigma}^+ \frac{\boldsymbol{c}}{\sqrt{n}}, \boldsymbol{\Sigma}^+ \boldsymbol{\gamma} \xrightarrow{\text{a.s.}} 0$  as above, we have  $\|\widehat{W}_\mathcal{E}^{L+1}\rangle = \|\widetilde{W}_0^{L+1}\rangle$ . Intuitively, this means that even after conditioning on  $\boldsymbol{f}_0 = \boldsymbol{c}$ , the conditional distribution of  $\widetilde{W}_0^{L+1}$  is practically the same as the original distribution. We can then proceed exactly as in the case when  $a_{L+1} + b_{L+1} > 1/2$ , with  $\widehat{W}_\mathcal{E}^{L+1}$  taking the role of  $\widehat{W}_0^{L+1}$ . The program then encodes the evolution of  $\boldsymbol{f}$  *conditioned on*  $\boldsymbol{f}_0 = \boldsymbol{c}$ .<sup>4</sup>
 
 <span id="page-45-3"></span>**Assumption 3.1.1.** *For the above reason, we will assume  $a_{L+1} + b_{L+1} > 1/2$ , and remark whenever the case  $a_{L+1} + b_{L+1} = 1/2$  involves subtleties.*
 
@@ -1884,38 +1882,36 @@ Since  $\Sigma^+ \frac{c}{\sqrt{n}}, \Sigma^+ \gamma \xrightarrow{\text{a.s.}} 0
 
 Next, we write the backward pass
 
-| dx 0 L := WcL+1 0 ⊗ 1M          | Nonlin1 |
-|---------------------------------|---------|
-| dh l 0 := dx l 0 ⊙ ϕ ′ (h l 0 ) | Nonlin1 |
-| dx l−1 0 := Wl⊤ 0 dh l 0        | MatMul  |
+$$\begin{array}{rcll} d\boldsymbol{x}_0^L &:=& \widehat{W}_0^{L+1} \otimes \mathbf{1}_{\mathcal{M}} & \texttt{Nonlin}^1 \\ d\boldsymbol{h}_0^l &:=& d\boldsymbol{x}_0^l \odot \phi'(\boldsymbol{h}_0^l) & \texttt{Nonlin}^1 \\ d\boldsymbol{x}_0^{l-1} &:=& W_0^{l\top} d\boldsymbol{h}_0^l & \texttt{MatMul} \end{array}$$
 
-where  $\mathbf{1}_M$  is the  $M$ -dimensional vector of all 1s, recall,  $dz$  mathematically equals  $\theta_f^{-1} \nabla_z f$ . The error signal at the output is expressed using [Nonlin<sup>1</sup>](#) followed by [Avg](#) as in [Lemma 2.6.2.5](#).
+where  $\mathbf{1}_\mathcal{M}$  is the  $\mathcal{M}$ -dimensional vector of all 1s, recall,  $dz$  mathematically equals  $\theta_f^{-1} \nabla_{\boldsymbol{z}} f$ . The error signal at the output is expressed using [Nonlin<sup>1</sup>](#) followed by [Avg](#) as in [Lemma 2.6.2](#).<sup>5</sup>
 
-$$\chi_0 := \varepsilon_0(f_0).$$
-Mirroring Eq. (3.5), we also define δWL+1 1 := −ηQL+1 0 (x 0 χ0) L Nonlin1
+$$\boldsymbol{\chi}_0 := \varepsilon_0(\boldsymbol{f}_0).$$
+Mirroring Eq. (3.5), we also define
 
-to represent the (normalized) change in WL+1 due to the first gradient step.
+$$\delta W_1^{L+1} := -\eta Q_0^{L+1}(\boldsymbol{x}_0^L \boldsymbol{\chi}_0) \qquad \texttt{Nonlin}^1$$
+
+to represent the (normalized) change in $W^{L+1}$ due to the first gradient step.
 
 ## ***t*th Forward Pass, $t \geq 1$**
 
-**Overview** We iteratively define  $\delta z_t$  to mathematically represent  $\theta_z^{-1}(z_t - z_{t-1})$ , for  $z \in \{x^l, h^l\}^l$ . Then we eventually set
+**Overview** We iteratively define  $\delta\boldsymbol{z}_t$  to mathematically represent  $\theta_z^{-1}(\boldsymbol{z}_t - \boldsymbol{z}_{t-1})$ , for  $z \in \{x^l, h^l\}_l$ . Then we eventually set
 
-$$\begin{aligned} z_t &:= z_0 + \theta_z \delta z_1 + \cdots + \theta_z \delta z_t \\ &= \text{Nonlin}^1(z_0, \delta z_1, \dots, \delta z_t; \theta_z) \end{aligned}$$
+$$\begin{aligned} \boldsymbol{z}_t &:= \boldsymbol{z}_0 + \theta_z \delta\boldsymbol{z}_1 + \cdots + \theta_z \delta\boldsymbol{z}_t \\ &= \texttt{Nonlin}^1(\boldsymbol{z}_0, \delta\boldsymbol{z}_1, \dots, \delta\boldsymbol{z}_t; \theta_z) \end{aligned}$$
 Likewise, we will define  $\delta W_t^{L+1}$  so that  $W_t^{L+1} = \theta_f \widehat{W}_0^{L+1} + \theta_{L+1}(\delta W_1^{L+1} + \cdots + \delta W_t^{L+1})$ . In the program, we will not directly use  $W_t^{L+1}$  but instead use its normalized version
 
-$$\begin{aligned} \widehat{W}_t^{L+1} &:= \widehat{W}_0^{L+1} + \theta_{L+1/f}(\delta W_1^{L+1} + \cdots + \delta W_t^{L+1}) \\ &= \text{Nonlin}^1(\widehat{W}_0^{L+1}, \delta W_1^{L+1}, \dots, \delta W_t^{L+1}; \theta_{L+1/f}) \end{aligned} \quad (3.10)$$
-$$\begin{aligned} &= \text{Nonlin}^1(\widehat{W}_0^{L+1}, \delta W_1^{L+1}, \dots, \delta W_t^{L+1}; \theta_{L+1/f}) \quad (3.11) \end{aligned}$$
+$$\begin{aligned} \widehat{W}_t^{L+1} &:= \widehat{W}_0^{L+1} + \theta_{L+1/f}(\delta W_1^{L+1} + \cdots + \delta W_t^{L+1}) \quad (3.10) \\ &= \texttt{Nonlin}^1(\widehat{W}_0^{L+1}, \delta W_1^{L+1}, \dots, \delta W_t^{L+1}; \theta_{L+1/f}) \quad (3.11) \end{aligned}$$
 <span id="page-45-2"></span>where  $\theta_{L+1/f} = \theta_{L+1}/\theta_f$ . Mathematically,  $\widehat{W}_t^{L+1} = \theta_f^{-1} W_t^{L+1}$ .
 
 **The Construction of (Pre)Activations** We start with  $h = h^1$ : By Eq. (3.7), we have
 
-$$\delta h_t := -\eta Q_t^1(dh_{t-1} \text{Diag}(\chi_{t-1}) \boldsymbol{\xi}^\top) \boldsymbol{\xi} = \mathbf{Nonlin}^1(dh_{t-1}; \boldsymbol{\xi}, \eta, \chi_{t-1}).$$
+$$\delta\boldsymbol{h}_t := -\eta Q_t^1(d\boldsymbol{h}_{t-1} \text{Diag}(\boldsymbol{\chi}_{t-1}) \boldsymbol{\xi}^\top) \boldsymbol{\xi} = \texttt{Nonlin}^1(d\boldsymbol{h}_{t-1}; \boldsymbol{\xi}, \eta, \boldsymbol{\chi}_{t-1}).$$
 For higher layers, if for brevity we write  $h = h^l$ ,  $x = x^{l-1}$ , and  $W = W^l$ , then  $h = Wx$ . By Eq. (3.6), we have, mathematically,
 
-$$\begin{aligned} \theta_h \delta h_t &= \theta_x W_{t-1} \delta x_t + (W_t - W_{t-1}) x_t \\ &= \theta_x \left( W_0 \delta x_t + \sum_{s=1}^{t-1} (W_s - W_{s-1}) \delta x_t \right) + (W_t - W_{t-1}) x_t \\ &= \theta_x \left( W_0 \delta x_t - \eta \theta_W \sum_{s=1}^{t-1} Q_{s-1}^l (dh_{s-1} \text{Diag}(\chi_{s-1}) x_{s-1}^\top) \frac{\delta x_t}{n} \right) \\ &\quad - \eta \theta_W Q_{t-1}^l (dh_{t-1} \text{Diag}(\chi_{t-1}) x_{t-1}^\top) \frac{x_t}{n}. \end{aligned}$$
+$$\begin{aligned} \theta_h \delta\boldsymbol{h}_t &= \theta_x W_{t-1} \delta\boldsymbol{x}_t + (W_t - W_{t-1}) \boldsymbol{x}_t \\ &= \theta_x \left( W_0 \delta\boldsymbol{x}_t + \sum_{s=1}^{t-1} (W_s - W_{s-1}) \delta\boldsymbol{x}_t \right) + (W_t - W_{t-1}) \boldsymbol{x}_t \\ &= \theta_x \left( W_0 \delta\boldsymbol{x}_t - \eta \theta_W \sum_{s=1}^{t-1} Q_{s-1}^l (d\boldsymbol{h}_{s-1} \text{Diag}(\boldsymbol{\chi}_{s-1}) \boldsymbol{x}_{s-1}^\top) \frac{\delta\boldsymbol{x}_t}{n} \right) \\ &\quad - \eta \theta_W Q_{t-1}^l (d\boldsymbol{h}_{t-1} \text{Diag}(\boldsymbol{\chi}_{t-1}) \boldsymbol{x}_{t-1}^\top) \frac{\boldsymbol{x}_t}{n}. \end{aligned}$$
 <span id="page-45-1"></span><span id="page-45-0"></span>
 
-4 Formally, we can also have c as initial scalars, but since they are fixed with n, they can be absorbed into the Nonlin that defines WcL+1 E . 5Here, f˚0 = 0 if aL+1 + bL+1 > 1/2; otherwise, f0 = f˚0 is the c we conditioned on in Eq. (3.9).
+<sup>4</sup> Formally, we can also have  $\boldsymbol{c}$  as initial scalars, but since they are fixed with  $n$ , they can be absorbed into the Nonlin that defines  $\widehat{W}_\mathcal{E}^{L+1}$ . <sup>5</sup>Here,  $\mathring{\boldsymbol{f}}_0 = 0$  if  $a_{L+1} + b_{L+1} > 1/2$ ; otherwise,  $\boldsymbol{f}_0 = \mathring{\boldsymbol{f}}_0$  is the  $\boldsymbol{c}$  we conditioned on in Eq. (3.9).
 
 <!-- page 47 -->
 
@@ -1966,60 +1962,57 @@ $$\delta W_{t+1}^{L+1} := -\eta Q_t^{L+1} (\mathbf{x}_t^L \boldsymbol{\chi}_t) =
 
 <!-- page 48 -->
 
-## The Infinite-Width Limit
+## 3.1.3 The Infinite-Width Limit
 
 <span id="page-47-0"></span>In this section, we describe the kets (Definition 2.6.5) corresponding to the vectors of the program constructed above. According to the Master Theorem, each such vector  $z$  will have roughly iid coordinates distributed like  $\|z\rangle$  in the large  $n$  limit.
 
-<span id="page-47-2"></span>Let θ• denote the limit of any θ• in Section 3.1.1. If pseudostability holds, then θ• is either 0 or 1, as one can easily verify. We can construct the kets for each vector in the program, as follows.
+<span id="page-47-2"></span>Let $\mathring{\theta}_\bullet$ denote the limit of any $\theta_\bullet$ in Section 3.1.1. If pseudostability holds, then $\mathring{\theta}_\bullet$ is either 0 or 1, as one can easily verify. We can construct the kets for each vector in the program, as follows.
 
 1. For the first forward and backward passes, we have,
 
- $\|\mathbf{h}_0^1\} = \|W_0^1\} \xi$ ,  $\|\mathbf{x}_0^l\} = \phi(\|\mathbf{h}_0^l\})$ ,  $\|\mathbf{h}_0^{l+1\} = \|W_0^{l+1} \mathbf{x}_0^l\}$ ,  
- $\|d\mathbf{x}_0^l\} = \|\widehat{W}_0^{L+1}\} \otimes \mathbf{1}_{\mathcal{M}}$ ,  $\|d\mathbf{h}_0^l\} = \|d\mathbf{x}_0^l\} \odot \phi'(\|\mathbf{h}_0^l\})$ ,  $\|d\mathbf{x}_0^{l-1\} = \|W_0^{l\top} d\mathbf{h}_0^l\}$ 
+$$\begin{aligned} &\|\boldsymbol{h}_0^1\rangle = \|W_0^1\rangle \boldsymbol{\xi}, \qquad \|\boldsymbol{x}_0^l\rangle = \phi(\|\boldsymbol{h}_0^l\rangle), \qquad \|\boldsymbol{h}_0^{l+1}\rangle = \|W_0^{l+1}\boldsymbol{x}_0^l\rangle, \\ &\|d\boldsymbol{x}_0^L\rangle = \|\widehat{W}_0^{L+1}\rangle \otimes \mathbf{1}_{\mathcal{M}}, \qquad \|d\boldsymbol{h}_0^l\rangle = \|d\boldsymbol{x}_0^l\rangle \odot \phi'(\|\boldsymbol{h}_0^l\rangle), \qquad \|d\boldsymbol{x}_0^{l-1}\rangle = \|W_0^{l\top} d\boldsymbol{h}_0^l\rangle \end{aligned}$$
 
 2. For  $z \in \{x^l, h^l\}_l$ , we have
 
-$$\|z_t\} = \|z_0\} + \mathring{\theta}_z \| \delta z_1\} + \cdots + \mathring{\theta}_z \| \delta z_t \} \quad (3.13)$$
-where  $\mathring{\theta}_{x^l} = \mathring{\theta}_{h^l} = \mathbb{I}(r \leq_l 0)$ .
+$$\|\boldsymbol{z}_t\rangle = \|\boldsymbol{z}_0\rangle + \mathring{\theta}_z \|\delta\boldsymbol{z}_1\rangle + \cdots + \mathring{\theta}_z \|\delta\boldsymbol{z}_t\rangle \quad (3.13)$$
+where  $\mathring{\theta}_{x^l} = \mathring{\theta}_{h^l} = \mathbb{I}(r_{\leq l} = 0)$ .
 
-3. For  $l \in [L]$ ,  $x = x^l$ ,  $h = h^l$ , we have  $\| \delta \mathbf{x}_t \} = \Psi(\| \mathbf{h}_{t-1} \}, \| \delta \mathbf{h}_t \}; \mathring{\theta}_h)$  where  $\Psi$  is the nonlinearity represented by [Nonlin<sup>1</sup>](#) in Eq. (3.12). If  $\mathring{\theta}_h = 0$  (e.g. if  $r \leq_l > 0$ ), then
+3. For  $l \in [L]$ ,  $x = x^l$ ,  $h = h^l$ , we have  $\|\delta\boldsymbol{x}_t\rangle = \Psi(\|\boldsymbol{h}_{t-1}\rangle, \|\delta\boldsymbol{h}_t\rangle; \mathring{\theta}_h)$  where  $\Psi$  is the nonlinearity represented by [Nonlin<sup>1</sup>](#) in Eq. (3.12). If  $\mathring{\theta}_h = 0$  (e.g. if  $r_{\leq l} > 0$ ), then
 
-$$\| \delta \mathbf{x}_t \} = \phi'(\| \mathbf{h}_{t-1} \}) \odot \| \delta \mathbf{h}_t \}. \quad (3.14)$$
-Otherwise,  $\mathring{\theta}_h = 1$  (e.g. if  $r \leq_l = 0$ ), and
+$$\|\delta\boldsymbol{x}_t\rangle = \phi'(\|\boldsymbol{h}_{t-1}\rangle) \odot \|\delta\boldsymbol{h}_t\rangle. \quad (3.14)$$
+Otherwise,  $\mathring{\theta}_h = 1$  (e.g. if  $r_{\leq l} = 0$ ), and
 
-$$\| \delta \mathbf{x}_t \} = \phi(\| \mathbf{h}_t \}) - \phi(\| \mathbf{h}_{t-1} \}). \quad (3.15)$$
+$$\|\delta\boldsymbol{x}_t\rangle = \phi(\|\boldsymbol{h}_t\rangle) - \phi(\|\boldsymbol{h}_{t-1}\rangle). \quad (3.15)$$
 4. For  $h = h^1$ , we have
 
-$$\| \delta \mathbf{h}_t \} = - \eta \overline{\| d\mathbf{h}_{t-1} \}_{\dot{\mathbf{x}}_{t-1}} \xi^\top \xi. \quad (3.16)$$
+$$\|\delta\boldsymbol{h}_t\rangle = -\eta \overline{\|d\boldsymbol{h}_{t-1}\rangle_{\mathring{\boldsymbol{\chi}}_{t-1}} \boldsymbol{\xi}^\top} \boldsymbol{\xi}. \quad (3.16)$$
 where the bar notation abbreviates  $Q_{t-1}^1$ .
 
 5. For  $l \geq 2, h = h^l, x = x^{l-1}, W = W^l$ , we have
 
-<span id="page-47-7"></span><span id="page-47-4"></span>8δht⟩ = ˚θx/h8W0δxt⟩ − η˚θW x/hX 8dhs⟩χ˚s ⟨xs8δxt⟩ − η˚θW/h8dht−1⟩χ˚t−1 ⟨xt−18xt⟩. (3.17)
+<span id="page-47-7"></span><span id="page-47-4"></span>
+$$\begin{aligned} \|\delta\boldsymbol{h}_t\rangle &= \mathring{\theta}_{x/h} \|W_0\delta\boldsymbol{x}_t\rangle - \eta \mathring{\theta}_{Wx/h} \sum_{s=0}^{t-1} \overline{\|d\boldsymbol{h}_s\rangle_{\mathring{\boldsymbol{\chi}}_s} \langle \boldsymbol{x}_s \| \delta\boldsymbol{x}_t\rangle} \\ &\quad - \eta \mathring{\theta}_{W/h} \overline{\|d\boldsymbol{h}_{t-1}\rangle_{\mathring{\boldsymbol{\chi}}_{t-1}} \langle \boldsymbol{x}_{t-1} \| \boldsymbol{x}_t\rangle}. \end{aligned} \quad (3.17)$$
 
-<span id="page-47-5"></span>Here, as is everywhere else, the bar notation abbreviates  $Q_t^l$  where  $l, t$  are the same as the super/subscripts in  $\| d\mathbf{h}_t^l \}$  or  $\langle d\mathbf{h}_t^l \|$  contained inside. Note at least one of  $\hat{\theta}_{x/h}$  and  $\hat{\theta}_{W/h}$  equals 1; the exact formulas are
+<span id="page-47-5"></span>Here, as is everywhere else, the bar notation abbreviates $Q_t^l$ where $l, t$ are the same as the super/subscripts in $\|d\boldsymbol{h}_t^l\rangle$ or $\langle d\boldsymbol{h}_t^l \|$ contained inside. Note at least one of $\mathring{\theta}_{x/h}$ and $\mathring{\theta}_{W/h}$ equals 1; the exact formulas are
 
 <span id="page-47-6"></span>
-$$\hat{\theta}_{W/h} = \mathbb{I}(r_l \leq r_{\leq l-1})$$
+$$\begin{aligned}\mathring{\theta}_{x/h} &= \mathbb{I}(r_l \geq r_{\leq l-1}) \\ \mathring{\theta}_{W/h} &= \mathbb{I}(r_l \leq r_{\leq l-1}) \\ \mathring{\theta}_{Wx/h} &= \mathbb{I}(r_l = 0 \ \& \ r_{\leq l-1} = 0).\end{aligned}$$
 
-$$\begin{aligned}\hat{\theta}_{x/h} &= \mathbb{I}(r_l \geq r_{\leq l-1}) \\ \hat{\theta}_{W/h} &= \mathbb{I}(r_l \leq r_{\leq l-1}) \\ \hat{\theta}_{Wx/h} &= \mathbb{I}(r_l = 0 \text{ \& } r_{\leq l-1} = 0).\end{aligned}$$
+As usual, we can decompose  $\|W_0 \delta\boldsymbol{x}_t\rangle$  by [Definition 2.6.5](#).
 
-As usual, we can decompose  $\|W_0 \delta \mathbf{x}_t\rangle$  by [Definition 2.6.5](#)
+$$\begin{aligned}\|W_0 \delta\boldsymbol{x}_t\rangle &= \|W_0 \delta\boldsymbol{x}_t \hat{\rangle} + \|W_0 \delta\boldsymbol{x}_t \dot{\rangle} \\ &= \|W_0 \delta\boldsymbol{x}_t \hat{\rangle} + \|d\boldsymbol{h}_{<t}\rangle \langle \nabla_{d\boldsymbol{h}_{<t}} \| \delta\boldsymbol{x}_t\rangle.\end{aligned}$$
 
-$$\|W_0 \delta \mathbf{x}_t\rangle = \|W_0 \delta \mathbf{x}_t \hat{\rangle} + \|W_0 \delta \mathbf{x}_t \dot{\rangle}$$
-$$= \|W_0 \delta \mathbf{x}_t\hat{\}\rangle + \|dh_{<t}\rangle \langle \nabla_{dh_{<t}} \| \delta \mathbf{x}_t\rangle.$$
-
-where  $d\mathbf{h}_{<t}$  is the multi-vector  $(d\mathbf{h}_0, \dots, d\mathbf{h}_{t-1})$ . Here we simplified  $\|W_0\delta\mathbf{x}_t\rangle$  because  $\|\delta\mathbf{x}_t\rangle$  only depends on  $d\mathbf{h}_{<t}$  among previous vectors.
+where  $d\boldsymbol{h}_{<t}$  is the multi-vector  $(d\boldsymbol{h}_0, \dots, d\boldsymbol{h}_{t-1})$ . Here we simplified  $\|W_0\delta\boldsymbol{x}_t \dot{\rangle}$  because  $\|\delta\boldsymbol{x}_t\rangle$  only depends on  $d\boldsymbol{h}_{<t}$  among previous vectors.
 
 6. For last layer weight
 
-$$\llbracket \delta W_t^{L+1} \rangle = -\eta \overline{\llbracket \mathbf{x}_{t-1}^L \rangle \hat{\mathbf{\chi}}_{t-1} } \quad (3.18)$$
+$$\|\delta W_t^{L+1}\rangle = -\eta \overline{\|\boldsymbol{x}_{t-1}^L\rangle \mathring{\boldsymbol{\chi}}_{t-1}} \quad (3.18)$$
 (where the bar notation abbreviates  $Q_{t-1}^{L+1}$ ) and
 
 <span id="page-47-3"></span>
 
-$$\|\widehat{W}_t^{L+1}\rangle = \|\widehat{W}_0^{L+1}\rangle + \hat{\theta}_{L+1/f}(\|\delta W_1^{L+1}\rangle + \cdots + \|\delta W_t^{L+1}\rangle) \quad (3.19)$$
-where  $\hat{\theta}_{L+1/f} = \mathbb{I}(b_{L+1} = c_{L+1}).^7$ 
+$$\|\widehat{W}_t^{L+1}\rangle = \|\widehat{W}_0^{L+1}\rangle + \mathring{\theta}_{L+1/f}(\|\delta W_1^{L+1}\rangle + \cdots + \|\delta W_t^{L+1}\rangle) \quad (3.19)$$
+where  $\mathring{\theta}_{L+1/f} = \mathbb{I}(b_{L+1} = c_{L+1}).^7$ 
 
 <span id="page-47-1"></span>
 
@@ -2027,29 +2020,23 @@ where  $\hat{\theta}_{L+1/f} = \mathbb{I}(b_{L+1} = c_{L+1}).^7$
 
 <!-- page 49 -->
 
-## 7. The output deltas have limits
+7. The output deltas have limits
 
 <span id="page-48-5"></span>
-$$\delta \hat{\mathbf{f}}_t = \hat{\theta}'_{L+1} \langle \delta W_t^{L+1} \| \mathbf{x}_t^L \rangle + \hat{\theta}'_{Lf} \langle \widehat{W}_{t-1}^{L+1} \| \delta \mathbf{x}_t^L \rangle$$
+$$\delta \mathring{\boldsymbol{f}}_t = \mathring{\theta}'_{L+1} \langle \delta W_t^{L+1} \| \boldsymbol{x}_t^L \rangle + \mathring{\theta}'_{Lf} \langle \widehat{W}_{t-1}^{L+1} \| \delta \boldsymbol{x}_t^L \rangle \quad (3.20)$$
+where  $\mathring{\theta}'_{L+1} = \mathbb{I}(a_{L+1} + c_{L+1} = 1)$  and  $\mathring{\theta}'_{Lf} = \mathbb{I}(r + a_{L+1} + b_{L+1} = 1)$ , and
 
-(3.20)
-
-where  $\hat{\theta}'_{L+1} = \mathbb{I}(a_{L+1} + c_{L+1} = 1)$  and  $\hat{\theta}'_{Lf} = \mathbb{I}(r + a_{L+1} + b_{L+1} = 1)$ , and
-
-$$\hat{\mathbf{f}}_t = \hat{\mathbf{f}}_0 + \delta \hat{\mathbf{f}}_1 + \cdots + \delta \hat{\mathbf{f}}_t,$$
-where  $\dot{f}_0 = 0$  if  $a_{L+1} + b_{L+1} > 1/2$  (Assumption 3.1.1); otherwise ( $a_{L+1} + b_{L+1} = 1/2$ ),  $\dot{f}_0$  equals the value (from the initial NNGP) we conditioned on (as specified in the discussion above Assumption 3.1.1).
+$$\mathring{\boldsymbol{f}}_t = \mathring{\boldsymbol{f}}_0 + \delta \mathring{\boldsymbol{f}}_1 + \cdots + \delta \mathring{\boldsymbol{f}}_t,$$
+where  $\mathring{\boldsymbol{f}}_0 = 0$  if  $a_{L+1} + b_{L+1} > 1/2$  (Assumption 3.1.1); otherwise ( $a_{L+1} + b_{L+1} = 1/2$ ),  $\mathring{\boldsymbol{f}}_0$  equals the value (from the initial NNGP) we conditioned on (as specified in the discussion above Assumption 3.1.1).
 
 <span id="page-48-4"></span>8. For gradients:
 
-$$\begin{aligned} \|dx_t^L\rangle &= \|\widehat{W}_t^{L+1}\rangle \otimes \mathbf{1}_{\mathcal{M}} \\ \|dh_t^l\rangle &= \|dx_t^l\rangle \odot \phi'(\|h_t^l\rangle) \end{aligned}$$
-
-8dx l−1 t ⟩ = 8Wl⊤ 0 dh l t ⟩ − η˚θWl Xt−1 8x l−1 s ⟩χ˚s ⟨dhl s8dh l t ⟩ (3.21)
-
+$$\begin{aligned} \|d\boldsymbol{x}_t^L\rangle &= \|\widehat{W}_t^{L+1}\rangle \otimes \mathbf{1}_{\mathcal{M}} \\ \|d\boldsymbol{h}_t^l\rangle &= \|d\boldsymbol{x}_t^l\rangle \odot \phi'(\|\boldsymbol{h}_t^l\rangle) \\ \|d\boldsymbol{x}_t^{l-1}\rangle &= \|W_0^{l\top} d\boldsymbol{h}_t^l\rangle - \eta \mathring{\theta}_{W^l} \sum_{s=0}^{t-1} \overline{\|\boldsymbol{x}_s^{l-1}\rangle_{\mathring{\boldsymbol{\chi}}_s} \langle d\boldsymbol{h}_s^l \| d\boldsymbol{h}_t^l \rangle} \end{aligned} \quad (3.21)$$
 where  $\mathring{\theta}_{W^l} = \mathbb{I}(r_l = 0)$ .
 
 9. Error signal
 
-$$\dot{\chi}_t = \varepsilon_t(\dot{f}_t).$$
+$$\mathring{\boldsymbol{\chi}}_t = \varepsilon_t(\mathring{\boldsymbol{f}}_t).$$
 
 From this description of the infinite-width limit, it’s clear that the resulting dynamics is both faithful and stable.
 
@@ -2080,35 +2067,37 @@ In this section, we implement Item 4(a)iii of the proof outline.
 
 <!-- page 50 -->
 
-**Outline** We will show that as learning rate  $\eta \rightarrow \infty$ ,  $\langle h_1^l \| h_1^l \rangle, \langle x_1^l \| x_1^l \rangle \rightarrow \infty$ , so that  $\langle h_1^l \| h_1^l \rangle \neq \langle h_0^l \| h_0^l \rangle$  and  $\langle x_1^l \| x_1^l \rangle \neq \langle x_0^l \| x_0^l \rangle$  for sufficiently large  $\eta$ . This would imply (pre)feature kernel evolution and (pre)feature learning of the parametrization. In addition, we will show that  $\hat{f}_1$  (output of function after 1 step of update) asymptotically grows like  $\eta^s$  for some  $s > 0$ . If  $s \neq 1$ , then the dynamics cannot satisfy the the operator equation Eq. (2.29), which is linear in  $\eta$ . If  $s = 1$ , then we can calculate that  $\lim_{\eta \rightarrow \infty} \eta^{-1} \hat{f}_1 \neq \partial_\eta \hat{f}_1|_{\eta=0}$ , so that the update is not perfectly linear in  $\eta$ , violating Eq. (2.29), so we are not in the operator regime. The other claims will also naturally follow over the course of the proof.
+**Outline** We will show that as learning rate  $\eta \rightarrow \infty$ ,  $\langle h_1^l \| h_1^l \rangle, \langle x_1^l \| x_1^l \rangle \rightarrow \infty$ , so that  $\langle h_1^l \| h_1^l \rangle \neq \langle h_0^l \| h_0^l \rangle$  and  $\langle x_1^l \| x_1^l \rangle \neq \langle x_0^l \| x_0^l \rangle$  for sufficiently large  $\eta$ . This would imply (pre)feature kernel evolution and (pre)feature learning of the parametrization. In addition, we will show that  $\mathring{f}_1$  (output of function after 1 step of update) asympotically grows like  $\eta^s$  for some  $s > 0$ . If  $s \neq 1$ , then the dynamics cannot satisfy the the operator equation Eq. (2.29), which is linear in  $\eta$ . If  $s = 1$ , then we can calculate that  $\lim_{\eta \rightarrow \infty} \eta^{-1} \mathring{f}_1 \neq \partial_\eta \mathring{f}_1|_{\eta=0}$ , so that the update is not perfectly linear in  $\eta$ , violating Eq. (2.29), so we are not in the operator regime. The other claims will also naturally follow over the course of the proof.
 
-The general reasoning is that, when  $\eta$  is large, by the asymptotic homogeneity of  $\phi$  (Assumption 2.8.2(3)),  $\|h_1^l\rangle$  should roughly be of order  $\eta^{1+\delta+\cdots+\delta^j}$  where  $j$  is the number of  $\ell \leq l$  with  $r_l = 0$ , and the order of  $\|x_1^l\rangle$  is the  $\delta$ th power of that. This would show  $\langle x_1^l \| x_1^l \rangle \rightarrow \infty$ . Some further calculation shows that  $\hat{f}_1$  is of the same order as  $\|x_1^l\rangle$  or  $\eta$  more than that. This would violate the operator equation Eq. (2.29) either because  $\hat{f}_1$  does not scale linearly in  $\eta$  or because it's not perfectly linear in  $\eta$ .
+The general reasoning is that, when  $\eta$  is large, by the asymptotic homogeneity of  $\phi$  (Assumption 2.8.2(3)),  $\|h_1^l\rangle$  should roughly be of order  $\eta^{1+\delta+\cdots+\delta^j}$  where  $j$  is the number of  $\ell \leq l$  with  $r_l = 0$ , and the order of  $\|x_1^l\rangle$  is the  $\delta$ th power of that. This would show  $\langle x_1^l \| x_1^l \rangle \rightarrow \infty$ . Some further calculation shows that  $f_1$  is of the same order as  $\|x_1^l\rangle$  or  $\eta$  more than that. This would violate the operator equation Eq. (2.29) either because  $\mathring{f}_1$  does not scale linearly in  $\eta$  or because it's not perfectly linear in  $\eta$ .
 
-This reasoning should work for “generic” activations. However, for concreteness, we impose the conditions of Assumption 2.8.2 to be able to easily prove that certain pathological behavior cannot happen where certain inner products vanish, such as ⟨x l 0|x l 1 ⟩, allowing this reasoning to become rigorous.
+This reasoning should work for “generic” activations. However, for concreteness, we impose the conditions of Assumption 2.8.2 to be able to easily prove that certain pathological behavior cannot happen where certain inner products vanish, such as  $\langle x_0^l \| x_1^l \rangle$ , allowing this reasoning to become rigorous.
 
 **Proof of theorem** Let  $s_k = 1 + \delta + \cdots + \delta^{k-1}$  with convention  $s_0 = 0$ . Let  $e_l = s_\sigma$ , where  $\sigma = \sum_{\ell=1}^l \mathbb{I}(r_\ell = 0)$  is the partial count of how many  $r_l$ s are zero up to layer  $l$ . Because  $r = \min_l r_l = 0$ ,  $e_l > 0$  for some  $l$  and is nondecreasing.
 
-**Define  $\|\tilde{h}_1^l\| \stackrel{\text{def}}{=} \lim_{\eta \rightarrow \infty} \|x_1^l\| / \eta^{e_l}$  and  $\|\tilde{x}_1^l\| \stackrel{\text{def}}{=} \lim_{\eta \rightarrow \infty} \|x_1^l\| / \eta^{e_l \delta}$ . Design  $\varepsilon_0$  so that  $\mathring{\chi}_0 = -1$ . Then we can see that**
+Define  $\|\tilde{h}_1^l\rangle \stackrel{\text{def}}{=} \lim_{\eta \rightarrow \infty} \|x_1^l\rangle / \eta^{e_l}$  and  $\|\tilde{x}_1^l\rangle \stackrel{\text{def}}{=} \lim_{\eta \rightarrow \infty} \|x_1^l\rangle / \eta^{e_l \delta}$ . Design  $\varepsilon_0$  so that  $\mathring{\chi}_0 = -1$ . Then we can see that
 
-$$\forall l \in [0, L-1], \|\tilde{h}_1^{l+1}\} = \begin{cases} \overline{\|dh_0^l\} \langle x_0^l | \tilde{x}_1^l \rangle & \text{if } r_{l+1} = 0 \\ \|W_0^l \tilde{x}_1^l\} & \text{otherwise} \end{cases}$$
+$$\forall l \in [0, L-1], \ \|\tilde{h}_1^{l+1}\rangle = \begin{cases} \overline{\|dh_0^l\rangle \langle x_0^l \|} \tilde{x}_1^l\rangle & \text{if } r_{l+1} = 0 \\ \|W_0^l \tilde{x}_1^l\rangle & \text{otherwise} \end{cases}$$
 
-$$\forall l \in [1, L], \|\tilde{x}_1^l\} = \begin{cases} \text{relu}^\delta(\|\tilde{h}_1^l\|) & \text{if } r_l = 0 \\ \phi(\|\tilde{h}_1^l\|) & \text{else if } r_\ell > 0 \text{ for all } \ell \leq l \end{cases}$$
+$$\forall l \in [1, L], \ \|\tilde{x}_1^l\rangle = \begin{cases} \text{relu}^\delta(\|\tilde{h}_1^l\rangle) & \text{if } r_l = 0 \\ \phi(\|\tilde{h}_1^l\rangle) & \text{else if } r_\ell > 0 \text{ for all } \ell \leq l \\ \text{relu}^\delta(\|\tilde{h}_1^l\rangle) & \text{otherwise} \end{cases}$$
 
-**(Pre)Feature kernel evolution** Using this formula and the lemmas above, we can perform an easy induction to see that 1)  $\langle \tilde{x}_1^l \rangle \geq 0$  and is greater than 0 with nonzero probability, and 2)  $\langle \tilde{h}_1^l \| h_0^l \rangle \geq 0$  for all  $l$ .
+**(Pre)Feature kernel evolution** Using this formula and the lemmas above, we can perform an easy induction to see that 1)  $\|\tilde{x}_1^l\rangle \geq 0$  and is greater than 0 with nonzero probability, and 2)  $\langle \tilde{h}_1^l \| h_0^l \rangle \geq 0$  for all  $l$ .
 
-This already implies that  $\|x_1^L\rangle$  scales like  $\eta^{e_L\delta}$  and  $\|h_1^L\rangle$  scales like  $\eta^{e_L}$  in  $\eta$ , so the (pre)feature kernel evolves.
+This already implies that  $\|x_1^L\rangle$  scales like  $\eta^{e_L \delta}$  and  $\|h_1^L\rangle$  scales like  $\eta^{e_L}$  in  $\eta$ , so the (pre)feature kernel evolves.
 
 **Output scaling; violation of the operator equation** By Eq. (2.28), either  $a_{L+1} + c_{L+1} = 1$  (last update is maximal) or  $a_{L+1} + b_{L+1} + r = 1$  (last layer initialization is maximal).
 
 If the last layer update is maximal, then its contribution to the output has the property
 
-$$\lim_{n \rightarrow \infty} \eta^{-(e_L \delta + 1)} \langle \widehat{W}_1^{L + 1} - \widehat{W}_0^{L + 1} \| x_1^L \rangle = \langle x_0^L \| \tilde{x}_1^L \rangle > 0$$
+$$\lim_{\eta \rightarrow \infty} \eta^{-(e_L \delta + 1)} \langle \widehat{W}_1^{L+1} - \widehat{W}_0^{L+1} \| x_1^L \rangle = \langle x_0^L \| \tilde{x}_1^L \rangle > 0$$
 
-by **Lemma 3.1.5** (and the fact that  $\text{relu}^\delta$  and  $\phi$  both preserve positivity). This means that the contribution scales like  $\eta^{eL\delta+1}$  in  $\eta$ .
+by [Lemma 3.1.5](#) (and the fact that  $\text{relu}^\delta$  and  $\phi$  both preserve positivity). This means that the contribution scales like  $\eta^{e_L \delta + 1}$  in  $\eta$ .
 
 If the last layer initialization is maximal, then its contribution to the output has the property
 
-$$\lim_{n \rightarrow \infty} \eta^{-e_L \delta} \langle \widehat{W}_0^{L+1} \| x_1^L \rangle = \langle \widehat{W}_0^{L+1} \| \tilde{x}_1^L \rangle > 0$$
+$$\lim_{\eta \rightarrow \infty} \eta^{-e_L \delta} \langle \widehat{W}_0^{L+1} \| x_1^L \rangle = \langle \widehat{W}_0^{L+1} \| \tilde{x}_1^L \rangle > 0$$
+
+by Stein's lemma and [Lemma 3.1.5](#). This means the contribution scales like  $\eta^{e_L \delta}$  in  $\eta$ .<sup>9</sup>
 
 <span id="page-49-0"></span>
 
@@ -2116,13 +2105,13 @@ $$\lim_{n \rightarrow \infty} \eta^{-e_L \delta} \langle \widehat{W}_0^{L+1} \| 
 
 <!-- page 51 -->
 
-Thus, the output of the function scales either like  $\eta^{e_L \delta + 1}$  or  $\eta^{e_L \delta}$ . This means that, if the last layer update is maximal or  $\delta$  is not among the discrete set of values where  $e_L \delta = 1$ , then  $\hat{f}_1$  does not scale linearly in  $\eta$ .
+Thus, the output of the function scales either like  $\eta^{e_L \delta + 1}$  or  $\eta^{e_L \delta}$ . This means that, if the last layer update is maximal or  $\delta$  is not among the discrete set of values where  $e_L \delta = 1$ , then  $\mathring{f}_1$  does not scale linearly in  $\eta$ .
 
 If the last layer update is not maximal and  $\delta$  takes one of such values (such as  $\delta = 1$  when  $r_l = 0$  for exactly one  $l$ ), then one can calculate
 
 $$\langle \widehat{W}_0^{L+1} \| \tilde{x}_1^L \rangle \neq \partial_\eta \langle \widehat{W}_0^{L+1} \| x_1^L \rangle|_{\eta=0}. \quad (3.22)$$
 
-which means that  $\hat{f}_1$  is not perfectly linear in  $\eta$ .
+which means that  $\mathring{f}_1$  is not perfectly linear in  $\eta$ .
 
 In either case, Eq. (2.29) cannot be satisfied.  $\square$ 
 
@@ -2168,7 +2157,7 @@ Otherwise,  $\mathbb{E} XY > 0$  and there is nonzero probability that  $X$  and
 
 ## 3.2 Proof of Maximal Update Limit
 
-In  $\mu$ P (Definition 2.5.1), all of the  $\hat{\theta}$ s in Section 3.1.3 will equal 1. Some straightforward simplifications then lead to Theorem 2.5.2 for the shallow case and Theorem 2.7.1 for the deep case. (We made some simplification in notation as well:  $w_t^{L+1}$  in Theorem 2.7.1 corresponds to  $\widehat{W}_t^{L+1}$  in Section 3.1.3 and  $w_t^1$  in Theorem 2.7.1 corresponds to  $W_t^1$  in Section 3.1.3)
+In  $\mu$ P (Definition 2.5.1), all of the  $\mathring{\theta}$ s in Section 3.1.3 will equal 1. Some straightforward simplifications then lead to Theorem 2.5.2 for the shallow case and Theorem 2.7.1 for the deep case. (We made some simplification in notation as well:  $w_t^{L+1}$  in Theorem 2.7.1 corresponds to  $\widehat{W}_t^{L+1}$  in Section 3.1.3 and  $w_t^1$  in Theorem 2.7.1 corresponds to  $W_t^1$  in Section 3.1.3)
 
 <span id="page-50-2"></span>
 
@@ -2199,22 +2188,22 @@ so that, inductively,
 <span id="page-51-2"></span>
 $$\|d\mathbf{x}_t^l\} = \|d\mathbf{x}_0^l\}, \quad \|d\mathbf{h}_t^l\} = \|d\mathbf{h}_0^l\}$$
 
-for all  $l$  and all  $t$ . These consequences justify the notational decision to drop the  $t$  subscript in [Section 2.4](#). We now adopt this notation as well in the rest of this section. However, note that  $\delta \hat{f}_t$ ,  $\delta W_t^{L+1}$ ,  $\delta \mathbf{h}_t^l$ , and  $\delta \mathbf{x}_t^l$  still vary with  $t$ .
+for all  $l$  and all  $t$ . These consequences justify the notational decision to drop the  $t$  subscript in [Section 2.4](#). We now adopt this notation as well in the rest of this section. However, note that  $\delta \mathring{f}_t$ ,  $\delta W_t^{L+1}$ ,  $\delta \mathbf{h}_t^l$ , and  $\delta \mathbf{x}_t^l$  still vary with  $t$ .
 
 In addition, plugging in the NTP values of abcd to [Eqs. \(3.14\)](#), (3.20) and (3.17) gives
 
 $$\|\delta \mathbf{x}_t^l\} = \phi'(\|\mathbf{h}_t^l\}) \odot \|\delta \mathbf{h}_t^l\}. \quad (3.23)$$
 
-$$\|\delta \mathbf{h}_t^l\} = \|W_0 \delta \mathbf{x}_t^{l-1}\} - \eta \overline{\|d\mathbf{h}_t^l\}_{\hat{\mathbf{x}}_{t-1}} \langle \mathbf{x}^{l-1} \| \mathbf{x}^{l-1}} \} \quad (3.24)$$
+$$\|\delta \mathbf{h}_t^l\} = \|W_0 \delta \mathbf{x}_t^{l-1}\} - \eta \overline{\|d\mathbf{h}_t^l\}_{\mathring{\boldsymbol{\chi}}_{t-1}} \langle \mathbf{x}^{l-1} \| \mathbf{x}^{l-1}} \} \quad (3.24)$$
 
-$$\delta \hat{\mathbf{f}}_t = \langle \delta W_t^{L+1} \| \mathbf{x}^L \} + \langle \widehat{W}^{L+1} \| \delta \mathbf{x}_t^L \} \quad (3.25)$$
+$$\delta \mathring{\mathbf{f}}_t = \langle \delta W_t^{L+1} \| \mathbf{x}^L \} + \langle \widehat{W}^{L+1} \| \delta \mathbf{x}_t^L \} \quad (3.25)$$
 
-To show [Theorem 2.4.7](#), we need to calculate  $\delta \hat{\mathbf{f}}_t$  and show it equals  $-\eta \mathcal{K}_Q(\hat{\mathbf{x}}_{t-1})$ .
+To show [Theorem 2.4.7](#), we need to calculate  $\delta \mathring{\mathbf{f}}_t$  and show it equals  $-\eta \mathcal{K}_Q(\mathring{\boldsymbol{\chi}}_{t-1})$ .
 
-There are two contributions to  $\delta \hat{\mathbf{f}}_t$  from [Eq. \(3.25\)](#). We first calculate the former. By [Eq. \(3.18\)](#),
+There are two contributions to  $\delta \mathring{\mathbf{f}}_t$  from [Eq. \(3.25\)](#). We first calculate the former. By [Eq. \(3.18\)](#),
 
 <span id="page-51-1"></span>
-$$\begin{aligned} \langle \delta W_t^{L+1} \| \mathbf{x}_t^L \} &= -\eta \overline{\hat{\mathbf{x}}_{t-1}^\top \langle \mathbf{x}_{t-1}^L \| \mathbf{x}_t^L \}} \\ &= -\eta \overline{\hat{\mathbf{x}}_{t-1}^\top \langle \mathbf{x}^L \| \mathbf{x}^L \}} \end{aligned} \quad (3.26)$$
+$$\begin{aligned} \langle \delta W_t^{L+1} \| \mathbf{x}_t^L \} &= -\eta \overline{\mathring{\boldsymbol{\chi}}_{t-1}^\top \langle \mathbf{x}_{t-1}^L \| \mathbf{x}_t^L \}} \\ &= -\eta \overline{\mathring{\boldsymbol{\chi}}_{t-1}^\top \langle \mathbf{x}^L \| \mathbf{x}^L \}} \end{aligned} \quad (3.26)$$
 
 (where the bar notation abbreviates  $Q_{t-1}^{L+1}$ ) which matches with the output weight contribution from [Eq. \(2.8\)](#).
 
@@ -2222,15 +2211,15 @@ To calculate the latter term from [Eq. \(3.25\)](#), we employ the following lem
 
 <span id="page-51-3"></span>**Lemma 3.3.1.** *For any  $l \in [2, L]$ ,*
 
-$$\langle d\mathbf{h}^l \| \delta \mathbf{h}_t^l \} = \langle d\mathbf{h}^{L-1} \| \delta \mathbf{h}_t^{L-1} \} - \eta \langle d\mathbf{h}^l \| \overline{d\mathbf{h}^l} _{\hat{\mathbf{x}}_{t-1}} \langle \mathbf{x}^{l-1} \| \mathbf{x}^{l-1} \}.$$
+$$\langle d\mathbf{h}^l \| \delta \mathbf{h}_t^l \} = \langle d\mathbf{h}^{L-1} \| \delta \mathbf{h}_t^{L-1} \} - \eta \langle d\mathbf{h}^l \| \overline{d\mathbf{h}^l} _{\mathring{\boldsymbol{\chi}}_{t-1}} \langle \mathbf{x}^{l-1} \| \mathbf{x}^{l-1} \}.$$
 
 *For  $l = 1$ , we have*
 
-$$\langle d\mathbf{h}^1 \| \delta \mathbf{h}_t^1 \} = -\eta \langle d\mathbf{h}^1 \| \overline{d\mathbf{h}^1} _{\hat{\mathbf{x}}_{t-1}} \xi^\top \xi.$$
+$$\langle d\mathbf{h}^1 \| \delta \mathbf{h}_t^1 \} = -\eta \langle d\mathbf{h}^1 \| \overline{d\mathbf{h}^1} _{\mathring{\boldsymbol{\chi}}_{t-1}} \xi^\top \xi.$$
 
 *Proof.* For  $l = 1$ , this follows trivially from [Eq. \(3.16\)](#). For  $l \in [2, L]$ , by [Eq. \(3.24\)](#),
 
-$$\langle d\mathbf{h}^l \| \delta \mathbf{h}_t^l \} = \langle d\mathbf{h}^l \| W_0^l \delta \mathbf{x}_t^{l-1} \} - \eta \langle d\mathbf{h}^l \| \overline{d\mathbf{h}^l} _{\hat{\mathbf{x}}_{t-1}} \langle \mathbf{x}^{l-1} \| \mathbf{x}^{l-1} \}.$$
+$$\langle d\mathbf{h}^l \| \delta \mathbf{h}_t^l \} = \langle d\mathbf{h}^l \| W_0^l \delta \mathbf{x}_t^{l-1} \} - \eta \langle d\mathbf{h}^l \| \overline{d\mathbf{h}^l} _{\mathring{\boldsymbol{\chi}}_{t-1}} \langle \mathbf{x}^{l-1} \| \mathbf{x}^{l-1} \}.$$
 
 So it remains to show  $\langle d\mathbf{h}^l \| W_0^l \delta \mathbf{x}_t^{l-1} \} = \langle d\mathbf{h}^{l-1} \| \delta \mathbf{h}_t^{l-1} \}$ . But applying [Lemma 4.8.3](#),
 
@@ -2240,7 +2229,7 @@ as desired.  $\square$
 
 <!-- page 53 -->
 
-## Then the latter term from Eq. (3.25) is
+Then the latter term from Eq. (3.25) is
 
 $$\langle \widehat{W}^{L+1} \| \delta \mathbf{x}_t^L \rangle = \langle \widehat{W}^{L+1} \| \phi'(\mathbf{h}^L) \odot \delta \mathbf{h}_t^L \rangle = \langle \widehat{W}^{L+1} \odot \phi'(\mathbf{h}^L) \| \delta \mathbf{h}_t^L \rangle = \text{Diag} \langle d \mathbf{h}^L \| \delta \mathbf{h}_t^L \rangle$$
 which, by Eq. (3.26) and a trivial induction with Lemma 3.3.1, gives
@@ -2431,7 +2420,7 @@ In general, if  $\mathbf{Z} \in \mathbb{R}^{k_1 \times \cdots \times k_r}$  is a
 
 *Example 4.2.8.* If  $Z \in \mathbb{R}$  is a random variable, then  $\text{iid}^2(Z) = \text{iid}(\text{iid}(Z))$  is the sequence of  $n \times n$  matrices with iid entries drawn from  $Z$ .
 
-When we iterate iid and want to clarify or emphasize the shape information, we will also write iidn for iid, iidn×n for iid2 , iidn×n×n for iid3 , and so on. So iidn×n(N (0, 1)) is the sequence of n × n standard Gaussian matrices.
+When we iterate iid and want to clarify or emphasize the shape information, we will also write $\text{iid}_n$ for $\text{iid}$, $\text{iid}_{n \times n}$ for $\text{iid}^2$, $\text{iid}_{n \times n \times n}$ for $\text{iid}^3$, and so on. So $\text{iid}_{n \times n}(\mathcal{N}(0, 1))$ is the sequence of $n \times n$ standard Gaussian matrices.
 
 Remark 4.2.9. Note that iid is only well defined up to distributional equality. Thus, if for example one wants to prove almost sure equality and the proof involves iid, then one needs to carefully check that the usage of iid makes sense.
 
@@ -2675,11 +2664,11 @@ We first note a trivial but useful property.
 
 **Proposition 4.3.10.**  $(x^1, \dots, x^k) \equiv (y^1, \dots, y^k)$  iff  $x^1 \equiv y^1, \dots,$  and  $x^k \equiv y^k$ .
 
-## Equivalence is preserved under most operations, as summarized below:
+Equivalence is preserved under most operations, as summarized below:
 
-1. 1. “smooth” mapping  $\phi$ : (Proposition 4.3.11 and Proposition 4.3.12)
+1. “smooth” mapping  $\phi$ : (Proposition 4.3.11 and Proposition 4.3.12)
    1. (a) For example, if  $\mathbf{x} \equiv \mathbf{y}$  are both moment-bounded, then  $\phi(\mathbf{x}) \equiv \phi(\mathbf{y})$ . This holds more generally for “smooth” nonlinear outer products.
-2. 2. averaging over  $[n]$ : (Lemma 4.3.13)
+2. averaging over  $[n]$ : (Lemma 4.3.13)
 
 (a) If  $x \equiv y$ , then  $\langle x_{\alpha\beta} \rangle_{\beta} \equiv \langle y_{\alpha\beta} \rangle_{\beta}$ 
 
@@ -2746,11 +2735,11 @@ where the convergence to 0 is because  $v$  is vanishing.  $\square$
 
 While most nonlinearities we encounter will be pseudo-Lipschitz (globally), occasionally we need to work with the functions that are only locally Lipschitz around some point (for example, the matrix inverse function is locally Lipschitz around a nonsingular matrix). Equivalence to deterministic constant is preserved under locally Lipschitz mapping:
 
-<span id="page-63-0"></span>**Proposition 4.3.12.** *Consider moment-bounded multi-scalar  $\theta \in \mathcal{S}_b^0 \otimes \mathcal{V}$  such that  $\theta \equiv \hat{\theta}$  for some deterministic  $\hat{\theta} \in \mathcal{V}$ .<sup>6</sup> Let  $\psi : \mathcal{V} \rightarrow \mathcal{V}'$  be locally Lipschitz at  $\hat{\theta}$ . Then*
+<span id="page-63-0"></span>**Proposition 4.3.12.** *Consider moment-bounded multi-scalar  $\theta \in \mathcal{S}_b^0 \otimes \mathcal{V}$  such that  $\theta \equiv \mathring{\theta}$  for some deterministic  $\mathring{\theta} \in \mathcal{V}$ .<sup>6</sup> Let  $\psi : \mathcal{V} \rightarrow \mathcal{V}'$  be locally Lipschitz at  $\mathring{\theta}$ . Then*
 
-$$\psi(\theta) \equiv \psi(\hat{\theta}).$$
+$$\psi(\theta) \equiv \psi(\mathring{\theta}).$$
 
-*Proof.* WLOG assume  $\mathcal{V} = \mathbb{R}^k$ . Let  $U$  be the open neighborhood of  $\hat{\theta}$  in  $\mathbb{R}^k$  such that  $\psi$  is Lipschitz on  $U$  with Lipschitz constant  $L$ . Almost surely,  $\theta \in U$  as  $n \rightarrow \infty$  because  $\theta \equiv \hat{\theta}$ . Therefore, almost surely,  $\|\psi(\theta) - \psi(\hat{\theta})\| \leq L\|\theta - \hat{\theta}\|$  as  $n \rightarrow \infty$ . Since  $\theta - \hat{\theta}$  is vanishing, we have  $\psi(\theta) - \psi(\hat{\theta})$  is vanishing as well.  $\square$ 
+*Proof.* WLOG assume  $\mathcal{V} = \mathbb{R}^k$ . Let  $U$  be the open neighborhood of  $\mathring{\theta}$  in  $\mathbb{R}^k$  such that  $\psi$  is Lipschitz on  $U$  with Lipschitz constant  $L$ . Almost surely,  $\theta \in U$  as  $n \rightarrow \infty$  because  $\theta \equiv \mathring{\theta}$ . Therefore, almost surely,  $\|\psi(\theta) - \psi(\mathring{\theta})\| \leq L\|\theta - \mathring{\theta}\|$  as  $n \rightarrow \infty$ . Since  $\theta - \mathring{\theta}$  is vanishing, we have  $\psi(\theta) - \psi(\mathring{\theta})$  is vanishing as well.  $\square$ 
 
 ### Preservation under Averaging
 
@@ -2776,7 +2765,7 @@ $$\langle x_{\beta'\beta} \rangle_\beta^2 \leq \langle x_{\beta'\beta}^2 \rangle
 
 <span id="page-63-5"></span>
 
-<sup>6</sup>Recall this means the random sequence  $\theta$  is equivalent to the sequence that equals  $\hat{\theta}$  identically; c.f. [Definition 4.2.4](#).
+<sup>6</sup>Recall this means the random sequence  $\theta$  is equivalent to the sequence that equals  $\mathring{\theta}$  identically; c.f. [Definition 4.2.4](#).
 
 <!-- page 65 -->
 
@@ -2860,9 +2849,9 @@ This is not exactly rigorous because Wasserstein distance is defined using expec
 
 Conditional dequivalence naturally inherits the basic properties of equivalence. Consider any conditional dequivalence named R. In summary, conditional dequivalence is preserved under:
 
-1. 1. “smooth” mapping  $\phi$ : (Proposition 4.3.18)
+1. “smooth” mapping  $\phi$ : (Proposition 4.3.18)
    1. (a) For example, if  $R' : \mathbf{x} \stackrel{d}{=}_R \mathbf{y}$  are all moment-bounded, then  $\phi(\mathbf{x}) \stackrel{d}{=}_R \phi(\mathbf{y})$ . This holds more generally for “smooth” nonlinear outer products.
-2. 2. averaging over  $[n]$ : (Lemma 4.3.19)
+2. averaging over  $[n]$ : (Lemma 4.3.19)
 
 (a) If  $R' : \mathbf{x} \stackrel{d}{=}_R \mathbf{y}$ , then  $\langle \mathbf{x}_{\bullet\beta} \rangle_{\beta} \stackrel{d}{=}_{R'} \langle \mathbf{y}_{\bullet\beta} \rangle_{\beta}$ .
 
@@ -2888,7 +2877,7 @@ where  $\langle \mathbf{x}_{\bullet\beta} \rangle_{\beta}$  is the multi-tensor 
 
 <span id="page-66-3"></span>**Proposition 4.3.20.** *Given an  $n$ -matrix  $W \in \mathcal{S}_b^2$  with almost surely bounded operator norm and  $n$ -vectors  $x, y \in \mathcal{S}_b^1$  with  $R : x \stackrel{d}{=}_W y$ ,<sup>9</sup> we have*
 
-## $$Wx \stackrel{\text{d}}{=}_R Wy.$$
+$$Wx \stackrel{\text{d}}{=}_R Wy.$$
 
 *In particular, this applies when  $W(n) = \frac{1}{\sqrt{n}} \text{iid}_{n \times n}(Z)$  where  $Z$  is a random variable with zero mean, unit variance, and finite fourth moment.*
 
@@ -2993,23 +2982,23 @@ satisfying [Proposition 4.3.8](#), implying  $y$  is vanishing conditioned on  $
 
 **Advanced Conversion** In the most advanced case, we need [Eq. \(4.5\)](#) to hold even when the  $\mathbf{x}$  and  $\mathbf{z}^i$  are strongly correlated. This will turn out to be the most important case, since it forms the induction base for our main theorem.
 
-<span id="page-68-0"></span>**Lemma 4.4.5** (IID Equivalence). *Let  $\mathbf{X} \in \mathbb{R}^k$  be a random vector whose moments exist for all orders. Let  $\mathbf{x} \in \mathcal{S}_b^1 \otimes \mathbb{R}^k$  satisfy  $\mathbf{x} \equiv \text{iid}(\mathbf{X})$ . Let  $\mathbf{c} \in \mathcal{S}_b^0 \otimes \mathbb{R}^l$  be such that  $\mathbf{c} \equiv \hat{\mathbf{c}}$  for some deterministic  $\hat{\mathbf{c}} \in \mathbb{R}^l$ .*
+<span id="page-68-0"></span>**Lemma 4.4.5** (IID Equivalence). *Let  $\mathbf{X} \in \mathbb{R}^k$  be a random vector whose moments exist for all orders. Let  $\mathbf{x} \in \mathcal{S}_b^1 \otimes \mathbb{R}^k$  satisfy  $\mathbf{x} \stackrel{\text{d}}{\equiv} \text{iid}(\mathbf{X})$ . Let  $\mathbf{c} \in \mathcal{S}_b^0 \otimes \mathbb{R}^l$  be such that  $\mathbf{c} \equiv \mathring{\mathbf{c}}$  for some deterministic  $\mathring{\mathbf{c}} \in \mathbb{R}^l$ .*
 
 *Let  $\psi : (\oplus^{s+r} \mathbb{R}^k) \oplus \mathbb{R}^l \rightarrow \mathbb{R}$  be pseudo-Lipschitz. Then, with  $\beta = (\beta_1, \dots, \beta_r)$ <sup>10</sup>*
 
 <span id="page-68-2"></span>
-$$\langle \psi(\mathbf{x}; \dots; \mathbf{x}; \mathbf{x}_{\beta_1}; \dots; \mathbf{x}_{\beta_r}; \mathbf{c}) \rangle_\beta \equiv \langle \psi(\mathbf{x}; \dots; \mathbf{x}; \mathbf{x}_{\beta_1}^{\square}; \dots; \mathbf{x}_{\beta_r}^{\square}; \hat{\mathbf{c}}) \rangle_\beta \quad (4.6)$$
+$$\langle \psi(\mathbf{x}; \dots; \mathbf{x}; \mathbf{x}_{\beta_1}; \dots; \mathbf{x}_{\beta_r}; \mathbf{c}) \rangle_\beta \equiv \langle \psi(\mathbf{x}; \dots; \mathbf{x}; \mathbf{x}_{\beta_1}^{\boxed{1}}; \dots; \mathbf{x}_{\beta_r}^{\boxed{r}}; \mathring{\mathbf{c}}) \rangle_\beta \quad (4.6)$$
 
-*as elements of  $\mathcal{S}_b^s$  (where, recalling [Definition 4.2.5](#),  $\mathbf{x}^{\square}, \dots, \mathbf{x}^{\square}$  are iid copies of  $\text{iid}(\mathbf{X})$ , independent from  $\mathbf{x}$ ).*
+*as elements of  $\mathcal{S}_b^s$  (where, recalling [Definition 4.2.5](#),  $\mathbf{x}^{\boxed{1}}, \dots, \mathbf{x}^{\boxed{r}}$  are iid copies of  $\text{iid}(\mathbf{X})$ , independent from  $\mathbf{x}$ ).*
 
-We in fact don't need to assume  $\hat{\mathbf{c}}$  is deterministic, but doing so simplifies the proof.
+We in fact don't need to assume  $\mathring{\mathbf{c}}$  is deterministic, but doing so simplifies the proof.
 
 We remind the reader the notations in [Eq. \(4.6\)](#). To be very explicit, if  $s = 1$  and  $T = \langle \psi(\mathbf{x}; \mathbf{x}_{\beta_1}; \dots; \mathbf{x}_{\beta_r}; \mathbf{c}) \rangle_\beta \in \mathcal{S}_b^1$ , then each entry  $T_\alpha$  is
 
 <span id="page-68-3"></span>
 $$T_\alpha = \frac{1}{n^r} \sum_{\beta_1, \dots, \beta_r} \psi(x_\alpha^1, \dots, x_\alpha^k; x_{\beta_1}^1, \dots, x_{\beta_1}^k; \dots; x_{\beta_r}^1, \dots, x_{\beta_r}^k; c^1, \dots, c^l). \quad (4.7)$$
 
-Likewise for  $\langle \psi(\mathbf{x}; \mathbf{x}_{\beta_1}^{\square}; \dots; \mathbf{x}_{\beta_r}^{\square}; \hat{\mathbf{c}}) \rangle_\beta$ .
+Likewise for  $\langle \psi(\mathbf{x}; \mathbf{x}_{\beta_1}^{\boxed{1}}; \dots; \mathbf{x}_{\beta_r}^{\boxed{r}}; \mathring{\mathbf{c}}) \rangle_\beta$ .
 
 Intuitively, when all the  $\beta_1, \dots, \beta_r$  are distinct, then  $\mathbf{x}_{\beta_1}, \dots, \mathbf{x}_{\beta_r}$  are roughly independent as well, but this is obviously not the case when  $\beta_1, \dots, \beta_r$  are not distinct. However, among all possible values of the tuple  $(\beta_1, \dots, \beta_r)$ , the nondistinct ones constitute a minority, vanishing with  $n$ . Therefore, we hope to say that they contribute vanishingly to the sum [Eq. \(4.7\)](#) so as to establish [Eq. \(4.6\)](#).
 
@@ -3021,13 +3010,13 @@ $$\langle \psi(\mathbf{x}; \mathbf{x}_{\beta_1}; \dots; \mathbf{x}_{\beta_r}; \m
 
 *where*
 
-$$\Psi : \mathbb{R}^k \rightarrow \mathbb{R}, \quad \Psi(\mathbf{x}) \stackrel{\text{def}}{=} \mathbb{E}_{\square, \dots, \square} \psi(\mathbf{x}; \mathbf{X}^{\square}; \dots; \mathbf{X}^{\square}; \hat{\mathbf{c}}), \forall \mathbf{x} \in \mathbb{R}^k,$$
+$$\Psi : \mathbb{R}^k \rightarrow \mathbb{R}, \quad \Psi(\mathbf{x}) \stackrel{\text{def}}{=} \mathbb{E}_{\boxed{1}, \dots, \boxed{r}} \psi(\mathbf{x}; \mathbf{X}^{\boxed{1}}; \dots; \mathbf{X}^{\boxed{r}}; \mathring{\mathbf{c}}), \forall \mathbf{x} \in \mathbb{R}^k,$$
 
-*(with the expectation taken over  $\mathbf{X}^{\square}; \dots; \mathbf{X}^{\square}$ ).*
+*(with the expectation taken over  $\mathbf{X}^{\boxed{1}}; \dots; \mathbf{X}^{\boxed{r}}$ ).*
 
 <span id="page-68-1"></span>
 
-<sup>10</sup>The iid copies  $\mathbf{x}^{\square}, \dots, \mathbf{x}^{\square}$  are only well-defined up to distributional equality, so [Eq. \(4.6\)](#) should be read as: for any instantiation of  $\mathbf{x}^{\square}, \dots, \mathbf{x}^{\square}$ , the equivalence holds.
+<sup>10</sup>The iid copies  $\mathbf{x}^{\boxed{1}}, \dots, \mathbf{x}^{\boxed{r}}$  are only well-defined up to distributional equality, so [Eq. \(4.6\)](#) should be read as: for any instantiation of  $\mathbf{x}^{\boxed{1}}, \dots, \mathbf{x}^{\boxed{r}}$ , the equivalence holds.
 
 <!-- page 70 -->
 
@@ -3037,52 +3026,54 @@ $$\Psi : \mathbb{R}^k \rightarrow \mathbb{R}, \quad \Psi(\mathbf{x}) \stackrel{\
 
 ## Preliminary Reduction and Setup
 
-We assume in the proof that s = 1, as the general case is a straightforward modification.
+We assume in the proof that $s = 1$, as the general case is a straightforward modification.
 
-WLOG, we can assume  $\mathbf{x}$  is an iid copy of  $\text{iid}(\mathbf{X})$  by Proposition 4.3.11. Applying Proposition 4.3.11 again to  $\mathbf{c}$ , we see
+WLOG, we can assume  $\boldsymbol{x}$  is an iid copy of  $\text{iid}(\boldsymbol{X})$  by Proposition 4.3.11. Applying Proposition 4.3.11 again to  $\boldsymbol{c}$ , we see
 
-$$\psi(x; x; \cdots; x; \mathbf{c}) \equiv \psi(x; x; \cdots; x; \hat{\mathbf{c}}).$$
+$$\psi(\boldsymbol{x}; \boldsymbol{x}; \cdots; \boldsymbol{x}; \boldsymbol{c}) \equiv \psi(\boldsymbol{x}; \boldsymbol{x}; \cdots; \boldsymbol{x}; \mathring{\boldsymbol{c}}).$$
 
-So we can assume WLOG  $c = \hat{c}$  and furthermore just absorb it into  $\psi$  since  $\hat{c}$  is deterministic. It remains to show
+So we can assume WLOG  $\boldsymbol{c} = \mathring{\boldsymbol{c}}$  and furthermore just absorb it into  $\psi$  since  $\mathring{\boldsymbol{c}}$  is deterministic. It remains to show
 
-$$\langle \psi(\mathbf{x}; \mathbf{x}_{\beta_1}; \cdots; \mathbf{x}_{\beta_r}) \rangle_{\beta} \equiv \langle \psi(\mathbf{x}; \mathbf{x}_{\beta_1}^{\mathbb{I}}; \cdots; \mathbf{x}_{\beta_r}^{\overline{\beta}}) \rangle_{\beta}.$$
-Let  $\Delta \in \mathcal{S}_b^{r+1}$  be the tensor
+$$\langle \psi(\boldsymbol{x}; \boldsymbol{x}_{\beta_1}; \cdots; \boldsymbol{x}_{\beta_r}) \rangle_{\boldsymbol{\beta}} \equiv \langle \psi(\boldsymbol{x}; \boldsymbol{x}_{\beta_1}^{\boxed{1}}; \cdots; \boldsymbol{x}_{\beta_r}^{\boxed{r}}) \rangle_{\boldsymbol{\beta}}.$$
+Let  $\Delta \in \mathcal{S}_{\mathrm{b}}^{r+1}$  be the tensor
 
-$$\Delta_{\alpha\beta} = \Delta_{\alpha\beta_1 \cdots \beta_r} = \psi(\mathbf{x}_{\alpha}; \mathbf{x}_{\beta_1}; \cdots; \mathbf{x}_{\beta_r}) - \psi(\mathbf{x}_{\alpha}; \mathbf{x}_{\beta_1}^{\mathbb{I}}; \cdots; \mathbf{x}_{\beta_r}^{\overline{\beta}}).$$
+$$\Delta_{\alpha\boldsymbol{\beta}} = \Delta_{\alpha\beta_1 \cdots \beta_r} = \psi(\boldsymbol{x}_\alpha; \boldsymbol{x}_{\beta_1}; \cdots; \boldsymbol{x}_{\beta_r}) - \psi(\boldsymbol{x}_\alpha; \boldsymbol{x}_{\beta_1}^{\boxed{1}}; \cdots; \boldsymbol{x}_{\beta_r}^{\boxed{r}}).$$
 Note the following properties of  $\Delta$ :
 
-<span id="page-69-1"></span>Proposition 4.4.7. 1) If α does not appear in β and all indices in β are distinct, then E ∆αβ = 0. 2) If β ′ is another multi-index with the same property and that furthermore does not intersect β, then ∆αβ and ∆αβ′ are independent conditioned on xα.
+<span id="page-69-1"></span>Proposition 4.4.7. 1) If $\alpha$ does not appear in $\boldsymbol{\beta}$ and all indices in $\boldsymbol{\beta}$ are distinct, then $\mathbb{E} \Delta_{\alpha\boldsymbol{\beta}} = 0$. 2) If $\boldsymbol{\beta}'$ is another multi-index with the same property and that furthermore does not intersect $\boldsymbol{\beta}$, then $\Delta_{\alpha\boldsymbol{\beta}}$ and $\Delta_{\alpha\boldsymbol{\beta}'}$ are independent conditioned on $\boldsymbol{x}_\alpha$.
 
-Then our goal is to show  $\langle \Delta_{\bullet\beta} \rangle_{\beta} \in \mathcal{S}_b^1$  is vanishing, i.e., for any  $\epsilon > 0$ ,
+Then our goal is to show  $\langle \Delta_{\bullet\boldsymbol{\beta}} \rangle_{\boldsymbol{\beta}} \in \mathcal{S}_{\mathrm{b}}^1$  is vanishing, i.e., for any  $\epsilon > 0$ ,
 
-<span id="page-69-3"></span>n 1−ϵ D ⟨∆αβ⟩ 2 β E α a.s. −−→ 0.
+<span id="page-69-3"></span>
+$$n^{1-\epsilon} \left\langle \langle \Delta_{\alpha\boldsymbol{\beta}} \rangle_{\boldsymbol{\beta}}^2 \right\rangle_\alpha \xrightarrow{\text{a.s.}} 0.$$
 
 By [Proposition 4.3.8](#), we just need to show there exist constants  $C_p$  for all integers  $p \geq 1$  such that
 
-$$\mathbb{E} \left\langle \langle \Delta_{\alpha\beta} \rangle_{\beta}^{2p} \right\rangle_{\alpha} \leq C_p n^{-p} \quad (4.8)$$
+$$\mathbb{E} \left\langle \langle \Delta_{\alpha\boldsymbol{\beta}} \rangle_{\boldsymbol{\beta}}^{2p} \right\rangle_{\alpha} \leq C_p n^{-p} \quad (4.8)$$
 for all n and p.
 
-Fix  $n$  and  $p$ . Below, we shall bound each  $\langle \Delta_{\alpha\beta} \rangle_{\beta}^{2p}$  individually. By symmetry in  $\alpha$ , we WLOG fix  $\alpha = n$ . Let  $n'$  be the largest multiple of  $r$  smaller than  $n$ .
+Fix  $n$  and  $p$ . Below, we shall bound each  $\langle \Delta_{\alpha\boldsymbol{\beta}} \rangle_{\boldsymbol{\beta}}^{2p}$  individually. By symmetry in  $\alpha$ , we WLOG fix  $\alpha = n$ . Let  $n'$  be the largest multiple of  $r$  smaller than  $n$ .
 
 ## The Core Insight
 
 We succinctly overview the core insight here, with more explanation below. There are 3 steps of reasoning:
 
-1. For large  $n$ ,  $\sum_{\beta} \Delta_{\alpha\beta}$  is dominated by the subset sum  $\sum_{\beta \in \Gamma} \Delta_{\alpha\beta}$  where  $\Gamma \subseteq [n']^r$  consists of all  $\beta$  that do not contain repeating indices (i.e.,  $\beta_1, \dots, \beta_r$  are all distinct). (Note such  $\beta$  does not contain  $\alpha$  either since  $\alpha = n > n'$  by assumption).
+1. For large  $n$ ,  $\sum_{\boldsymbol{\beta}} \Delta_{\alpha\boldsymbol{\beta}}$  is dominated by the subset sum  $\sum_{\boldsymbol{\beta} \in \Gamma} \Delta_{\alpha\boldsymbol{\beta}}$  where  $\Gamma \subseteq [n']^r$  consists of all  $\boldsymbol{\beta}$  that do not contain repeating indices (i.e.,  $\beta_1, \dots, \beta_r$  are all distinct). (Note such  $\boldsymbol{\beta}$  does not contain  $\alpha$  either since  $\alpha = n > n'$  by assumption).
 
-2. But by Ordered Baranyai's Theorem (Theorem 4.1.6), there is a partition of  $\Gamma$  into perfect matchings  $\Gamma_1, \Gamma_2, \dots$  i.e., such that each  $\Gamma_i$  consists of multi-indices  $\Gamma_i = \{\beta^1, \dots, \beta^{n'/r}\}$  and  $\beta^1, \dots, \beta^{n'/r}$  partition  $[n']$  (i.e., each  $\beta \in [n']$  appear in exactly one of  $\beta^j$ ). For example, if  $n' = 4$  and  $r = 2$ , then  $\Gamma = \{(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)\} \cup \{\text{mirror image}\}$ . This is partitioned into the perfect matchings  $\{(1, 2), (3, 4)\} \cup \{(1, 3), (2, 4)\} \cup \{(1, 4), (2, 3)\}$  along with their mirror images. Back to the general case, we thus have
+2. But by Ordered Baranyai's Theorem (Theorem 4.1.6), there is a partition of  $\Gamma$  into perfect matchings  $\Gamma_1, \Gamma_2, \dots$  i.e., such that each  $\Gamma_i$  consists of multi-indices  $\Gamma_i = \{\boldsymbol{\beta}^1, \dots, \boldsymbol{\beta}^{n'/r}\}$  and  $\boldsymbol{\beta}^1, \dots, \boldsymbol{\beta}^{n'/r}$  partition  $[n']$  (i.e., each  $\beta \in [n']$  appear in exactly one of  $\boldsymbol{\beta}^j$ ). For example, if  $n' = 4$  and  $r = 2$ , then  $\Gamma = \{(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)\} \cup \{\text{mirror image}\}$ . This is partitioned into the perfect matchings  $\{(1, 2), (3, 4)\} \sqcup \{(1, 3), (2, 4)\} \sqcup \{(1, 4), (2, 3)\}$  along with their mirror images. Back to the general case, we thus have
 
-$$\sum_{\beta \in \Gamma} \Delta_{\alpha\beta} = \sum_i \sum_{\beta \in \Gamma_i} \Delta_{\alpha\beta}. \quad (4.9)$$
-3. But, conditioned on  $x_\alpha$ , each  $\sum_{\beta \in \Gamma_i} \Delta_{\alpha\beta}$  is a sum of independent, mean-zero random variables by [Proposition 4.4.7](#). Therefore it has typical size  $O(\sqrt{n'/r})$  which is just  $O(\sqrt{n})$  because  $r$  is constant. As a result, the whole sum [Eq. \(4.9\)](#) is of order  $n^{r-1/2}$  so that
+$$\sum_{\boldsymbol{\beta} \in \Gamma} \Delta_{\alpha\boldsymbol{\beta}} = \sum_i \sum_{\boldsymbol{\beta} \in \Gamma_i} \Delta_{\alpha\boldsymbol{\beta}}. \quad (4.9)$$
+
+3. But, conditioned on  $\boldsymbol{x}_\alpha$ , each  $\sum_{\boldsymbol{\beta} \in \Gamma_i} \Delta_{\alpha\boldsymbol{\beta}}$  is a sum of independent, mean-zero random variables by [Proposition 4.4.7](#). Therefore it has typical size  $O(\sqrt{n'/r})$ which is just  $O(\sqrt{n})$  because  $r$  is constant. As a result, the whole sum [Eq. \(4.9\)](#) is of order  $n^{r-1/2}$  so that
 
 <span id="page-69-2"></span>
-$$n^{-r} \sum_{\beta \in \Gamma} \Delta_{\alpha\beta} = O(n^{-1/2}).$$
+$$n^{-r} \sum_{\boldsymbol{\beta} \in \Gamma} \Delta_{\alpha\boldsymbol{\beta}} = O(n^{-1/2}).$$
 
 <!-- page 71 -->
 
 $$\mathbb{E} \langle \Delta_{\alpha\beta} \rangle_{\beta}^{2p} \leq C_p n^{-p}$$
 
-## from which Eq. (4.8) would follow.
+from which Eq. (4.8) would follow.
 
 Of the 3 steps above, only 1 and 3 need further explanation. We do so below.
 
@@ -3102,7 +3093,7 @@ where  $C = 2^{2p-1}$  (by [Lemma 4.1.1](#)). Thus, to show [Eq. \(4.8\)](#), it
 
 $$\mathbb{E} \langle \Delta_{\alpha\beta} \mathbb{1}_{\beta \in \Gamma} \rangle_{\beta}^{2p} \leq C_p n^{-p}$$
 
-## (for a different set of constants $C_p$ ).
+(for a different set of constants $C_p$ ).
 
 **3. Bounding Moments** Let  $\langle - \rangle_{\beta \in \Gamma}$  denote average over  $\beta \in \Gamma$ . Recall that, by Ordered Baranyai's Theorem, we have partitioned  $\Gamma$  into  $\Gamma_1, \Gamma_2, \dots$  where each  $\Gamma_i$  consists of multi-indices  $\Gamma_i = \{\beta^1, \dots, \beta^{n'/r}\}$  such that  $\beta^1, \dots, \beta^{n'/r}$  partition  $[n']$ . Consequently, for each  $i$ ,  $\{\Delta_{\alpha\beta} : \beta \in \Gamma_i\}$  is mutually independent conditioned on  $\mathbf{x}_\alpha$ . We first deduce
 
@@ -3239,10 +3230,10 @@ Below, we typically consider the following setup for both uniformized NETSOR $\t
 
 <!-- page 74 -->
 
-1. 1. Every entry of every  $A^l$  is sampled iid from  $\mathcal{N}(0, 1/n)$ .
-2. 2. Every entry of every initial vector  $g^i$  is sampled iid from  $\mathcal{N}(0, 1)$ .
-3. 3. Each initial scalar  $c^i$  is  $\tilde{O}(n^{-1/2})$ .
-4. 4. All nonlinearities  $\phi^i$  are pseudo-Lipschitz.
+1. Every entry of every  $A^l$  is sampled iid from  $\mathcal{N}(0, 1/n)$ .
+2. Every entry of every initial vector  $g^i$  is sampled iid from  $\mathcal{N}(0, 1)$ .
+3. Each initial scalar  $c^i$  is  $\tilde{O}(n^{-1/2})$ .
+4. All nonlinearities  $\phi^i$  are pseudo-Lipschitz.
 
 In addition, since both uniformized  $\text{NETSOR}\top$  and uniformized  $\text{NE}\otimes\text{OR}\top$  are subsets of the  $\text{NE}\otimes\text{OR}\top$  language, the construction of kets in [Definition 2.6.5](#) make sense for both of them. Finally, in the context of  $n \rightarrow \infty$ , we think of the program's objects as sequences in  $n$ , i.e.,  $A^j \in \mathcal{S}^2$ ,  $g^i \in \mathcal{S}^1$ ,  $c^i \in \mathcal{S}^0$ .
 
@@ -3250,9 +3241,9 @@ In addition, since both uniformized  $\text{NETSOR}\top$  and uniformized  $\tex
 
 ## 4.7 NETSOR⊤ Master Theorem, Vectorwise Convergence
 
-**Definition 4.7.1.** Consider a Tensor Program (of any variation). Let  $x^1, \dots, x^k$  be the set of all vectors in the program. Then we define  $(\hat{x}^1, \dots, \hat{x}^k)$  as iid  $(\|x^1\rangle, \dots, \|x^k\rangle)$ , i.e., each  $\alpha$ -slice  $(\hat{x}_\alpha^1, \dots, \hat{x}_\alpha^k)$  is an iid sample from  $(\|x^1\rangle, \dots, \|x^k\rangle)$ .<sup>19</sup>
+**Definition 4.7.1.** Consider a Tensor Program (of any variation). Let  $x^1, \dots, x^k$  be the set of all vectors in the program. Then we define  $(\mathring{x}^1, \dots, \mathring{x}^k)$  as iid  $(\|x^1\rangle, \dots, \|x^k\rangle)$ , i.e., each  $\alpha$ -slice  $(\mathring{x}_\alpha^1, \dots, \mathring{x}_\alpha^k)$  is an iid sample from  $(\|x^1\rangle, \dots, \|x^k\rangle)$ .<sup>19</sup>
 
-Both  $\hat{x}$  and  $\|x\|$  are “limits” of a vector  $x$  in some sense, but  $\hat{x}$  always has the same shape as  $x$  (same for  $\hat{\theta}$  for scalar  $\theta$ ) while  $\|x\|$  collapses the  $n$ -dimension. In this and the next section, we aim to show that  $x \stackrel{\text{d}}{=} \hat{x}$  in different kinds of Tensor Programs. This essentially means that  $x$  and  $\hat{x}$ , random vectors with larger and larger dimensions, become closer and closer in distribution as  $n \rightarrow \infty$  (see [Section 4.3.4](#)) — hence the *vectorwise convergence* in the section title.
+Both  $\mathring{x}$  and  $\|x\|$  are “limits” of a vector  $x$  in some sense, but  $\mathring{x}$  always has the same shape as  $x$  (same for  $\mathring{\theta}$  for scalar  $\theta$ ) while  $\|x\|$  collapses the  $n$ -dimension. In this and the next section, we aim to show that  $x \stackrel{\text{d}}{=} \mathring{x}$  in different kinds of Tensor Programs. This essentially means that  $x$  and  $\mathring{x}$ , random vectors with larger and larger dimensions, become closer and closer in distribution as  $n \rightarrow \infty$  (see [Section 4.3.4](#)) — hence the *vectorwise convergence* in the section title.
 
 <span id="page-73-4"></span>Theorem 4.7.2. Consider a NETSOR⊤ program in Setup 4.6.1. Consider any collection of vectors y 1 , . . . , yk in the program. Then they are moment-bounded and
 
@@ -3278,30 +3269,30 @@ By the NETSOR $\top$  Master Theorem [44], we know that the matrices  $(\frac{1}
 
 <span id="page-73-2"></span>
 
-19Note that (˚x 1 , . . . ,˚x k ) is only well defined up to distributional equality, and thus it only makes sense to talk about them up to distributional equality or coarser notions like (conditional) dequivalence, but not up to equivalence.
+19Note that $(\mathring{x}^1, \dots, \mathring{x}^k)$ is only well defined up to distributional equality, and thus it only makes sense to talk about them up to distributional equality or coarser notions like (conditional) dequivalence, but not up to equivalence.
 
 <!-- page 75 -->
 
 <span id="page-74-1"></span>
 
-| [44] | Here    |
-|------|---------|
-|      | x i g i |
-| y i  | x i     |
-| u j  | h j     |
-| v j  | y j     |
-| h    | x       |
-| g    | g       |
-| Υ    | x ⊤x/n  |
-| Υ    | ⟨x8x⟩   |
-| Λ    | y ⊤y/n  |
-| Λ    | ⟨y8y⟩   |
-| Γ    | h ⊤x/n  |
-| Γ    | ⟨h8x⟩   |
-|      | x ⊤x/n  |
-|      | ⟨x8x⟩   |
-| δ    | h ⊤x/n  |
-| ˚δ   | ⟨h8x⟩   |
+| [44] | Here |
+|------|------|
+| $x^i$ | $g^i$ |
+| $y^i$ | $x^i$ |
+| $u^j$ | $h^j$ |
+| $v^j$ | $y^j$ |
+| $h$ | $x$ |
+| $g$ | $g$ |
+| $\Upsilon$ | $\boldsymbol{x}^\top \boldsymbol{x}/n$ |
+| $\mathring{\Upsilon}$ | $\langle \boldsymbol{x} \| \boldsymbol{x} \rangle$ |
+| $\Lambda$ | $\boldsymbol{y}^\top \boldsymbol{y}/n$ |
+| $\mathring{\Lambda}$ | $\langle \boldsymbol{y} \| \boldsymbol{y} \rangle$ |
+| $\Gamma$ | $\boldsymbol{h}^\top \boldsymbol{x}/n$ |
+| $\mathring{\Gamma}$ | $\langle \boldsymbol{h} \| \boldsymbol{x} \rangle$ |
+| $\gamma$ | $\boldsymbol{x}^\top x/n$ |
+| $\mathring{\gamma}$ | $\langle \boldsymbol{x} \| x \rangle$ |
+| $\delta$ | $\boldsymbol{h}^\top x/n$ |
+| $\mathring{\delta}$ | $\langle \boldsymbol{h} \| x \rangle$ |
 
 Table 4.1: Notation mapping between [44] and here. We improved the notation to be more intuitive, leveraging our new bra-ket notation.
 
@@ -3313,13 +3304,13 @@ We induct on  $i$ , starting from the base case  $i = M_0$ .
 
 <span id="page-74-3"></span>Inductive Step Here we assume the dequivalence
 
-$$R : (g^1, \dots, g^i) \stackrel{\text{d}}{=} (\mathring{g}^1, \dots, \mathring{g}^i) \quad (4.17)$$
+$$R : (g^1, \dots, g^i) \stackrel{\text{d}}{\equiv} (\mathring{g}^1, \dots, \mathring{g}^i) \quad (4.17)$$
 as well as their moment-boundedness and we shall show
 
-$$g^{i+1} \stackrel{\text{d}}{=}_R \mathring{g}^{i+1},$$
+$$g^{i+1} {\stackrel{\text{d}}{\equiv}}_R \mathring{g}^{i+1},$$
 and their moment-boundedness, where the conditional dequivalence can be unpacked into
 
-$$(g^1, \dots, g^i, g^{i+1}) \stackrel{\text{d}}{=} (\mathring{g}^1, \dots, \mathring{g}^i, \mathring{g}^{i+1}). \quad (4.18)$$
+$$(g^1, \dots, g^i, g^{i+1}) \stackrel{\text{d}}{\equiv} (\mathring{g}^1, \dots, \mathring{g}^i, \mathring{g}^{i+1}). \quad (4.18)$$
 
 <span id="page-74-5"></span>For brevity, write  $g \stackrel{\text{def}}{=} g^{i+1}, x \stackrel{\text{def}}{=} x^{i+1}, W \stackrel{\text{def}}{=} W^{i+1}$  so that in this notation, by **Eq. (4.13)**,  $g = Wx$ .
 
@@ -3338,23 +3329,21 @@ Below, we will give the exact formulas for  $\omega$ ,  $\Pi^\perp$ ,  $\sigma$ 
 
 <!-- page 76 -->
 
-1. 1. there is a pseudo-Lipschitz function  $\psi : \mathbb{R}^i \rightarrow \mathbb{R}$  such that  $\omega \equiv \psi(g^1, \dots, g^i)^{21}$
-2. 2. there is a deterministic  $\hat{\sigma} \in \mathbb{R}$  such that  $\sigma \equiv \hat{\sigma}$ , and
-3. 3.  $\Pi^\perp z \equiv z$ .
+1. there is a pseudo-Lipschitz function  $\psi : \mathbb{R}^i \rightarrow \mathbb{R}$  such that  $\omega \equiv \psi(g^1, \dots, g^i)^{21}$
+2. there is a deterministic  $\mathring{\sigma} \in \mathbb{R}$  such that  $\sigma \equiv \mathring{\sigma}$ , and
+3.  $\Pi^\perp z \equiv z$ .
 
-These claims already imply that g is moment-bounded. Furthermore, applying Eq. (4.17) and Proposition 4.3.18 to Eq. (4.19), the above claims imply
+These claims already imply that $g$ is moment-bounded. Furthermore, applying Eq. (4.17) and Proposition 4.3.18 to Eq. (4.19), the above claims imply
 
 $$(g^1, \dots, g^i, g) \stackrel{\text{d}}{=} (\mathring{g}^1, \dots, \mathring{g}^i, \psi(\mathring{g}^1, \dots, \mathring{g}^i) + \mathring{\sigma}z)$$
 
-Using the exact formulas below, by the same calculations of [44], the RHS can be shown to be d= (˚g 1 , . . . ,˚g i ,˚g i+1), yielding Eq. (4.18) as desired.22
+Using the exact formulas below, by the same calculations of [44], the RHS can be shown to be $\stackrel{\text{d}}{=} (\mathring{g}^1, \dots, \mathring{g}^i, \mathring{g}^{i+1})$, yielding Eq. (4.18) as desired.22
 
-<span id="page-75-0"></span>4.7.3
+<span id="page-75-0"></span>
 
-## Exact Formulas
+## 4.7.3 Exact Formulas
 
-Preliminary Definitions
-
-<span id="page-75-6"></span>We define the following objects.
+**Preliminary Definitions** <span id="page-75-6"></span>We define the following objects.
 
 - • Let  $J$  (resp.  $J'$ ) be the set of indices  $j \leq i$  such that  $W^j = W^{i+1}$  (resp.  $W^j = W^{i+1\top}$ ), so that  $g^j = Wx^j$  (resp.  $g^j = W^\top x^j$ ) by construction.
 - • Let  $\mathbf{g} \in \mathcal{S}^1 \otimes \mathbb{R}^J$  (resp.  $\mathbf{x} \in \mathcal{S}^1 \otimes \mathbb{R}^J$ ) be the matrix with column vectors  $g^j$  (resp.  $x^j$ ) for all  $j \in J$ , so that  $\mathbf{g} = W\mathbf{x}$ . (Note  $\mathbf{g}$  is a distinct object from and does not contain  $\mathbf{g} = g^{i+1}$ ; likewise for  $\mathbf{x}$  and  $\mathbf{x} = x^{i+1}$ )
@@ -3362,22 +3351,26 @@ Preliminary Definitions
 
 **Exact Formulas** Then, by the same calculations as in [44],  $\omega, \Pi^\perp, \sigma$  have the following exact formulas:
 
-|                          | ω = (gx+ + y +⊤h ⊤ − y +⊤h ⊤xx+)x | (4.20) |
-|--------------------------|-----------------------------------|--------|
-| and                      | σ = r ∥Π⊥ x n x∥ 2                | (4.21) |
-| with Π x ⊥ def = I − xx+ |                                   |        |
-| and                      | Π ⊥ def = I − yy+.                | (4.22) |
+$$\omega = (\boldsymbol{g}\boldsymbol{x}^+ + \boldsymbol{y}^{+\top}\boldsymbol{h}^\top - \boldsymbol{y}^{+\top}\boldsymbol{h}^\top \boldsymbol{x}\boldsymbol{x}^+)x \quad (4.20)$$
 
-| Further Constructions \$\mathrm { ~ N o w ~ w e }\$ further define \$\hat { g }\$ to be the matrix with column vectors \$\hat { g } ^ { j }\$ for all \$j \in J\$; likewise we define \$\hat { x } , \tilde { h } , \hat { y }\$. By induction hypothesis (Eq. (4.17)), we have |        |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
-| (g, x, h, y) d ≡R (˚g, ˚x,˚h, y˚)                                                                                                                                                                                                                                               | (4.23) |
+and
+
+$$\sigma = \sqrt{\frac{\|\Pi^\perp_{\boldsymbol{x}} x\|^2}{n}} \quad (4.21)$$
+
+with $\Pi^\perp_{\boldsymbol{x}} \stackrel{\text{def}}{=} I - \boldsymbol{x}\boldsymbol{x}^+$ and
+
+$$\Pi^\perp \stackrel{\text{def}}{=} I - \boldsymbol{y}\boldsymbol{y}^+. \quad (4.22)$$
+
+**Further Constructions** Now we further define $\mathring{\boldsymbol{g}}$ to be the matrix with column vectors $\mathring{g}^j$ for all $j \in J$; likewise we define $\mathring{\boldsymbol{x}}, \mathring{\boldsymbol{h}}, \mathring{\boldsymbol{y}}$. By induction hypothesis (Eq. (4.17)), we have
+
+$$(\boldsymbol{g}, \boldsymbol{x}, \boldsymbol{h}, \boldsymbol{y}) {\stackrel{\text{d}}{\equiv}}_R (\mathring{\boldsymbol{g}}, \mathring{\boldsymbol{x}}, \mathring{\boldsymbol{h}}, \mathring{\boldsymbol{y}}) \quad (4.23)$$
 
 because of Proposition 4.3.18 (as this relation is a pseudo-Lipschitz image of Eq. (4.17)).
 
 Now note
 
 <span id="page-75-5"></span><span id="page-75-4"></span><span id="page-75-3"></span>
-$$\mathcal{S}^0 \otimes \mathbb{R}^{J \times J} \ni \frac{1}{n} \mathbf{x}^\top \mathbf{x} \equiv \langle \mathbf{x} | \mathbf{x} \rangle \in \mathbb{R}^{J \times J}$$
+$$\mathcal{S}^0 \otimes \mathbb{R}^{J \times J} \ni \frac{1}{n} \mathbf{x}^\top \mathbf{x} \equiv \langle \mathbf{x} \| \mathbf{x} \rangle \in \mathbb{R}^{J \times J}$$
 
 by Eq. (4.23) and Lemma 4.4.3, where the RHS is a deterministic object independent of  $n$ . Likewise,
 
@@ -3413,18 +3406,18 @@ as desired. This shows 3).
 
 Writing out the definition of  $\sigma^2$  (Eq. (4.21)), we see
 
-$$\begin{aligned}\sigma^2 &= \frac{\|\Pi_{\mathbf{x}}^\perp x\|^2}{n} = \frac{1}{n}x^\top x - \left(\frac{1}{n}x^\top \mathbf{x}\right)(\mathbf{x}^+ x) \\&\equiv \frac{1}{n}x^\top x - \left(\frac{1}{n}x^\top \mathbf{x}\right) \langle \mathbf{x} \| \mathbf{x} \rangle^{-1} \langle \mathbf{x} \| x \rangle \\&\equiv \langle x \| x \rangle - \langle x \| \mathbf{x} \rangle \langle \mathbf{x} \| \mathbf{x} \rangle^{-1} \langle \mathbf{x} \| x \rangle \stackrel{\text{def}}{=} \hat{\sigma}^2\end{aligned}$$
+$$\begin{aligned}\sigma^2 &= \frac{\|\Pi_{\mathbf{x}}^\perp x\|^2}{n} = \frac{1}{n}x^\top x - \left(\frac{1}{n}x^\top \mathbf{x}\right)(\mathbf{x}^+ x) \\&\equiv \frac{1}{n}x^\top x - \left(\frac{1}{n}x^\top \mathbf{x}\right) \langle \mathbf{x} \| \mathbf{x} \rangle^{-1} \langle \mathbf{x} \| x \rangle \\&\equiv \langle x \| x \rangle - \langle x \| \mathbf{x} \rangle \langle \mathbf{x} \| \mathbf{x} \rangle^{-1} \langle \mathbf{x} \| x \rangle \stackrel{\text{def}}{=} \mathring{\sigma}^2\end{aligned}$$
 
 where the second line follows by Lemma 4.5.3, and the third line follows by Eq. (4.23) and Lemma 4.4.3.
 
-Note that  $\hat{\sigma}^2$  is deterministic. By [Assumption 4.7.5](#),  $\hat{\sigma}^2 > 0$  (because  $\hat{\sigma}$  is a  $1 \times 1$  Schur complement of  $\Xi$ ). Then the square root function is locally Lipschitz around  $\hat{\sigma}^2$ . So by [Proposition 4.3.12](#), we get
+Note that  $\mathring{\sigma}^2$  is deterministic. By [Assumption 4.7.5](#),  $\mathring{\sigma}^2 > 0$  (because  $\mathring{\sigma}$  is a  $1 \times 1$  Schur complement of  $\Xi$ ). Then the square root function is locally Lipschitz around  $\mathring{\sigma}^2$ . So by [Proposition 4.3.12](#), we get
 
-$$\sigma \equiv \hat{\sigma}.$$
+$$\sigma \equiv \mathring{\sigma}.$$
 <span id="page-76-2"></span>
 
 ## 4.7.6 Showing 1)
 
-Finally, we can apply the same strategy to show  $\omega = Ex$  is equivalent to a linear combination of  $\hat{g}$  and  $\hat{y}$  with deterministic coefficients, albeit with slightly more calculations.
+Finally, we can apply the same strategy to show  $\omega = Ex$  is equivalent to a linear combination of  $\mathring{g}$  and  $\mathring{y}$  with deterministic coefficients, albeit with slightly more calculations.
 
 By Eq. (4.20), we can decompose
 
@@ -3432,7 +3425,7 @@ $$\begin{aligned}\omega &= (gx^+ + y^+\top h^\top - y^+\top h^\top xx^+)x \\&= A
 
 where
 
-A def = gx+x, B def = y( n 1 y ⊤y) +( n 1 h ⊤x), C def = y( n 1 y ⊤y) +( n 1 h ⊤x)(x +x).
+$$A \stackrel{\text{def}}{=} \boldsymbol{g}\boldsymbol{x}^+ x, \quad B \stackrel{\text{def}}{=} \boldsymbol{y}(\tfrac{1}{n}\boldsymbol{y}^\top \boldsymbol{y})^+(\tfrac{1}{n}\boldsymbol{h}^\top x), \quad C \stackrel{\text{def}}{=} \boldsymbol{y}(\tfrac{1}{n}\boldsymbol{y}^\top \boldsymbol{y})^+(\tfrac{1}{n}\boldsymbol{h}^\top \boldsymbol{x})(\boldsymbol{x}^+ x).$$
 
 Then the same deduction as before (involving Lemma 4.4.3 and Lemma 4.5.3) shows
 
@@ -3442,9 +3435,7 @@ Thus,  $A, B, C$ , and thus  $\omega$  are clearly equivalent to linear combinat
 
 <span id="page-76-3"></span>
 
-## 4.8
-
-## NE⊗OR⊤ Master Theorem, Vectorwise Convergence
+## 4.8 NE⊗OR⊤ Master Theorem, Vectorwise Convergence
 
 <span id="page-76-4"></span>**Definition 4.8.1** (Integrated Program). Given an uniformized  $\text{NE} \otimes \text{OR} \top$  program  $\pi$  (Eq. (4.14)), we construct a parallel *uniformized*  $\text{NETSOR} \top$  program  $\overline{\pi}$ , called the *integrated program*, as follows.  $\overline{\pi}$ 's vectors will be denoted with an underline  $\underline{g}^1, \dots, \underline{g}^{\overline{M}}$  (which will turn out to be equivalent to their counterparts without underlines).
 
@@ -3453,38 +3444,40 @@ Thus,  $A, B, C$ , and thus  $\omega$  are clearly equivalent to linear combinat
 
 <!-- page 78 -->
 
-- • new vectors  $\mathbf{g}^i$  for  $i = M_0 + 1, \dots, M$  are generated iteratively as follows: For each such  $i$ , define  $\underline{\phi}^i : \mathbb{R}^{i-1} \rightarrow \mathbb{R}$  by 
-  $$\underline{\phi}^i(\mathbf{x}) \stackrel{\text{def}}{=} \mathbb{E}_{\mathbb{1} \dots \mathbb{I}^2} \phi^i(\mathbf{x}; \|\mathbf{g}\|^\mathbb{1}; \dots; \|\mathbf{g}\|^\mathbb{I}; \hat{c})$$
-   for any  $\mathbf{x} \in \mathbb{R}^{i-1}$ , where  $\mathbf{g}$  denotes  $(\underline{g}^1, \dots, \underline{g}^{i-1})$ ,  $\mathbf{c}$  denotes  $(c^1, \dots, c^{i-1})$ , and  $\phi^i$  is from Eq. (4.16). Then  $\underline{g}^i$  is generated as 
-  $$\underline{g}_\alpha^i \leftarrow \sum_{\beta=1}^n W_{\alpha\beta}^i x_\beta^i, \quad \text{where} \quad x_\alpha^i = \underline{\phi}^i(\underline{\mathbf{g}}_\alpha).$$
+- • new vectors  $\underline{g}^i$  for  $i = M_0 + 1, \dots, M$  are generated iteratively as follows: For each such  $i$ , define  $\underline{\phi}^i : \mathbb{R}^{i-1} \rightarrow \mathbb{R}$  by 
+  $$\underline{\phi}^i(\mathbf{x}) \stackrel{\text{def}}{=} \mathbb{E}_{\boxed{1} \dots \boxed{i}} \phi^i(\mathbf{x}; \|\underline{\boldsymbol{g}}\rangle^{\boxed{1}}; \dots; \|\underline{\boldsymbol{g}}\rangle^{\boxed{i}}; \mathring{\boldsymbol{c}})$$
+   for any  $\mathbf{x} \in \mathbb{R}^{i-1}$ , where  $\underline{\boldsymbol{g}}$  denotes  $(\underline{g}^1, \dots, \underline{g}^{i-1})$ ,  $\boldsymbol{c}$  denotes  $(c^1, \dots, c^{i-1})$ , and  $\phi^i$  is from Eq. (4.16). Then  $\underline{g}^i$  is generated as 
+  $$\underline{g}_\alpha^i \leftarrow \sum_{\beta=1}^n W_{\alpha\beta}^i \underline{x}_\beta^i, \quad \text{where} \quad \underline{x}_\alpha^i = \underline{\phi}^i\left(\underline{\boldsymbol{g}}_\alpha\right).$$
 
-Note all scalars  $c^i$  of  $\pi$  are replaced by their deterministic limits  $\hat{c}^i \in \mathbb{R}$  as constructed in [Definition 2.6.5](#) and absorbed into the nonlinearities  $\phi^i$ .
+Note all scalars  $c^i$  of  $\pi$  are replaced by their deterministic limits  $\mathring{c}^i \in \mathbb{R}$  as constructed in [Definition 2.6.5](#) and absorbed into the nonlinearities  $\underline{\phi}^i$ .
 
-The name *integrated program* refers to the intuition that we are replacing the averaging  $\langle \phi^i(g_\alpha; g_{\beta 1}; \dots; g_{\beta ; c}) \rangle_\beta$  with integration  $\mathbb{E}_{\square \dots \square} \phi^i(g_\alpha; \|g\|^{\square}; \dots; \|g\|^{\square}; \hat{c})$ .
+The name *integrated program* refers to the intuition that we are replacing the averaging  $\langle \phi^i(\boldsymbol{g}_\alpha; \boldsymbol{g}_{\beta_1}; \cdots; \boldsymbol{g}_{\beta_i}; \boldsymbol{c}) \rangle_{\boldsymbol{\beta}}$  with integration  $\mathbb{E}_{\boxed{1} \dots \boxed{i}} \phi^i(\boldsymbol{g}_\alpha; \|\boldsymbol{g}\rangle^{\boxed{1}}; \cdots; \|\boldsymbol{g}\rangle^{\boxed{i}}; \mathring{\boldsymbol{c}})$ .
 
-<span id="page-77-0"></span>Lemma 4.8.2. Consider a uniformized NE⊗OR⊤ program π in Setup 4.6.1 and its integrated NETSOR⊤ program π as constructed above. Then for g = (g 1 , . . . , gM), we have |g⟩ d= 8g⟩ (as random vectors in RM) and
+<span id="page-77-0"></span>Lemma 4.8.2. Consider a uniformized $\text{NE} \otimes \text{OR} \top$ program $\pi$ in Setup 4.6.1 and its integrated $\text{NETSOR} \top$ program $\underline{\pi}$ as constructed above. Then for $\underline{\boldsymbol{g}} = (\underline{g}^1, \dots, \underline{g}^M)$, we have $\|\boldsymbol{g}\rangle \stackrel{\text{d}}{=} \|\underline{\boldsymbol{g}}\rangle$ (as random vectors in $\mathbb{R}^M$) and
 
-$$g \equiv \underline{g} \stackrel{\text{d}}{=} \mathring{g} \stackrel{\text{d}}{=} \mathring{g}.$$
+$$\boldsymbol{g} \equiv \underline{\boldsymbol{g}} \stackrel{\text{d}}{\equiv} \mathring{\underline{\boldsymbol{g}}} \stackrel{\text{d}}{\equiv} \mathring{\boldsymbol{g}}.$$
 
-In particular, this implies that for (non-uniformized)  $\text{NE} \otimes \text{OR} \top$  programs,  $\mathbf{x} \stackrel{\text{a}}{=} \hat{\mathbf{x}}$  for  $\mathbf{x}$  being the collection of all vectors, i.e., we have the vectorwise convergent version of the Master Theorem, a strengthening of the 2nd half of [Theorem 2.6.10](#) (which assumes initial scalars are  $\hat{O}(n^{-1/2})$ ).
+In particular, this implies that for (non-uniformized)  $\text{NE} \otimes \text{OR} \top$  programs,  $\boldsymbol{x} \stackrel{\text{d}}{\equiv} \mathring{\boldsymbol{x}}$  for  $\boldsymbol{x}$  being the collection of all vectors, i.e., we have the vectorwise convergent version of the Master Theorem, a strengthening of the 2nd half of [Theorem 2.6.10](#) (which assumes initial scalars are  $\tilde{O}(n^{-1/2})$ ).
 
-<span id="page-77-1"></span>Before we prove this, let us remark that Lemma 4.8.2 automatically tells us that identities of kets, such as [44, Lemma L.3], that hold for NETSOR⊤ programs automatically hold for NE⊗OR⊤ programs: Lemma 4.8.3 ([44, Lemma L.3]). For any vectors x, y and matrix W in a NE⊗OR⊤ program, the following identities hold.
+<span id="page-77-1"></span>Before we prove this, let us remark that Lemma 4.8.2 automatically tells us that identities of kets, such as [44, Lemma L.3], that hold for $\text{NETSOR} \top$ programs automatically hold for $\text{NE} \otimes \text{OR} \top$ programs: Lemma 4.8.3 ([44, Lemma L.3]). For any vectors $x, y$ and matrix $W$ in a $\text{NE} \otimes \text{OR} \top$ program, the following identities hold.
 
-$$\begin{aligned}\langle x \| W y \rangle &= \langle W^\top x \| y \rangle \\ \langle x \| W \hat{y} \rangle &= \langle W^\top x \| y \rangle\end{aligned}$$
+$$\begin{aligned}\langle x \| W y \rangle &= \langle W^\top x \| y \rangle \\ \langle x \| W y \hat{\rangle} &= \dot{\langle} W^\top x \| y \rangle\end{aligned}$$
 
-*Proof of Lemma 4.8.2.* The distributional equality  $\|g\} \stackrel{d}{=} \|g\}$  follows straightforwardly from the definition of these random vectors. Thus we also have  $\hat{g} \stackrel{d}{=} \hat{g}$  (since they are just iid samples of  $\|g\}$  and  $\|g\}$ ). We also have from Theorem 4.7.2 that  $\underline{g} \stackrel{d}{=} \hat{g}$ . So it remains to prove that  $g \equiv g$ .
+*Proof of Lemma 4.8.2.* The distributional equality  $\|\boldsymbol{g}\rangle \stackrel{\text{d}}{=} \|\underline{\boldsymbol{g}}\rangle$  follows straightforwardly from the definition of these random vectors. Thus we also have  $\mathring{\boldsymbol{g}} \stackrel{\text{d}}{=} \mathring{\underline{\boldsymbol{g}}}$  (since they are just iid samples of  $\|\boldsymbol{g}\rangle$  and  $\|\underline{\boldsymbol{g}}\rangle$ ). We also have from Theorem 4.7.2 that  $\underline{\boldsymbol{g}} \stackrel{\text{d}}{\equiv} \mathring{\underline{\boldsymbol{g}}}$ . So it remains to prove that  $\boldsymbol{g} \equiv \underline{\boldsymbol{g}}$ .
 
-We will induct on  $i$  to show that  $(g^1, \dots, g^i) \equiv (\underline{g}^1, \dots, \underline{g}^i)$ . Note that, by [Proposition 4.3.11](#), this implies  $(x^1, \dots, x^{i+1}) \equiv (\underline{x}^1, \dots, \underline{x}^{i+1})$ , and by [Lemma 4.3.13](#), this also implies  $(c^1, \dots, c^{i+1}) \equiv (\hat{c}^1, \dots, \hat{c}^{i+1})$ .
+We will induct on  $i$  to show that  $(g^1, \dots, g^i) \equiv (\underline{g}^1, \dots, \underline{g}^i)$ . Note that, by [Proposition 4.3.11](#), this implies  $(x^1, \dots, x^{i+1}) \equiv (\underline{x}^1, \dots, \underline{x}^{i+1})$ , and by [Lemma 4.3.13](#), this also implies  $(c^1, \dots, c^{i+1}) \equiv (\mathring{c}^1, \dots, \mathring{c}^{i+1})$ .
 
 The base case of  $i = M_0$  is trivial since both programs share their initial vectors.
 
 Assuming the induction hypothesis for  $i$  (i.e.,  $(g^1, \dots, g^i) \equiv (\underline{g}^1, \dots, \underline{g}^i)$ ), we shall prove it's also true for  $i + 1$ : i.e., we need to show  $g^{i+1} \equiv \underline{g}^{i+1}$  in addition.
 
-For brevity, write  $\phi = \phi^{i+1}, \underline{\phi} = \overline{\phi}^{i+1}, W = W^{i+1}, x = x^{i+1}$ . Let  $\mathbf{g}$  denote  $(g^1, \dots, g^i)$ ; likewise for  $\underline{\mathbf{g}}$ . Let  $\mathbf{c}$  denote  $(c^1, \dots, c^i)$  and  $\hat{\mathbf{c}}$  denote  $(\hat{c}^1, \dots, \hat{c}^i)$ . Then since  $\mathbf{g} \equiv \underline{\mathbf{g}}$  and  $\mathbf{c} \equiv \hat{\mathbf{c}}$  by IH, we have by [Proposition 4.3.11](#) that
+For brevity, write  $\phi = \phi^{i+1}, \underline{\phi} = \underline{\phi}^{i+1}, W = W^{i+1}, x = x^{i+1}$ . Let  $\boldsymbol{g}$  denote  $(g^1, \dots, g^i)$ ; likewise for  $\underline{\boldsymbol{g}}$ . Let  $\boldsymbol{c}$  denote  $(c^1, \dots, c^i)$  and  $\mathring{\boldsymbol{c}}$  denote  $(\mathring{c}^1, \dots, \mathring{c}^i)$ . Then since  $\boldsymbol{g} \equiv \underline{\boldsymbol{g}}$  and  $\boldsymbol{c} \equiv \mathring{\boldsymbol{c}}$  by IH, we have by [Proposition 4.3.11](#) that
 
-$$\phi(g; \dots; g; c) \equiv \phi(\underline{g}; \dots; \underline{g}; \hat{c}) \in \mathcal{S}_b^{i+2}.$$
+$$\phi(\boldsymbol{g}; \dots; \boldsymbol{g}; \boldsymbol{c}) \equiv \phi(\underline{\boldsymbol{g}}; \dots; \underline{\boldsymbol{g}}; \mathring{\boldsymbol{c}}) \in \mathcal{S}_{\mathrm{b}}^{i+2}.$$
 
-$$\langle \phi(\underline{\mathbf{g}}; \underline{\mathbf{g}}_{\beta_1}; \dots; \underline{\mathbf{g}}_{\beta_i}; \hat{\mathbf{c}}) \rangle_{\beta} \equiv \mathbb{E}_{\substack{\mathbb{1} \dots \mathbb{q}}} \phi(\underline{\mathbf{g}}; [\underline{\mathbf{g}}]^\mathbb{1}; \dots; [\underline{\mathbf{g}}]^\mathbb{q}; \hat{\mathbf{c}}) = \underline{\phi}^{i+1}(\underline{\mathbf{g}}; \hat{\mathbf{c}}) = \underline{x}.$$
+Finally, by [Lemma 4.4.6](#), we get
+
+$$\langle \phi(\underline{\boldsymbol{g}}; \underline{\boldsymbol{g}}_{\beta_1}; \dots; \underline{\boldsymbol{g}}_{\beta_i}; \mathring{\boldsymbol{c}}) \rangle_{\boldsymbol{\beta}} \equiv \mathbb{E}_{\boxed{1} \dots \boxed{i}} \phi(\underline{\boldsymbol{g}}; \|\underline{\boldsymbol{g}}\rangle^{\boxed{1}}; \dots; \|\underline{\boldsymbol{g}}\rangle^{\boxed{i}}; \mathring{\boldsymbol{c}}) = \underline{\phi}^{i+1}(\underline{\boldsymbol{g}}; \mathring{\boldsymbol{c}}) = \underline{x}.$$
 
 <!-- page 79 -->
 
@@ -3512,7 +3505,7 @@ With [Lemma 4.8.2](#), the only things left to prove are: 1) We can weaken the r
 
 This will follow from the “uniformly locally Lipschitz” property of  $\text{NE} \otimes \text{OR} \top$  programs: For any scalar  $\theta$  in a program, we can treat  $\theta$  as a random function  $\theta_n(c)$  of initial scalars  $c$  (with randomness coming from sampling of initial matrices and vectors) for any finite  $n$ . Then for any  $c$ , there is a neighborhood of  $c$  and a constant  $L > 0$  such that  $\theta_n$  is almost surely Lipschitz for all  $n$  on that neighborhood with Lipschitz constant  $L$ .
 
-This property in particular implies that  $\theta_n$  is equicontinuous over  $n$  almost surely, and thus how fast or slow  $c_n$  converges to  $\hat{c}$  does not affect the limit  $\lim_{n \rightarrow \infty} \theta_n(c_n)$ .
+This property in particular implies that  $\theta_n$  is equicontinuous over  $n$  almost surely, and thus how fast or slow  $c_n$  converges to  $\mathring{c}$  does not affect the limit  $\lim_{n \rightarrow \infty} \theta_n(c_n)$ .
 
 This “uniformly locally Lipschitz” property can be shown by proving a sub-Weibull<sup>23</sup> tail bound on the convergence of any scalar in a program, and then performing a chaining argument [37]. The full details will be given in a future paper.<sup>24</sup>
 
