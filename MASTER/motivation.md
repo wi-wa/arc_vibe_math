@@ -24,7 +24,7 @@
 
 Sampling averages $m$ independent runs of inference on one model. Its mean squared error is the variance of one output divided by $m$, at the cost of $m$ forward passes. Summing over budgets gives logarithmic growth.
 
-[[resources/ARC/cumulants.pdf|ARC’s cumulant propagation]] reads the weights of a random width-$n$ multilayer perceptron and propagates approximate cumulants of the activations without sampling. For polynomial activations ARC obtains mean squared error $O(\varepsilon^2)$ in time $O(n/\varepsilon^2)$ when $\varepsilon^2=O(n^{-2})$. Sampling takes time of order $n^2/\varepsilon^2$. [[resources/ARC/Error_sum_MSP.pdf|ARC’s broader conjecture]] asks whether every computation admits estimators with a bounded sum of squared errors over all budgets.
+[[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.pdf|ARC’s cumulant propagation]] reads the weights of a random width-$n$ multilayer perceptron and propagates approximate cumulants of the activations without sampling. For polynomial activations ARC obtains mean squared error $O(\varepsilon^2)$ in time $O(n/\varepsilon^2)$ when $\varepsilon^2=O(n^{-2})$. Sampling takes time of order $n^2/\varepsilon^2$. [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC’s broader conjecture]] asks whether every computation admits estimators with a bounded sum of squared errors over all budgets.
 
 ## How the definitions address the aims
 
@@ -40,7 +40,3 @@ Sampling averages $m$ independent runs of inference on one model. Its mean squar
 - $\gamma_b$ is the law of the nearest $b$-bit number to $\Phi^{-1}((U+1/2)/2^{4b})$, with $U$ uniform on $\{0,\ldots,2^{4b}-1\}$ and $\Phi$ the standard normal distribution function.
 - For a matrix with $N$ columns, $\bar M=N^{-1/2}M$. Apply $x_+=\max(x,0)$, $|x|$, $x^2$ and $\min(1,x)$ entrywise. Write $\odot$ for entrywise multiplication.
 - Expectations and variances cover all random inputs unless conditioned. Every process computes one scalar.
-
-## Scope
-
-The proofs in the source were developed with AI assistance and have not received independent human review. The numerical checks cover individual steps and finite widths. They do not verify the general moment estimates, the transfer to bit arithmetic or the costs of the reductions. The discussions of designs, selection without training and the possible obstruction in [[IS_ONE_MATRIX_PRODUCT_ENOUGH|Question 4]] are heuristic.

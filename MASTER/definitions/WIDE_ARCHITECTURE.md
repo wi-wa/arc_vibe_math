@@ -20,4 +20,4 @@ A [[LOOP_PROGRAM|loop architecture]] is wide under the following conditions.
 
 # RELATION TO MOTIVATION
 
-[[motivation|M4 and M5]] motivate a narrow average-case class containing [[resources/ARC/cumulants.pdf|ARC’s random MLPs]]. Gaussian weights, fixed depth and $N^{-1/2}$ scaling keep coordinates of order one. The nonlinearities include ReLU and polynomials. No training selection requires explanation.
+[[motivation|M4 and M5]] motivate a narrow average-case class containing [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.pdf|ARC’s random MLPs]]. Gaussian weights, fixed depth and $N^{-1/2}$ scaling keep coordinates of order one. The nonlinearities include ReLU and polynomials. No training selection requires explanation.

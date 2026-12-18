@@ -1,0 +1,5 @@
+# Built by setup.sh; large and machine-specific.
+.venv/
+.venv-vllm/
+.cache/
+__pycache__/

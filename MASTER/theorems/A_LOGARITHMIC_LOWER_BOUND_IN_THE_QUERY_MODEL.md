@@ -107,4 +107,4 @@ Set $\alpha=10^{-6}$. For $\alpha N_j/P\le m<2\alpha N_j/P$, $mq\le10^{-3}kW$, h
 
 # RELATION TO MOTIVATION
 
-The construction uses [[resources/ARC/Error_sum_MSP.pdf|ARC’s nested groups and shared blocks]]. Different layers contribute on different budget intervals. The lower bound holds even with unlimited computation between reads. [[NO_UNIVERSAL_ESTIMATOR_IMPROVES_ON_THE_LOGARITHM_OF_SAMPLING|Conjecture 7]] asks for the circuit counterpart.
+The construction uses [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC’s nested groups and shared blocks]]. Different layers contribute on different budget intervals. The lower bound holds even with unlimited computation between reads. [[NO_UNIVERSAL_ESTIMATOR_IMPROVES_ON_THE_LOGARITHM_OF_SAMPLING|Conjecture 7]] asks for the circuit counterpart.

@@ -11,8 +11,8 @@ $$
 
 The third [[motivation|aim]] asks for the accuracy of about $N^{k+1}$ samples at the cost of about $N^k$. Order zero already asks for the accuracy of $N$ samples at the price of a few passes, up to logarithmic factors.
 
-- [[resources/ARC/cumulants.pdf|ARC’s polynomial MLP result]] gives error $O(n^{-(k+1)})$ in time $O(n^{k+2})$ for $k\ge1$. The Wick expansion in [[resources/ARC/Error_sum_MSP.pdf|ARC’s Theorem 5.15]] achieves relative error $O(n^{-(j+1)})$ at cost of order $n^j$ for Gaussian tensor contractions. [[RELU_NETWORKS_ARE_MECHANISTIC_TO_ORDERS_0_AND_1|Theorem 10]] reaches orders zero and one for ReLU.
-- Stacking $N$ vectors saves an exponent of $3/4$ on a dense product ([[resources/TensorGeometry/paper-4.pdf|square multiplication exponent]]). [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] separates the order budget from the number of passes for certain linear combinations. With few fresh scalars, quadrature can still attain the target.
+- [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.pdf|ARC’s polynomial MLP result]] gives error $O(n^{-(k+1)})$ in time $O(n^{k+2})$ for $k\ge1$. The Wick expansion in [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC’s Theorem 5.15]] achieves relative error $O(n^{-(j+1)})$ at cost of order $n^j$ for Gaussian tensor contractions. [[RELU_NETWORKS_ARE_MECHANISTIC_TO_ORDERS_0_AND_1|Theorem 10]] reaches orders zero and one for ReLU.
+- Stacking $N$ vectors saves an exponent of $3/4$ on a dense product ([[resources/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS.pdf|square multiplication exponent]]). [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] separates the order budget from the number of passes for certain linear combinations. With few fresh scalars, quadrature can still attain the target.
 
 Five limitations matter.
 

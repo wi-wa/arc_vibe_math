@@ -1,0 +1,6 @@
+# The Surya OCR model server for pdf2md.py balanced mode. Kept apart from .venv because it brings its own torch.
+# vLLM matches the image surya-ocr is tested with (VLLM_DOCKER_IMAGE in surya/settings.py). Newer transformers
+# releases break vLLM 0.25.1's startup profiling of this model ("<|image_pad|> tokens ... but no images"), so
+# transformers is pinned to the last release before vLLM 0.25.1 came out.
+vllm==0.25.1
+transformers==5.13.1

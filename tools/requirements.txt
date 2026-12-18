@@ -1,0 +1,16 @@
+# Shared Python environment for every agent. Built by tools/setup.sh into tools/.venv.
+# Agents use it read-only. To add a package for one task, install it in your own directory.
+
+# PDF reading and conversion
+pymupdf
+marker-pdf
+
+# Format conversion (bundles a pandoc binary, e.g. LaTeX -> markdown)
+pypandoc-binary
+
+# Numerics and symbolic computation
+numpy
+scipy
+sympy
+mpmath
+matplotlib

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Runs Python from the shared environment, for example:
+#   tools/py tools/pdf2md.py paper.pdf -o agents/me/papers
+#   tools/py my_script.py            (numpy, scipy, sympy, mpmath, matplotlib, pymupdf, ...)
+# The environment is read-only. To add packages, see "Adding packages" in tools/README.md.
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ "${1-}" = "-m" ] && [ "${2-}" = "pip" ] && [ "${3-}" = "install" ]; then
+    case " $* " in
+        *" --target "*|*" -t "*|*" --target="*|*" --prefix "*|*" --prefix="*) ;;
+        *) echo "tools/ is read-only. Install into your own directory with --target, see tools/README.md." >&2
+           exit 1 ;;
+    esac
+fi
+exec "$here/.venv/bin/python" "$@"

@@ -8,7 +8,7 @@ $$
 
 # MOTIVATION
 
-[[motivation|M6]] applies to the estimators themselves. [[resources/ARC/Error_sum_MSP.pdf|ARC]] conjectures bounded sums for every computation, with advice for trained parameters. Here an adversarial architecture constrained to linear printing time is conjectured to defeat every pair. [[SAMPLING_THEN_ENUMERATION|Theorem 5]] gives an estimator with a finite sum at each fixed width. The issue is uniformity in $N$.
+[[motivation|M6]] applies to the estimators themselves. [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.pdf|ARC]] conjectures bounded sums for every computation, with advice for trained parameters. Here an adversarial architecture constrained to linear printing time is conjectured to defeat every pair. [[SAMPLING_THEN_ENUMERATION|Theorem 5]] gives an estimator with a finite sum at each fixed width. The issue is uniformity in $N$.
 
 **Known reductions.** One output bit suffices by [[ONE_OUTPUT_BIT|Theorem 3]]. By [[TRAINING_CAN_BE_REMOVED_FROM_CONJECTURE_6|Theorem 19]] an architecture with inputs-only training would suffice, eliminating the explainer. The conjecture implies that exact circuit acceptance probabilities cannot always be computed at linear cost, so the source suggests seeking a conditional proof.
 
