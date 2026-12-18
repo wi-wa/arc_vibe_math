@@ -1,0 +1,17 @@
+# STATEMENT
+
+**Question 4.** Does every $A\in\mathcal A_{\rm gd}$ admit, for each integer $k\ge1$, a pair that is [[MECHANISTIC_TO_ORDER_K|mechanistic to order k]]?
+
+# MOTIVATION
+
+This asks whether $k_A\le1$ in [[TRAINED_WIDE_NETWORKS_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Conjecture 3]] for every trained wide network. Order one buys about $N$ forward passes. For dense networks the budget exponent is three and a [[resources/TensorGeometry/paper-4.pdf|square matrix product]] has exponent $9/4$. Both [[resources/ARC/cumulants.pdf|ARC’s MLP result]] and the positive-order construction of [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] start at order one.
+
+**For yes.** In the selection family the fresh number enters through $H=\mathbb E h_0h_0^\top$. Computing $H$ and the later products costs $O_\delta(N^{9/4+\delta})$ for any fixed $\delta>0$. Taking $\delta<3/4$ leaves polynomial slack.
+
+**For no.** Two fresh numbers might drive selection. One selects coordinate $j$ with windows of width about $N^{-1}$, broadcasting column $j$ of a matrix. The second selects a window around values depending on that column. This might yield $N^{2-\varepsilon}$ effective inputs with nearly disjoint supports. After a product and ReLU, a second dense product has [[resources/rectangularmultopt.pdf|rectangular exponent]]
+
+$$
+\tau(2-\varepsilon)=3-\varepsilon+\frac1{8-4\varepsilon},
+$$
+
+exceeding three when $0<\varepsilon<1-\sqrt3/2$. Order one would require recovering all but an $N^{-\varepsilon}$ fraction of the mean variation up to logarithmic factors. Whether this requires the full product for such structured inputs remains open. The source leans slightly towards a negative answer.

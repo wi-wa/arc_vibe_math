@@ -1,0 +1,13 @@
+# STATEMENT
+
+**Question 8.** Does every $A\in\mathcal A_{\rm univ}$ have a pair with a [[ERROR_SUMS_AND_POLYNOMIAL_ADVANTAGE|sublogarithmic error sum]]?
+
+# MOTIVATION
+
+This asks for [[resources/ARC/Error_sum_MSP.pdf|ARC’s train-and-explain guarantee]] for every admissible architecture under the weakest criterion here that improves the logarithmic exponent of sampling. A positive answer would suggest training is the only place where a bias can be hidden from an estimator, addressing [[motivation|M6]].
+
+By [[RELATIONS|Theorem 17]] a negative answer implies [[THE_ERROR_SUM_IS_UNBOUNDED_IN_THE_COMPUTATIONAL_SETTING|Conjecture 6]] and [[NO_UNIVERSAL_ESTIMATOR_IMPROVES_ON_THE_LOGARITHM_OF_SAMPLING|Conjecture 7]]. A positive answer is compatible with [[THE_ERROR_SUM_IS_UNBOUNDED_IN_THE_COMPUTATIONAL_SETTING|Conjecture 6]]. For a single output bit [[A_SUBLOGARITHMIC_ERROR_SUM_IS_A_NEXT-DIGIT_PROBLEM|Theorem 20]] gives an equivalent problem of predicting a comparison with the next binary digit of the mean.
+
+**For yes.** The pair can see computations performed while printing or training.
+
+**For no.** A model of uniform bits could describe a circuit, with inference evaluating it on random input. Training only draws bits, leaving the explainer nothing to add. A positive answer would require improving on sampling across budget scales up to exponential in the number of inference inputs for estimating a random circuit’s acceptance probability. The source leans towards a negative answer.
