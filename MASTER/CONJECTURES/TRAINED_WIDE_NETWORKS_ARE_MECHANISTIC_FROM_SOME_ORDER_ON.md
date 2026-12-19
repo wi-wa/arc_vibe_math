@@ -12,6 +12,8 @@
 - Two dense layers behind the same selector, $A_{{\rm win},2}$, reach every order $k\ge2$ without advice ([[TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO|Theorem 33]]), so $k_A\le2$.
 - Lazily trained scalar-free networks reach every order with one step, with no maximum in the loss, or with scaled rate $O(b^{-C})$ ([[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]]).
 - Without a live square matrix product, every order holds from an explicit order on ([[WITHOUT_SQUARE_PRODUCTS_GRADIENT_ARCHITECTURES_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Theorem 26]]).
+- With live square products, [[PAIRWISE_GRID|Theorem 37]] gives all sufficiently high orders without advice if each maximum feeding such a product depends syntactically on only $O_A(1)$ fresh scalars per entry. Any fixed number of intervening polynomial layers is allowed.
+- [[ONE_NONLINEAR_STAGE|Theorem 40]] allows one stage of entrywise maxima between polynomial computations, even if each preactivation depends on every fresh coordinate. Scalar maxima can occur throughout.
 - In [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]], $k_A\le1$, and $k_A=0$ for $p\ge1$.
 
 [[SAMPLING_IN_BATCHES_AFTER_FINITELY_MANY_GRADIENT_STEPS|Theorem 9]] obtains polynomial advantage without advice throughout the class. [[ADVICE_BUYS_SAMPLES|Theorem 6]] lets an explainer send an average of about $t_T/t_I$ samples. By [[RELATIONS|Theorem 17]] this suffices at order $k$ when the ratio reaches $N^{k+1}$ up to logarithms. Here the ratio is at most $N^2$ times polylogarithmic factors, so this argument gives no order above one.

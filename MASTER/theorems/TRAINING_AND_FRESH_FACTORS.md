@@ -2,8 +2,9 @@
 
 **Lemma 42.** This gives an affirmative answer to [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] on a subclass of [[GRADIENT_ARCHITECTURE]] allowing trained square matrices, repeated uses in either orientation, arbitrary public vector data and scalar feedback.
 
-Let $A\in\mathcal A_{\rm gd}$ of [[CLASSES]] have a live square product in inference. Suppose:
-* With positive training step count the loss uses no maximum.
+Let $A\in\mathcal A_{\rm gd}$ of [[CLASSES]] have a live square product in inference. Assume the following conditions.
+
+* With two or more training steps the loss uses no maximum. A one-step loss may use arbitrary maxima.
 * At every use of a **model square matrix** in inference, in either orientation, the input is
 $$
                               c\,x\odot w,                          \tag{1}
@@ -38,7 +39,7 @@ The real computation is invariant under simultaneous permutation of the vector c
 
 ## A padded reference training run
 
-Suppose (2) holds. Couple all original inputs to independent continuous normals. Since the loss is polynomial, the real gradient updates approximate the discrete ones up to $\nu$ outside probability $\nu$. In detail, reverse computation uses only the derivatives of sums, products, matrix products and means. Bounds on polynomial boxes and on error propagation follow by the same induction as in [[ROUNDING_IS_NEGLIGIBLE_FOR_REGULAR_ARCHITECTURES]] and [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS]]. There are no comparison derivatives. One can use exactly the implemented learning rate as a fixed real coefficient in the comparison. The step count is fixed.
+Suppose (2) holds. Couple all original inputs to independent continuous normals. Use the implemented learning rate as a real coefficient. For polynomial loss, the real gradient updates approximate the discrete ones to $\nu$ outside probability $\nu$ by the polynomial box and arithmetic estimates of [[ROUNDING_IS_NEGLIGIBLE_FOR_REGULAR_ARCHITECTURES|Theorem 4]] and [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS]]. For a one-step loss with maxima we justify the same comparison below.
 
 Every current real square parameter is its initial Gaussian matrix plus a sum of a bounded number of outer products. In reverse mode a call $y=\bar M v$ contributes $N^{-1/2}\delta_y v^\top$ to the derivative with respect to $M$, with factors swapped for a transposed use. Multiplying by the learning rate and adding over the fixed schedule proves the assertion by induction. Thus one can run training using a fixed list of queries to original square matrices or their transposes, plus these known outer products. This includes the backward multiplication by current matrices. All non-queried training randomness can be fixed in advance, including any independent data matrices that will never be needed in inference.
 
@@ -47,6 +48,20 @@ $$
                        \epsilon=2^{-\lfloor b^{3/4}\rfloor}.
 $$
 Observe the full response but use its first $n$ coordinates for the actual product with the original normalization. The new entry of the input is zero in every earlier query in its orientation, so every Gram remainder has length at least $\epsilon$. On the Gaussian box the extra term in each product is at most $b\epsilon$ before normalization. The fixed number of forward and backward operations incurs only a polynomial amplification by the preceding argument. Hence the perturbed run gives training and subsequent inference outputs agreeing up to $\nu$ in $L^2$ with the originals. The same perturbation can be used for fresh square matrices in inference, detailed below.
+
+## Comparisons in a one-step loss
+
+At initialization the weights and data are independent Gaussian coordinates. Freeze each maximum to its chosen argument. Every comparison difference is then a polynomial of bounded degree in these coordinates. Every nonzero coefficient has magnitude at least $n^{-C}$ uniformly over choices. Indeed, only fixed rationals, means and factors $n^{-1/2}$ occur before the update. After multiplication by a common integer of polynomial size each coefficient is $a+b'\sqrt n$ for polynomially bounded integers $a,b'$. This follows by induction using the fixed multiplication depth and polynomial lengths of sums. For nonsquare $n$ multiply by the conjugate and use the nonzero integral norm. For square $n$ the cleared coefficient is integral.
+
+Fix a coordinate and condition on all the others. The line splits into only polynomially many intervals of constant choices. Each comparison layer subdivides every existing interval at the roots of polynomially many bounded-degree univariate polynomials, with no cut for an identity. There are only constantly many layers. For a realized difference polynomial $P$ and any formal partial derivative $Q$ of $P$ (including $P$ itself), further split at $\partial_j Q=\pm t$ along coordinate $j$. On pieces where $|\partial_jQ|\ge t>0$ the restriction is monotone and $|Q|\le s$ occupies length at most $2s/t$. Bounded Gaussian density gives
+$$
+ \Pr\{|Q|\le s,\ |\partial_j Q|\ge t\}\le n^{C'}s/t.
+$$
+This bound already accounts for branch choices along the line. For the degree bound $d$ use thresholds $t_r=n^{-C-(d-r)M}$ for $0\le r\le d$. Apply the bound with $s=t_r,t=t_{r+1}$ to all comparisons and derivative chains of length at most $d$. There are polynomially many, so for every fixed $D$ one can take $M$ large enough to exclude all these events outside probability $O(n^{-D})$. A top-degree monomial of a nonzero $P$ gives a constant derivative of magnitude at least $n^{-C}$. Following the chain backwards shows that every nonidentity gap exceeds $2\Delta$ outside probability $\nu$, where $\Delta=2^{-\lfloor b^{3/5}\rfloor}$ is smaller than any fixed inverse power.
+
+At an identity the two frozen operands are equal as polynomials in the initial weights and data. Changing the decisions at any such ties leaves every forward polynomial unchanged by induction, hence leaves the aggregate gradient unchanged by differentiation. Intermediate reverse variables may change. Compare the discrete run to the exact run with the discrete decisions frozen. The forward perturbation is at most $n^{O(1)}2^{-b}$ on the Gaussian box by quantile coupling and the Lipschitz bound for maxima. Thus all nonidentity decisions agree, and the fixed-choice reverse pass has only polynomial error amplification.
+
+In the padded real run and its numerical replay, choose the second operand whenever the absolute gap is at most $\Delta$. The padding perturbation $n^{O(1)}\epsilon$ and numerical errors $2^{-b+o(b)}$ are both $o(\Delta)$. Induction therefore gives the same masks in these two runs and in the unpadded reference with its prescribed ties. The padding estimate above now applies with frozen masks. The choice tests use only the responses already observed, so the Gaussian completion below uses the same transcript. This proof uses the independent weight coordinates before the first update. At later steps a polynomial identity after substitution need not imply equality of gradients in the current weights.
 
 ## Completing the unseen blocks
 
