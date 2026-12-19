@@ -2,7 +2,6 @@
 
 **Lemma 13.** The following partial answer to [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] imposes no condition on the gradient steps beyond membership in $\mathcal A_{\rm gd}$ of [[CLASSES]]. All conditions below concern live inference. Use real arithmetic for the representations, and allow rounding errors as in [[ROUNDING_IS_NEGLIGIBLE_FOR_REGULAR_ARCHITECTURES]].
 
-
 Each of the following conditions suffices for an advice-free pair mechanistic to order $k$ for every integer $k\ge1$.
 
 1. There is no live square matrix product. No entrywise maximum with vector result depends on fresh randomness. All scalar maxima are allowed, with arbitrary feedback of scalars into vector instructions.
@@ -16,13 +15,11 @@ In particular condition 2 holds with no live square **model** product. It also h
 
 # PROOF
 
-## Proof
-
 Use [[CIRCULANT_GAUSSIANS]] at the least power of two $L\ge 2N^{k+1}$. Supply each fresh vector and row from an independent such batch. Supply scalar draws independently across samples. Conditioned on the model, all samples are pairwise independent, even for the entire list of input draws and innovations.
 
 **Local case.** In case 1, precompute all model-only vector values, including maxima. Between scalar reductions every local vector can then be expressed as a polynomial of fixed degree in the fresh entries at that site and a fixed number of previously computed scalars, with model-dependent coefficients. Treat each available scalar as a new indeterminate regardless of how it depends on the fresh variables. A transposed row times a scalar preserves the representation. At a vector mean or row product, expand in monomials in the scalars, including the row entry in the local polynomial if needed. Compute each resulting sum of site polynomials for all $s$ by [[CIRCULANT_GAUSSIANS]] in $\widetilde O(L)$ and evaluate using the actual values of the preceding scalars. This is exact for the unrounded operations with dyadic constants. The cost is $\widetilde O(L)$ for all reductions together. With at least one live vector this fits $\widetilde O(N^kt_I)$ since $t_I=\Omega(N)$ by [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]].
 
-If only scalars are live, the local integration lemma in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]] computes the clipped real Gaussian expectation with the given model as dyadic parameters to error $2^{-b}$ in $\operatorname{poly}(b)$ time. There are a fixed number of fresh scalars and operations. This cost fits the threshold even when $t_I=1$.
+If only scalars are live, [[LOCAL_COMPUTATION|Lemma 4]] computes the clipped real Gaussian expectation with the given model as dyadic parameters to error $2^{-b}$ in $\operatorname{poly}(b)$ time. There are a fixed number of fresh scalars and operations. This cost fits the threshold even when $t_I=1$.
 
 **Dense case.** Materialize the fresh vectors. For a square model matrix $M$ in the indicated orientation, precompute the matrix $N^{-1/2}MD$ for each summand. This costs $\widetilde O(N^3)$, including precomputations. Apply the weighted sum algorithm to the $N$ rows with these entries absorbed into the corresponding $P_i$. The result for all $s$ costs $\widetilde O(NL)$. Multiply by $\alpha_s$ and add. All other ordinary operations cost at most $\widetilde O(NL)$. A fresh matrix costs $\widetilde O(N)$ per column by the projection updates in [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]], also for repeated and transpose calls. Use the batched innovations on the first $N$ coordinates and separate independent draws on the fixed number of padding coordinates. Each column has the correct innovation law up to the coupling error below. The total $\widetilde O(N^3+NL)$ fits $\widetilde O(N^kt_I)$ by $k\ge1$ and $t_I=\Omega(N^2)$.
 
@@ -42,7 +39,3 @@ up to changing the negligible error. Regularity absorbs $\nu$. As in Theorem 8 a
 ## Scope
 
 An arbitrary maximum of local functions depending on a fresh coordinate need not have a fixed-degree polynomial representation. A general dense product applied after a rectification of an earlier dense response is another case outside condition 2. These issues are relevant to the candidate $A_{{\rm win},2}$ of [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES]].
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

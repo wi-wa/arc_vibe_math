@@ -910,8 +910,8 @@ For a nonzero term every $k_i$ must be positive since $\mathbb E g_i=0$. These f
 
 # RELATION TO MOTIVATION
 
-The third [[motivation|aim]] asks for the accuracy of about $N^{k+1}$ samples at the cost of about $N^k$ passes. [[RELU_NETWORKS_ARE_MECHANISTIC_TO_ORDERS_0_AND_1|Theorem 10]] achieves this on $A_{{\rm relu},d}$ at orders zero and one, and [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] at every order.
+The [[motivation|order criterion]] asks for the accuracy of about $N^{k+1}$ samples at the cost of about $N^k$ passes. [[RELU_NETWORKS_ARE_MECHANISTIC_TO_ORDERS_0_AND_1|Theorem 10]] achieves this on $A_{{\rm relu},d}$ at orders zero and one, and [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] at every order.
 
-Independent passes have error $V_N/R$, so they are optimal up to constants among forward-pass forms in any fixed polynomial range. In particular, for fixed $k\ge0$, reaching error at most $K(1+\ln N)^K V_N/N^{k+1}$ requires at least $c_{d,k+1}N^{k+1}/(K(1+\ln N)^K)$ passes, taking $r=k+1$ and decreasing the constant if necessary. So on ReLU networks estimators separate from forward-pass forms at every order. [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]] gives the same separation for one dense layer behind a scalar selector.
+Independent passes have error $V_N/R$, so they are optimal up to constants among forward-pass forms in any fixed polynomial range. In particular, for fixed $k\ge0$, reaching error at most $K(1+\ln N)^K V_N/N^{k+1}$ requires at least $c_{d,k+1}N^{k+1}/(K(1+\ln N)^K)$ passes, taking $r=k+1$ and decreasing the constant if necessary. So on ReLU networks estimators separate from forward-pass forms at every order. [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]] gives the same separation for one dense layer behind a scalar selector when the sum of absolute coefficients is polynomially bounded.
 
 The proof uses independence of the settings and coefficients from training. Adaptive inputs and nonlinear combinations of passes fall outside forward-pass forms.

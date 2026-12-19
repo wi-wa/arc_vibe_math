@@ -2,7 +2,6 @@
 
 **Lemma 15.** We give one batched quadrature rule for real inference. A column is one point of a batch, indexed by $0\le s<L$. Let $b$ be as in [[WIDE_ARCHITECTURE]], and use $\widetilde O$ for factors polynomial in $b$. The batch length $L$ is a power of two in $[N^2,N^{O(1)}]$. We use $\nu$ for a quantity bounded by $O_C(N^{-C})$ for all fixed $C$. The algorithm allows coordinates to be shared among summands.
 
-
 There are polynomially many independent uniform coordinates in the underlying experiment, indexed by $j$. In the ideal batch use
 $$
 U_{js}=\{A_js+B_j\},\qquad A_j,B_j\text{ independent uniform on }[0,1).
@@ -14,7 +13,7 @@ $$
 \mathbf 1[U_{J,s}\in Q]\,P(U_{J,s}),\qquad
 Q=\prod_{\ell=1}^d [l_\ell,r_\ell).
 $$
-Here $J$ is a list of $d$ distinct coordinate indices, $d$ bounded by a constant. All breakpoints and polynomial coefficients are dyadic and all bit lengths and degrees are $\operatorname{poly}(b)$. A term can use different $J,Q,P$ from every other term. We take $D\le N^{O(1)}$ such lists, fixed conditionally on the model and independent of $A,B$.
+Here $J$ is a list of $d$ distinct coordinate indices, $d$ bounded by a constant. Intersect each box with $[0,1)^d$ and drop empty terms. All breakpoints and polynomial coefficients are dyadic and all bit lengths and degrees are $\operatorname{poly}(b)$. A term can use different $J,Q,P$ from every other term. We take $D\le N^{O(1)}$ such lists, fixed conditionally on the model and independent of $A,B$.
 
 For any polynomially bounded precision parameter $a=\operatorname{poly}(b)$, a single trial computes all $DL$ sums to additive error $2^{-a}$, or reports overflow. Its circuit cost and printing time are $\widetilde O(DL)$, including the fair bits for the coordinates actually used. There is a coupling with the ideal batch in which
 - overflow has probability at most $1/4$,
@@ -86,7 +85,3 @@ $$
 \mathbb E[(Y-\mu)^2\mid H,\text{model}]\le e/\Pr(H\mid\text{model})\le4e/3.
 $$
 Independence of the columns conditional on $H$ is unnecessary. Use the first successful trial among $b$ independent trials, and any bounded fallback on failure. Failure has probability at most $4^{-b}$. This only multiplies the costs by a logarithmic power. Negligible exceptional probabilities and bounded second moments of errors of clipped estimates stay negligible after conditioning or by a union bound. This device permits arbitrary sharing of coordinates between the lists and summands.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

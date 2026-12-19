@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Lemma 3.** This proves the analytic part of the argument for [[CLASSES|scalar-free wide networks]]. It uses the public and private decomposition of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]]. A rotation fixing the public observations lets us use affine constraints throughout the calculation. The only approximation lemma needed here is [[MARKED_SITE_SUMS]].
+**Lemma 3.** This proves the analytic part of the argument for [[CLASSES|scalar-free wide networks]]. It constructs the public and private decomposition used in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]]. A rotation fixing the public observations lets us use affine constraints throughout the calculation. The only approximation lemma needed here is [[MARKED_SITE_SUMS]].
 
 Take independent real standard Gaussian draws, exact arithmetic, and the final clamp $\operatorname{cl}(x)=\max(0,\min(2,x))$. Write $\varepsilon=N^{-1/2}$, $L=1+\ln N$, and let $\widetilde O$ allow powers of $L$. For arrays with $N$ rows put $[U,V]=U^\top V/N$, and let $\Pi_U$ project onto the column span of $U$.
 
@@ -249,7 +249,3 @@ For an active query of run two on a shared matrix, consider (16) in the single-r
 Thus the active single-run scores use only earlier scores from the same subspace and the fixed public data. The argument for run one uses the original frame, and a fresh matrix is internal to its own run. Other free single-run coordinates in (16) are independent reference normals. The active subspaces can be chosen with exactly the single-run bases, since the extra columns from the other run and the auxiliary columns are orthogonal to them. Therefore the two active parts use disjoint innovations and have the same leading law as a single run, independently of $t,s$.
 
 In particular $T=m_C(o)+X(o)$ has (11) as its leading law, since it is affine in the active scores. All other coordinates in (16) are affine in independent normals with coefficients polynomial in $t,s$. The factors $\psi_N(T_i)$ are left unchanged and their arguments in this representation are independent of $t,s$ as functions of the innovations. Thus integrating the polynomial corrections against them gives polynomials in $t,s$ of bounded degree. In one run these are exactly the fixed-dimensional Gaussian integrals described after (11). This proves (10). $\square$
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]].

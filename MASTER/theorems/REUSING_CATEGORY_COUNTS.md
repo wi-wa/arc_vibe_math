@@ -2,7 +2,6 @@
 
 **Lemma 25.** This extends [[ADAPTIVE_SCALAR_REDUCTIONS]] to another type of reuse of a local Gaussian block. It covers sharp, saturated tests before the reuse. It does not require a density for the observation.
 
-
 Use the stage hypotheses and cost conventions of [[REUSING_POLYNOMIAL_OBSERVATIONS]]. Replace its polynomial observation by the following one. A bounded number of observations is given by
 $$
  T_0=\sum_i F_i(Z_i)
@@ -23,8 +22,6 @@ $$
 For common $q\le\operatorname{poly}(b)/N$ there are two ordinary levels $0,q$ and the transition intervals satisfy (1), for arbitrary model thresholds $a_i$. Later uses of $z$ need not be saturated. The same construction handles a fixed number of correlated threshold tests at each site.
 
 # PROOF
-
-## Proof
 
 ### Site probabilities and conditional laws
 
@@ -72,7 +69,3 @@ The groups, suffixes, repetitions, masks and individual reads cost only powers o
 ## Range
 
 The count reduction uses a bounded list of common levels. A sum of independently selected **site-specific** weights may have many more possible values than any fixed tuple of category counts. The proof also leaves open a later dense product applied to nonlinear mixtures of the current dense sums.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

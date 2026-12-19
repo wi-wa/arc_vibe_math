@@ -2,7 +2,6 @@
 
 **Lemma 23.** We extend [[ADAPTIVE_SCALAR_REDUCTIONS]] to permit dependence on the same Gaussian entries that determined earlier linear reductions. The construction uses conditional Gaussian sampling on successively smaller groups of sites. All normalisations of small covariance matrices are handled even at exact rank drops.
 
-
 In either case of [[ADAPTIVE_SCALAR_REDUCTIONS]], the following more general stage is allowed. Its local inputs are independent standard Gaussian blocks $Z_i$ of bounded dimension, fresh when the stage starts.
 
 1. Before the local functions are evaluated, the program is given
@@ -93,7 +92,3 @@ Every attempt for each centre costs at most $\widetilde O(N^2+L)$ in the local c
 ## Remaining issue
 
 This proof uses the exact conditional density of a linear observation. It leaves open general reuse after a nonlinear reduction. It also leaves open several arbitrary scalar parameters inside the same local branch tests and subsequent dense products of nonlinear dense responses.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

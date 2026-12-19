@@ -4,8 +4,6 @@
 
 # PROOF
 
-## Proof
-
 Within the unit cube subdivide the arrangement into full-dimensional rational simplices with disjoint interiors. Lower-dimensional boundaries have probability zero for the ideal batch, even when the same tuple is used in many terms. Constant tests are evaluated before subdivision. The number, sizes and construction costs are polynomial in $b$. For example, insert the hyperplanes successively and retain full-dimensional intersections with the two half-spaces by testing the vertices of each bounded polytope. Enumerate the vertices by solving all nonsingular systems of a dimension's worth of tight inequalities and checking feasibility. Full dimension is equivalent to existence of affinely spanning vertices. At insertion the number of split cells is at most the number of full-dimensional regions on the new hyperplane, so the dimension recursion gives the polynomial count. Coincident planes cause no splits. Triangulate each retained polytope by taking cones from the average of the vertices to triangulated facets, recursing on faces in their affine spans. Distinct facets are found from the defining inequalities and their incident vertices. Fixed dimension and rational linear algebra give the bit bounds. Select signs by testing an interior point.
 
 ### Smooth pieces of a simplex
@@ -37,7 +35,3 @@ Enumerate these modes by bisecting integer ranges and testing feasibility in fix
 At any retained frequency the integrand is a polynomial times $e^{2\pi i\lambda\cdot t}$ with rational $\lambda$, times a constant phase, on each of a bounded number of rational polytopes in $t$. This follows by splitting the transition ramps into their polynomial intervals. Integrate in one coordinate between rational affine bounds in the others. Such fibre intervals follow by grouping the defining inequalities into upper and lower bounds, comparing each pair, and selecting the active maximum and minimum with a fixed tie rule. The projections are again rational polytopes. For zero frequency in this coordinate use polynomial antiderivatives. Otherwise integration by parts on each monomial gives polynomials times endpoint exponentials, with coefficients involving powers of $(2\pi i\lambda_i)^{-1}$. Substituting the affine endpoints leaves rational frequencies and phases. Recurse for the fixed dimension. This gives polynomially many terms of polynomial bit length apart from phases and powers of $\pi$. Nonzero rational divisors are at least $2^{-\operatorname{poly}(b)}$. Reducing phases modulo one turn and using the elementary series gives any polynomial precision with polynomial guard bits and bit cost.
 
 Finally all inverse matrices and cutoff derivatives have magnitude at most $2^{\operatorname{poly}(b)}$, so the same choice of polynomially large seed precision controls movement in $x$. The large-mode sum uses exactly the same frequency binning, Taylor expansions and ordinary Fourier transforms as the box lemma. The count and overflow analyses and conditioning on a successful trial apply unchanged. This proves the lemma.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

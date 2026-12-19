@@ -1,6 +1,6 @@
 # STATEMENT
 
-This lemma strengthens the control of continuous tensor programs needed for [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] in the setting of [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS]]. In particular the perturbation can decay more slowly than any prescribed power of the logarithm. We prove the estimates directly.
+This stability estimate for continuous tensor programs allows perturbations that decay more slowly than any prescribed power of the logarithm.
 
 Let $n=N$, write $\nu=O_D(n^{-D})$ for every fixed $D$, and let $\widetilde O$ allow fixed powers of $1+\ln n$. Consider a fixed number of the following operations.
 * Start with independent Gaussian vectors, normalized square matrices with independent entries of variance $1/n$, and uniformly bounded deterministic scalars. The vectors have iid standard normal entries and the matrices are independent of each other and the vectors.
@@ -69,7 +69,3 @@ Smoothness can be removed by convolving each local function with a smooth probab
 ## Small changes
 
 Use the bounds simultaneously for both programs with the moments needed below. Local tame operations preserve convergence of differences in normalized $L^p$ by Hölder at larger exponents. Empirical means use the normalized $L^1$ bound. A matrix call gives convergence in normalized $L^2$ by the spectral norm. Interpolate with the constant normalized $L^{2p+2}$ bounds to obtain convergence in any required $L^p$. As the program is fixed, any target list entails only a finite list of larger moments. This proves the lemma.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

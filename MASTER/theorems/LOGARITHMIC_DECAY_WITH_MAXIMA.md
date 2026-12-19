@@ -8,7 +8,7 @@ $$
 $$
 and $A\in\mathcal A^\circ_{\rm gd}$, then $A$ has pairs [[MECHANISTIC_TO_ORDER_K|mechanistic to order k]] for all $k\ge0$. The conclusion on vectors of [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS]] holds as well. Both loss and inference may use arbitrary maxima. The constant $C$ can be chosen independently of $k$.
 
-This is Theorem 32(b), and it gives a subclass for [[IS_ONE_MATRIX_PRODUCT_ENOUGH]]. We give details of the uniformity in $C$. In particular, one cannot infer all empirical moment estimates from one fixed logarithmic error times a polylogarithmic maximum.
+This proves the logarithmic rate bound of Theorem 32(b) uniformly in the order. In particular, one cannot infer all empirical moment estimates from one fixed logarithmic error times a polylogarithmic maximum.
 
 # PROOF
 
@@ -57,7 +57,3 @@ For inference without a live square, [[SCALAR_FREE_TERMINAL_SUMS]] uses the poly
 3. All reference moments required at the given order can be **computed** with the indicated accuracy by local integration. They may be bounded by polylogarithms depending on the fixed order, as permitted in [[LOCAL_REFERENCE_DIRECTIONS]]. The program calculating the private reference itself and its positive pivots is independent of the order.
 
 Thus no bound on arbitrarily high empirical moments by constants is needed. The same costs, printing and budget argument give all the claimed pairs. The vector dichotomy follows from the ordinary inference comparison and transfer exactly as in [[MULTIPLE_SMALL_STEPS_WITH_MAXIMA]].
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

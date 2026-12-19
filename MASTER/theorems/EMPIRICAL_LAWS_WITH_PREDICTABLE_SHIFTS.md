@@ -1,7 +1,6 @@
 # STATEMENT
 
-**Lemma 50.** This gives uniform estimates for the proofs of [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] on scalar-free gradient architectures. All dimensions other than the number $n=N$ of sites are fixed. Write $b$ as in [[WIDE_ARCHITECTURE]], $\widetilde O$ for a bound with fixed powers of $b$ suppressed, $\nu=O_C(n^{-C})$ for all fixed $C$, and $h=n^{-1/2}$. Use $\mu$ for standard Gaussian measure on $\mathbb R^d$ and $P_n$ for the empirical measure of the site points. A semialgebraic description has fixed format if the numbers of polynomial tests and variables and the degrees have fixed bounds. Real coefficients can be arbitrary. Fixed-dimensional projections and Boolean operations a fixed number of times preserve fixed format by real quantifier elimination, as in the local integration argument of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]].
-
+**Lemma 50.** This gives uniform estimates for the proofs of [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] on scalar-free gradient architectures. All dimensions other than the number $n=N$ of sites are fixed. Write $b$ as in [[WIDE_ARCHITECTURE]], $\widetilde O$ for a bound with fixed powers of $b$ suppressed, $\nu=O_C(n^{-C})$ for all fixed $C$, and $h=n^{-1/2}$. Use $\mu$ for standard Gaussian measure on $\mathbb R^d$ and $P_n$ for the empirical measure of the site points. A semialgebraic description has fixed format if the numbers of polynomial tests and variables and the degrees have fixed bounds. Real coefficients can be arbitrary. Fixed-dimensional projections and Boolean operations a fixed number of times preserve fixed format by real quantifier elimination, as in the local integration argument of [[LOCAL_COMPUTATION|Lemma 4]].
 
 Generate $d$ independent columns $z_l^0$ of $n$ independent standard normals, in order. Before column $l$ have any fixed number of vectors $H_{lj}$ with empirical $L^2$ norms at most one, measurable in the preceding information. This permits independent auxiliary randomness and requires each new column to be independent of all the preceding information. Consider the shifted site points with columns
 $$
@@ -65,7 +64,3 @@ $$
              |(P_n-\mu)(\mathbf1_E F)|\le\widetilde O(h)
 $$
 simultaneously for all the parameters and sets, taking zero outside the site box. To see this, take a polynomial-size parameter mesh with value error $O(n^{-2})$ and a level mesh of spacing $n^{-2}$. In the independent-points proof add the intersections of $E$ with each of the fixed level sets on these meshes. Their number of patterns remains polynomial on the combined sample. Use the change of measure for a sufficiently fine shift mesh. For passing to arbitrary shifts, thicken and erode $E$ and the box as above and use the Lipschitz bound for the values, or first sum the mesh level estimates to recover the values. The empirical change on the boundary tubes costs $\widetilde O(h^2)$. This proves the corollary, including arbitrary fixed sums of the displayed functions.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

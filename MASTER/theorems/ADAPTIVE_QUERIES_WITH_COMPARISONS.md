@@ -83,7 +83,3 @@ Indeed the added entries contribute zero against $g_l^\perp$, and $U_l$ is ortho
 Apply (4) of [[EMPIRICAL_STEIN_ON_BRANCHES]]. It bounds the absolute test of the left side of (4) here by a fixed polylogarithm times the sum of absolute $b$ coefficients plus $h$ times the sum of absolute $s$ coefficients, with the same polylogarithm. This holds for every test. Separation from the compact convex linear image of the corresponding box is therefore impossible. This supplies a solution of (4), allowing **all** preceding $b,s$ to change. The empirical inputs and answers themselves never change.
 
 The input bound in the hypothesis gives the maximum and $\alpha$ bounds. Each shifted column has polylogarithmic maximum by the site box estimate, so (2) gives the answer bound as well. This completes the induction. All powers used in the uniform events and all formats can be fixed successively in advance, since each induction step starts from preceding fixed powers and the number of steps is fixed.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

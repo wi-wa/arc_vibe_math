@@ -1,9 +1,6 @@
 # STATEMENT
 
-**Lemma 5.** The budget $N^k$ in Theorem 22(a) can be lowered to $N^{\lceil k/2\rceil}$, which is smaller for every $k\ge2$. The proof uses the Gaussian expansion method of Theorem 22.
-
-
-Fix $A\in\mathcal A^\circ_{\mathrm{wide}}$ and an integer $k\ge0$. There is an advice-free [[ESTIMATOR|estimator]] with a constant $K$, both depending only on $A,k$, such that for every $N\ge1$,
+**Lemma 5.** Fix $A\in\mathcal A^\circ_{\mathrm{wide}}$ and an integer $k\ge0$. There is an advice-free [[ESTIMATOR|estimator]] with a constant $K$, both depending only on $A,k$, such that for every $N\ge1$,
 $$
 \boxed{\quad
 a_{N,m}\le K(1+\ln N)^K\frac{V_N}{N^{k+1}}
@@ -13,10 +10,6 @@ m\ge K(1+\ln N)^K N^{\lceil k/2\rceil}.
 \tag{1}
 $$
 Since $\lceil k/2\rceil\le k$, this implies that $A$ is [[MECHANISTIC_TO_ORDER_K|mechanistic to order k]], including $k=0$.
-
-The class in [[CLASSES]] consists of regular, fixed-length wide programs with Gaussian initialisation, no training updates and no scalar operands in inference. Its entrywise instructions may use fixed rational coefficients. The result is an existence claim for each fixed architecture and order. It allows one program to work at all widths and budgets.
-
-Here $W$ consists of the model bits used by inference, $Y$ denotes one output, $\mu_N(W)=E[Y\mid W]$, $V_N=E\operatorname{Var}(Y\mid W)$ and $a_{N,m}=E(\widehat\mu-\mu_N(W))^2$, as in [[STAGED_PROCESS]] and [[ERROR_AND_ADVANTAGE]]. The circuit and its printer must each cost at most $\kappa m t_I(A,N)$ at **every** budget. Only $W$ and private fair bits are circuit inputs.
 
 **Proof idea.** After observing a fixed number of matrix products computable from the model, the unknown part of each matrix is Gaussian. Comparing two runs with correlated Gaussian parts shows that a polynomial of bounded degree captures the conditional mean to the required accuracy. Each degree is a sum over graphs. Cancelling the leading terms before choosing the graphs to keep limits their cycle ranks to $k$. We can then eliminate at least two cycles per label we have to enumerate.
 
@@ -57,7 +50,7 @@ The expansion lemma in §4 of [[GAUSSIAN_TRANSCRIPTS]] holds off a public except
 
 ## 2. The required noise scale
 
-We show $V_N\gtrsim\rho_N^2$, the lower bound in [[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NOISE_OF_THE_NATURAL_SCALE]]. In one run the constraints (7) of [[GAUSSIAN_TRANSCRIPTS]] eliminate the constrained coordinates of the sums in time order by exact affine identities. The coefficients of the free coordinates are population constants. Thus $T$ is a public shift plus a fixed linear functional of the free coordinates. In the leading law (16) there, those coordinates are an affine image of independent normals with triangular linear part and diagonal one. If $\lambda=0$ the linear functional must vanish. Since the identities are exact, the real output would then be model-determined, giving negligible discrete noise. If a mean has $s_N\notin[0,2]$, the concentration in §3 there puts $S=s_N+\varepsilon T$ outside the clamp interval on that same side except with negligible probability. This again gives negligible noise. Both possibilities contradict the polynomial lower bound in [[REGULAR]].
+We show $V_N\gtrsim\rho_N^2$. In one run the constraints (7) of [[GAUSSIAN_TRANSCRIPTS]] eliminate the constrained coordinates of the sums in time order by exact affine identities. The coefficients of the free coordinates are population constants. Thus $T$ is a public shift plus a fixed linear functional of the free coordinates. In the leading law (16) there, those coordinates are an affine image of independent normals with triangular linear part and diagonal one. If $\lambda=0$ the linear functional must vanish. Since the identities are exact, the real output would then be model-determined, giving negligible discrete noise. If a mean has $s_N\notin[0,2]$, the concentration in §3 there puts $S=s_N+\varepsilon T$ outside the clamp interval on that same side except with negligible probability. This again gives negligible noise. Both possibilities contradict the polynomial lower bound in [[REGULAR]].
 
 Use the expansion at $J=0$ for $F^2$ and for $F_1F_2$ at $t=1$. At that endpoint the runs use the same model. Consequently on good $C$,
 $$
@@ -180,21 +173,17 @@ The index-list calculation defines a fixed collection of graph formulas. The est
 
 ## 5. Why the graphs fit the budget
 
-The full contraction argument is in [[CONTRACTING_WICK_GRAPHS]]. For clarity, a retained positive-degree graph satisfies
+The hypotheses of [[CONTRACTING_WICK_GRAPHS|Lemma 1]] hold by (12) and cancellation of $p=0$. In particular
 $$
-0\le\sum_x(\deg x-2)_+=2(e-v)+\ell
-\le 2k-2p+\ell\le2k-1,
+0\le\sum_x(\deg x-2)_+=2(e-v)+\ell\le2k-1.
 \tag{14}
 $$
-because $p\ge1$ and $p\ge\ell$. For $k=0$ this is impossible, so the public degree-zero calculation alone suffices.
-
-Wick inversion replaces disjoint pairs of edges by minus their covariance. A nonzero pair identifies the two sources and the two targets and removes the paired edges. Removing one incidence at each of two distinct vertices of degrees $a,b$ and merging them changes their contribution to $(a+b-4)_+\le(a-2)_++(b-2)_+$. At the same vertex the degree drops by two. Apply this twice per pair, also for loops. Thus (14) bounds the excess after inversion. Every connected component of cycle rank $r$ has $2(r-1)$ bounded by that excess, so $r\le k$ by integrality.
-
-Absorb loops and combine parallel tables. A vertex of degree at most two can be summed over in $O(N^3)$ operations, creating at most a table on its two neighbours and never increasing cycle rank. If the remaining connected simple graph has minimum degree at least three, it has rank at least three. Choose a leaf of a spanning tree and fix its label in each of $N$ branches. The remaining graph is connected, and its rank falls by the degree of that vertex minus one, at least two. A branch therefore fixes at most $\lfloor(k-1)/2\rfloor$ labels. Components multiply separately. Since the graph size is fixed, for $k\ge1$ all contractions together cost
+Thus $k=0$ requires only the public degree-zero calculation. At $k\ge1$ each component after Wick inversion has cycle rank at most $k$. Lemma 1 eliminates at least two cycles per label fixed in the branching step, for a total of
 $$
-O(N^{3+\lfloor(k-1)/2\rfloor})=O(N^{2+\lceil k/2\rceil}).
+O(N^{3+\lfloor(k-1)/2\rfloor})=O(N^{2+\lceil k/2\rceil})
 \tag{15}
 $$
+arithmetic operations.
 
 ## 6. The advice-free estimator
 
@@ -238,7 +227,3 @@ $$
 for fixed positive integers $C_1,C_2$.
 
 Use the construction when $m$ reaches the displayed bound divided by $t_I$, ignoring surplus budget. Compare by successive integer divisions, or cap the integer products at the budget. Computing the dyadic logarithm by halving costs $O(1+\log N)=O(t_I)$ steps. At smaller budgets and finitely many small widths print one inference copy with private fresh inputs. It has cost and printing time $O(t_I)$ and error $V_N$. Thus one constant $\kappa$ works for every $N,m$ in [[ESTIMATOR]]. Enlarge $K$ in (1) to dominate the switch threshold, the error constant and logarithmic power in (17), and $N^{k+1}$ at the exceptional finite widths. This proves (1) with no explainer. $\square$
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]].

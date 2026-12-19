@@ -8,7 +8,6 @@ $$
 $$
 be the integral of the number of changes of its indicator on lines in direction $v$ inside $B_R$, with Lebesgue measure on the perpendicular space, multiplied by $|v|$. Count changes between interval interiors, so sets of measure zero are immaterial. Set $V_0=0$. Use the same notation for total variation of a function, ignoring changes on null sets and using the usual one-sided limits. We only use bounded fixed-format functions on the balls. In each section their variations are bounded by a constant times the bound on values, using the partition into monotonicity intervals of a univariate semialgebraic function of fixed format. This partition follows also by quantifier elimination applied to local monotonicity, with the polynomial root bound in one variable.
 
-
 Take a fixed finite rooted binary decision tree. At each internal node $a$ the default decision is a fixed-format set $D_a$ in $\mathbb R^d$, selecting one child inside and the other outside. Each node carries a finite list $L_a$ of vectors in $\mathbb R^d$, with the list at a descendant contained in that at its ancestor. At leaf $\eta$ there are polynomials $p_{\eta j}$ of fixed degrees, with a fixed number of indices $j$ and arbitrary real coefficients. Write $\eta(x)$ for the default leaf. Fix a sufficiently large radius $R=\operatorname{poly}(b)$ with $R\ge 2b$. A fixed additive enlargement of $R$ is allowed below.
 
 Assume that for $R'=R+C_0$ with $C_0$ a sufficiently large fixed constant,
@@ -77,7 +76,3 @@ For a previously processed $w_j$, (3) is a bounded Lipschitz function of $\mathb
 On a line the integral over $\tau\in[0,1]$ of the variation of $\mathbf1[f>\tau]$ is the variation of $f$, by splitting into monotone pieces and adding the jumps. Integrate over lines and sum with the weights $s_j$ over the processed axes including $i$. Some $\tau\in(1/4,3/4)$ gives the required estimates simultaneously, by nonnegativity and averaging. All operations preserve fixed format with a possible increase in its constants. This proves the modification step.
 
 After the $d$ steps the two sets of changes within the default regions have all required variations. Taking their unions and differences with the default regions gives the same bounds for the two child regions. Their Gaussian changes are still $\widetilde O(1/n)$ and their allowances are still polylogarithmic. Proceed through the tree, using the nested lists for the entry condition on variations at each node. Choosing $C_0$ larger than $d$ times the depth suffices. This proves (2).
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

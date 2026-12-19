@@ -9,8 +9,6 @@ for each required fixed moment. Only finitely many such bounds need be supplied 
 
 # PROOF
 
-## Proof
-
 Use the proof of [[EMPIRICAL_STABILITY]], replacing the arguments invoking permutation symmetry by the estimates below. Start with smooth local functions with derivatives bounded by the same growth polynomial. For vectors use Euclidean norm and for scalars scale absolute value by $\sqrt n$.
 
 For a vector $v$ already computed and an earlier vector node $u$, let $J(v,u)$ be the $n$ by $n$ matrix propagating an additive change at the output of that node to $v$ by the chain rule with all earlier nodes and the Gaussian inputs unchanged. This is a sum over the directed paths of the corresponding matrix products of derivatives. Include the identity path if $v=u$. For a matrix multiplication node $u=Ma$ this notation does not perturb $M$ elsewhere. These Jacobians have operator norms bounded by $\operatorname{poly}(b)$ on the inductive good event of the proof, by the operator bounds there. They have crude $n^{O(1)}$ bounds in all fixed moments, by polynomial growth.
@@ -33,7 +31,3 @@ $$
 throughout. At the same time, for each of the internal matrices $J(v,u)$, bound the expected normalized sum of $p$th powers of singular values by a constant, as for the input Jacobians in [[EMPIRICAL_STABILITY]]. Indeed a path through a scalar has rank at most one and polylogarithmic operator norm on the good event. The remaining paths are products of normalized matrices and diagonal local derivatives. Use the singular-value product bound in that lemma and higher moments at earlier nodes. Sums over finitely many paths preserve the estimate. The argument for full input Jacobians, including the derivative at a direct occurrence of a Gaussian matrix, also works with the averaged coordinate bounds by Jensen.
 
 For a matrix output the first terms of (1) are $\widetilde O(1/\sqrt n)$ by the operator bound. The absolute normalized trace in the other terms has all required moments bounded by constants, since it is bounded by the mean singular value. Hölder in expectation and averaging over $i$ therefore bound the average of $|\mathbb E(Mv)_i|^p$ by a constant. For local operations use polynomial growth. The average of the centered moments follows from Gaussian inequality (1) of [[EMPIRICAL_STABILITY]] and the full Jacobian bounds there. This proves the induction. The smoothing, concentration of empirical moments and perturbation arguments of the lemma now apply unchanged.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

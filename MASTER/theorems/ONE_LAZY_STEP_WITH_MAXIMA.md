@@ -6,8 +6,6 @@ This proves the one-step case of Theorem 32 and a subclass of [[IS_ONE_MATRIX_PR
 
 # PROOF
 
-## Proof
-
 Use $n=N$, $c_n=\eta n^{-\sigma}=o(1)$ with the implemented learning rate, and the conventions of [[LAZY_TRAINING_WITH_POLYNOMIAL_LOSS]]. The only new issues are the public empirical bounds for an initialization followed by comparison derivatives, and the transfer of real training to finite computation. We establish both.
 
 ### Public empirical bounds
@@ -36,7 +34,3 @@ This second conditioning uses the full padded history and the public inference q
 The private simulation (8)–(13) of that proof uses only the public bounds, fixed positive private pivots, sitewise centered reference directions and the stated completion. Thus it satisfies [[LOCAL_REFERENCE_DIRECTIONS]] here as well. Its approximation and printing estimates are unaffected, since the threshold is a single additional comparison per mask. This proves the order assertion.
 
 Finally the public empirical argument with independent fresh inputs can instead be applied to just the continuous inference program on the two models, using fresh matrices directly. Its vector outputs change by $o(1)$ in empirical $L^2$ outside probability $\nu$. On rounding the change remains $o(1)$ by the training transfer and the inference bounds in [[ROUNDING_IS_NEGLIGIBLE_FOR_REGULAR_ARCHITECTURES]]. The formal zero alternative on initial inputs in [[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NO_SMALL_VECTORS]] is an identity for all parameter values. Otherwise a positive fraction of entries are bounded away from zero with probability tending to one, and this persists after the change. The trained parameter vectors themselves have the latter property by direct comparison with their draws. This gives the claimed dichotomy.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

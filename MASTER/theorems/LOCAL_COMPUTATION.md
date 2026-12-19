@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Lemma 4.** Two implementation facts enter the proof. They are the local integration and model completion arguments in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]]. Details are given here because the budget in [[ESTIMATOR]] includes Boolean gates and printing.
+**Lemma 4.** Local integration and model completion in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] must fit the [[ESTIMATOR|estimator budget]], including Boolean gates and printing.
 
 # PROOF
 
@@ -63,7 +63,3 @@ E_{P_V}\operatorname{TV}(P_{H\mid V},Q_{H\mid V})
 \le2\operatorname{TV}(P,Q).
 $$
 Insert the joint law $P_V Q_{H\mid V}$ and apply the triangle inequality. This also covers the zero-mass fallback. Add the error from the rounded bit comparisons and sum over at most $O(N^2)$ words. Since $2^{-b}$ beats every fixed inverse power of $N$, the resulting joint error is negligible. Entirely unobserved words can instead be drawn independently with the stipulated Gaussian sampler. Fully visible words require no completion.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]].

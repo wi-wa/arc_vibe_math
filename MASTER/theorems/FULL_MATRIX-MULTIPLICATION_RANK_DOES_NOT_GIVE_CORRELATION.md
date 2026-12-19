@@ -10,7 +10,7 @@ the normalised signed triangle sum. For edge sets $F$ write $\chi_F(s)=\prod_{e\
 
 **(a)** If $f(s)\in[-1,1]$ and at most $m$ triangles $\tau$ have $\widehat f(\tau)\ne0$, then $|\mathbb E[fU]|\le\sqrt{m/M}$.
 
-**(b)** A circuit with $O(N^2)$ edges, printed in $O(N^2)$ steps, computes $f(s)\in\{\pm1\}$ with $\widehat f(\tau)=1/M$ for every triangle $\tau$ and $\widehat f(F)=0$ for every other $F$ with $|F|\le3$. So the cubic part of $f$ is $U/\sqrt M$. As a trilinear form in $(B,X,Z)$ it is $M^{-1}\operatorname{tr}(BXZ^\top)$, the $N\times N$ matrix multiplication tensor after transposing $Z$, whose border rank and rank over every field are at least $N^{9/4}$. Yet
+**(b)** A circuit with $O(N^2)$ edges, printed in $O(N^2)$ steps, computes $f(s)\in\{\pm1\}$ with $\widehat f(\tau)=1/M$ for every triangle $\tau$ and $\widehat f(F)=0$ for every other $F$ with $|F|\le3$. So the cubic part of $f$ is $U/\sqrt M$. As a trilinear form in $(B,X,Z)$ it is $M^{-1}\operatorname{tr}(BXZ^\top)$. Multiplying this real form by $M$ gives the integer matrix multiplication tensor after transposing $Z$. The latter has border rank and rank at least $N^{9/4}$ over every field. Yet
 
 $$
 \mathbb E[fU]=M^{-1/2},\qquad\min_{\alpha\in\mathbb R}\mathbb E(\alpha f-U)^2=1-1/M.
@@ -38,7 +38,7 @@ $$
 
 For $K\ne\emptyset$ the sets $G_k$ are disjoint, so $|G_K|\ge7$ and $|G_K\triangle\tau(a)|\ge4$. So every coefficient of $f$ on a set of size at most three comes from the first sum, which gives the stated coefficients and cubic part $M^{-1}\sum_\tau\chi_\tau=U/\sqrt M$.
 
-The trilinear form is $M^{-1}\sum_{i,j,h}B_{ij}X_{jh}(Z^\top)_{hi}$, the matrix multiplication tensor in $(B,X,Z^\top)$. By Corollary 1.2 of [[resources/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS.md|the square exponent]], its geometric border rank over every field is at least $N^{9/4}$. Rank is at least border rank.
+Clear the denominator $M$ over $\mathbb R$ before changing fields. The resulting form $\sum_{i,j,h}B_{ij}X_{jh}(Z^\top)_{hi}$ is the matrix multiplication tensor in $(B,X,Z^\top)$. By Corollary 1.2 of [[resources/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS.md|the square exponent]], its geometric border rank over every field is at least $N^{9/4}$. Rank is at least border rank.
 
 Finally $\mathbb E[fU]=M^{-1/2}\cdot M\cdot M^{-1}=M^{-1/2}$. Since $f^2=1$, the best $\alpha$ is $\mathbb E[fU]$, which leaves $\mathbb EU^2-\mathbb E[fU]^2=1-1/M$.
 

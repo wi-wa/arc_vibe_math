@@ -10,4 +10,4 @@ By [[RELATIONS|Theorem 17]] a negative answer implies [[THE_ERROR_SUM_IS_UNBOUND
 
 **For yes.** The pair can see computations performed while printing or training.
 
-**For no.** A model of uniform bits could describe a circuit, with inference evaluating it on random input. Training only draws bits, leaving the explainer nothing to add. A positive answer would require improving on sampling across budget scales up to exponential in the number of inference inputs for estimating a random circuit’s acceptance probability. The source leans towards a negative answer.
+**For no.** A model of uniform bits could describe a circuit, with inference evaluating it on random input. Training only draws bits, leaving the explainer nothing to add. A positive answer would require improving on sampling across budget scales up to exponential in the number of inference inputs for estimating a random circuit’s acceptance probability.

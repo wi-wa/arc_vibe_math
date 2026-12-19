@@ -2,7 +2,6 @@
 
 **Lemma 20.** This extends [[GAUSSIAN_CHARTS]] to the conditional laws needed in [[ADAPTIVE_SCALAR_REDUCTIONS]]. All polynomial bounds here count the precision $B$, input descriptions and magnitude exponents as in that lemma. Include the bit length of the parameter grid. We use fixed dimension throughout.
 
-
 Let $\Theta$ be an equally spaced dyadic grid in a bounded interval, specified by the bit strings for its endpoints and mesh. The interval length and inverse mesh are at most two to the power of the input size. Let $g(y,z)$ be a bounded tuple of semialgebraic functions on $\Theta\times[-4B,4B]^d$, with the stated descriptions on the ambient real box. Put $Z\sim\mathcal N(0,I_d)$.
 
 In polynomial bit time partition $\Theta$ into polynomially many consecutive intervals of grid indices. For any such interval and any subinterval $I$, let $t\in[0,1]$ be the affine coordinate of $y$ in the convex hull of $I$, taking $t=0$ for a singleton. There is a polynomial bound $n_*$ such that for **any** integer $n\ge n_*$ the following sampling rule can be constructed in time polynomial also in $n$.
@@ -56,7 +55,3 @@ $$
 \frac{c_q d_{qm\ell}}{(n+1)^d H_m}.
 $$
 Draw the $d$ independent beta variables with parameters $(\ell_j+1,n-\ell_j+1)$ and return $F_q(y(t),v)$. Replacing $H_m$ in this law by $H(y(t))$ would give the normalised polynomial chart densities exactly, by summing over $m$. Since $H_*$ is bounded below, the two laws differ in total variation by $O_d(R^d\epsilon)$. The earlier Gaussian sampling proof then supplies the coupling. Round the cumulative probabilities conditional on $m$, approximate beta inverses on dyadic subintervals, compose the polynomials and round coefficients as in that proof. All errors and excluded probabilities can be made smaller than $2^{-B}$ in total by polynomially increasing the auxiliary precisions. This gives the functions $P_m$ as claimed.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

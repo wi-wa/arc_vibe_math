@@ -1,10 +1,10 @@
 # Classes
 
-- $\mathcal A_{\rm univ}$ contains all [[ADMISSIBLE|admissible architectures]].
-- $\mathcal A_{\rm wide}$ contains all [[REGULAR|regular]] [[WIDE_ARCHITECTURE|wide architectures]].
-- $\mathcal A_{\rm gd}$ contains all regular [[GRADIENT_ARCHITECTURE|gradient architectures]] with step count independent of $N$.
+- $\mathcal A_{\rm univ}$ consists of all [[ADMISSIBLE|admissible architectures]].
+- $\mathcal A_{\rm wide}$ consists of all [[REGULAR|regular]] [[WIDE_ARCHITECTURE|wide architectures]].
+- $\mathcal A_{\rm gd}$ consists of all regular [[GRADIENT_ARCHITECTURE|gradient architectures]] with step count independent of $N$.
 
-A wide or gradient architecture is **scalar-free** if no inference instruction uses a scalar operand and, when $n\ge1$, no loss instruction does either. Write $\mathcal A^\circ_{\rm wide}$ and $\mathcal A^\circ_{\rm gd}$ for the respective scalar-free subclasses.
+A wide or gradient architecture is **scalar-free** if no inference instruction reads a scalar variable and, when $n\ge1$, no loss instruction does either. Fixed rational coefficients are allowed. Write $\mathcal A^\circ_{\rm wide}$ and $\mathcal A^\circ_{\rm gd}$ for the respective scalar-free subclasses.
 
 For a scalar-free gradient architecture with $n\ge1$, put $\sigma=1$ if the loss is written by a vector mean and $\sigma=\frac12$ otherwise, and call $N^\sigma$ the **critical rate**. The architecture is **lazy** if $n=0$ or $\eta N^{-\sigma}\to0$. Write $\mathcal A^\circ_{\rm lazy}$ for the lazy members of $\mathcal A^\circ_{\rm gd}$.
 
@@ -16,19 +16,14 @@ $$
 
 # RELATION TO MOTIVATION
 
-[[motivation|M5 and M6]] motivate different classes. [[NO_POLYNOMIAL_ADVANTAGE_ON_ALL_CIRCUITS|Theorem 14]] limits claims for all circuits.
+[[motivation|M5 and M6]] motivate the restrictions. The following results distinguish the classes.
 
-For [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] and [[SAMPLING_IS_NOT_MECHANISTIC_ON_RELU_NETWORKS|Theorem 31]], only the final scalar matters. Fresh randomness enters through Gaussian vectors and matrices. Entrywise operations and Gaussian matrix products end in a mean or linear readout, as in [[resources/TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS/TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS.md|tensor programs]] and [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.md|ARC’s MLPs]]. [[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NO_SMALL_VECTORS|Theorem 11]] gives the vector dichotomy.
+- For $\mathcal A^\circ_{\rm wide}$, [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] gives every order without advice. [[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NO_SMALL_VECTORS|Theorem 11]] excludes small vectors and [[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NOISE_OF_THE_NATURAL_SCALE|Theorem 23]] gives the natural noise scale.
+- For $\mathcal A^\circ_{\rm lazy}$, [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]] gives every order with at most one step, with no maximum in the loss, or with $\eta N^{-\sigma}=O(b^{-C})$. [[LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 10]] covers the remaining rates.
+- In $\mathcal A^\circ_{\rm gd}$, the critical rate can produce a small vector ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]). A tuned rate gives sharp selection ([[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]]), tying order zero to the [[ORDER_0_FOR_THE_SELECTION_IS_A_QUESTION_ABOUT_MATRIX_PRODUCTS|Gaussian trace problem]].
+- For $\mathcal A_{\rm gd}$, [[BATCHED_SAMPLING_COMES_WITHIN_A_VANISHING_POWER_OF_EVERY_ORDER|Theorem 25]] approaches the target at high orders. [[TRAINED_WIDE_NETWORKS_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Conjecture 3]] lists the known exact cases. [[IS_ONE_MATRIX_PRODUCT_ENOUGH|Question 4]] asks whether every positive order holds.
+- For $\mathcal A_{\rm univ}$, [[NO_POLYNOMIAL_ADVANTAGE_ON_ALL_CIRCUITS|Theorem 14]] gives a conditional obstruction for a **universal** pair. [[IS_ADVICE_ENOUGH|Question 8]] allows a separate pair for each architecture.
 
-**A ladder.** Each class has a theorem or a conjecture, and proven phenomena separate the classes.
-- $\mathcal A^\circ_{\rm wide}$: every order without advice (Theorem 22), with noise of the natural scale ([[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NOISE_OF_THE_NATURAL_SCALE|Theorem 23]]).
-- $\mathcal A^\circ_{\rm lazy}$: no small vectors for losses without a maximum ([[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS|Theorem 30]]). Every order holds when the loss has no maximum or the rate is $O(b^{-C})$ ([[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]]), and [[LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 10]] asks for the remaining rates.
-- $\mathcal A^\circ_{\rm gd}$: one step at the critical rate makes a small vector with a common random factor ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]), and a tuned rate gives sharp selection ([[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]]).
-- $\mathcal A_{\rm gd}$: batching comes within a vanishing power of every order ([[BATCHED_SAMPLING_COMES_WITHIN_A_VANISHING_POWER_OF_EVERY_ORDER|Theorem 25]]). Without live square products every order holds from some order on ([[WITHOUT_SQUARE_PRODUCTS_GRADIENT_ARCHITECTURES_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Theorem 26]]). Two dense window layers reach every order from two on ([[TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO|Theorem 33]]). [[TRAINED_WIDE_NETWORKS_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Conjecture 3]] and [[IS_ONE_MATRIX_PRODUCT_ENOUGH|Question 4]] ask for more.
-- $\mathcal A_{\rm univ}$: Theorem 14.
+The [[GRADIENT_ARCHITECTURE|gradient update]] explains the critical rate. At $\eta=N^\sigma$ an order-one rescaled gradient gives an order-one change per coordinate. Unused parameters stay fixed. Below this rate [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS|Theorem 30]] preserves the vector dichotomy for losses without maxima.
 
-**Small scales.** Every known obstruction needs a small scale. Scalar operands, a tuned rate or the critical rate allow narrow windows, and a single fresh number can then simulate many unrelated passes. See [[ORDER_0_FOR_THE_SELECTION_IS_A_QUESTION_ABOUT_MATRIX_PRODUCTS|Theorem 13]] and [[THE_GAUSSIAN_TRACE_NEEDS_MORE_THAN_NEAR-QUADRATIC_TIME|Conjecture 5]] for the order-zero obstruction. Training computes scalars through terms of size $\eta N^{-\sigma}$ ([[GRADIENT_ARCHITECTURE|Definition 17]]). Below the critical rate these vanish and Theorem 11's dichotomy survives (Theorem 30).
-
-**Why the critical rate.** At $\eta=N^\sigma$ one step moves every vector parameter by order one. Lazy training includes the kernel regime: a row-product loss at a constant rate moves the output by order one, while every vector parameter moves by $N^{-1/2}$.
-
-**Why a fixed step count.** Training of length $t_T\ge N^{k+1}t_I$, up to logarithms, lets advice buy order $k$ ([[RELATIONS|Theorem 17]](d)). Every-order statements over a fixed number of steps are immune to this.
+A fixed step count limits how much sampling training can pay for. [[RELATIONS|Theorem 17(d)]] gives order $k$ when $t_T/t_I$ reaches $N^{k+1}$ up to logarithms. Here $t_T=\widetilde O(N^2)$, so this argument alone cannot give every order.

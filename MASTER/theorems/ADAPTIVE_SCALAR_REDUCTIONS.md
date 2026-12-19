@@ -2,7 +2,6 @@
 
 **Lemma 21.** This gives another positive case of [[IS_ONE_MATRIX_PRODUCT_ENOUGH]]. The parameter of a reduction may itself be the result of earlier random reductions. Its distribution need not be continuous.
 
-
 Let $A\in\mathcal A_{\rm gd}$ of [[CLASSES]]. Consider real inference as in [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]], with dyadic approximations of coefficients and normalisations. Allow a fixed number of stages, each supplied with a scalar $y$ computed by the preceding program, and a block $Z_i$ of boundedly many new independent standard normals at each site $1\le i\le N$. A stage forms a fixed tuple
 $$
 G_i=g_i(y,Z_i)
@@ -96,7 +95,3 @@ Finally (4) is $\widetilde O(N^k t_I)$ by the live-vector and live-square bounds
 ## Scope
 
 A reduction such as $\sum_i (Z_i-\operatorname{mean}Z)_+$ with the same draws used twice does not directly have the stated independent-stage form. Nor does the theorem treat arbitrary local functions of two or more independent previously computed scalar parameters, or a maximum of many dense model responses that drives another model product.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

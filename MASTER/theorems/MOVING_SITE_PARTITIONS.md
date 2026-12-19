@@ -2,7 +2,6 @@
 
 **Lemma 39.** This extends the method of [[PERMUTATION_AVERAGED_QUERIES]] for [[IS_ONE_MATRIX_PRODUCT_ENOUGH]]. Which sites can be permuted together may depend on the model and on private data drawn in a simulation. In particular the partition can be obtained by affine tests on several fresh numbers with arbitrary public coefficients. Even singleton classes are allowed.
 
-
 Use the representation, notation and hypotheses 1, 3 and 4 in [[PERMUTATION_AVERAGED_QUERIES]]. Fix $k\ge1$. Replace hypothesis 2 by the following assumptions.
 
 * The seed in the independent simulation includes a variable $T$. Conditional on $\Theta,T$, the joint law of the query directions, responses and output is invariant under every simultaneous site permutation preserving a partition $P(\Theta,T)$. The output is fixed by the permutation. The site labels specifying this partition belong to a fixed list of $\widetilde O(1)$ names. The labels can be included in the independent simulation at the stated cost, with negligible probability of a discrepancy. The variable $T$ itself can have arbitrary distribution given $\Theta$.
@@ -87,7 +86,7 @@ $$
 $$
 for some $\eta>0$ because $d<4k$. If the alternative ordering hypothesis is used, this last bound is given directly. Apply (1) of [[MOVING_VERTEX_WEIGHTS]] with $0<\epsilon<\min(\eta,1/4)$. Since $k\ge1$, this gives $\widetilde O(n^{k+2})$ cost and printing also for all the $s_\pi=1$ terms. The masks and the scalar simulation weights stay associated with their simulations through the ordering. The exceptional failure probability of the ordering or capacities is negligible, and on failure use a bounded output.
 
-The numerical and small-width argument of [[PERMUTATION_AVERAGED_QUERIES]] applies. In particular the dyadic matrix sums can be done exactly on the coupled approximations, as in [[MOVING_VERTEX_WEIGHTS]]. The site averages use positive integer denominators of polynomial size on realizable assignments. This proves the theorem.
+The numerical and small-width argument of [[PERMUTATION_AVERAGED_QUERIES]] applies. In particular the dyadic matrix sums can be done exactly on the coupled approximations, as in [[MOVING_VERTEX_WEIGHTS]]. The site averages use positive integer denominators of polynomial size on realizable assignments.
 
 ## Application to affine tests with narrow linear ramps
 
@@ -113,7 +112,3 @@ For precision in this partition argument, use the ranks in site order among the 
 Here are the checks for the directions in (1). Divide by the common scale one or $q$ before analysing the new input, and denote the rescaled weights by $w^*$. Given the past, $x\odot w^*$ has independent centered normal entries with variances in $[1,4]$. Its coordinates and its projections along the boundedly many previous unit directions are bounded by polylogarithms outside probability $\nu$. Its class sums are $\widetilde O(\sqrt{|J|})$ by the same conditional tail bound, for every class at once. Its norm is at least $\sqrt n/2$ except on exponentially small probability, by comparison with the original normal vector. Removing the previous projections in the same orientation therefore leaves norm at least $\sqrt n/3$ on the good event. The coordinate and sum bounds persist by induction, since the projection coefficients are polylogarithmic and the previous normalized directions obey (1). Normalising gives (1) for the new direction. At an exactly zero remainder an independent Gaussian completion as in [[PERMUTATION_AVERAGED_QUERIES]] maintains symmetry.
 
 Finally $q\ge n^{-B}$ outside probability $O(n^{(1-B)/2})$, since $n(\operatorname{mean}z)^2$ is the square of a standard normal. Take $B$ as large a fixed constant as required for the desired accuracy. The actual unscaled Gram remainders are thus bounded below by an inverse polynomial outside the chosen error probability. This gives the precision hypothesis by the untrained-case argument of [[PERMUTATION_AVERAGED_QUERIES]], with guard bits and clipping on numerical failure. The smoothing hypothesis follows from polynomial Lipschitz bounds of the original real program in the model matrices, also for the dummy modification since it is triggered independently of those matrices. This proves the application.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

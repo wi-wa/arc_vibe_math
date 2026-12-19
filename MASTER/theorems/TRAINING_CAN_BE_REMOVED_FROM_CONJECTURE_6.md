@@ -14,7 +14,7 @@ bits. Consequently these statements are equivalent.
 
 # PROOF
 
-Let $T=t_T$, $s_*=t_I$. We have $z_N\le T$ and every remaining training input is a model node. Use [[ONE_OUTPUT_BIT|Theorem 3]] retaining the original circuit. The new inference cost $s$ lies between $s_*$ and $Cs_*$ and training inputs are unchanged. Write $p=\mu_N(W)$ for the bit mean and $q$ for the inference coin count. Take the largest power of four $R\le\max(1,T/s)$ and $d=\sqrt R$. Thus $T+s=\Theta(Rs)$.
+Let $T=t_T$, $s_*=t_I$. We have $z_N\le T$ and every remaining training input is a model node. Use [[ONE_OUTPUT_BIT|Theorem 3]] retaining the original circuit. The new inference cost $s$ lies between $s_*$ and $Cs_*$ and training inputs are unchanged. Write $p=\mu_N(W)/2$ for the new bit mean and $q$ for the inference coin count. Take the largest power of four $R\le\max(1,T/s)$ and $d=\sqrt R$. Thus $T+s=\Theta(Rs)$.
 
 ## Amplified mean
 

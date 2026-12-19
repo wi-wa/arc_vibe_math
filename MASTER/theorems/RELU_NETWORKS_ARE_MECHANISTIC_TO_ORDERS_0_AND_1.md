@@ -95,6 +95,6 @@ The last row only reads the last vector. Conditioning gives $\mathbb E\|H_\ell\|
 
 # RELATION TO MOTIVATION
 
-This extends [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.md|polynomial cumulant propagation]] to ReLU. At $d=2$ over $16\le N\le512$, the source reports $Ne_0$ between $0.027$ and $0.038$, $N^2e_1$ between $0.059$ and $0.080$, and $V_N$ between $0.046$ and $0.057$. These tests leave the need for the logarithmic factor unresolved.
+This extends [[resources/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING.md|polynomial cumulant propagation]] to ReLU. At $d=2$ over $16\le N\le512$, the reported simulations give $Ne_0$ between $0.027$ and $0.038$, $N^2e_1$ between $0.059$ and $0.080$, and $V_N$ between $0.046$ and $0.057$. These tests leave the need for the logarithmic factor unresolved.
 
 [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] extends the result to every order on all of $\mathcal A^\circ_{\rm wide}$. The explicit formulas here remain useful, and the order-one cost $N^{9/4+\delta}$ lies below the order-one budget $N^3$.

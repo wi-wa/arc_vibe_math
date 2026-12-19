@@ -18,7 +18,7 @@ Call a vector *small* if it is nonzero with probability bounded away from zero a
 
 **(a)** $y$ is small in real and in $b$-bit arithmetic. It is nonzero with probability tending to one, $\#\{i:|y_i|>\varepsilon\}=O_P(\varepsilon^{-2})$ for each fixed $\varepsilon>0$, and $\max_i|y_i|=O_P(\sqrt{\ln N/N})$.
 
-**(b)** Its scale has a common random factor: $y=N^{-1/2}Gh$, where given $d$ the entries of $h$ are independent $N(0,m)$, and $G=\sqrt N(1-m)$ converges in law to $N(0,2)$.
+**(b)** For real Gaussian draws in exact arithmetic its scale has a common random factor: $y=N^{-1/2}Gh$, where given $d$ the entries of $h$ are independent $N(0,m)$, and $G=\sqrt N(1-m)$ converges in law to $N(0,2)$.
 
 **(c)** $A_{{\rm crit},c}\in\mathcal A^\circ_{\rm gd}$ and $V_N=2N^{-2}+O(N^{-3})$.
 
@@ -54,11 +54,17 @@ $$
 \#\{i:|y_i|>\varepsilon\}\le\varepsilon^{-2}(1-m)^2\|h\|^2=\varepsilon^{-2}G^2\operatorname{mean}(h\odot h)=O_P(\varepsilon^{-2}),
 $$
 
-and $\max_i|y_i|=N^{-1/2}|G|\max_i|h_i|=O_P(\sqrt{\ln N/N})$. The $b$-bit case follows from the transfer below, since rounding moves every entry by $N^{O(1)}2^{-b}$ with probability tending to one.
+and $\max_i|y_i|=N^{-1/2}|G|\max_i|h_i|=O_P(\sqrt{\ln N/N})$. The transfer below moves each entry by $N^{O(1)}2^{-b}$ with high probability. Since $\sqrt N y_1=G h_1$ converges in law to a product of independent nondegenerate normals, its limit has no atom at zero. Thus rounding preserves nonvanishing with high probability as well as both size bounds.
 
 ## (c)
 
-Given the model, $\operatorname{Var}_xS=\operatorname{mean}(y\odot y)/N$. Averaging $h$ given $d$ gives $V_N=\mathbb E[(1-m)^2m]/N$ in real arithmetic. Since $\mathbb E(1-m)^2=2/N$ and $\mathbb E(m-1)^3=8/N^2$, this equals $2N^{-2}+8N^{-3}$. Every written entry, gradient intermediates included, is a sum of boundedly many products of boundedly many factors among entries of $d,p,M,x,h$, the scalar $m$ and constants bounded in $N$, so its fixed moments are bounded.
+Before clamping, $\operatorname{Var}_xS=\operatorname{mean}(y\odot y)/N$. Averaging over $h$ given $d$, then over $d$, gives $\mathbb E\operatorname{Var}_xS=\mathbb E[(1-m)^2m]/N$. Since $\mathbb E(1-m)^2=2/N$ and $\mathbb E(m-1)^3=8/N^2$, this equals $2N^{-2}+8N^{-3}$. Clamping changes this by less than any inverse power. Indeed $S-1$ is conditionally Gaussian, and for each fixed integer $j\ge1$,
+$$
+\mathbb E|S-1|^{2j}
+=(2j-1)!!\,N^{-j}\mathbb E\big[(1-m)^{2j}\operatorname{mean}(h\odot h)^j\big]
+=O_j(N^{-2j}).
+$$
+Here $\mathbb E|m-1|^{4j}=O_j(N^{-2j})$ by expanding the centred sum, and conditional Gaussian moments bound all fixed moments of $\operatorname{mean}(h\odot h)$. Apply this on $|S-1|\ge1$ and use the two-draw variance identity. The same moment bounds, the update formulas and Jensen's inequality for means bound the written entries and reverse intermediates.
 
 Couple all entries as in [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS|Theorem 8]]. Gaussian tails up to a grid shift and a cell give uniformly bounded fixed moments. With probability tending to one all inputs are $O(\sqrt b)$, and the polynomial training and inference amplify errors by only $N^{O(1)}$, so no intermediate clamp is reached for large $N$. On the complement use Hölder with polynomial moments. Exact and discrete quantities then agree in each fixed $L^a$ up to every inverse power. With [[ROUNDING_IS_NEGLIGIBLE_FOR_REGULAR_ARCHITECTURES|Theorem 4]] for the output, this transfers the moment bounds and $V_N$. Dense templates cost at least quadratic size and print linearly.
 
@@ -84,13 +90,13 @@ $$
 \lambda=\sqrt{2/\pi}\,G^2\operatorname{mean}(h\odot h)(1+o_P(1)),
 $$
 
-which converges in law to $a\chi^2_1$, since $\operatorname{mean}(h\odot h)\to1$ in probability. For $X\sim\chi^2_1$, $\mathbb EXe^{-sX}=(1+2s)^{-3/2}$. Bounded convergence gives $\Pr(K=1)\to\mathbb E\lambda e^{-\lambda}=a(1+2a)^{-3/2}$.
+which converges in law to $a\chi^2_1$, since $\operatorname{mean}(h\odot h)\to1$ in probability. For $X\sim\chi^2_1$, $\mathbb EXe^{-sX}=(1+2s)^{-3/2}$. Since $s e^{-s}$ is bounded and continuous on $[0,\infty)$, $\Pr(K=1)\to\mathbb E[aXe^{-aX}]=a(1+2a)^{-3/2}$.
 
 On $\{K=1\}$ with active index $j$, $v=v_je_j$. Every normalised product of $v\odot x_0$ with an untouched matrix is then $x_{0j}$ times the same product of $v$. Substituting into the downstream gives the formulas of Theorem 12(b).
 
 ## (e)
 
-The density of the product of two independent standard normals is $K_0(|z|)/\pi$, and $K_0(z)=\ln(1/z)+O(1)$ as $z\to0$. So
+Integrating the product density in [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24, Windows]] gives
 
 $$
 P(s):=\Pr(|uw|<s)=\frac2\pi\,s\ln(1/s)\,(1+o(1))\qquad(s\to0).
@@ -102,7 +108,9 @@ $$
 \sum_iy_i^2\ln(1/y_i^2)=G^2\operatorname{mean}(h\odot h)\ln N-G^2\Big(\ln(G^2)\operatorname{mean}(h\odot h)+\operatorname{mean}\big(h\odot h\odot\ln(h\odot h)\big)\Big),
 $$
 
-and the second term is $O_P(1)$. Hence $\mathbb E[J\mid d,M]=\frac2\pi G^2\ln N\,(1+o_P(1))+O_P(1)$. The conditional variance is at most the conditional mean, so Chebyshev gives $J/\ln N-\frac2\pi G^2\to0$ in probability. Part (b) gives the limit law, and $2^J=N^{J\ln2/\ln N}$. $\square$
+and the second term is $O_P(1)$. Hence $\mathbb E[J\mid d,M]=\frac2\pi G^2\ln N\,(1+o_P(1))+O_P(1)$. The conditional variance is at most the conditional mean, so Chebyshev gives $J/\ln N-\frac2\pi G^2\to0$ in probability. Part (b) gives the limit law, and $2^J=N^{J\ln2/\ln N}$.
+
+Under the coupling, all thresholds and tested values in (d) and (e) move by at most $\delta=N^{O(1)}2^{-b}$ outside a negligible event. Conditional on $y$, the probability of a test within $2\delta$ of its threshold is $O(\delta)$ for $|r_i|$ and $O(\delta\log(1/\delta))$ for $|u_iw_i|$, by the decreasing density above. A union bound transfers both counts. The identities in (d) use exact downstream arithmetic. $\square$
 
 # RELATION TO MOTIVATION
 

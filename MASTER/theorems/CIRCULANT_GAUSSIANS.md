@@ -2,7 +2,6 @@
 
 **Lemma 14.** Here and in [[FIRST_DENSE_PRODUCT]], $\widetilde O$ allows a fixed power of $1+\log N$, and $\nu$ denotes a quantity of size $O_D(N^{-D})$ for every constant $D$. The precision parameter $b$ is as in [[WIDE_ARCHITECTURE]]. Write $\phi_X$ for a characteristic function.
 
-
 There is a uniform sampler of a dyadic random variable $Z$ with the following properties.
 
 1. $Z$ is a sum of $\operatorname{poly}(b)$ functions of independent uniform variables, each on a cyclic group of power-of-two order $\operatorname{poly}(b)$. All tables are dyadic with bit lengths $\operatorname{poly}(b)$. They take $\operatorname{poly}(b)$ bit operations to prepare. Also $|Z|\le\operatorname{poly}(b)$.
@@ -112,7 +111,3 @@ Its characteristic function differs from $e^{-t^2/2}$ by $O(2^{-d})$ for $|t|\le
 Smooth both $Z_*$ and a standard normal by a Gaussian of standard deviation $\delta=e^{-d/40}$. Fourier inversion bounds the uniform density difference by $O(\delta^{-1}e^{-d/8})$ plus a superexponentially small Gaussian tail beyond $2^d$. Integrating on $[-1/\delta,1/\delta]$ and using the bounded second moments outside gives total variation $O(e^{-d/20})$. Couple the smoothed variables by matching their common density and then recover the unsmoothed variables from the respective conditional laws. On the match the squared difference is at most twice the sum of the squared smoothing noises. Off the match use Cauchy–Schwarz and polynomially bounded fourth moments, since $|Z_*|=O(Q\log Q)$ deterministically. This proves $\mathbb E|Z_*-G|^2\le e^{-c d}$ for some $c>0$.
 
 Finally approximate the amplitudes by (4) and $c_d$ by dyadic bisection with error at most $2^{-d}$. The change is at most $2^{-d}\operatorname{poly}(d)$ uniformly. The resulting $Z$ has the required additive form, because every $J_{jh}$ can be drawn as $\mathbf1[U<j]$ on a separate uniform cyclic factor of order $Q$. This concludes the proof.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

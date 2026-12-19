@@ -96,9 +96,9 @@ Since $\lambda_x\le5$, $1-\langle e_x,e_{x'}\rangle^2\ge9c_1/(25\sqrt J)$, and $
 
 ## Noise
 
-Clamping is $1$-Lipschitz, so $\operatorname{Var}(S\mid W)\le\mathbb E[(S-\operatorname{clamp}(q^{2p}P(\langle G,e_*\rangle)))^2\mid W]\le25q^{4p}\mathbb E_xP(\langle G,e_x\rangle)^2$. For fixed $x$ and $U$, $\langle G,e_x\rangle$ is standard normal, so $V_N\le25\cdot\frac{16}{15}\varphi(0)\mathbb Eq^{4p+5}\le CN^{-(4p+5)}$ since $q\le\zeta/N$.
+Write $Y=\operatorname{clamp}(S)$ for the real output. Clamping is $1$-Lipschitz, so $\operatorname{Var}(Y\mid W)\le\mathbb E[(Y-\operatorname{clamp}(q^{2p}P(\langle G,e_*\rangle)))^2\mid W]\le25q^{4p}\mathbb E_xP(\langle G,e_x\rangle)^2$. For fixed $x$ and $U$, $\langle G,e_x\rangle$ is standard normal, so $V_N\le25\cdot\frac{16}{15}\varphi(0)\mathbb Eq^{4p+5}\le CN^{-(4p+5)}$ since $q\le\zeta/N$.
 
-For the lower bound use $V_N=\frac12\mathbb E(S-S')^2$ for inputs $x,x'$ sharing $W$. On $E_1$ the model-only term cancels and
+For the lower bound use $V_N=\frac12\mathbb E(Y-Y')^2$ for inputs $x,x'$ sharing $W$. On $E_1$ clamping is inactive, the model-only term cancels and
 
 $$
 \mathbb E_G(S-S')^2\ge2q^{4p}\lambda_x\lambda_{x'}\big(\mathbb EP(Z)^2-\mathbb EP(Z_1)P(Z_2)\big),
@@ -120,7 +120,7 @@ $$
 \tfrac{29}{30}(2n)^{-1/4}\varphi(1)\tfrac43q^3\le|\widehat A_n|\le\tfrac{31}{30}(\pi n/2)^{-1/4}\varphi(0)\tfrac43q^3.
 $$
 
-On the band of even $n$ with $1/32\le nq^2\le1/16$ there are at least $1/(64q^2)-1$ terms, each with $n^{-1/2}\ge4q$. Hence $\sum_{\rm band}\widehat A_n^2\ge c_2q^5$ for small $q$. Also $\sum_{n\le M_0}\widehat A_n^2\le Cq^6\sqrt{M_0}$ whenever $M_0q^2\le1/16$.
+On the band of even $n$ with $1/32\le nq^2\le1/16$ there are at least $1/(64q^2)-1$ terms, each with $n^{-1/2}\ge4q$. Hence $\sum_{\rm band}\widehat A_n^2\ge c_2q^5$ for small $q$. Also $\sum_{n\le M_0}\widehat A_n^2\le Cq^6\sqrt{M_0}$ whenever $M_0\ge1$ and $M_0q^2\le1/16$.
 
 For unit vectors $e,e'$, $\mathbb E_G\,\mathrm{He}_n(\langle G,e\rangle)\mathrm{He}_{n'}(\langle G,e'\rangle)=\delta_{nn'}n!\langle e,e'\rangle^n$.
 
@@ -139,7 +139,7 @@ $$
 1-Ne^{-(l-1)/(5N)}\le\|v_x\|^2\le1,\qquad0\le v_x^\top v_{x'}\le\langle e_x,e_{x'}\rangle^{l-1}.
 $$
 
-These hold for all inputs, chosen or random. Let $\varepsilon_N=5(N^C+1)(4/5)^l+N^{C+1}e^{-(l-1)/(5N)}$, which is $\nu$. Block I has squared norm at least $((1-s)\|\omega\|^2-\varepsilon_N)^2\ge(1-s)^2/4-\varepsilon_N^2$. $K$ is symmetric of rank at most $R$ with $|\operatorname{tr}K-s|\le\varepsilon_N$. Cauchy–Schwarz on its eigenvalues gives $\|K\|_F^2\ge(\operatorname{tr}K)^2/R$, and $\|K-D\|_F^2\ge\|K\|_F^2/2-\|D\|_F^2$. The two blocks together are at least
+These hold for all inputs, chosen or random. Let $\varepsilon_N=5(N^C+1)(4/5)^l+N^{C+1}e^{-(l-1)/(5N)}$, which is $\nu$. By the reverse triangle inequality, Block I has squared norm at least $(|1-s|\|\omega\|^2-\varepsilon_N)_+^2\ge(1-s)^2/4-\varepsilon_N^2$ for large $N$. $K$ is symmetric of rank at most $R$ with $|\operatorname{tr}K-s|\le\varepsilon_N$. Cauchy–Schwarz on its eigenvalues gives $\|K\|_F^2\ge(\operatorname{tr}K)^2/R$, and $\|K-D\|_F^2\ge\|K\|_F^2/2-\|D\|_F^2$. The two blocks together are at least
 
 $$
 \frac{(1-s)^2}4+\frac{s^2}{4R}-\|D\|_F^2-2\varepsilon_N^2\ge\frac1{4(R+1)}-\|D\|_F^2-2\varepsilon_N^2.
@@ -204,11 +204,13 @@ $$
 
 Since $M_0q^2\le1/16$, the first term is $O(q^{22}N^{-k})$. Pairs without an opposite coordinate have probability at most $e^{1/4}2^{-J}<e^{1/4}N^{-k-1}$. Otherwise separation holds off matrix events of probability $\nu$, since $J\le(1+\ln N)^5$, and then $\langle e_x,e_{x'}\rangle^{M_0}\le e^{-c_dC_0(1+\ln N)}\le N^{-k-1}$ for $C_0\ge(k+1)/c_d$. The contribution is $O(N^{-22-k})$. Compute the $\widehat A_n$ to precision $2^{-2b}$ by integrating the Taylor expansion of $\varphi$ on $[-q,q]$ exactly and evaluate $P_\le$ by the three-term recurrence. Each sample costs $O(N^2+M_0)$, so the total is $\widetilde O(N^{k+2})$.
 
-Summing, the real error is $O((1+\ln N)^5N^{-22-k})+\nu\le K(1+\ln N)^KV_N/N^{k+1}$ at cost $\widetilde O(N^{k+2})\le\widetilde O(N^kt_I)$. The estimator runs on the printed model under the coupling above. Each test compares $\zeta$, $q|T|-|u_iv_i|$ or $q|T|-q^2-|u_iv_i|$ with a threshold, and these have densities $N^{O(1)}(1+|\ln t|)$ there. So branches agree with the real ones off probability $\nu$. Within a branch, computed values move by at most $2^{-b/2}$ off events of probability $\nu$. Indeed $|\mathrm{He}_n(t)|\le1.1\sqrt{n!}e^{t^2/4}$ bounds the Lipschitz constants by $2^{b/4}$ where $|\langle G,e_x\rangle|\le\ln N$. Outputs are clipped to $[0,2]$, so the bound transfers with an added $\nu$, absorbed by regularity. Print uniformly with masks and sorting networks as in Theorem 8. Below the budget threshold use [[SAMPLING_THEN_ENUMERATION|Theorem 5]], and cover finitely many widths by enlarging $K$. No advice is used, proving (c).
+Summing, the real error is $O((1+\ln N)^5N^{-22-k})+\nu\le K(1+\ln N)^KV_N/N^{k+1}$ at cost $\widetilde O(N^{k+2})\le\widetilde O(N^kt_I)$. The estimator runs on the printed model under the coupling above. Use a dyadic logarithm in the cutoffs and sample counts, enlarging constants as needed. The probability of $q<2^{-\alpha b}$ is $O(\sqrt N\,2^{-\alpha b/2})=\nu$ for any fixed $\alpha>0$. Reject such inputs. The $\chi_1^2$ density bounds the probability of a change in the upper cutoff for $q$. Conditional on $z,T$, a window test within $\delta=N^{O(1)}2^{-b}$ of either threshold has probability at most $F_*(2\delta)=\nu$ by concavity. Fresh saturation tests have bounded density conditional on $q$. A union bound gives agreement off probability $\nu$.
+
+For $q\ge2^{-\alpha b}$, normalising the directions amplifies input errors by at most $N^{O(1)}q^{-O(1)}$. Choose $\alpha$ small enough that this is at most $2^{b/8}$ for large $N$. Conditional on the directions, all Gaussian readout arguments lie in $[-\ln N,\ln N]$ off probability $\nu$. There $|\mathrm{He}_n(t)|/\sqrt{n!}\le1.1e^{t^2/4}$ and $\mathrm{He}'_n=n\mathrm{He}_{n-1}$ bound the normalised values and derivatives through $M_0$ by $2^{b/4}$ for large $N$. The coefficients vary Lipschitzly in $q$ by Cauchy–Schwarz and $|\partial_q P|\le2$ almost everywhere. Use polynomially many guard bits in $b$ for the polynomial degrees and coefficient lengths involved. The total change is at most $2^{-b/2}$ for large $N$. Outputs are clipped to $[0,2]$, so the bound transfers with an added $\nu$, absorbed by regularity. Print uniformly with masks and sorting networks as in Theorem 8. Below the budget threshold use [[SAMPLING_THEN_ENUMERATION|Theorem 5]], and cover finitely many widths by enlarging $K$. No advice is used, proving (c).
 
 # RELATION TO MOTIVATION
 
-The first limitation of [[MECHANISTIC_TO_ORDER_K|Definition 14]] is that accuracy alone gives no structural test. Parts (b) and (c) make this concrete at every order. On $A_{{\rm win},1}$ an advice-free estimator attains each order $k$. Forward-pass forms need about $N^{k+1}$ passes for order $k$, no fewer than independent sampling up to logarithms. This holds even when coefficients and inputs see every weight except the readout. [[SAMPLING_IS_NOT_MECHANISTIC_ON_RELU_NETWORKS|Theorem 31]] proves the same for ReLU networks. [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] separates only at its single order $p$, with pass bound $cN^{p+3/4}$.
+The first limitation of [[MECHANISTIC_TO_ORDER_K|Definition 14]] is that accuracy alone gives no structural test. Parts (b) and (c) make this concrete at every order. On $A_{{\rm win},1}$ an advice-free estimator attains each order $k$. With a polynomial bound on the sum of absolute coefficients, forward-pass forms need about $N^{k+1}$ passes even when coefficients and inputs see every weight except the readout. [[SAMPLING_IS_NOT_MECHANISTIC_ON_RELU_NETWORKS|Theorem 31]] gives the same pass bound for ReLU networks with arbitrary coefficients independent of training. [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] separates only at its single order $p$, with pass bound $cN^{p+3/4}$.
 
 The model-only term penalises coefficient sums other than one. The input-dependent term spreads the conditional mean over many directions, each pass adding rank one in Block II. The estimator reads the readout twice: through the exact model-only term and through Hermite truncation of the window. The readout enters through the window $P$, so side information on the other weights does not help forms. With a linear readout it would make $N$ passes exact.
 

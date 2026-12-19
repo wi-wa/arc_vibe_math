@@ -1,8 +1,8 @@
 # STATEMENT
 
-**Theorem 13.** **(a)** Suppose that at $q(N)=N$ an algorithm for the [[GAUSSIAN_TRACE_PROBLEM|Gaussian trace problem]] costs at most $N^2(1+\ln N)^K$ and has error at most $K(1+\ln N)^KN^{-1/2}$. Then $A_{{\rm sel},0}$ from [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] has an advice-free estimator mechanistic to order zero.
+**Theorem 13.** **(a)** Suppose that at $q(N)=N$ an algorithm for the [[GAUSSIAN_TRACE_PROBLEM|Gaussian trace problem]] costs at most $N^2(1+\ln N)^K$ and has error at most $K(1+\ln N)^KN^{-1/2}$ for all sufficiently large $N$. Then $A_{{\rm sel},0}$ from [[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]] has an advice-free estimator mechanistic to order zero.
 
-**(b)** If this architecture has a pair mechanistic to order zero, then for $q(N)=\max(1,\lfloor\lceil N^{3/4}\rceil/8\rfloor)$ there are $K$ and a trace algorithm of cost at most $N^2(1+\ln N)^K$ and error at most $K(1+\ln N)^K N^{-1/4}$.
+**(b)** If this architecture has a pair mechanistic to order zero, then for $q(N)=\max(1,\lfloor\lceil N^{3/4}\rceil/8\rfloor)$ there are $K$ and a trace algorithm with, for all sufficiently large $N$, cost at most $N^2(1+\ln N)^K$ and error at most $K(1+\ln N)^K N^{-1/4}$.
 
 # PROOF
 
@@ -31,7 +31,7 @@ Elsewhere condition on differences outside $\alpha,\beta$. The allowed parallelo
 
 ## From the square trace to the selector
 
-Return one outside $K=1$. On this event $h_i(x)=D_i^2(t_i^3-(x-u_i)^2)_+$ and the target shift is $N^{-5/2}\operatorname{tr}(BAHC^\top)$. With negligible failure $\|H\|_{\rm op}\le L/2$ for $L=N^{-19/2}(1+\lceil\log_2N\rceil)^c$ with large fixed $c$. Heights are $\widetilde O(N^{-9/2})$, half-widths $\widetilde O(N^{-3/4})$, and each interval meets at most $\widetilde O(N^{1/4})$ others by conditioning on its centre and using binomial tails. Entries are $\widetilde O(N^{-9-3/4})$. Bound by the maximum absolute row sum. The coupled grid allows negligible enlargement. Compute all $N^2$ integrals with slack and reject large sums so $P=H/L$ has norm at most $3/4$ on acceptance.
+Return one when $K\ne1$. When $K=1$, $h_i(x)=D_i^2(t_i^3-(x-u_i)^2)_+$ and the target shift is $N^{-5/2}\operatorname{tr}(BAHC^\top)$. With negligible failure $\|H\|_{\rm op}\le L/2$ for $L=N^{-19/2}(1+\lceil\log_2N\rceil)^c$ with large fixed $c$. Heights are $\widetilde O(N^{-9/2})$, half-widths $\widetilde O(N^{-3/4})$, and each interval meets at most $\widetilde O(N^{1/4})$ others by conditioning on its centre and using binomial tails. Entries are $\widetilde O(N^{-9-3/4})$. Bound by the maximum absolute row sum. The coupled grid allows negligible enlargement. Compute all $N^2$ integrals with slack and reject large sums so $P=H/L$ has norm at most $3/4$ on acceptance.
 
 To multiply a row $a$ by $H$ in $\widetilde O(N)$, sort the $2N$ endpoints and maintain the three coefficients of $g(x)=\sum_i a_i h_i(x)$ by adding and removing quadratics. Accumulate $\int_{-\infty}^y x^j g(x)\phi(x)\,dx$ at endpoints for $j=0,1,2$. Subtract endpoint values and combine with each bump’s coefficients. Gaussian moments through degree four follow by integration by parts.
 

@@ -53,7 +53,3 @@ If $s=1$, then $x=2-2z+l\le 2-z$. Thus $z\le2$ and $x\le1$. Expand Wick pairings
 * For $z=1$ at most one vertex is variable. If it started on a graph of excess zero the cycle calculation suffices. With excess one it started at the unique leaf. A pairing that identifies a marked leaf with a degree-three vertex can raise its degree to two, but then consumes the only excess, leaving none. This follows by removing the paired incidences one end at a time as in [[MOVING_VERTEX_WEIGHTS]]. Otherwise, while excess one persists, the mark can only be at a leaf or an isolated vertex. Thus in a cycle with an attached path only the path can have variable weights. Its message is an arbitrary vector at the attachment, handled by the precomputed diagonal. Deleting loops and combining parallel edges can only lower degrees.
 
 This proves the required cost. All common preparation is on identical rounded public data and the same completed matrices, independently of the coefficient simulations. The error calculation, rounding, clipping and budget conventions of [[DENSE_FEEDBACK_WITH_SITE_DATA]] now apply, including at order zero where only the constant term is computed. This proves the theorem.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

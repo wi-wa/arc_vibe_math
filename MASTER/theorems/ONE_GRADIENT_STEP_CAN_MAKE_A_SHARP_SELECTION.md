@@ -143,4 +143,4 @@ At $p\ge1$ this family attains every order. The pass lower bound alone allows ba
 
 The tuned rate is not needed for the small scale. One step at the plain rate $N$ makes a small vector and single-coordinate selection, and its scale carries a common random factor ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]). Here $z^+$ has the deterministic factor $\lfloor\sqrt N\rfloor/N$, so the number of effective values of the fresh number concentrates.
 
-For $p=0$ the source measured $N^{3/4}\mathbb E[\|H\|_F^2\mid K=1]/\mathbb E[\|h_0\|^4\mid K=1]$ between $3.28$ and $3.52$ for widths $256$ to $65{,}536$. In 400 trials per width at $256,1024$ the frequency of $K=1$ was $0.33$ to $0.36$. The ratio checks only single-coordinate selection.
+For $p=0$ the reported simulations put $N^{3/4}\mathbb E[\|H\|_F^2\mid K=1]/\mathbb E[\|h_0\|^4\mid K=1]$ between $3.28$ and $3.52$ for widths $256$ to $65{,}536$. In 400 trials per width at $256,1024$ the frequency of $K=1$ was $0.33$ to $0.36$. The ratio checks only single-coordinate selection.

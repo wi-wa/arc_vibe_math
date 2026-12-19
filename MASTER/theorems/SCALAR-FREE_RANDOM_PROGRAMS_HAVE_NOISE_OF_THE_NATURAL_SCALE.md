@@ -17,13 +17,18 @@ In the first two cases $V_N=O(N^{-q})$ for every fixed $q$.
 
 # PROOF
 
-Use the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] and its notation. Its normalisation shows that the output of $A\in\mathcal A^\circ_{\rm wide}$ is a vector mean or a row product, with $\rho_N$ as here. Apart from that paragraph and the regularity paragraph of its noise section, it uses only that $A$ is wide and scalar-free with such an output. So the expansion, the transfer, the dichotomy, the variance identity and the lower bound there hold for every architecture in (b).
+Use the notation of [[GAUSSIAN_TRANSCRIPTS|Lemma 3]]. [[RANDOM_WIDE_NETWORKS_REACH_ORDER_K_AT_HALF_THE_BUDGET_EXPONENT|Lemma 5, §§1–2]] identifies the readout in (a). For either readout in (b), the coupling and the expansion there apply before invoking regularity. In particular, on good public data $C$,
 
-**(b)** *Upper bound.* By the variance identity, and since $\psi_N$ is $1$-Lipschitz, $\mathbb E[\operatorname{Var}(F\mid C,G)\mid C]\le\lambda^2+\widetilde O(\varepsilon)$ on good $C$. Always $\operatorname{Var}(F\mid C,G)\le4N$, and good sets have probability at least $1-N^{-2}$. So $V_N^{\mathbb R}\le\rho_N^2(\lambda^2+1)$ for large $N$, and by the transfer $V_N\le\rho_N^2(\lambda^2+2)$, as $\rho_N^2\ge1/N$.
+$$
+\mathbb E[\operatorname{Var}(F\mid C,G)\mid C]
+=\operatorname{Var}_Z\psi_N(\mu_C+\lambda Z)+\widetilde O(N^{-1/2}).
+$$
 
-*Cases.* If $S$ is not a function of the model at every width, the dichotomy gives $\lambda>0$. For a mean, $S=\bar o+\varepsilon T$ with $T$ tight, so $S$ converges in probability to $\bar o=s_N$. For a row $s_N=0$. So if case 2 fails too, $s_N\in[0,2]$, and the lower bound gives $V_N\ge\rho_N^2/K_9$ for large $N$, which is case 3. In case 1 the real noise vanishes. In case 2 concentration makes the clamped real output constant outside a negligible event. In both cases the transfer makes $V_N$ negligible.
+The right side is at most $\lambda^2+o(1)$ by the Lipschitz bound. On the exceptional set of probability $O(N^{-2})$, use $|F|\le2\sqrt N$. Multiplying by $\rho_N^2$ and transferring to the discrete output gives the upper bound.
 
-**(a)** Regularity gives $V_N\ge(N+1)^{-K_A}$, which excludes cases 1 and 2, so (b) gives the bounds for large $N$. For the other $N$, $0<V_N\le1$ by admissibility and since outputs lie in $[0,2)$. Enlarge $K$.
+If $\lambda=0$, the exact affine constraints of Lemma 3, (7), determine $T$ from $C$ at every width, as shown in Lemma 5, §2. This gives case 1. If a mean has $\bar o\notin[0,2]$, concentration gives case 2. In either case the clamped output has negligible noise after transfer. Otherwise $\lambda>0$ and $s_N\in[0,2]$. The lower bound in Lemma 5, §2, then gives case 3 for all large $N$.
+
+For (a), regularity excludes cases 1 and 2. Enlarge $K$ for the finitely many remaining widths using $0<V_N\le1$.
 
 # RELATION TO MOTIVATION
 
@@ -31,4 +36,4 @@ Use the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 2
 
 Outside the class the noise can be far below the natural scale. One tuned gradient step gives $V_N=\Theta(N^{-41/2})$ ([[ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION|Theorem 12]]), and the scalar-operand architectures of [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]] have $V_N\asymp N^{-(4d+17)}$.
 
-In the proof the scale comes from a leading noise coefficient $\lambda$: given the public data, $T$ is to leading order $\mu_C+\lambda Z$. The linear constraints in the proof of Theorem 22 make $\lambda$ differ from its value for independent sites. Take a model matrix $M$, fresh $x$, $h=\bar Mx$, $z=\bar M^\top h$ and $S=\operatorname{mean}(x\odot z)$. The correction (3) there gives $z=x+y$; without it the predicted mean would be $0$ instead of $1$. Independent sites would give $\lambda^2=\operatorname{Var}(x^2+xy)=3$. But the constraint ties the score of $xy$ to $\|h\|^2-\|x\|^2$, so $T=\varepsilon(\|h\|^2-N)$. The quadratic score of $h$ is its own innovation plus the shift $\varepsilon(\|x\|^2-N)/\sqrt2$, so $\lambda^2=2+2=4$. Directly, $S=\|\bar Mx\|^2/N$ has unclamped noise exactly $4/N+2/N^2$. For $z=\bar M^\top(h\odot|h|)$ and $S=\operatorname{mean}(z_+)$ the same calculation gives $\lambda^2=6.477$, against $1.890$ for independent sites. Monte Carlo estimates of $N\operatorname{Var}(S\mid W)$ were $6.43$ to $6.58$ for $32\le N\le256$.
+In the proof the scale comes from a leading noise coefficient $\lambda$: given the public data, $T$ is to leading order $\mu_C+\lambda Z$. The linear constraints in Lemma 3 make $\lambda$ differ from its value for independent sites. Take a model matrix $M$, fresh $x$, $h=\bar Mx$, $z=\bar M^\top h$ and $S=\operatorname{mean}(x\odot z)$. The correction in Lemma 3, (1), gives $z=x+y$ and hence a predicted mean of $1$. Independent sites would give $\lambda^2=\operatorname{Var}(x^2+xy)=3$. But the constraint ties the score of $xy$ to $\|h\|^2-\|x\|^2$, so $T=\varepsilon(\|h\|^2-N)$. The quadratic score of $h$ is its own innovation plus the shift $\varepsilon(\|x\|^2-N)/\sqrt2$, so $\lambda^2=2+2=4$. Directly, $S=\|\bar Mx\|^2/N$ has unclamped noise exactly $4/N+2/N^2$. For $z=\bar M^\top(h\odot|h|)$ and $S=\operatorname{mean}(z_+)$ the same calculation gives $\lambda^2\approx6.477$, against $1.890$ for independent sites. Monte Carlo estimates of $N\operatorname{Var}(S\mid W)$ were $6.43$ to $6.58$ for $32\le N\le256$.

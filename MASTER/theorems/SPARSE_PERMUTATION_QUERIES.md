@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Lemma 38.** We extend [[PERMUTATION_AVERAGED_QUERIES]] using [[WICK_SUMS_ON_GRAPHS]]. In its theorem replace condition (1) on all query directions by
+**Lemma 38.** We extend [[PERMUTATION_AVERAGED_QUERIES]] using [[WICK_SUMS_ON_GRAPHS]]. In Lemma 34 replace condition (1) on all query directions by
 $$
        \max_j|u_{i,j}|\le\widetilde O(n^{-\delta}),\qquad
        \left|\sum_j u_{i,j}\right|\le\widetilde O(n^{1/2-\delta})       \tag{1}
@@ -71,7 +71,3 @@ $$
                        =\widetilde O(V_N/L)+\nu .
 $$
 Both use conditional independence and estimates uniform in the public data for the matrix sums. This includes the case $p_\pi>k$ where the graph is simply omitted. The cost is $\widetilde O(n^{k+2})$ for the matrix sums and all independent simulations. The constant term, Hermite tail, precision and printing are handled as in [[PERMUTATION_AVERAGED_QUERIES]]. This proves the stated extension.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

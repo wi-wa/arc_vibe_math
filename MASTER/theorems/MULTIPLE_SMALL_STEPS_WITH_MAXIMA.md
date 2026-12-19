@@ -86,7 +86,3 @@ It follows by [[LOCAL_REFERENCE_DIRECTIONS]] with the same printing, transfer an
 For the vector dichotomy use instead ordinary inference with the same fresh draws at the initial and trained parameters. Their vector quantities differ by $o(1)$ in empirical $L^2$ outside probability $\nu$ by the first assertion of [[PERTURBING_SEVERAL_REVERSE_PASSES]] and the Gaussian coupling and polynomial-box error bounds. The initial alternative of [[SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NO_SMALL_VECTORS]] thus persists if a positive fraction is bounded away from zero. The vanishing alternative is an identity at all parameter values. The vector parameters themselves have the positive-fraction property by the comparison to their draws. This proves the theorem.
 
 **Additional application.** With the training assumptions alone and inference instead satisfying (1) of [[TRAINING_AND_FRESH_FACTORS]], every positive order holds under that theorem's other hypotheses, dropping the exclusion of maxima in the loss. Its only use of that exclusion is to transfer training and to prepare the padded public history. Both hold by the transfer above. This application also holds for one scalar-free training step at any polynomially bounded implemented rate by [[INITIAL_REVERSE_PASS]].
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

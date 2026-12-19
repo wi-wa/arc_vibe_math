@@ -2,7 +2,6 @@
 
 **Lemma 42.** This gives an affirmative answer to [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] on a subclass of [[GRADIENT_ARCHITECTURE]] allowing trained square matrices, repeated uses in either orientation, arbitrary public vector data and scalar feedback.
 
-
 Let $A\in\mathcal A_{\rm gd}$ of [[CLASSES]] have a live square product in inference. Suppose:
 * With positive training step count the loss uses no maximum.
 * At every use of a **model square matrix** in inference, in either orientation, the input is
@@ -29,7 +28,7 @@ the training inputs with at least one training child can be sent as advice. Thei
 
 Use the edge scan of [[TRAINING_CAN_BE_REMOVED_FROM_CONJECTURE_6]], sending each indicated input once in order of first appearance as an internal training edge tail, by a fixed number of NAND edges per bit. To decide when to send this list use the timeout of [[ADVICE_BUYS_SAMPLES]] on the printer for $A$. A timeout implies $t_I>t_T$, so the list can be sent whether (2) holds or not. On completion send it only if (2) holds. At $t_T=0$ no copies are needed. This is an explainer under [[EXPLAINER]].
 
-When (2) holds the estimator can replay the templates with pruning and hence recognize the inputs, including any available at the model boundary. Fill in the missing random inputs independently. This restores the exact joint law of all training draws and the supplied visible model, since the newly sampled inputs had no path to any output. All unpruned and pruned template work costs $\widetilde O(n^2)$. The estimator can now use any coupling of these draws with independent continuous normals having the quantile accuracy of [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]]. At zero steps, instead restore the independent Gaussian words conditionally on their visible bits by the model-bit construction of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]], as in [[PERMUTATION_AVERAGED_QUERIES]]. This case uses no advice.
+When (2) holds the estimator can replay the templates with pruning and hence recognize the inputs, including any available at the model boundary. Fill in the missing random inputs independently. This restores the exact joint law of all training draws and the supplied visible model, since the newly sampled inputs had no path to any output. All unpruned and pruned template work costs $\widetilde O(n^2)$. The estimator can now use any coupling of these draws with independent continuous normals having the quantile accuracy of [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]]. At zero steps, instead restore the independent Gaussian words conditionally on their visible bits by the model-bit construction of [[LOCAL_COMPUTATION|Lemma 4]], as in [[PERMUTATION_AVERAGED_QUERIES]]. This case uses no advice.
 
 ## Few surviving bits
 
@@ -76,7 +75,3 @@ Fresh square matrices can be integrated in each run by the same independent-resp
 The program with these fresh matrices has the same conditional mean and variance as with actual padded fresh Gaussian matrices. Couple instead by keeping the upper left block from the original fresh normal inputs. By polynomial Lipschitz continuity of the original inference, the output difference has $L^2$ norm $O(n^{C_2}\epsilon_1)+\nu$ with $C_2$ independent of $B$. Choose $B$ before applying the cutoff theorem to get any prescribed transfer accuracy.
 
 Let $\mathcal D$ include the original training bits, their continuous coupling and all training padding and completion draws. The mean conditional on $\mathcal D$ of the original output is exactly $\mu_N(W)$, because the full inference on the original model equals the pruned output and fresh draws are independent of $\mathcal D$. The conditional mean of the reference output is exactly $m_F(\Theta,G)$ by (3). Hence their squared $L^2$ distance is bounded by the squared error of the coupled outputs by Jensen. The expected conditional variances differ by at most a constant times the $L^2$ error by boundedness. At zero steps, the completion of pruned words gives the same argument up to its negligible coupling error. By [[REGULAR]] the resulting transfers meet the hypotheses of [[DENSE_FEEDBACK_WITH_SITE_DATA]] on choosing $B$ large enough. Its theorem finishes the proof for (2). Combining the branches gives the claimed pairs.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

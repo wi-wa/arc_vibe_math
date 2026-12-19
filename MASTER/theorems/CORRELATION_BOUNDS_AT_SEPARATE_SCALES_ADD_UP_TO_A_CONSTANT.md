@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Theorem 18.** For each inference setting $x$ of a staged process $C$ write $f_x(W)=f_C(W,x)-1$. Then $|f_x|\le1$ and $\mu_C-1=\mathbb E_x f_x$. Let $P_j$ be linear maps from functions of the model into Euclidean spaces satisfying $\sum_j\|P_jg\|^2\le B\mathbb E g(W)^2$ for every $g$. Suppose
+**Theorem 18.** For each inference setting $x$ of a staged process $C$ write $f_x(W)=f_C(W,x)-1$. Then $|f_x|\le1$ and $\mu_C-1=\mathbb E_x f_x$. Fix $B>0$. Let $P_j$ be linear maps from functions of the model into Euclidean spaces satisfying $\sum_j\|P_jg\|^2\le B\mathbb E g(W)^2$ for every $g$. Suppose
 
 $$
 P_j(\mu_C-1)=a_jY_j,\quad \|Y_j\|=1,\qquad

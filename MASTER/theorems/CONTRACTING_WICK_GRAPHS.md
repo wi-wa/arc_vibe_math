@@ -67,7 +67,3 @@ $$
 $$
 
 Continue simplifying and eliminating after each such choice. A branch can fix at most $\lfloor(k-1)/2\rfloor$ labels, since each fixing starts at rank at least three. The graph size is fixed, so there are $O(N^{\lfloor(k-1)/2\rfloor})$ stages counted over all branches, each costing at most $O(N^3)$. This proves the exponent $3+\lfloor(k-1)/2\rfloor=2+\lceil k/2\rceil$. The number of Wick matchings is fixed as well. All loops and addresses are determined by the graph and $N$. $\square$
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]].

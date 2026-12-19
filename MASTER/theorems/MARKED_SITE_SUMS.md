@@ -1,13 +1,12 @@
 # STATEMENT
 
-**Lemma 2.** This lemma gives the expansion of independent site sums needed in the Gaussian matrix calculation. It records the dependence on each marked label before any summation over labels. It develops the site expansion in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]].
+**Lemma 2.** This lemma gives the expansion of independent site sums needed in the Gaussian matrix calculation. It records the dependence on each marked label before any summation over labels.
 
 Write $\varepsilon=N^{-1/2}$ and $L=1+\ln N$. Write $\widetilde O$ for a bound allowing a fixed power of $L$. In the reference law, $c$ and $z$ are independent standard Gaussian vectors of fixed dimensions. Write $P$ for expectation over $z$ at fixed $c$, and $E_0$ for full reference expectation. A function is called tame here if it has polynomial growth and satisfies
 $$
 |u(x)-u(y)|\le K(1+\|x\|+\|y\|)^K\|x-y\|
 $$
 for a fixed $K$. Sums, products, maxima and $P$ preserve this property.
-
 
 Let $g=(g_1,\ldots,g_d)$ be tame with $Pg=0$ and $E_0gg^\top=I$. Suppose that for fixed $c$ it is continuous and piecewise polynomial in $z$, with a fixed finite collection of polynomial sign tests and polynomial formulas whose coefficients are continuous in $c$.
 
@@ -91,7 +90,3 @@ $$
 Here $c_2>0$ is fixed. On the inner ball the smoothing multiplier differs from one by $\widetilde O(N^{-2D_0})$. Insert (4) and the mark expansion. Fourier inversion takes polynomials times $\exp(-\|\tau\|^2/2)$ to derivatives of $\phi_d$, hence to polynomials times $\phi_d$. The tails of these finitely many integrals are bounded by Gaussian tails times fixed powers of $L$.
 
 Choose $D_0$ large compared to $B+q$, then $J$ with $(J+1)/2>B+q+1$, and $A$ large enough for the tails. The inverse-transform errors are uniform in $x$, and $\int |H|\le \widetilde O(N^B)$. This proves (1). $\square$
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]].

@@ -12,7 +12,6 @@ B_R=L_R^{-1}L_{R_0}.
 $$
 For $|\lambda|\le 2b$ tilt the entire product measure by $e^{\lambda\cdot S_R}/\mathbb E e^{\lambda\cdot S_R}$. Euclidean norms are used. The tilted law is again a product over the sites and noise. Let $f_R^\lambda$ denote the density of $S_R$ under the tilt.
 
-
 1. Uniformly in $x,\lambda$,
 $$
 f_R^\lambda(x)=(2\pi)^{-p/2}e^{-|x-\lambda|^2/2}+o(1).
@@ -98,7 +97,3 @@ where $\varphi_\Gamma$ denotes the centred normal density with covariance $\Gamm
 For completeness, construct a nonnegative semialgebraic approximation to (4) within $L^1$ error $\epsilon^3$. Approximate the site densities as for (3), normalising by their fixed-dimensional integrals. Use dyadic approximations with polynomial guard precision for the Gaussian constants, normalised polynomial coefficients and matrices. The cost of the noise determinant and inverse is polynomial because $p$ is fixed and the inverse norm is bounded by $2^{2b^2}$. The site arguments and query have polynomial bit lengths, so the argument of the last exponential can be approximated to absolute accuracy $\epsilon^{10}$ on the whole box with polynomial guard bits. For its nonnegative quadratic argument divided by two, clamp negative approximations to zero, use zero density above $b^6$, and otherwise a Taylor polynomial for the negative exponential with uniform error $\epsilon^{10}$. Clamp any resulting negative density to zero. The discontinuity at the cutoff costs at most $O(e^{-b^6}+\epsilon^{10})$ before normalisation. This proves the $L^1$ claim using the bound on the determinant factor and the fixed dimension.
 
 Integrate this approximation and sample from it using the chart construction in [[GAUSSIAN_CHARTS]]. Here the requested density itself is semialgebraic on a fixed-dimensional box. After rescaling to the unit box discard the part with density below $\epsilon^4$ in rescaled coordinates, split the remaining density into dyadic bands up to $2^{\operatorname{poly}(b)}$, and apply its triangular chart assertion to the coordinates and the density divided by the band power. Choose chart precision high enough that lost volume times the maximum density and all integrated polynomial errors together are at most $\epsilon^3$. Integrate the rational polynomials exactly on the chart cubes to obtain the total mass. For sampling use the positive beta mixtures and coordinate approximations there, with sufficiently increased precision. The number of bands is polynomial in $b$ and the required absolute errors use polynomial precision. Normalising when $h^\lambda(x)\ge\epsilon^{1/3}$ costs a factor at most $O(\epsilon^{-1/3})$ in errors. This proves part 3 including the stated coupling by overlap of densities. The argument also gives the mass estimate when it is too small to use for sampling.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

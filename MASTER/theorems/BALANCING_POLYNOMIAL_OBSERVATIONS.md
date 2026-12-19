@@ -69,7 +69,3 @@ In each group, including zero-rank ones, the selected polynomials span the origi
 The selection of independent rows, determinant tests and leverage comparisons are exact rational operations on polynomially many bits per entry. All Cholesky operations can be performed afresh from the corresponding original dyadic Gram matrices. Since true nonzero pivots are ratios of bounded-length determinants and the dimension is fixed, polynomial guard precision suffices even to approximate the normalised polynomial coefficients and the transition matrices. The coefficients of $Y_i^R$ are bounded by $C_{p,d}\sqrt{\ell_i}$: in the fixed-dimensional polynomial space the Gaussian $L^2$ norm is a norm equivalent to the coefficient norm. There is no growth in the number of algebraic extensions along the chain.
 
 A scan through the sites per deletion, using masks for unused iterations, costs at most $\widetilde O(N^2)$. The group count and number of tails per group are logarithmic. The half-size procedure uses bounded-size registers and scans. The uniform circuit construction and printing therefore meet the stated bound.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

@@ -6,7 +6,6 @@ $$
 $$
 Use $\nu$ and $\widetilde O$ as in [[JOINT_INITIALIZATION_QUERIES]]. Write $\|\cdot\|_p$ for the empirical $L^p$ norm with the factor $1/n$ in the average. Use the real Gaussian draws and exact arithmetic. Use the canonical maximum choices of [[GRADIENT_ARCHITECTURE]] and the rescaling of [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS]].
 
-
 Except on probability $\nu$ all the following bounds hold.
 
 * In each training pass the forward vector and row quantities and retained answers differ from the same pass run at initialization by $\widetilde O(\delta)$ in empirical $L^2$ and have maximum coordinates $\widetilde O(1)$. The fractions of changed decisions at each maximum are $\widetilde O(\delta)$. The empirical Gram matrices of the retained forward inputs within each orientation of each matrix in this pass have eigenvalues bounded away from zero. The forward vector comparison and maximum bounds also apply to ordinary inference.
@@ -79,7 +78,3 @@ Outside joint mass $\widetilde O(\delta)$ under the uniform site and Gaussian $z
 Take the linear term in the public arguments using the baseline choices. Its Gaussian integral is a sum of known diagonals times argument errors, since the integrated coefficients at the baseline are functions of the known $c_i$ and the population constants. These are among the fixed known vectors allowed in the first part. On the unchanged portion the Taylor remainder is at most $\operatorname{poly}(b)L_i^2$, by evaluating both endpoints with the same fixed formula. On the exceptional portion it is at most $\operatorname{poly}(b)L_i$. The joint $L^1$ and $L^2$ norms of this remainder are $\widetilde O(\delta^2)$ and $\widetilde O(\delta^{3/2})$ respectively by the same product and restriction estimates. Integrating over $z$ preserves those bounds by Jensen, and leaves polylogarithmic maximum coordinates. The integrated remainder thus satisfies (2). This argument uses no differentiation across the maximum boundaries.
 
 The induction proves the asserted scalar and vector comparisons. The inverse-power $L^2$ errors and polylogarithmic maxima give bounded empirical moments at every fixed needed order by comparison with the baseline. The proof also applies to moments on the joint site and $z$ law by the local envelopes and Gaussian tail bounds. This proves the lemma.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

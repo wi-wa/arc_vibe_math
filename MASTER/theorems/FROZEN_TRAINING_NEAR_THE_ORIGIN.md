@@ -2,11 +2,11 @@
 
 This refines the discrete coupling argument of [[MULTIPLE_SMALL_STEPS_WITH_MAXIMA]]. It applies to [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] for scalar-free training, without a decay condition beyond $c_n=\eta n^{-\sigma}=o(1)$ at the implemented rate, with $n=N$ and $\sigma$ as in [[CLASSES]]. We allow candidate comparisons and canonical choices as in [[INITIAL_REVERSE_PASS]]. As throughout, the step count is fixed.
 
-**Lemma 57.** Use real Gaussians and exact arithmetic. Consider the individual retained forward programs in the training passes. On the event that in each pass the retained input lists for each matrix and orientation have full column rank, and no coordinate vector $e_i$ lies in any such input span, the probability of a nonzero **formal** candidate test polynomial having absolute value at most
+**Lemma 57.** Use real Gaussians and exact arithmetic. Consider the individual retained forward programs in the training passes. Let $E$ be the event that in each pass the retained inputs to each matrix in each orientation are linearly independent and their span contains no coordinate vector $e_i$. The probability that $E$ holds and some nonzero **formal** candidate test polynomial has absolute value at most
 $$
                    2^{-\lfloor b^{3/5}\rfloor+2}                    \tag{1}
 $$
-at any of the sites in its own formal coordinates, jointly with this event, is $O_D(n^{-D})$ for all fixed $D$. No quantitative bound on singular values is required. In particular, if the event holds outside probability $\nu$, the discrete and padded training transfers of [[MULTIPLE_SMALL_STEPS_WITH_MAXIMA]] hold with the same accuracy and tie convention.
+at some site in its own formal coordinates is $O_D(n^{-D})$ for all fixed $D$. No quantitative bound on singular values is required. In particular, if $\Pr(E^c)=\nu$ with $\nu=O_D(n^{-D})$ for every fixed $D$, the discrete and padded training transfers of [[MULTIPLE_SMALL_STEPS_WITH_MAXIMA]] hold with the same accuracy and tie convention.
 
 # PROOF
 
@@ -34,8 +34,4 @@ At any original point in the Gaussian boxes, the same Taylor argument shows that
 
 For each direction the actual computation on a line has only polynomially many intervals of fixed choices, since each of the fixed number of stages introduces polynomially many univariate tests of bounded degree. The two conventions used here, original training before the step and individual forward substitutions in the step, give the same true forward values and choices. On an interval use the indicated $Q_*$ restricted to the line. For a derivative of positive order $r$ at least $n^{-C''}$ in absolute value and the value bounded by (1), the root argument there gives length $O((n^{C''}2^{-\lfloor b^{3/5}\rfloor+2})^{1/r})$. The Gaussian density in the line direction is bounded. Summing over the polynomially many intervals, directions, sites and candidates proves the bound, without summing over all frozen global choices. Gaussian tails outside the boxes cost $\nu$.
 
-On the complementary event all ties are on open cells in the formal coordinates of the individual pass. Thus they are identities in a neighborhood allowing independent changes of the current parameters, and arbitrary tie choices give the same aggregate real gradient, as in [[INITIAL_REVERSE_PASS]]. The forward and frozen reverse computations have polynomial bounds on polynomial boxes with polynomial error amplification. This gives the discrete and padded transfers exactly as in the cited proof, completing the lemma.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].
+On $E$ outside this exceptional set, all ties are on open cells in the formal coordinates of the individual pass. Thus they are identities in a neighborhood allowing independent changes of the current parameters, and arbitrary tie choices give the same aggregate real gradient, as in [[INITIAL_REVERSE_PASS]]. The forward and frozen reverse computations have polynomial bounds on polynomial boxes with polynomial error amplification. This gives the discrete and padded transfers exactly as in the cited proof, completing the lemma.

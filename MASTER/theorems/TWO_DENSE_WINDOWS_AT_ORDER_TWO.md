@@ -100,7 +100,3 @@ Couple rounded and real Gaussians as in Theorem 24, and use the bit implementati
 For (1), use the seed and representative choices computed on the rounded first-layer parameters, coupling the draws to their exact probabilities with those choices. The construction works for any choices meeting the bounds with the available slack. The small errors in the input margins and $q$ change the values of $f$ by $\nu$ on the retained selectors, so comparison to the real $h$ still gives (1). This construction uses no readout or second-matrix entries. Overflow and comparison tests may be coupled with the real calculation except for the final candidate tests, where the lower bound $r_t\ge N^{-1/2}$ and the slack in the readout estimate imply both required inclusions without list stability. The same argument for dyadic uniform candidate draws and for the remaining branches as in [[TWO_DENSE_WINDOWS_FROM_ORDER_THREE]] applies.
 
 The total size and printing time are $\widetilde O(N^4)$. Use the estimator threshold and small-width convention of [[TWO_DENSE_WINDOWS_FROM_ORDER_THREE]] to obtain the stated order.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO|Theorem 33]].

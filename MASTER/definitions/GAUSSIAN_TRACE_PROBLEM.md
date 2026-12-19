@@ -1,6 +1,6 @@
 # Gaussian trace problem
 
-Let $1\le q(N)\le N$. Take $B$ of shape $N\times N$ and $X,Z$ of shape $N\times q(N)$ with jointly independent $\gamma_b$ entries as in [[motivation|the notation]], $b=\lceil\log_2(N+1)\rceil^2$. Compute the target exactly from these entries,
+Let $1\le q(N)\le N$. Take $B$ of shape $N\times N$ and $X,Z$ of shape $N\times q(N)$ with jointly independent $\gamma_b$ entries as in [[motivation|the notation]], $b=\lceil\log_2(N+1)\rceil^2$. Define the target in real arithmetic by
 
 $$
 R=\frac{\operatorname{tr}(BXZ^\top)}{N\sqrt{q(N)}}.

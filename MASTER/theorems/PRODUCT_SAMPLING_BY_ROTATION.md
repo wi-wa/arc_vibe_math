@@ -2,7 +2,6 @@
 
 **Lemma 7.** A product of real unit vectors of length two can be sampled in a union of polynomially many product bases. The expected number of listed coefficients is at most one. The second moment grows by less than a factor $2^{.594}$ per bit. The improvement over direct sampling in one orthogonal basis will be used in [[TWO_DENSE_WINDOWS_AT_ORDER_TWO]].
 
-
 For every sufficiently large $m$ there is a list of $\operatorname{poly}(m)$ product bases of $(\mathbb C^2)^{\otimes m}$. Their two-dimensional factors are from a fixed finite list of real bases. Given real unit vectors $v_1,\ldots,v_m\in\mathbb R^2$, write $v=\bigotimes_i v_i$. There is a random vector $Y$, represented by a basis from the list and $K$ coefficients in it, satisfying
 $$
  \mathbb E Y=v,\qquad \mathbb E\|Y\|^2\le 2^{.594m},\qquad
@@ -10,7 +9,9 @@ $$
 $$
 The vector $Y$ is either zero or a scalar times a product of unit vectors. All scalars and listed coefficients are at most $2^{O(m)}$ in absolute value. Its product description with $K$ can be found in $\operatorname{poly}(m)$ real operations, and a specified coefficient takes $\operatorname{poly}(m)$ operations from that description. The same holds for printing the list. The bit version below permits negligible errors for $m=\Theta(\log N)$.
 
-### Pricing a two-dimensional decomposition
+# PROOF
+
+## Pricing a two-dimensional decomposition
 
 Write $e_\theta=(\cos\theta,\sin\theta)$ and $\dot e_\theta=e_{\theta+\pi/2}$. Fix
 $$
@@ -53,7 +54,7 @@ $$
 Indeed the two-vector case uses
 $|c+zc'|\le c+(\Re z)c'+|z|^2(c')^2/(2c)$ by concavity of the square root, followed by the tangent bound for the logarithm.
 
-### Changing bases along a circle
+## Changing bases along a circle
 
 Use the two candidate bases $B_r,B_{r+\beta}$ for a given angle $\theta$. Let $F_0,u_0,D_0$ and $F_1,u_1,D_1$ be (2) at $\theta-r,\theta-r-\beta$ respectively. Put
 $$
@@ -80,7 +81,7 @@ $$
 $$
 are respectively below $.2083$ and above $.029$. This gives $2(.2083-.029/\pi^2)/\ln 2<.593$. A reproducible outward-rounded check is in [cost_certificate.py](../cost_certificate.py). It uses $4096$ equal intervals. For $F$, take the midpoint sum and add $\pi/(2\cdot4096)$ since $F$ is continuous with slopes bounded by one. For $H$, use zero on any interval crossing a fold or a breakpoint of either argument. Otherwise interval-evaluate (2), use the distance of the interval for $u_0-u_1$ from zero in the numerator, and use the upper endpoint of the denominator. The resulting bounds are $.208226$ from above and $.029217$ from below. The script encloses $\pi$ by Machin's formula, encloses sine and cosine by the first 16 terms at the argument midpoint with a Lipschitz correction, and uses 18 terms of the series for $2\operatorname{arctanh}((x-1)/(x+1))$ for $\ln x$.
 
-### One short list for all products
+## One short list for all products
 
 First discretize each input factor to a nearby real unit vector $e_{\theta_i}$. In the decomposition of the perturbed vector, add the exact correction $v_i-e_{\theta_i}$ as an extra cost-two term. This raises $G$ by at most $\sqrt2\|v_i-e_{\theta_i}\|$. Before the correction $G\ge\|e_{\theta_i}+\xi t\dot e_{\theta_i}\|\ge1$. A sufficiently fine **fixed** angle grid therefore preserves (5) with upper bound $.5932$. Either sign of $e_{\theta_i}$ is allowed.
 
@@ -102,7 +103,7 @@ $$
 $$
 over the roots gives $v$ exactly, because (7) is polynomial of degree at most $m<L$ with constant coefficient $v$. This step allows the improved bound in (4) even though the desired factors are real.
 
-### Sampling the terms
+## Sampling the terms
 
 Choose a uniform root. The selected presentations expand (7) into terms $c_s w_s$ with $w_s$ a product of unit vectors. Their costs $K_s$ multiply across the factors, so the word probabilities
 $$
@@ -115,18 +116,10 @@ $$
 $$
 Otherwise set $Y=0,K=0$. Thus $\mathbb E K=1$. Conditional on the root, the expectation is (7) and the second moment is $\prod_i G_i^2$. This proves (1). Each arbitrary factor uses two coordinates in its chosen basis and each basis factor uses one, so $K_s$ coefficients suffice. The bases have bounded condition numbers, proving the size bound.
 
-### Bit implementation
+## Bit implementation
 
 Use the precision convention of [[WIDE_ARCHITECTURE]] with $m=\Theta(\log N)$. Suppose the $v_i$ are available to $2^{-\Omega(b)}$ absolute accuracy, $b=\lceil\log_2(N+1)\rceil^2$. The grids and representative angles are fixed constants, and any representative within the prescribed tolerance suffices. In particular there is no requirement of stability at a nearest-neighbor tie. Choose using extra slack in the grid spacing. Construct bases and trigonometric functions by series to a sufficiently large multiple of $b$ bits. All tests of root signs use exact indices. The finitely many values in (2) at grid arguments are bounded constants. The seed search has a fixed gap between the guaranteed and accepted bounds on the mean log price.
 
 Terms with coefficients of modulus below $2^{-\Omega(b)}$ may be dropped before normalization. This changes the vector by $2^{-\Omega(b)}$ and its price by that order, since $m$ is logarithmic, every local decomposition has bounded size and norm, and the chosen threshold can be fixed well above all elementary rounding errors. Use extra guard bits when dividing by a retained coefficient or normalizing a correction. Alternatively couple the draws to the exact presentations with the selected grid angles and seed. Each local probability changes by $2^{-\Omega(b)}$, and each division by a tiny coefficient affects only an event of that order. Dyadic draws with $O(b)$ bits suffice. The printed description and any requested listed coefficient have the same polynomial costs in $m$ and agree to $2^{-\Omega(b)}$ except on probability $2^{-\Omega(b)}$. The finitely many small widths can use direct enumeration when the theorem is applied.
 
 This lemma uses neither an assumption on the angular distribution of the input nor an average over the architecture weights. Its randomness is private to the estimator.
-
-# PROOF
-
-The statement above includes its proof.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO|Theorem 33]].

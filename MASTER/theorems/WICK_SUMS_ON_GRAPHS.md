@@ -2,7 +2,6 @@
 
 **Lemma 35.** This contraction result for [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] permits arbitrarily many edges incident to a fixed label. Directly expanding all the pairings of a Wick product can produce much harder graphs. We evaluate a sum that enforces distinctness only in selected neighbourhoods, then subtract its lower-degree Gaussian terms recursively.
 
-
 Let $H$ be a fixed directed multigraph with $v$ vertices, none isolated. An edge has a matrix name, and maps the two labels of its endpoints, in the prescribed order, to an entry of that matrix. Use independent $n$ by $n$ standard Gaussian matrices $G$. At each vertex $a$ allow a deterministic function $w_a:[n]\to\mathbb R$ bounded by one. Write
 $$
     W(H)=\sum_{i:V(H)\to[n]}
@@ -22,7 +21,7 @@ The circuit is deterministic given the inputs. The loops in its construction pri
 
 ## A product with local restrictions
 
-If $p\ge k+1$, take zero. The squared norm of $W(H)$ is $O_H(n^v)$ by the Wick coefficient bound as in [[PERMUTATION_AVERAGED_QUERIES]]. In detail, once all entries of one edge list are fixed, a matching of the edges of the other list to them determines all its vertex labels, as there are no isolates. There are at most $|E(H)|!$ matchings. The empty graph can always be evaluated exactly.
+If $p\ge k+1$, take zero. The squared norm of $W(H)$ is $O_H(n^v)$ by Wick matching. Once all entries of one edge list are fixed, a matching of the edges of the other list to them determines all its vertex labels, as there are no isolates. There are at most $|E(H)|!$ matchings. The empty graph can always be evaluated exactly.
 
 For $p\le k$, impose the following inequalities on labels.
 * All pins have different labels and each pin label differs from every nonpin label.
@@ -70,7 +69,3 @@ $$
 using (2). A bounded sum of these errors gives (1), without an independence assumption. Computing and printing the products of weights and the isolated sums takes linear work up to polylogarithms at each call. The only larger work is $L(H)$ at nodes with $p\le k$, already within budget.
 
 For polynomially bounded inputs with fixed $H,k$ the magnitudes and amplification of input errors are polynomial. Indeed there are boundedly many elimination stages, each taking polynomial-length sums and products of boundedly many factors. Dyadic arithmetic with logarithmic precision for each prescribed inverse polynomial error, or precision polynomial in $\log n$ for negligible error, preserves the cost up to polylogarithmic factors. Independent Gaussian matrix entries lie in such boxes except on negligible probability.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

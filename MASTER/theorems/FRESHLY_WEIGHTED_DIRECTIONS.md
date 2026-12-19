@@ -11,8 +11,6 @@ Under these assumptions the program is [[MECHANISTIC_TO_ORDER_K|mechanistic at e
 
 # PROOF
 
-## Proof
-
 Use the overlap, cutoff, coefficient and variance decomposition arguments of [[MOVING_SITE_PARTITIONS]]. The only issue is the time for the terms with $x_\pi\le1$, where
 $$
           x_\pi=\sum_{a\in\pi}(\deg a-2)_+ .
@@ -39,7 +37,3 @@ When $e-v+z\ge2$ and $x_\pi\le1$ use $n^{k-1}$ samples of this term, with the si
 ## The affine ramp example
 
 For completeness verify (1) for inputs $x\odot w$ in the example of [[MOVING_SITE_PARTITIONS]]. Divide out the common scale, giving $x\odot w^*$ with $|w^*_i|\le2$. Condition on the past, including the classes, before drawing the separate standard normal vector $x$. The products of earlier Hermite factors are bounded by polylogarithms on a good event of negligible failure probability. Each required sum with the unnormalized new vector is consequently a centered Gaussian with standard deviation $\widetilde O(\sqrt{|J|})$ or zero. All its projections onto earlier unit directions in this orientation are bounded by polylogarithms except on negligible probability. The subtracted projections in Gram–Schmidt contribute at most $\widetilde O(\sqrt{|J|})$ by Cauchy–Schwarz on $J$, even if their directions depend on earlier responses. The normalizing denominator is at least $\sqrt n/3$ on the good event proved in the example. This proves (1). The other hypotheses there, including the negligible failure probability for too many nonplateau sites, do not use the dimension restriction. More generally this argument works whenever there are only polylogarithmically many known classes, conditional symmetry as in that theorem, and fresh factors with the same bounds.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

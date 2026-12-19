@@ -2,7 +2,6 @@
 
 **Lemma 43.** This lemma handles training discontinuities in a special case of [[IS_ONE_MATRIX_PRODUCT_ENOUGH]]. Use the scalar-free grammar of [[CLASSES]], a single loss evaluation at initialization and its reverse pass. Work first on real standard Gaussian draws. Write $n=N$, $\widetilde O$ for fixed powers of $b$ in bounds, and $\nu=O_C(n^{-C})$ for every fixed $C$. Use the rescaled adjoints of [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS]], including that theorem's description of the rank-one factors of the square gradient. At a maximum the rescaled adjoint is multiplied by the indicated zero-one choice.
 
-
 There is a fixed list of square matrix queries to the original Gaussians, with adaptively computed inputs, which supplies the entire real run needed for the gradient except on probability $\nu$. The following bounds hold simultaneously outside probability $\nu$.
 
 1. The retained inputs to the same matrix in the same orientation have empirical Gram matrix with least eigenvalue bounded below by a positive constant. Every vector, including rescaled vector adjoints, query inputs, normalized answers and both factors of each rescaled square update, has maximum coordinate $\widetilde O(1)$ and bounded empirical absolute moments to any prescribed fixed orders.
@@ -63,7 +62,3 @@ Every forward decision at a site is constant in a neighborhood of the realized i
 The Gaussian quantile coupling in [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]] gives $2^{-b+o(b)}$ coordinate errors outside probability $\nu$. On the polynomial boxes all arithmetic has polynomial magnitude and fixed-depth polynomial error amplification, including through the reverse pass with frozen masks, as in [[ROUNDING_IS_NEGLIGIBLE_FOR_REGULAR_ARCHITECTURES]]. In particular all comparisons with nonzero real gaps make the correct decision. Freeze the resulting discrete choices. Its exact reverse computation on the real inputs gives the same gradient by the preceding neighborhood argument. The finite computation, including the update at the implemented rate, therefore differs from the original exact update by $2^{-b+o(b)}$ per parameter. This works even when the discrete masks at ties depend on the low bits of many different parameters.
 
 For the padded run, the extra response in each original coordinate of a normalized call is at most $n^{O(1)}2^{-\lfloor b^{3/4}\rfloor}$ outside probability $\nu$. Polynomial propagation with the tie threshold in the statement thus picks the original canonical choices at every comparison, also in the guarded numerical run. The real padded and numerical padded runs agree to input accuracy times polynomial factors since the choices coincide. This proves the third assertion.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

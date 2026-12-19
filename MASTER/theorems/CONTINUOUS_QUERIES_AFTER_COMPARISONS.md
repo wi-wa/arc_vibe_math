@@ -42,7 +42,3 @@ $$
                  \qquad(l<t,\ l\perp t,\ l\text{ retained}).
 $$
 Replacing $g_l$ by $g_l^\perp$ costs $\widetilde O(h)$ by the bounded input norm. Also all terms $\alpha_{tr}s_{rl}$ are of that order. This proves (4) of [[ADAPTIVE_QUERIES_WITH_COMPARISONS]] to error $\widetilde O(h)$ for the new $t$. The error is in coefficients on orthonormal $H_l$ and gives exactly the required empirical $L^2$ accuracy in the new answer formula. This completes the induction.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

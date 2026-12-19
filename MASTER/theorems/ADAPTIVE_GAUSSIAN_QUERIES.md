@@ -14,7 +14,7 @@ $$
 $$
 where $\Pi_V$ is orthogonal projection and $g_i$ a new private standard normal vector. For a transpose query interchange the two orientations. The component of $M u_i$ in $V$ is already known from the earlier queries. The private normal in (1) is called the padding. Only the response in (1), not $g_i$ separately, is added to the transcript.
 
-Given the public data and seed, the responses in a single run are independent standard normal vectors. Indeed at each step the new observations are unit orthogonal linear functionals on the matrices and padding, orthogonal to all the earlier ones. The conditional Gaussian law in the orthogonal complement follows inductively by conditioning on the previous observations, as in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER]]. In particular one can simulate this law by taking fresh independent $y_i$ without matrices. Call this the independent simulation.
+Given the public data and seed, the responses in a single run are independent standard normal vectors. Indeed at each step the new observations are unit orthogonal linear functionals on the matrices and padding, orthogonal to all the earlier ones. The conditional Gaussian law in the orthogonal complement follows inductively by conditioning on the previous observations, as in [[GAUSSIAN_TRANSCRIPTS|Lemma 3]]. In particular one can simulate this law by taking fresh independent $y_i$ without matrices. Call this the independent simulation.
 
 Suppose there is $\gamma>0$ such that, for every fixed positive integer $p$ and every $i$,
 $$
@@ -192,7 +192,3 @@ $$
 where $f_\beta$ are functions on the preceding prefix bounded in norm by one. The bound follows from Bessel's inequality for the last response, then applying a tensor power of the contraction from its coordinates to matrix coordinates. Equivalently, freeze the history, evaluate the projected polynomial on a fresh matrix with that history fixed, and integrate the padding. Its $L^2$ norm is at most one, and the coefficients in the fresh matrix are exactly $f_\beta$.
 
 By the induction hypothesis with $C+1$, approximate $T_{\rho'}m_{f_\beta}$ through degree $d_0=\lceil b_{C+1} A'\rceil$ with error $O_{A',C}(n^{-A'})$, where $\rho'=(1+\rho)/2$. Use (4) on the part of $m_{f_\beta}$ above degree $d_0$. Its contribution after multiplication and smoothing at $\rho$ has norm at most $O_{d,A',C}(n^{Cd-A'})$. The rest is polynomial of degree at most $d+d_0$. There are $O_d(n^{2d})$ terms. Take $A'=A+(C+2)d+1$ and combine this bound with (6). The total approximation degree is bounded by a fixed multiple of $A$. Orthogonal projection has at most this error, proving (3) and closing the induction.
-
-# RELATION TO MOTIVATION
-
-This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].
