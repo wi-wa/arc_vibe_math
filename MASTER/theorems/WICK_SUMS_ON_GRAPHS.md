@@ -1,0 +1,76 @@
+# STATEMENT
+
+**Lemma 35.** This contraction result for [[IS_ONE_MATRIX_PRODUCT_ENOUGH]] permits arbitrarily many edges incident to a fixed label. Directly expanding all the pairings of a Wick product can produce much harder graphs. We evaluate a sum that enforces distinctness only in selected neighbourhoods, then subtract its lower-degree Gaussian terms recursively.
+
+
+Let $H$ be a fixed directed multigraph with $v$ vertices, none isolated. An edge has a matrix name, and maps the two labels of its endpoints, in the prescribed order, to an entry of that matrix. Use independent $n$ by $n$ standard Gaussian matrices $G$. At each vertex $a$ allow a deterministic function $w_a:[n]\to\mathbb R$ bounded by one. Write
+$$
+    W(H)=\sum_{i:V(H)\to[n]}
+           \left(\prod_a w_a(i_a)\right)
+           :\!\prod_{e\in E(H)}G_{e(i)}\!: .
+$$
+Here $e(i)$ includes the matrix name and the colons denote a single Wick product. There are no injectivity conditions. For an empty graph the value is one.
+
+Suppose deleting $p$ specified vertices, called pins, leaves a forest after ignoring directions and loops and replacing parallel edges by one. For any fixed integer $k\ge0$ an arithmetic circuit of size $O_{H,k}(n^{k+2})$ computes $\widehat W$ with
+$$
+             \mathbb E|\widehat W-W(H)|^2
+                        \le O_{H,k}(n^{v+p-k-1}).                  \tag{1}
+$$
+The circuit is deterministic given the inputs. The loops in its construction print in the displayed size up to polylogarithms. Multiplying the bound on the weights at vertex $a$ by $B_a$ multiplies the squared error bound by $\prod_a B_a^2$. The result holds conditionally for weights independent of $G$.
+
+# PROOF
+
+## A product with local restrictions
+
+If $p\ge k+1$, take zero. The squared norm of $W(H)$ is $O_H(n^v)$ by the Wick coefficient bound as in [[PERMUTATION_AVERAGED_QUERIES]]. In detail, once all entries of one edge list are fixed, a matching of the edges of the other list to them determines all its vertex labels, as there are no isolates. There are at most $|E(H)|!$ matchings. The empty graph can always be evaluated exactly.
+
+For $p\le k$, impose the following inequalities on labels.
+* All pins have different labels and each pin label differs from every nonpin label.
+* Adjacent distinct vertices have different labels.
+* At each nonpin vertex its distinct neighbours other than itself have pairwise different labels.
+
+Group edges into bundles indexed by their unordered pair of vertices, with all loops at a vertex forming one bundle there. For labelings satisfying the inequalities, take the Wick product separately in each bundle, and multiply these results in ordinary arithmetic. Within each bundle this is just a product of univariate Hermite polynomials, since the equalities between matrix entries inside it are prescribed. Let $L(H)$ be the weighted sum of this product over the allowed labelings.
+
+The cost of $L(H)$ is $O_H(n^{p+2})$. Fix the pins and absorb their incident factors into constants and unary functions on the other vertices. Use unary masks excluding the pin labels. Root each tree of the remaining forest. For the subtree below a vertex $x$ send to its parent a table in the labels $i,j$ of $x$ and its parent, including the edge weight to its parent and the mask $i\ne j$. To compute the table, for each fixed $i$ the child messages are functions $f_l(a)$ of the child labels $a$. The labels must differ from one another and from $j$. Form for each nonempty subset $B$ of children the sum
+$$
+                           s_B=\sum_a \prod_{l\in B} f_l(a).
+$$
+For each $j$ replace it by $s_B-\prod_{l\in B} f_l(j)$. Inclusion-exclusion on child equalities expresses the required sum as a fixed linear combination of products of these modified sums over partitions of the children. For a root use the unmodified sums and sum its label with its unary weight. The child messages already enforce inequality with $i$. Neighbours that are pins satisfy all the required inequalities by construction. This uses $O_H(n)$ work per $i$ including all parent labels, so $O_H(n^2)$ per pin assignment. Multiply the answers for different trees.
+
+## Exact correction identity
+
+The product of the separate Wick factors is a sum indexed by partial pairings $P$ of edges in **different** bundles. Each pair imposes equality of the entries, and the unmatched edges are in one Wick product. This follows by multiplying the Gaussian generating exponentials, collecting the cross-covariances in their scalar exponential and differentiating. For different matrix names a pair is impossible. In a possible pair, equality imposes the two endpoint identifications in the ordered matrix positions. Omit any pairing whose identifications force equality across a required inequality.
+
+For each remaining pairing expand the indicator of the inequalities by inclusion-exclusion. Each resulting term is a quotient by a partition $\pi$ of the vertices, generated by the identified endpoints of pairs and the extra equalities in this inclusion-exclusion. All paired edges are removed. The weights multiply on every class. Write
+$$
+             m=v-|\pi|,\qquad z=\#\{\text{classes with no remaining edge}\}.
+$$
+Sum the label on each of the $z$ isolated classes, obtaining a scalar factor $c$ of absolute value at most $n^z$, including the inclusion-exclusion sign. The term now has the form $c\,W(H')$ where $H'$ has
+$$
+                            v'=v-m-z
+$$
+vertices. The empty pairing and empty set of extra equalities give precisely $W(H)$ with coefficient one. All other terms have fewer edges or fewer vertices, since each inequality used in inclusion-exclusion is between different original vertices. Subtract these other terms from $L(H)$ to obtain $W(H)$.
+
+## Counting pins in a correction
+
+The decisive observation is that **an isolated singleton class must be an original pin**. Indeed a nonpin vertex $x$ in such a class had an incident edge. If a loop there is paired to an edge of a different bundle, the equality identifies $x$ with another vertex. If a nonloop is paired without identifying $x$ with another vertex, the second edge must also be incident to $x$ at the same matrix position. It must go to a different neighbour because the bundles differ. Pairing forces these two neighbours to have equal labels, contrary to a required inequality at $x$. Such a pairing was omitted before inclusion-exclusion. Adding extra equalities can only enlarge the classes.
+
+In $H'$ pin every surviving class containing an original pin or containing at least two vertices. The other vertices form a subgraph of the original nonpin forest after ignoring multiplicities, directions and loops. The number $p'$ of chosen pins satisfies
+$$
+                             p'\le p+m-z .                          \tag{2}
+$$
+To see this, distribute one unit per original pin and $|J|-1$ units for each class $J$. Every isolated class consumes one available unit, by the observation for singletons. Every surviving class to be pinned also has at least one unit. This proves (2).
+
+## Recursion
+
+Use the same algorithm at the same $k$ for every correction, and subtract the approximations from $L(H)$. The recursion terminates since a nontrivial correction strictly decreases the sum of the numbers of edges and vertices. The number of calls is bounded solely in terms of $H$. By induction the squared error contributed by one correction is bounded by
+$$
+        O_{H,k}(n^{2z+v'+p'-k-1})\le O_{H,k}(n^{v+p-k-1}),
+$$
+using (2). A bounded sum of these errors gives (1), without an independence assumption. Computing and printing the products of weights and the isolated sums takes linear work up to polylogarithms at each call. The only larger work is $L(H)$ at nodes with $p\le k$, already within budget.
+
+For polynomially bounded inputs with fixed $H,k$ the magnitudes and amplification of input errors are polynomial. Indeed there are boundedly many elimination stages, each taking polynomial-length sums and products of boundedly many factors. Dyadic arithmetic with logarithmic precision for each prescribed inverse polynomial error, or precision polynomial in $\log n$ for negligible error, preserves the cost up to polylogarithmic factors. Independent Gaussian matrix entries lie in such boxes except on negligible probability.
+
+# RELATION TO MOTIVATION
+
+This lemma is part of the proof of [[LAZILY_TRAINED_SCALAR-FREE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 32]].

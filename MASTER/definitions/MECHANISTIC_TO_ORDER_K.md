@@ -20,7 +20,7 @@ On $\mathcal A^\circ_{\rm wide}$, order $k$ is loop order $k$ of the diagram exp
 
 Five limitations matter.
 
-1. Accuracy alone gives no structural test. Cheap passes and adaptation are allowed. Even a deterministic sampler could use low-order weight bits. See [[FORWARD-PASS_FORM|Definition 11]] and [[SAMPLING_IS_NOT_MECHANISTIC_ON_RELU_NETWORKS|Conjecture 2]]. [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]] instantiates this at every order: on one dense layer an estimator reaches order $k$ while forward-pass forms need about $N^{k+1}$ passes.
+1. Accuracy alone gives no structural test. Cheap passes and adaptation are allowed. Even a deterministic sampler could use low-order weight bits. See [[FORWARD-PASS_FORM|Definition 11]] and [[SAMPLING_IS_NOT_MECHANISTIC_ON_RELU_NETWORKS|Theorem 31]]. [[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]] instantiates this at every order: on one dense layer an estimator reaches order $k$ while forward-pass forms need about $N^{k+1}$ passes.
 2. $N$ is intended as width. For arbitrary circuits use [[ERROR_SUMS_AND_POLYNOMIAL_ADVANTAGE|error sums]].
 3. The criterion gives no further rate between successive order thresholds and does not bound the error sum. On $\mathcal A_{\rm gd}$ and for large $k$, batching at order-$k$ budgets reaches error $V_NN^{-\beta_k+\delta}$, short of order $k$ by the vanishing power $N^{1/(4\beta_k)}$ ([[BATCHED_SAMPLING_COMES_WITHIN_A_VANISHING_POWER_OF_EVERY_ORDER|Theorem 25]]).
 4. One width cannot confirm the asymptotic statement. The slack pays for polylogarithmic bit costs, not arbitrary $N^{o(1)}$ factors.
