@@ -6,7 +6,7 @@ All paths in these rules are relative to the repository root, the directory that
 
 - `agents/{agent name}/` is the working directory for one agent. For example, the agent named `master` works in `agents/master/`. A subagent works in a directory inside its parent's working directory, for example `agents/master/{subagent name}/`.
 - `MASTER/` contains the project motivation, `definitions/`, `theorems/` and `CONJECTURES/`.
-- `resources/` contains reference papers, one folder per paper. `resources/{PAPER_NAME}/` holds the paper's PDF and its full markdown conversion `{PAPER_NAME}.md`, which has the mathematics as LaTeX and a `<!-- page N -->` marker at the start of each page. `resources/DIGESTS/` holds condensed summaries of groups of papers.
+- `resources/` contains one folder per paper. Each `resources/{PAPER_NAME}/{PAPER_NAME}.md` contains the full Markdown conversion, with mathematics in LaTeX and a `<!-- page N -->` marker at the start of each page. Linked figures are in `figures/{PAPER_NAME}/`.
 - `tools/` contains shared scripts and a shared Python environment. `tools/README.md` describes them.
 - `rules.md` contains these instructions.
 

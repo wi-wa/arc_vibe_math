@@ -906,13 +906,13 @@ Our theory allows more general notions of width. This is especially relevant in 
 
 <!-- page 30 -->
 
-<span id="page-29-0"></span>![](TENSOR_PROGRAMS_V_TUNING_LARGE_NEURAL_NETWORKS_VIA_ZERO-SHOT_HYPERPARAMETER_TRANSFER_images/_page_29_Diagram_0.jpeg)
+<span id="page-29-0"></span>![](../../figures/TENSOR_PROGRAMS_V_TUNING_LARGE_NEURAL_NETWORKS_VIA_ZERO-SHOT_HYPERPARAMETER_TRANSFER/_page_29_Diagram_0.jpeg)
 
 <span id="page-29-1"></span>
 
 **Figure 11: Schematics of each Transformer layer.** Commonly, the key and value dimensions  $d_k$  and  $d_v$  are both set to  $d_{model}/n_{head}$ , and this is referred to as  $d_{head}$ .
 
-![](TENSOR_PROGRAMS_V_TUNING_LARGE_NEURAL_NETWORKS_VIA_ZERO-SHOT_HYPERPARAMETER_TRANSFER_images/_page_29_Figure_2.jpeg)
+![](../../figures/TENSOR_PROGRAMS_V_TUNING_LARGE_NEURAL_NETWORKS_VIA_ZERO-SHOT_HYPERPARAMETER_TRANSFER/_page_29_Figure_2.jpeg)
 
 **Figure 12:** Learning rate landscape in  $\mu$ P is stable even if we vary  $d_{ffn}$  by a factor of 32, fixing  $d_{model}$ .
 

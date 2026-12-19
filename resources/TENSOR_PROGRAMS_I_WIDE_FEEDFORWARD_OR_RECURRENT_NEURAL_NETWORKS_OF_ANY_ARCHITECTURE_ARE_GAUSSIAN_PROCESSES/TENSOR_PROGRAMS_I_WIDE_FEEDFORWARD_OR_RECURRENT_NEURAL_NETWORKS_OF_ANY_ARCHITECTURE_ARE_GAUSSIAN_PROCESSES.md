@@ -269,7 +269,7 @@ For our main theorems, we isolate a very general class of nonlinearities that we
 
 <!-- page 7 -->
 
-<span id="page-6-3"></span>![](TENSOR_PROGRAMS_I_WIDE_FEEDFORWARD_OR_RECURRENT_NEURAL_NETWORKS_OF_ANY_ARCHITECTURE_ARE_GAUSSIAN_PROCESSES_images/_page_6_Diagram_833.jpeg)
+<span id="page-6-3"></span>![](../../figures/TENSOR_PROGRAMS_I_WIDE_FEEDFORWARD_OR_RECURRENT_NEURAL_NETWORKS_OF_ANY_ARCHITECTURE_ARE_GAUSSIAN_PROCESSES/_page_6_Diagram_833.jpeg)
 
 Figure 1: An illustration of the NETSOR Master Theorem [Theorem 5.4](#).
 
@@ -304,7 +304,7 @@ Intuitively, this corollary follows from the fact that, for any finite  $n$ , th
 
 <!-- page 8 -->
 
-<span id="page-7-0"></span>![](TENSOR_PROGRAMS_I_WIDE_FEEDFORWARD_OR_RECURRENT_NEURAL_NETWORKS_OF_ANY_ARCHITECTURE_ARE_GAUSSIAN_PROCESSES_images/_page_7_Figure_623.jpeg)
+<span id="page-7-0"></span>![](../../figures/TENSOR_PROGRAMS_I_WIDE_FEEDFORWARD_OR_RECURRENT_NEURAL_NETWORKS_OF_ANY_ARCHITECTURE_ARE_GAUSSIAN_PROCESSES/_page_7_Figure_623.jpeg)
 
 **Figure 2:** *Infinite-width theory is highly predictive for simple RNN (Program 2) with 1000 neurons and erf activation.* We pass two sentences (“The brown fox jumps over the dog” and “The quick brown fox jumps over the lazy dog”) by their word GloVe embeddings into randomly initialized simple RNNs. (A) Cosine distances between each pair of word GloVe embeddings. (B) Correlation matrix of the limiting Gaussian that Program 2 output vector converges to. Each row/column corresponds to an embedding of of the sentence up to that word. (C) *Covariance* matrix of the same. See Appendix B.2 for algorithm to compute this covariance. (D) Entrywise standard deviation of empirical covariance around (C), as measured from 100 random simple RNNs. Note the deviations are at least an order of magnitude smaller than the limiting values (C), for 1000 neurons. (E) Visualizing the joint distribution of the final outputs of the RNN at the end of each sentence, i.e.  $(v^\top s^{t1} / \sqrt{n}, v^\top s^{r2} / \sqrt{n})$  in Program 2. We sampled 100,000 simple RNNs and plotted the 2d histogram as a heatmap. Simultaneously, we plot the limiting Gaussian level curves predicted by our theory, which fit the simulations perfectly.
 

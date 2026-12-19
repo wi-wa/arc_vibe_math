@@ -79,7 +79,7 @@ We thoroughly compare Depth- $\mu$ P with other scaling strategies with a branch
 - • For any  $\alpha + \gamma = 1$  and  $\alpha \in (1/2, 1]$ , we show that the network converges to a *redundant* limit that lacks *feature diversity*, in that close layers have similar outputs (in a neural ODE fashion).
 - • The only choice of  $\alpha$  and  $\gamma$  left is  $\alpha = \gamma = 1/2$ , which corresponds to Depth- $\mu$ P.
 
-<span id="page-2-1"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_2_Diagram_412.jpeg)
+<span id="page-2-1"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_2_Diagram_412.jpeg)
 
 Figure 1: Behaviors of scaling strategies with a branch multiplier  $L^{-\alpha}$  and parameter update proportional to  $L^{-\gamma}$ .
 
@@ -701,7 +701,7 @@ In the same heatmaps, one can see the optimal (learning rate, block multiplier) 
 
 <!-- page 22 -->
 
-<span id="page-21-0"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_21_Figure_766.jpeg)
+<span id="page-21-0"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_21_Figure_766.jpeg)
 
 Figure 7: The "slope" of the optimal sublevel set in the (learning rate, block multiplier) space changes from  $-2$  to  $-1$  as depth goes from  $2^1$  to  $2^{10}$ . Here we use absolute value nonlinearity with layer normalization, block depth 2, and networks are trained for 50 epochs with Adam on CIFAR-10.
 
@@ -747,11 +747,11 @@ All of the above considerations suggest that we are missing crucial hyperparamet
 
 <!-- page 24 -->
 
-<span id="page-23-2"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_23_Figure_318.jpeg)
+<span id="page-23-2"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_23_Figure_318.jpeg)
 
 Figure 8: Trained linear network converges to its infinite width limit which is computed recursively based on  $\Gamma$  and  $C$ . Depth is fixed at 64, width varies between  $2^7, 2^8, \dots, 2^{13}$ . Networks are trained with SGD for 10 steps. The root mean square statistics ( $y$ -axis) at 1st, 5th and 10th steps are plotted using solid lines where the  $x$ -axis is the width. The root mean square values are computed on the outputs of some of the layers (including the input layer, output layer, and hidden layers at each quarter). The corresponding value for the infinite width is indicated with dashed lines.
 
-<span id="page-23-4"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_23_Figure_320.jpeg)
+<span id="page-23-4"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_23_Figure_320.jpeg)
 
 Figure 9: Under Depth- $\mu$ P, infinite wide linear network training converges when increasing the depth. Infinite wide linear networks of depth  $2^4, 2^5, \dots, 2^9$  are computed recursively based on  $\Gamma$  and  $C$ . The root mean square statistics ( $y$ -axis) at 1st, 5th and 10th steps are plotted across the depth ( $x$ -axis).
 
@@ -834,13 +834,13 @@ Figure 11: Same setup as fig. 10 for the parametrization (α, γ) = (1, 0) (the 
 
 <!-- page 27 -->
 
-<span id="page-26-0"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_26_Figure_617.jpeg)
+<span id="page-26-0"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_26_Figure_617.jpeg)
 
 Figure 12: Same setup as Figure 10 with Abs non-linearity instead of ReLU and LayerNorm applied to  $x^{l-1}$  before matrix multiplication with  $W^l$ . We show the logloss versus the learning rate of the hidden layers (input/output layers fixed) for two parametrizations: Depth- $\mu$ P (**Left**) and scaling only the blocks without LR scaling (( $\alpha, \gamma$ ) = (1/2, 0)) (**Right**). The results show that Depth- $\mu$ P preserves the optimal learning rate while consistently improving the training loss as depth increases. If we only scale the blocks without scaling the LR ( $\alpha = 1/2, \gamma = 0$ ) when training with Adam, the optimal learning rate shifts significantly with depth.
 
 **Block multiplier transfer (a).** In Figure 13, we investigate the stability of the hyperparameter  $a$  in Depth- $\mu$ P as depth increases. The results suggest that the optimal value of this constant converges as depth grows, which suggest transferability. Additional experiments with multiple time slices are provided in Appendix G.
 
-<span id="page-26-1"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_26_Figure_620.jpeg)
+<span id="page-26-1"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_26_Figure_620.jpeg)
 
 Figure 13: Train logloss versus block multiplier  $a$  for varying depths. Same training setup as in fig. 10. The results suggest that Depth- $\mu$ P stabilizes the hyperparameter  $a$  as depth increases.
 
@@ -848,7 +848,7 @@ Figure 13: Train logloss versus block multiplier  $a$  for varying depths. Same 
 
 ### 10.3 What Happens in a Transformer?
 
-![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_26_Figure_623.jpeg)
+![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_26_Figure_623.jpeg)
 
 Figure 14: Modern transformers are insensitive to block multiplier  $a$ .
 
@@ -884,7 +884,7 @@ In this section, we empirically verify our claims about feature diversity expone
 
 <!-- page 29 -->
 
-<span id="page-28-0"></span>![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_28_Figure_613.jpeg)
+<span id="page-28-0"></span>![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_28_Figure_613.jpeg)
 
 Figure 17: Difference between feature at layer  $\lfloor \lambda L \rfloor$  and feature at layer  $\lfloor (\lambda + \epsilon)L \rfloor$  as a curve of  $\epsilon$  for width  $n = 256$  and varying depths. For a clean presentation, each curve is scaled by a constant so it always passes  $(1/256, 1)$ . The feature diversity exponent  $\kappa$  depends on the growth of the curve when  $L \rightarrow \infty$ . For Depth- $\mu$ P (left), the curve is always close to  $\epsilon^{1/2}$ , meaning  $\kappa = 1/2$ . For ODE parametrization (right), the curve shifts from  $\epsilon^{1/2}$  to  $\epsilon$  when  $L$  grows, indicating its  $\kappa$  goes to 0 in the infinite depth limit.
 
@@ -1749,7 +1749,7 @@ Figure 22: Same as fig. 10 (Up, Depth-µP) with multiple time slices.
 
 <!-- page 55 -->
 
-![](TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS_images/_page_54_Figure_213.jpeg)
+![](../../figures/TENSOR_PROGRAMS_VI_FEATURE_LEARNING_IN_INFINITE-DEPTH_NEURAL_NETWORKS/_page_54_Figure_213.jpeg)
 
 Figure 24: Same as fig. 10 (**Bottom**, Standard Parametrization with no scaling,  $\alpha = 0, \gamma = 0$ ) with multiple time slices.
 

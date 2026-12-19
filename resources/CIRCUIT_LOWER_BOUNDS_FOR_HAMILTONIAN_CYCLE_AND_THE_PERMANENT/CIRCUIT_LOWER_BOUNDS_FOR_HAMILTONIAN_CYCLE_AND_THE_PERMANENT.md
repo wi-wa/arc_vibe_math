@@ -305,7 +305,7 @@ The linear term saves order  $\eta w / m$ . Its error is  $O(\eta^2 w / m)$ , so
 
 <!-- page 13 -->
 
-<span id="page-12-0"></span>![](CIRCUIT_LOWER_BOUNDS_FOR_HAMILTONIAN_CYCLE_AND_THE_PERMANENT_images/_page_12_Diagram_616.jpeg)
+<span id="page-12-0"></span>![](../../figures/CIRCUIT_LOWER_BOUNDS_FOR_HAMILTONIAN_CYCLE_AND_THE_PERMANENT/_page_12_Diagram_616.jpeg)
 
 **Figure 2.** Two supplies on the same row sites, drawn schematically for one copy. Filled circles and open squares indicate the two sides of a balanced cut. At the tip  $o$ , the total cost of the legs is at most  $d\mathcal{F}(1)$ . Placing a supplier  $y_b$  on each side reduces the sum of the leg bounds to  $\sum_i \mathcal{F}(r_i)$ , where  $r_i$  is the distance from  $x_i$  to its supplier. The rank index travels on the wire joining the suppliers at a cost of at most  $\tau \log R$ .
 

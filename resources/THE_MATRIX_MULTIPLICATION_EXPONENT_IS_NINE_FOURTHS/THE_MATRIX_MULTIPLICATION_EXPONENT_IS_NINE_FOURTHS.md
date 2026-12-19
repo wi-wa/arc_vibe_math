@@ -1503,7 +1503,7 @@ The required order  $e_i - h - g$  can be positive. Each coordinate function is 
 
 <!-- page 54 -->
 
-<span id="page-53-0"></span>![](THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS_images/_page_53_Diagram_756.jpeg)
+<span id="page-53-0"></span>![](../../figures/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/_page_53_Diagram_756.jpeg)
 
 **Figure 5.** The collision at  $s = z_i$  supplies a fusion map for each admissible  $h$ . Their span contains  $b \mapsto f(b)a$ . Inserting this map gives the original tensor with input  $a$  and a wire joining the two spectral sites. The other legs keep their placements.
 
@@ -2085,7 +2085,7 @@ A station in the input may have wires to many other stations. To move it as one 
 
 There are two sphere forms in a cell. The form  $A$  carries the station legs and the seams to neighboring cells. Extra marks on  $A$  supply a joint state that tests the wiring. The private form  $B$  realizes this joint state through a separate insertion table at each extra mark. Thus, after planting, each insertion has just one leg on each sphere, along with any exposed or control bits. At original stations and seams the  $B$  leg is the vacuum. Figure 7 shows the two kinds of insertions.
 
-<span id="page-75-1"></span>![](THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS_images/_page_75_Diagram_392.jpeg)
+<span id="page-75-1"></span>![](../../figures/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/_page_75_Diagram_392.jpeg)
 
 **Figure 7.** The station table encodes its incident internal wire bits on  $A$ . The auxiliary tables couple  $A$  to  $B$  and together impose equality along the wires. Only  $A$  is sewn to neighboring cells.
 
@@ -2410,7 +2410,7 @@ An  $s$ -bit wire is the equality tensor on the two  $s$ -bit indices. For a sca
 
 <!-- page 90 -->
 
-<span id="page-89-0"></span>![](THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS_images/_page_89_Diagram_508.jpeg)
+<span id="page-89-0"></span>![](../../figures/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/_page_89_Diagram_508.jpeg)
 
 **Figure 9.** An equality wire between  $C$  and  $M$ , for example, disappears when the rows are contracted and survives when the columns are contracted. Every permitted wire disappears in one layout. Across all copies of the identity in a summand, the cheaper of the two common layouts retains at most half the replacement width.
 
@@ -2477,7 +2477,7 @@ Use  $H, N_b, \Delta, \nabla$  for the parameters immediately before the reset, 
 
 Figure 10 shows the two routes. First partition the blocks at each position into intervals called *bases*, using their mean loads, and reserve capacity between each pair of adjacent core bases. Mixing the blocks makes most bases fit these reservations. A wire between two such bases crosses a direct link between dedicated rotor outputs. Every core wire incident to an exceptional base takes a longer route through binary trees. We must bound the total load on those bases before charging the extra hops.
 
-<span id="page-92-0"></span>![](THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS_images/_page_92_Diagram_395.jpeg)
+<span id="page-92-0"></span>![](../../figures/THE_MATRIX_MULTIPLICATION_EXPONENT_IS_NINE_FOURTHS/_page_92_Diagram_395.jpeg)
 
 **Figure 10.** Routing during a reset. Between good bases, each end of a wire reaches a dedicated output through a rotor (solid). A contact with a bad base joins input terminals through binary contact trees (dashed). Old tensors and their tethers stay at the inputs. Only selected terminals are shown.
 

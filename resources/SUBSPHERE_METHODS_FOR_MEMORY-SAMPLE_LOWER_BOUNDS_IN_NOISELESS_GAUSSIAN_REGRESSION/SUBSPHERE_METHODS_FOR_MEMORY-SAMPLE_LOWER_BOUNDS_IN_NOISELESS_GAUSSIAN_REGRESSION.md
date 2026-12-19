@@ -219,7 +219,7 @@ $$Xs = X(z + r\sqrt{1-t}e).$$
 
 To reverse the order of the other draws, take a uniform orthonormal basis of  $H$ , let  $R_X$  be the span of its first  $b$  vectors, and take its first vector for  $e$ . By the invariance just proved, this has the same law as a uniform row span and a uniform direction in it. Conditional on  $e$ , the remaining basis is a uniform frame in  $H \cap e^\perp$ . Its last  $D-b$  vectors span a uniform  $(D-b)$ -space there. The beta law of  $t$  does not depend on the row span or its directions, which proves the claimed independence. When  $b=1$ , the conditional residual space is simply  $H \cap e^\perp$ ; the statement still applies.  $\square$ 
 
-![](SUBSPHERE_METHODS_FOR_MEMORY-SAMPLE_LOWER_BOUNDS_IN_NOISELESS_GAUSSIAN_REGRESSION_images/_page_7_Diagram_629.jpeg)
+![](../../figures/SUBSPHERE_METHODS_FOR_MEMORY-SAMPLE_LOWER_BOUNDS_IN_NOISELESS_GAUSSIAN_REGRESSION/_page_7_Diagram_629.jpeg)
 
 <span id="page-7-1"></span>
 

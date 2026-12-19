@@ -1854,7 +1854,7 @@ There are at most  $2^\ell \binom{L}{i}$  terms of this kind. Equation (2.3) giv
 
 <!-- page 76 -->
 
-<span id="page-75-0"></span>![](EUCLIDEAN_GEOMETRY_IN_THE_ASYMPTOTIC_SPECTRUM_OF_TENSORS_images/_page_75_Diagram_570.jpeg)
+<span id="page-75-0"></span>![](../../figures/EUCLIDEAN_GEOMETRY_IN_THE_ASYMPTOTIC_SPECTRUM_OF_TENSORS/_page_75_Diagram_570.jpeg)
 
 **Figure 7.** Two rails on a planar grid. At the circled cell each rail uses the ordered pair of sites shown at right. Its projection from focus to focus has length  $2R$ . Only the sloping end links add excess length. The marked link has length  $\sqrt{a^2 + \|u\|^2}$  and contributes at most  $\|u\|^2/(2a)$  beyond its projection.
 

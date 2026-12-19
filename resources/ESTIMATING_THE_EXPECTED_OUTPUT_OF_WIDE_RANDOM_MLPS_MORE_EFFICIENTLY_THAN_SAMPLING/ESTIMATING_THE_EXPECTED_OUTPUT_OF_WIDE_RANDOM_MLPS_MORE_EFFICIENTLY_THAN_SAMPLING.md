@@ -38,7 +38,7 @@ This hope may seem far-fetched for neural networks, since their inputs are high-
 
 <!-- page 2 -->
 
-<span id="page-1-2"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_1_Figure_373.jpeg)
+<span id="page-1-2"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_1_Figure_373.jpeg)
 
 Figure 1: Performance of our best cumulant propagation algorithms at estimating the mean of random ReLU MLPs with 4 hidden layers and width 256. Mean over 5 random seeds shown. (Error bars hidden because they would be too small to be readable, given the logarithmic scale.)
 
@@ -240,7 +240,7 @@ at most  $c'_K L n^{K+1}$ , and the runtime of the factorized version is at most
 
 <!-- page 7 -->
 
-<span id="page-6-2"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_6_Figure_362.jpeg)
+<span id="page-6-2"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_6_Figure_362.jpeg)
 
 Figure 2: Performance of all versions of our algorithm for different networks of width 256 and  $K$  varying from 1 to 4. All 4 versions are identical for  $K = 1$ , and the factorized versions are identical to their unfactorized counterparts for  $K = 2$ . (Error bars hidden because they would be too small to be readable.)
 
@@ -272,7 +272,7 @@ We also tested the performance of Quasi-Monte Carlo sampling based on scrambled 
 
 <!-- page 8 -->
 
-<span id="page-7-0"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_7_Figure_527.jpeg)
+<span id="page-7-0"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_7_Figure_527.jpeg)
 
 (a) The mean squared error of the basic (equivalently, factorized) version of our algorithm is  $O(\frac{1}{n^K})$ .
 
@@ -304,11 +304,11 @@ As we discuss later in Section 7.2, we are especially interested in outperformin
 
 <!-- page 9 -->
 
-<span id="page-8-0"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_8_Figure_343.jpeg)
+<span id="page-8-0"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_8_Figure_343.jpeg)
 
 Figure 4: Performance of the factorized version of our algorithm with  $K = 3$  at low probability estimation. Error bars show  $\pm 1$  standard error of the mean squared error over the random seeds used in each bucket. There were 205 seeds used in total across the 7 buckets.
 
-![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_8_Figure_345.jpeg)
+![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_8_Figure_345.jpeg)
 
 Figure 5: Learning curves for distillation of a random teacher MLP with width 16 into a student MLP with width 8, both with 4 hidden layers.
 
@@ -623,7 +623,7 @@ Our algorithms perform poorly at low width, especially when the number of hidden
 
 <span id="page-18-1"></span>Note also that at low depth, factorized algorithms use fewer FLOPs than their unfactorized counterparts, but at high enough depth (for fixed width), they use more FLOPs.
 
-![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_18_Figure_603.jpeg)
+![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_18_Figure_603.jpeg)
 
 Figure 7: Performance of all versions of our algorithm for networks of different widths and depths and  $K$  varying from 1 to 4. Error bars show  $\pm 1$  standard error over 5 random seeds. Missing points have variance-normalized mean squared error greater than 10.
 
@@ -715,7 +715,7 @@ $$\begin{aligned} W_{ij}^{(1)} &\stackrel{\text{i.i.d.}}{\sim} \mathcal{N} \left
 
 <!-- page 23 -->
 
-<span id="page-22-2"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_22_Figure_724.jpeg)
+<span id="page-22-2"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_22_Figure_724.jpeg)
 
 Figure 10: Performance of all versions of our algorithm for different GELU and tanh networks of width 256. Mean over 5 random seeds shown. (Error bars hidden because they would be too small to be readable.)
 
@@ -802,7 +802,7 @@ Implemented naively, this computation involves redundant computation because of 
 
 We compare the mean squared error of all 4 versions of our algorithm as a function of wall-clock time to that of Monte Carlo sampling. Our implementations were written in PyTorch and run on B200 GPUs. Our results for networks with width 256 and different numbers of hidden layers from 2 to 12 are shown in Figure 11.
 
-<span id="page-25-1"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_25_Figure_233.jpeg)
+<span id="page-25-1"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_25_Figure_233.jpeg)
 
 Figure 11: Wall-clock performance of all versions of our algorithm for different networks of width 256. Mean over 5 random seeds shown. (Error bars hidden because they would be too small to be readable.)
 
@@ -1315,7 +1315,7 @@ We demonstrate two instances of this Corollary in Figure 13.
 
 <!-- page 40 -->
 
-<span id="page-39-1"></span>![](ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING_images/_page_39_Diagram_14.jpeg)
+<span id="page-39-1"></span>![](../../figures/ESTIMATING_THE_EXPECTED_OUTPUT_OF_WIDE_RANDOM_MLPS_MORE_EFFICIENTLY_THAN_SAMPLING/_page_39_Diagram_14.jpeg)
 
 Figure 13: Two square magnitudes of elements of  $\kappa[Z^{(\ell)}]$  tensors (a) and (c). Since the first cumulant has an even number of each index, there is a partition splitting the two copies (the first diagram in (b)), and therefore the growth is  $O(n^{-2}n^2) = O(1)$  (recall that we suppress by a factor of  $(\frac{2}{n})^{\#\text{indices}}$ ). By contrast, in the second diagram we cannot split the two copies (every diagram in (d) is connected), and so has  $O(n^{-3}n) = O(n^{-2})$ -growth.
 

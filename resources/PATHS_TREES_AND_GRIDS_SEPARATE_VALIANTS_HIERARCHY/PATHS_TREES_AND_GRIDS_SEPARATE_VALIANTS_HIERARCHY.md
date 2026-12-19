@@ -58,7 +58,7 @@ The coefficients of  $Z_{G,q}$  record one constraint per edge. A monomial selec
 
 A small computation expresses the coefficient tensor as a sum of terms with simpler dependencies. Suppose a term has matrix rank  $R$  across a cut separating the vertex tables into two groups. Its rank factorization can be supplied by sharing a single  $R$ -valued label between two auxiliary sites. For each term we may choose those sites to suit its cut while delivering each edge-end index to its assigned terminal. That terminal stays fixed across all summands. Moving one supply site to shorten the total length of its output wires yields a saving governed by the number of crossing edges. If  $R$  is small and sufficiently many edges cross, the term costs less than the graph tensor. A single Euclidean price bounds the sum, including when the low-rank cut differs from term to term (Section 3).
 
-<span id="page-2-0"></span>![](PATHS_TREES_AND_GRIDS_SEPARATE_VALIANTS_HIERARCHY_images/_page_2_Diagram_210.jpeg)
+<span id="page-2-0"></span>![](../../figures/PATHS_TREES_AND_GRIDS_SEPARATE_VALIANTS_HIERARCHY/_page_2_Diagram_210.jpeg)
 
 **Figure 1.** Three cuts between filled and open vertices. Four edges cross the middle of this grid. On the binary tree a balanced split can cross just one edge, so the ABP argument prescribes the size of the smaller set more carefully. On the path, a proper nonempty prefix of any size cuts just one edge. The formula argument combines splits at several scales.
 

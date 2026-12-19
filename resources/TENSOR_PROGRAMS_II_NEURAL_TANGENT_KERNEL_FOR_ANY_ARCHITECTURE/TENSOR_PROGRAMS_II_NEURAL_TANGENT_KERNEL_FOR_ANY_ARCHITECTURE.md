@@ -646,7 +646,7 @@ In this section we augment NETSOR $\top$  with a constant type to form NETSOR $\
 
 <!-- page 19 -->
 
-<span id="page-18-0"></span>![](TENSOR_PROGRAMS_II_NEURAL_TANGENT_KERNEL_FOR_ANY_ARCHITECTURE_images/_page_18_Diagram_665.jpeg)
+<span id="page-18-0"></span>![](../../figures/TENSOR_PROGRAMS_II_NEURAL_TANGENT_KERNEL_FOR_ANY_ARCHITECTURE/_page_18_Diagram_665.jpeg)
 
 Figure 1: An illustration of the NETSOR $\top$  Master Theorem Theorem A.6.
 

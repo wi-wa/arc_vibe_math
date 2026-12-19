@@ -1192,7 +1192,7 @@ We construct a mean routine  $M(x, r, \sigma; b, p)$  targeting  $u_{x,r} + \sig
 
 <!-- page 36 -->
 
-![](SUBPOLYNOMIAL_QUERY_COMPLEXITY_FOR_WELL-CONDITIONED_LOG-CONCAVE_SAMPLING_images/_page_35_Diagram_467.jpeg)
+![](../../figures/SUBPOLYNOMIAL_QUERY_COMPLEXITY_FOR_WELL-CONDITIONED_LOG-CONCAVE_SAMPLING/_page_35_Diagram_467.jpeg)
 
 solid: routine parentage dashed: expression dependence
 

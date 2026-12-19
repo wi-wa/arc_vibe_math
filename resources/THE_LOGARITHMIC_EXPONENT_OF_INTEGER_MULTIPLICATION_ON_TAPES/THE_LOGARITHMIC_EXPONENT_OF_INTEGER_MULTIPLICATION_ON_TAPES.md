@@ -931,7 +931,7 @@ Build a network with one vertex per epoch, using the recorded block numbers to s
 
 <span id="page-38-0"></span>Figure 5 shows how an epoch can pass the contents of a block directly over an intervening epoch that cannot reach it.
 
-![](THE_LOGARITHMIC_EXPONENT_OF_INTEGER_MULTIPLICATION_ON_TAPES_images/_page_38_Diagram_422.jpeg)
+![](../../figures/THE_LOGARITHMIC_EXPONENT_OF_INTEGER_MULTIPLICATION_ON_TAPES/_page_38_Diagram_422.jpeg)
 
 **Figure 5.** Four epochs on one tape, each labeled by the blocks it may reach. The horizontal edges communicate the controller state and head offset at successive boundaries. The lower edges carry the contents of block 4 between possible uses. A head starting in block 6 during Epoch 3 cannot reach block 4 in  $N$  steps, so its contents pass directly from Epoch 2 to Epoch 4.
 

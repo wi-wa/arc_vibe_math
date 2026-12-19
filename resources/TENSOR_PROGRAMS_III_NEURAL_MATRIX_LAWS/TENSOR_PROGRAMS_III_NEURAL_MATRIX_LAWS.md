@@ -153,7 +153,7 @@ way of thinking is NETSOR is just tensor with ten reversed.
 
 <!-- page 6 -->
 
-<span id="page-5-2"></span>![](TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS_images/_page_5_Diagram_0.jpeg)
+<span id="page-5-2"></span>![](../../figures/TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS/_page_5_Diagram_0.jpeg)
 
 Figure 1: Graphical summary of NETSOR  $\top$  and its Master Theorem. Vectors  $v^i$  are initial vectors of the program, but  $x^i$  and  $h^i$  can be any vector in the program.
 
@@ -1911,13 +1911,13 @@ Now we define  $\hat{\zeta} : [-k/2, k/2] \rightarrow \mathbb{R}$  as the unique
 <span id="page-52-1"></span>
 $$\hat{\zeta}(x)\hat{\pi}(-x) + \hat{\zeta}(-x)\hat{\pi}(x) = 1. \quad (38)$$
 
-<span id="page-52-6"></span><span id="page-52-2"></span>![](TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS_images/_page_52_Diagram_879.jpeg)
+<span id="page-52-6"></span><span id="page-52-2"></span>![](../../figures/TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS/_page_52_Diagram_879.jpeg)
 
 and
 
 $$\hat{\zeta}(x) = \hat{\zeta}(y) \quad \text{if } [t_x] = [t_y] \quad (39)$$
 
-<span id="page-52-5"></span>![](TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS_images/_page_52_Diagram_882.jpeg)
+<span id="page-52-5"></span>![](../../figures/TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS/_page_52_Diagram_882.jpeg)
 
 Note Eq. (38) implies  $\hat{\zeta}(0) = \frac{1}{2\hat{\pi}(0)}$  and
 
@@ -1935,7 +1935,7 @@ Let  $r = n - k$ . It turns out, given Claim K.1 and Claim K.2, we have
 
 $$\sum_{i=1}^n \zeta_i \geq \frac{n+r}{2}$$
 
-![](TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS_images/_page_52_Diagram_891.jpeg)
+![](../../figures/TENSOR_PROGRAMS_III_NEURAL_MATRIX_LAWS/_page_52_Diagram_891.jpeg)
 
 Figure 3: Illustration of how to define  $\hat{\zeta}$ .
 
