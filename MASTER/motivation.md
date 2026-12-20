@@ -12,6 +12,10 @@ We want definitions of neural network training and inference, of estimators for 
 - **M6.** Treat anything an adversary can select in the worst case. Make randomness, precision and costs explicit so that a definition cannot hide unbounded quantities or hard computations.
 - **M7.** Include sampling and cumulant propagation as estimators.
 
+## Reusing an explanation
+
+A training distribution can influence the weights before it is disclosed to the estimator. [[TRANSFER_UNDER_DISTRIBUTION_SHIFT|Transfer]] asks how well one record of those weights predicts behaviour both in that environment and under a new input law. [[INFORMATION_IN_A_TRANSFER_RECORD|Theorem 44]] separates the information lost in the record from the error of computing with it.
+
 ## Two estimators
 
 Sampling averages $m$ independent runs of inference on one model. Its mean squared error is the variance of one output divided by $m$, at the cost of $m$ forward passes. Summing over budgets gives logarithmic growth.

@@ -2,7 +2,7 @@
 
 How much work does it take to predict the mean output of a trained network on fresh data? At order $k$, sampling needs about $N^{k+1}$ forward passes. For scalar-free networks at initialization, [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) achieves the same accuracy using at most $\widetilde O(N^{\lceil k/2\rceil})$ passes. The proposed extension asks how much of this saving survives training.
 
-[Notation](#notation) · [Definitions](#definitions) · [Theorems](#theorems) · [Proposed extensions](#proposed-extensions) · [Conjectures and questions](#conjectures-and-questions)
+[Notation](#notation) · [Definitions](#definitions) · [Transfer](#transfer-under-distribution-shift) · [Theorems](#theorems) · [Proposed extensions](#proposed-extensions) · [Conjectures and questions](#conjectures-and-questions)
 
 ## Notation
 
@@ -41,6 +41,14 @@ a_{N,m}\le K(1+\log N)^K V_N N^{-k-1}
 $$
 
 A different pair may be chosen for each order. For an [error sum](MASTER/definitions/ERROR_SUMS_AND_POLYNOMIAL_ADVANTAGE.md), one pair must work across budgets. A bounded sum means $\sup_N\sum_{m\ge1}a_{N,m}<\infty$. A sublogarithmic sum means $\sum_{m\le M}a_{N,m}\le K(1+\log M)^\beta$ for some $0\le\beta<1$ uniformly in $M,N$. A relative bound multiplies the right side by $V_N$.
+
+### Transfer under distribution shift
+
+Can one explanation predict the network's behaviour under several input laws? In an [environment experiment](MASTER/definitions/TRANSFER_UNDER_DISTRIBUTION_SHIFT.md), a hidden description $Y$ specifies a law $Q_Y$ with $\mathbb E_Y Q_Y=P_N$, the reference law. For example, independently fix each Gaussian input sign with probability $p$ at a fair value. Keep the magnitudes fresh.
+
+Train in $Y_0$. Before disclosure compile the weights into an $s$-bit record $M$. Give the decoder only the record, the test and its disclosure, and private coins. Charge compilation $c$, record size $s$ and decoding $d$ against $c+s+d=O(mt_I)$. Any computation within that budget is allowed, including generating samples.
+
+Use the same record on the **reference** law, the **matched** law $Q_{Y_0}$ and an **independent** law $Q_{Y_1}$ drawn anew. Transfer to order $k$ requires the order bound separately on each included test, using its own mean squared error and average conditional variance $V_e$. Only the matched test can let the training data reveal the chosen environment through the weights.
 
 ### Network classes
 
@@ -97,6 +105,14 @@ For conditionally unbiased estimators the converse holds **after changing the fa
 
 **[Theorem 43 · A sufficient condition for Conjecture 3](MASTER/theorems/APPROXIMATE_PRODUCTS_SUFFICE.md).** Fix a batch size $B=N^b$. Suppose polynomial preprocessing of a random sign matrix $D$ yields a linear map approximating $I_B\otimes D$ with a fixed power saving in relative squared Frobenius error and $\widetilde O(NB)$ application cost, under the stated probability and bit bounds. Then all sufficiently high orders follow without advice. The hypothesis is open. A lower bound for dense transfers between complementary blocks rules out one approach to constructing the map.
 
+### What a record preserves
+
+**[Theorem 44](MASTER/theorems/INFORMATION_IN_A_TRANSFER_RECORD.md).** For an independent test, integrating $g_M(x)=\mathbb E[F_W(x)\mid M]$ against the disclosed law gives the best possible prediction from $M$ with unlimited computation. For independent sign reveals with probability $p$, the minimum error is
+$$
+ I_e(M)=\sum_S p^{|S|}\mathbb E\operatorname{Var}(c_S(W)\mid M),
+$$
+where $c_S$ are the Walsh coefficients after averaging out all other input bits. Revealing each sign with probability $1/4$ and reporting every sign with independent $25\%$ error give exactly the same minimum error and the same noise for every record. Whether the work agrees is [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md).
+
 ### General circuits and the trace problem
 
 * [14](MASTER/theorems/NO_POLYNOMIAL_ADVANTAGE_ON_ALL_CIRCUITS.md) gives a complexity consequence of universal polynomial advantage. [15](MASTER/theorems/WITHOUT_ADVICE_AN_EXPLICIT_ARCHITECTURE_IS_AS_HARD_AS_ANY_CIRCUIT.md) and [16](MASTER/theorems/ADVICE_DEFEATS_THE_DIAGONAL_ARCHITECTURE.md) show how advice changes the diagonal example. [17](MASTER/theorems/RELATIONS.md) records implications among the error criteria.
@@ -135,3 +151,7 @@ The construction uses [coupled draws](MASTER/proposals/access.md) and [integrati
 | [Conjecture 7](MASTER/CONJECTURES/NO_UNIVERSAL_ESTIMATOR_IMPROVES_ON_THE_LOGARITHM_OF_SAMPLING.md) | Must every universal pair fail the sublogarithmic criterion? |
 | [Question 8](MASTER/CONJECTURES/IS_ADVICE_ENOUGH.md) | Does each admissible architecture have its own pair with a sublogarithmic error sum? |
 | [Conjecture 10](MASTER/CONJECTURES/LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) | Do all scalar-free lazy networks with maxima in the loss reach every order? A proposed proof is recorded above. |
+| [Conjecture 11](MASTER/CONJECTURES/ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE.md) | Do scalar-free wide networks at initialization transfer to every order under partial sign disclosure? |
+| [Conjecture 12](MASTER/CONJECTURES/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) | After updating both layers of a one-hidden-layer ReLU network, can one record per order reach orders zero and one on all three tests? |
+| [Conjecture 13](MASTER/CONJECTURES/QUADRATIC_STORAGE_AFTER_TRAINING.md) | Does vanishing matched error require quadratic storage even given the training example? |
+| [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) | Do independent reveals and noisy signs with the same optimal error require the same work exponent? |
