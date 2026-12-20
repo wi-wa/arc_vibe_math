@@ -861,7 +861,7 @@ $^{36}$that may depend on various scalars such as $\mathring{\chi}_s$, $\mathbb{
 
 <!-- page 22 -->
 
-<span id="page-21-1"></span>![](../../figures/TENSOR_PROGRAMS_IV_FEATURE_LEARNING_IN_INFINITE-WIDTH_NEURAL_NETWORKS/_page_21_Diagram_0.jpeg)
+<span id="page-21-1"></span>![](../figures/TENSOR_PROGRAMS_IV_FEATURE_LEARNING_IN_INFINITE-WIDTH_NEURAL_NETWORKS/_page_21_Diagram_0.jpeg)
 
 **Figure 3: Graphical overview of the Tensor Programs framework.** For the Master Theorem, we illustrate [Theorem 7.4\(2\)](#) since [Theorem 7.4\(1\)](#) is a corollary of [Theorem 7.4\(2\)](#) for a larger program.
 
@@ -1064,7 +1064,7 @@ During *meta-test* time, we are tested on random unseen few-shot tasks, where ea
 
 **Findings** Our results are summarized in the **Figure to the right** and **Table 2**, where curves indicate means and shades indicate standard deviations. There are three key takeaways: 1) The feature learning  $\mu\text{P}$  limit significantly outperforms the kernel limits. 2) The benefit of feature learning dominates the benefit of having nonlinearities. 3) As width increases, the finite  $\mu\text{P}$  networks approach the performance of the  $\mu\text{P}$  limit from below.
 
-![](../../figures/TENSOR_PROGRAMS_IV_FEATURE_LEARNING_IN_INFINITE-WIDTH_NEURAL_NETWORKS/_page_27_Figure_432.jpeg)
+![](../figures/TENSOR_PROGRAMS_IV_FEATURE_LEARNING_IN_INFINITE-WIDTH_NEURAL_NETWORKS/_page_27_Figure_432.jpeg)
 
 ### 9.3 Word2Vec
 

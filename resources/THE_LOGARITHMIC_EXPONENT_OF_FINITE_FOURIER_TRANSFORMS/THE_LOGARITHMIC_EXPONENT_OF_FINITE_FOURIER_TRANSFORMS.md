@@ -211,7 +211,7 @@ The last identity is the zero-sum property on the first phase. To locate  $a, b$
 
 <span id="page-9-0"></span>In the second phase group the two row legs and use the order  $B', B, (A, A')$ . Now  $0, -p, b - p$  lie in a disk with center  $-p/2$  and radius  $1/2$ , placing  $b$  in the same disk as  $a$ . Their midpoint  $(p + r)/2$  is on its boundary because  $|r| = 1$ . Strict convexity forces  $a = b = (p + r)/2$  (Figure 2).
 
-![](../../figures/THE_LOGARITHMIC_EXPONENT_OF_FINITE_FOURIER_TRANSFORMS/_page_9_Diagram_712.jpeg)
+![](../figures/THE_LOGARITHMIC_EXPONENT_OF_FINITE_FOURIER_TRANSFORMS/_page_9_Diagram_712.jpeg)
 
 **Figure 2.** A boundary force on the two-phase contraction lifts with opposite signs on each internal wire (left). The three-leg rank bounds put both internal vectors  $a, b$  in the disk with diameter  $[0, p]$  (right). Their midpoint is  $p/2 + r/2$  on the supporting tangent, so both vectors coincide with it.
 
@@ -461,7 +461,7 @@ The second factor vanishes on  $J$ , and the first vanishes outside  $J$ . Thus 
 
 <!-- page 19 -->
 
-<span id="page-18-0"></span>![](../../figures/THE_LOGARITHMIC_EXPONENT_OF_FINITE_FOURIER_TRANSFORMS/_page_18_Diagram_649.jpeg)
+<span id="page-18-0"></span>![](../figures/THE_LOGARITHMIC_EXPONENT_OF_FINITE_FOURIER_TRANSFORMS/_page_18_Diagram_649.jpeg)
 
 **Figure 4.** Repairing the predictor on  $W$  independent inputs. Only  $2s$  rows cross into spectral coordinates and back. The table prescribes the lifted correction on  $J(\nu)$ . At every other row  $p_i = z$ , so subtracting  $PZ - FZ$  has no effect there.
 
@@ -888,7 +888,7 @@ $$\prod_{\nu \in S: a_\nu + b_\nu \geq m_\nu} f_\nu(t).$$
 
 Each axis contributes at most one factor, so the coefficient polynomials of the lifted product have degree at most  $2r - 2 + |S| < H$ . Consequently their residues modulo  $t^H$  give every coefficient of the actual product polynomial. Reading these representatives in  $E[t]$  lets us evaluate at  $t = 1 + z_1$  even though the local calculation used only jet arithmetic at zero (Figure 6).
 
-<span id="page-34-0"></span>![](../../figures/THE_LOGARITHMIC_EXPONENT_OF_FINITE_FOURIER_TRANSFORMS/_page_34_Diagram_573.jpeg)
+<span id="page-34-0"></span>![](../figures/THE_LOGARITHMIC_EXPONENT_OF_FINITE_FOURIER_TRANSFORMS/_page_34_Diagram_573.jpeg)
 
 **Figure 6.** Multiplication in a binomial block using one parameter for all axes. The upper row uses length- $r$  jets at  $t = 1$  and the lower row uses length- $H$  jets at  $t = 0$ . Each axis wraps at most once in a monomial product, so  $H = 2r + d$  captures every coefficient of the ordinary polynomial in the middle row. This degree bound justifies reading the polynomial before evaluating it at the other endpoint.
 

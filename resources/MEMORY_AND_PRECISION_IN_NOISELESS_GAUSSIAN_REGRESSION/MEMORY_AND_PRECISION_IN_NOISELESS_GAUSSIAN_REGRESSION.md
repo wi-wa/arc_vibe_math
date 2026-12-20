@@ -450,7 +450,7 @@ Absorbing the absolute exponential factor proves (22), and taking the  $a$ -th r
 
 The localization radius does not change the scale: its loss in the density bound cancels its gain in the projected volume. Only the absolute density and volume constants, and the finite choice of destinations, contribute to the update. Figure 1 displays this cancellation.
 
-![](../../figures/MEMORY_AND_PRECISION_IN_NOISELESS_GAUSSIAN_REGRESSION/_page_12_Diagram_553.jpeg)
+![](../figures/MEMORY_AND_PRECISION_IN_NOISELESS_GAUSSIAN_REGRESSION/_page_12_Diagram_553.jpeg)
 
 <span id="page-12-0"></span>
 

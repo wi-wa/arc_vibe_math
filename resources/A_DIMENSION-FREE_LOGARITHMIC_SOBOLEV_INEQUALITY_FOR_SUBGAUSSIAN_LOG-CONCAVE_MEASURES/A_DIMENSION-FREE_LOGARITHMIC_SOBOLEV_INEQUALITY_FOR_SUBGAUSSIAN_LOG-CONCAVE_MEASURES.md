@@ -115,7 +115,7 @@ For orientation, Section 2 records the analytic conventions and approximation fa
 
 <!-- page 5 -->
 
-![](../../figures/A_DIMENSION-FREE_LOGARITHMIC_SOBOLEV_INEQUALITY_FOR_SUBGAUSSIAN_LOG-CONCAVE_MEASURES/_page_4_Diagram_412.jpeg)
+![](../figures/A_DIMENSION-FREE_LOGARITHMIC_SOBOLEV_INEQUALITY_FOR_SUBGAUSSIAN_LOG-CONCAVE_MEASURES/_page_4_Diagram_412.jpeg)
 
 <span id="page-4-1"></span>
 

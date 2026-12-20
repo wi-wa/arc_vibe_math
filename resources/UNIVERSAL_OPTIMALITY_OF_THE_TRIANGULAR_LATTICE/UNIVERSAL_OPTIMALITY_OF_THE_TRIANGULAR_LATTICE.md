@@ -1229,7 +1229,7 @@ $$|Q(\mu_R, \nu_R) - N_R a| \leq N_R \int_{|z| \geq \epsilon R} |f(z)| \, dz = o
 
 <!-- page 34 -->
 
-![](../../figures/UNIVERSAL_OPTIMALITY_OF_THE_TRIANGULAR_LATTICE/_page_33_Diagram_522.jpeg)
+![](../figures/UNIVERSAL_OPTIMALITY_OF_THE_TRIANGULAR_LATTICE/_page_33_Diagram_522.jpeg)
 
 Figure 2: The comparison disk contains a disk of radius  $\varepsilon R$  around every  $x \in \mathcal{C}_R$ . This containment gives the uniform tail error in (6.2), including for clustered points.
 
@@ -2056,7 +2056,7 @@ Indeed there are  $O_\varepsilon(1)$  cells and each tree flux is  $O_\varepsilo
 
 <!-- page 57 -->
 
-![](../../figures/UNIVERSAL_OPTIMALITY_OF_THE_TRIANGULAR_LATTICE/_page_56_Diagram_637.jpeg)
+![](../figures/UNIVERSAL_OPTIMALITY_OF_THE_TRIANGULAR_LATTICE/_page_56_Diagram_637.jpeg)
 
 <span id="page-56-0"></span>
 

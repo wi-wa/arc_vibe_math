@@ -1080,7 +1080,7 @@ $$C_j = Fe(j)F^{-1} = I + jFE_{i,i+1}F^{-1}.$$
 
 <!-- page 36 -->
 
-<span id="page-35-0"></span>![](../../figures/THE_ABC_CONJECTURE/_page_35_Diagram_754.jpeg)
+<span id="page-35-0"></span>![](../figures/THE_ABC_CONJECTURE/_page_35_Diagram_754.jpeg)
 
 FIGURE 1. A word for  $u$  has prefix  $F$  followed by  $e(t)$ . Each corner denotes a mask list indexed by  $(g, u, j, h)$ , with  $0 \leq j < m$  and  $0 \leq h < \nu$ . The upper lists ignore both  $j$  and  $h$ . The vertical permutations match identical masks wherever possible, even across different indices. The lower arrow acts separately for each  $(g, u)$ .
 

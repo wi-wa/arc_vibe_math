@@ -212,7 +212,7 @@ $$i_h \in V_{R_h}, \quad D_h \subseteq E_{i_h}, \quad |D_h| > b, \quad R_{h-1} =
 
 In particular, all displayed denominator counts are positive. Figure 1 depicts how a forward step removes  $D_h$  from the live remainder and a reverse step adds it back.
 
-![](../../figures/BEYOND_THE_SQUARE-ROOT_EXPONENT_FOR_DEPTH-THREE_BOOLEAN_CIRCUITS/_page_6_Diagram_25.jpeg)
+![](../figures/BEYOND_THE_SQUARE-ROOT_EXPONENT_FOR_DEPTH-THREE_BOOLEAN_CIRCUITS/_page_6_Diagram_25.jpeg)
 
 <span id="page-6-1"></span>
 

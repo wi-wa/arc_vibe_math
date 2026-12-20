@@ -225,7 +225,7 @@ for some Gaussian $G$; this corresponds directly to Eq. (17).<sup>12</sup> For g
 
 <!-- page 5 -->
 
-<span id="page-4-4"></span>![](../../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_4_Diagram_841.jpeg)
+<span id="page-4-4"></span>![](../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_4_Diagram_841.jpeg)
 
 **Figure 1: Graphical form of NETSOR $\top$  programs for MLP and RNN.** An empty node corresponds to a G-var (an initial vector or a vector created by MATMUL), while a filled node corresponds to an X-var (a vector created by NONLIN). Each dashed edge corresponds to matrix multiplication by the labeled matrix. Each gate (connected by solid edges) represents a NONLIN application. The computation follows the direction of the gates (left-to-right here). Note we have  $W^1\xi$  instead of  $\xi$  as an initial vector because we only allow  $\mathbb{R}^n$  vectors; likewise for  $U\xi^i$ . For the same reason, we don’t express the network output in this graph.
 
@@ -360,7 +360,7 @@ When every parameter  $w$  is randomly initialized iid as  $\mathcal{N}(0, 1)$ ,
 
 <!-- page 8 -->
 
-<span id="page-7-1"></span>![](../../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_7_Diagram_890.jpeg)
+<span id="page-7-1"></span>![](../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_7_Diagram_890.jpeg)
 
 **Figure 3: Paths Isomorphism.** A graphical illustration of path isomorphism for paths  $p, q$  with  $|p| = |q| = 2$  in an MLP and RNN. In the MLP example,  $p$  is not isomorphic to  $q$  because the weights  $W^1, W^2$  defining the vectors  $p^1, q^1$  are not identical. For the RNN,  $p$  is isomorphic to path  $q$  because  $p^1$  and  $q^1$  are defined with the same weight  $W$ .
 
@@ -718,13 +718,13 @@ Other versions of the Master Theorem can be found in (Yang, 2020b), for example,
 
 <!-- page 18 -->
 
-<span id="page-17-2"></span>![](../../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_17_Diagram_17.jpeg)
+<span id="page-17-2"></span>![](../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_17_Diagram_17.jpeg)
 
 <span id="page-17-3"></span>
 
 Figure 4: Layernorm and attention can be implemented with NETSOR  $\top^+$ .
 
-![](../../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_17_Diagram_19.jpeg)
+![](../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_17_Diagram_19.jpeg)
 
 Figure 5: Convolution can be implemented with NETSOR  $\top$ .
 
@@ -753,7 +753,7 @@ We dedicate the following section to prove Theorem 5.3. We will begin by proving
 
 <!-- page 19 -->
 
-![](../../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_18_Diagram_680.jpeg)
+![](../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_18_Diagram_680.jpeg)
 
 <span id="page-18-1"></span>
 
@@ -927,7 +927,7 @@ For further illustration, we present in Algorithm 1 a program implementation of 
 
 <!-- page 23 -->
 
-<span id="page-22-0"></span>![](../../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_22_Diagram_14.jpeg)
+<span id="page-22-0"></span>![](../figures/TENSOR_PROGRAMS_IIB_ARCHITECTURAL_UNIVERSALITY_OF_NEURAL_TANGENT_KERNEL_TRAINING_DYNAMICS/_page_22_Diagram_14.jpeg)
 
 Figure 7: Graphical form of NETSOR  $\top^+$  program (Algorithm 1) encoding the first training step and the effect on the test set on the two hidden layer MLP specified in Appendix A.2, but where only the middle layer  $w$  is trained. Technically, we should have  $\hat{v}$  as defined in Appendix D.1.1 instead of  $v$ , but as explained there, this does not affect the limit.
 

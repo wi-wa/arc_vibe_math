@@ -2279,7 +2279,7 @@ $$\mathbb{E} |S|^p < C_p, \quad \forall p \geq 1.$$
 
 <!-- page 55 -->
 
-<span id="page-54-1"></span>![](../../figures/TENSOR_PROGRAMS_IVB_ADAPTIVE_OPTIMIZATION_IN_THE_INFINITE-WIDTH_LIMIT/_page_54_Diagram_482.jpeg)
+<span id="page-54-1"></span>![](../figures/TENSOR_PROGRAMS_IVB_ADAPTIVE_OPTIMIZATION_IN_THE_INFINITE-WIDTH_LIMIT/_page_54_Diagram_482.jpeg)
 
 **Figure 4.1: A graphical illustration of Baranyai's Theorem for  $n = 8, r = 2$ .** Here  $G_2^8$  is just the usual complete graph on 8 vertices. A *perfect matching* here reduces to the usual meaning on graphs: a set of 4 edges that covers all 8 vertices. Every edge above is colored, and for each color, the edges with that color form a perfect matching. *Image source:* [wikipedia.org](https://wikipedia.org)
 
@@ -3575,13 +3575,13 @@ We approximate the infinite-width training dynamics by estimating the expectatio
 
 <!-- page 82 -->
 
-<span id="page-81-0"></span>![](../../figures/TENSOR_PROGRAMS_IVB_ADAPTIVE_OPTIMIZATION_IN_THE_INFINITE-WIDTH_LIMIT/_page_81_Figure_30.jpeg)
+<span id="page-81-0"></span>![](../figures/TENSOR_PROGRAMS_IVB_ADAPTIVE_OPTIMIZATION_IN_THE_INFINITE-WIDTH_LIMIT/_page_81_Figure_30.jpeg)
 
 Figure 5.1: Adam training dynamics of finite and infinite-width networks in NTP. We train networks of widths 64 (a), 512 (b), 7000 (c), and track the outputs for 4 random inputs (one per row) at each iteration as the network trains. We compute the output distribution over 10 independent runs for each network, and compare with the infinite-width dynamics (black curve). As the width grows, the network function converges to that of the infinite-width dynamics captured in [Theorem 2.4.9](#).
 
 <!-- page 83 -->
 
-<span id="page-82-0"></span>![](../../figures/TENSOR_PROGRAMS_IVB_ADAPTIVE_OPTIMIZATION_IN_THE_INFINITE-WIDTH_LIMIT/_page_82_Figure_32.jpeg)
+<span id="page-82-0"></span>![](../figures/TENSOR_PROGRAMS_IVB_ADAPTIVE_OPTIMIZATION_IN_THE_INFINITE-WIDTH_LIMIT/_page_82_Figure_32.jpeg)
 
 Figure 5.2: Adam training dynamics of finite and infinite-width networks in  $\mu$ P. We train networks of widths 64 (a), 512 (b), 7000 (c), and track the outputs for 4 random inputs (one per row) at each iteration as the network trains. We compute the output distribution over 10 independent runs for each network, and compare with the infinite-width dynamics (black curve). As the width grows, the network function converges to that of the infinite-width dynamics captured in Theorem 2.7.3.
 

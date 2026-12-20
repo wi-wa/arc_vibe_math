@@ -615,7 +615,7 @@ where the  $O_{p,j}$  are monomials on that program's support. Let its strictly 
 
 <!-- page 20 -->
 
-![](../../figures/FINITE_TENSOR_SAVINGS_AND_EXACT_FOURIER_CIRCUITS/_page_19_Diagram_477.jpeg)
+![](../figures/FINITE_TENSOR_SAVINGS_AND_EXACT_FOURIER_CIRCUITS/_page_19_Diagram_477.jpeg)
 
 <span id="page-19-1"></span>
 
@@ -852,7 +852,7 @@ $$W_j = (\mathbb{C}^n)^{\otimes(j-1)} \otimes \mathbb{C}^r \otimes (\mathbb{C}^n
 
 States of different axes are distinct, and each  $W_j$  is carried from one tick to the next. The  $t$  data blocks are fresh inputs, one per tick. The entire computation is a word in invertible  $K$  calls on  $tN + krn^{k-1}$  coordinates; denote its matrix by  $\mathcal{K}_{k,t}$ . Figure 2 shows two successive ticks and the distinct state spaces carried by the axes from one tick to the next.
 
-![](../../figures/FINITE_TENSOR_SAVINGS_AND_EXACT_FOURIER_CIRCUITS/_page_25_Diagram_629.jpeg)
+![](../figures/FINITE_TENSOR_SAVINGS_AND_EXACT_FOURIER_CIRCUITS/_page_25_Diagram_629.jpeg)
 
 <span id="page-25-1"></span>
 
@@ -1323,7 +1323,7 @@ $$y_j = Ax_j + Cw_{j-1}, \quad w_j = Bx_j + dw_{j-1}, \quad 1 \leq j \leq \ell. 
 
 <!-- page 37 -->
 
-![](../../figures/FINITE_TENSOR_SAVINGS_AND_EXACT_FOURIER_CIRCUITS/_page_36_Diagram_495.jpeg)
+![](../figures/FINITE_TENSOR_SAVINGS_AND_EXACT_FOURIER_CIRCUITS/_page_36_Diagram_495.jpeg)
 
 <span id="page-36-0"></span>
 
