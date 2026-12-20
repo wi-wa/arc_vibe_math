@@ -30,3 +30,7 @@
 Failure on that window at infinitely many orders would refute the conjecture. So a program of fixed length can produce an exponent that no order bounds.
 
 **Scalar-free case.** One step at the critical rate makes a small scale with a common random factor and a random exponent of unbounded support, without scalar operands ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]). Porting the construction to $\mathcal A^\circ_{\rm gd}$ would also need a scalar-free replacement for its scalar readout. [[LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 10]] asks about the remaining lazy rates with multiple steps and maxima in the loss.
+
+**A sufficient approximation.** [[APPROXIMATE_PRODUCTS_SUFFICE|Theorem 43]] reduces the full conjecture to one fixed batch size $B=N^b$. For a random sign matrix $D$, allow polynomial preprocessing and approximate $I_B\otimes D$ in relative squared Frobenius norm with a fixed power saving. Applying the map must cost $\widetilde O(NB)$ with the stated uniformity. The proof amplifies this one saving to arbitrarily high fixed orders. The obstruction for complementary low-rank blocks concerns just that factorization.
+
+**Memory and work.** The [window comparison](../proposals/window-memory.md) separates charging scans of the last layer from charging the entire input. Even quadratic memory times scans would leave the full work question open.

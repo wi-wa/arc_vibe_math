@@ -9,7 +9,7 @@ $$
 
 # PROOF
 
-Fix an integer $R\ge r$, $b=\lambda^2$, $m\le N^R$, and write $L=B$. A tilde hides polynomial factors in $\lambda$, including printing. Write $\nu$ for an error bounded by $O_s(N^{-s})$ for every fixed $s>0$, which may change at each use. The vector and matrix constructions below also work for [[SAMPLING_IN_BATCHES_AFTER_FINITELY_MANY_GRADIENT_STEPS|Theorem 9]], uniformly over the trained model.
+Fix an integer $R\ge r$, $b=\lambda^2$, $m\le N^R$, and write $L=B$. A tilde hides polynomial factors in $\lambda$, including printing. Write $\nu$ for an error bounded by $O_s(N^{-s})$ for every fixed $s>0$, which may change at each use. The vector and matrix constructions below also work for Theorem 9, uniformly over the trained model.
 
 ## Reduction to real inference
 

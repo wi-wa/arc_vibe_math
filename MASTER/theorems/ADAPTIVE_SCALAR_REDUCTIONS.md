@@ -27,17 +27,75 @@ with new Gaussian entries and model data $w_i,a_i,b_i$. Both the threshold and t
 
 # PROOF
 
-## A common choice with fixed masks
+## One parameter charts
 
-Suppose $m$ must be drawn from probabilities $b_m(t)$ as in [[ONE_PARAMETER_CHARTS]], common to the sites for a given column. Use an alias table of power-of-two size $Q$ in $[n+1,2(n+1))$, padding by zero probabilities. Each slot $u$ offers two labels $d_{u,0},d_{u,1}$ and a probability $p_u\in[0,1]$. Choosing a uniform slot and using the second label with probability $p_u$ gives the prescribed distribution.
+This extends [[GAUSSIAN_CHARTS]] to the conditional laws needed for adaptive reductions. All polynomial bounds here count the precision $B$, input descriptions and magnitude exponents as in that lemma. Include the bit length of the parameter grid. We use fixed dimension throughout.
+
+Let $\Theta$ be an equally spaced dyadic grid in a bounded interval, specified by the bit strings for its endpoints and mesh. The interval length and inverse mesh are at most two to the power of the input size. Let $g(y,z)$ be a bounded tuple of semialgebraic functions on $\Theta\times[-4B,4B]^d$, with the stated descriptions on the ambient real box. Put $Z\sim\mathcal N(0,I_d)$.
+
+In polynomial bit time partition $\Theta$ into polynomially many consecutive intervals of grid indices. For any such interval and any subinterval $I$, let $t\in[0,1]$ be the affine coordinate of $y$ in the convex hull of $I$, taking $t=0$ for a singleton. There is a polynomial bound $n_*$ such that for **any** integer $n\ge n_*$ the following sampling rule can be constructed in time polynomial also in $n$.
+
+- Choose $m\in\{0,\ldots,n\}$ with probabilities
+$$
+b_m(t)=\binom n m t^m(1-t)^{n-m}.
+$$
+- Draw an independent uniform vector $U$ of fixed dimension and return $P_m(t,U)$. Each $P_m$ is polynomial on axis-parallel boxes of $U$ alone, with dyadic coefficients and breakpoints of polynomial length. Counts and degrees are polynomial.
+
+Uniformly on the grid there is a coupling of this output with $g(y,Z)$ having error at most $2^{-B}$ in maximum norm except with probability at most $2^{-B}$. Values at Gaussian inputs beyond the truncation can be arbitrary. The same $n$ can therefore be used for many different functions on a common subinterval, making the choice probabilities identical across those functions. The maps $P_m$ can differ.
+
+### Charts valid at every grid point
+
+Use the triangular chart proof of [[GAUSSIAN_CHARTS]], with $y$ held as a parameter in all operations and never integrated. We detail how to ensure the uniformity in $y$. At any positive dimension write the integrated coordinates as $(x,u)$, with $u$ last. For every nonzero exceptional polynomial or leading coefficient needed in the proof, take successive leading coefficients in the integrated variables to obtain a nonzero polynomial in $y$. Mark its grid zeros. This gives polynomially many exceptional values, by the root tests of [[SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS]] and binary search in the grid. At a marked value apply the original chart assertion after substitution, treating the value as a singleton parameter. On the remaining grid values the final leading coefficients are nonzero rationals of polynomial bit length, bounded below in modulus by $2^{-\operatorname{poly}}$. This is enough in place of the final nonzero integer in the base-volume estimate. The same auxiliary precision and discard bounds therefore work for each $y$ separately. Specialisation of a nonzero exceptional polynomial to the zero polynomial in all integrated variables has been excluded. Zeros on lower-dimensional subsets of the integrated variables may be ignored at fixed $y$ as before.
+
+All cuts, width bands and domains used in that proof remain semialgebraic in $(y,x)$, of polynomial description after fixed-dimensional elimination. Each recursive call returns a partition into grid intervals and polynomials in $y$ and the chart coordinates, with the same estimates for every grid point of the indicated interval. Use a common refinement by sorting the grid endpoints of the different calls. In one parameter the number of intervals is at most the sum of the numbers before refinement. The depth is fixed, so even copying all charts into all applicable subintervals takes polynomial time.
+
+For clarity, the new base of the induction has one parameter and no integrated variables. The domain tests and the graph tests in that variable give the same univariate exceptional polynomial as in the interpolation step of [[GAUSSIAN_CHARTS]]. Include the endpoints of the parameter range. Partition at the real parts of its complex roots. Away from these cuts, domain membership is constant and selected graph values extend to discs avoiding the exceptional roots. Subdivide gaps by halving towards endpoints and then by 32 as in that step, stopping when each discarded end interval is shorter than one quarter of the parameter mesh. There are only polynomially many such intervals and each contains at most one grid point. Put those points and all grid points on cuts in singleton cells and evaluate graph values there by bisection. For every remaining piece take the first and last grid points in it by ordered-root comparisons. Interpolate on their closed hull if there are two or more, using rational equispaced nodes. The disc of four times this new length about its centre still avoids all exceptional roots with distance at least $2^{-\operatorname{poly}}$, by the gap subdivision. The contour estimate therefore works at polynomial degree. Graph values at the rational nodes can be bisected to polynomially increased precision to allow the Lagrange basis norm. Endpoints shared by adjacent pieces can be assigned once. This proves the induction base including exact domain choices. The construction covers **every** parameter grid point, even when a model forces a reduction to equal a branch endpoint.
+
+### Normalisation on subintervals
+
+Set $R=4B$ and use the polynomial density $p$ and band decomposition from [[GAUSSIAN_CHARTS]], at auxiliary accuracy $2^{-a}$ with polynomially increased $a$. For each interval of the preceding construction, index its charts by $q$. The constants $c_q>0$ include the band power and the product of the dyadic lower width bounds, independent of $y$ in the interval. We have rational polynomials $F_q(y,v)$ for the values of $g$ and $h_q(y,v)$ for the normalised densities, $v\in[0,1]^d$. For grid $y$, the $h_q$ are between $1/2$ and a dimension constant $C$. The approximations and measure bounds of the Gaussian sampling proof hold uniformly on that grid. In particular for
+$$
+H(y)=\sum_q c_q\int_{[0,1]^d} h_q(y,v)\,dv,\qquad
+H_*=\int_{[-1,1]^d} p(x)\,dx
+$$
+we have $|H(y)-H_*|\le \epsilon=\operatorname{poly}(R)2^{-a}$ and $H_*\ge c_d R^{-d}$. Indeed for each fixed $y$ only the discarded volume and the relative approximation on retained charts affect this difference.
+
+We need slightly relaxed bounds throughout real intervals. Let $D\ge1$ dominate all individual degrees. Split every interval having fewer than $1000(C+1)D^2$ grid points into singletons. On the hull of any remaining interval a degree-$D$ univariate polynomial with grid supremum $M$ has supremum at most $2M$, since the distance to a nearest grid point as a fraction of the length is at most the reciprocal of the number of gaps, and the Markov derivative bound after rescaling is $2D^2$ times the supremum. Thus $|H(y)-H_*|\le 2\epsilon$ on the hull. Applying the same derivative bound to $h_q$ with $v$ fixed shows that $1/4\le h_q\le 2C$ throughout the hull. These estimates persist on every subinterval $I$. For a singleton substitute its parameter value before these operations.
+
+Write $y$ as the affine function of $t$ on $I$. Use the tensor Bernstein operator of [[GAUSSIAN_CHARTS]] on $(t,v)$ with a common degree $n$ above a sufficiently large polynomial in $D$ depending on $d,C$. We have the exact expansion
+$$
+h_q(y(t),v)=\sum_{m=0}^n\sum_{\ell\in\{0,\ldots,n\}^d}
+ d_{qm\ell}\, b_m(t)\prod_{j=1}^d b_{\ell_j}(v_j),\qquad d_{qm\ell}>0 .
+$$
+The inverse operator norm is at most two, and positivity holds by the same perturbation bound as in the earlier lemma. This also applies for a singleton by taking the polynomials independent of $t$.
+
+Put $H_m=\sum_{q,\ell}c_q d_{qm\ell}/(n+1)^d$. Integrating gives $H(y(t))=\sum_m b_m(t)H_m$. Applying the one-variable inverse Bernstein operator to $H-H_*$ and evaluating on the nodes $m/n$ yields
+$$
+|H_m-H_*|\le4\epsilon .
+$$
+Here the norm bound applies on the small degree-$D$ subspace, since $H$ itself has degree at most $D$. The Bernstein coefficients are unique, so the displayed $H_m$ are exactly the values obtained this way.
+
+### Sampling
+
+After choosing $m$ with the stated probabilities, choose $(q,\ell)$ from the fixed probabilities
+$$
+\frac{c_q d_{qm\ell}}{(n+1)^d H_m}.
+$$
+Draw the $d$ independent beta variables with parameters $(\ell_j+1,n-\ell_j+1)$ and return $F_q(y(t),v)$. Replacing $H_m$ in this law by $H(y(t))$ would give the normalised polynomial chart densities exactly, by summing over $m$. Since $H_*$ is bounded below, the two laws differ in total variation by $O_d(R^d\epsilon)$. The earlier Gaussian sampling proof then supplies the coupling. Round the cumulative probabilities conditional on $m$, approximate beta inverses on dyadic subintervals, compose the polynomials and round coefficients as in that proof. All errors and excluded probabilities can be made smaller than $2^{-B}$ in total by polynomially increasing the auxiliary precisions. This gives the functions $P_m$ as claimed.
+
+## Adaptive reductions
+
+### A common choice with fixed masks
+
+Suppose $m$ must be drawn from probabilities $b_m(t)$ as in [[ADAPTIVE_SCALAR_REDUCTIONS#One parameter charts|One parameter charts]], common to the sites for a given column. Use an alias table of power-of-two size $Q$ in $[n+1,2(n+1))$, padding by zero probabilities. Each slot $u$ offers two labels $d_{u,0},d_{u,1}$ and a probability $p_u\in[0,1]$. Choosing a uniform slot and using the second label with probability $p_u$ gives the prescribed distribution.
 
 For an explicit construction multiply all probabilities by $Q$. Pair an unassigned entry of mass at most one with another of mass at least one. Fill one slot by taking the smaller entry completely and the deficit from the larger, deleting the smaller. The remaining total is again the number of entries. If all remaining entries equal one use deterministic slots. This gives the table in polynomial time, with rational bit lengths polynomial for the rational $t$ of a grid query. The binomial probabilities have a common denominator of polynomial length.
 
 Use the first $b$ binary digits of $p_u$ rounded down, with the case $p_u=1$ implemented deterministically. A uniform variable $V$ chooses digit $\ell$ on $[2^{-\ell},2^{1-\ell})$ for $1\le\ell\le b$ and chooses a residual slot on $[0,2^{-b})$. Use the digit itself as the success bit, with zero on the residual slot. The success probability agrees to $2^{-b}$. Thus two independent scalar uniforms, one for the slot and one for the digit, select a **fixed** mask in a family of $\operatorname{poly}(b)$ boxes. For each mask $h$ the resulting label $m_h(t)$ is computed once per column. No mask boundary depends on $t$. The marginal error of the choice is at most $2^{-b}$ in total variation. Each site has its own two uniforms.
 
-## Grouping the queries
+### Grouping the queries
 
-For a batch of $L$ columns, a power of two in $[N^{k+1},2N^{k+1})$, store each parameter as a dyadic on a fixed grid of polynomial bit length. The precision is specified below. At each site construct the intervals of [[ONE_PARAMETER_CHARTS]] at accuracy $b$ for the whole tuple $g_i$. Pad the grid of integer indices to a power-of-two length, and decompose every interval into disjoint maximal nodes of the binary interval tree. This takes polynomially many nodes per site since at most two maximal nodes of each size are needed per interval. It is computed by binary arithmetic on the endpoints, without listing the grid.
+For a batch of $L$ columns, a power of two in $[N^{k+1},2N^{k+1})$, store each parameter as a dyadic on a fixed grid of polynomial bit length. The precision is specified below. At each site construct the intervals of [[ADAPTIVE_SCALAR_REDUCTIONS#One parameter charts|One parameter charts]] at accuracy $b$ for the whole tuple $g_i$. Pad the grid of integer indices to a power-of-two length, and decompose every interval into disjoint maximal nodes of the binary interval tree. This takes polynomially many nodes per site since at most two maximal nodes of each size are needed per interval. It is computed by binary arithmetic on the endpoints, without listing the grid.
 
 Each query column sends a request to every ancestor of its grid position, including the leaf. Sort the requests and site records by node. Drop nodes lacking sites or queries. For a retained node $v$, denote the two counts by $n_v$ and $s_v$. Then
 $$
@@ -46,14 +104,14 @@ $$
 $$
 For every pair of site and query there is exactly one common retained node. At $v$ all sites use the same parameter subinterval. Recompute the polynomials of the conditional sampler there, using a common Bernstein degree chosen by a polynomial upper bound for all sites. This preparation costs $\operatorname{poly}(b)$ per site occurrence, including rescaling $t$ to that subinterval.
 
-## The ideal stage and its fast evaluation
+### The ideal stage and its fast evaluation
 
 At each node assign the queries distinct consecutive local column numbers. Choose a power-of-two batch length at least $\max(n_v^2,s_v,2)$ and less than twice this maximum. Use independent affine torus seeds as in [[FAST_SUMS_ON_BOXES]], separately per site occurrence, per uniform component and per node. These produce the slot, digit and polynomial arguments $U$ of the sampler. For one query, each site uses its one occurrence at the node determined by that parameter. At such an occurrence write the local sampler as
 $$
 \sum_h\sum_{m=0}^n\sum_{a=0}^{D}
 \mathbf1[m_h(t)=m]\,t^a\,\mathbf1[\text{mask }h]\ P_{i,m,a}(U), \tag{3}
 $$
-expanding the polynomial $P_m(t,U)$ of [[ONE_PARAMETER_CHARTS]] in $t$. Its coefficients $P_{i,m,a}$ are box polynomials of $U$. The masks use separate uniform arguments. The first two factors in (3) do not depend on the site. The last two do not depend on the query parameter except through membership in the node.
+expanding the polynomial $P_m(t,U)$ of [[ADAPTIVE_SCALAR_REDUCTIONS#One parameter charts|One parameter charts]] in $t$. Its coefficients $P_{i,m,a}$ are box polynomials of $U$. The masks use separate uniform arguments. The first two factors in (3) do not depend on the site. The last two do not depend on the query parameter except through membership in the node.
 
 For each $h,m,a$ and each output coordinate, use [[FAST_SUMS_ON_BOXES]] on the list over sites at this node of the last two factors, including the desired weights. Then multiply by the first two factors and sum, in each column. Finally add the node contributions by global column number. This implements (1) and its dense versions. Polynomial factors from the number of lists and masks are absorbed by the tilde.
 
@@ -66,13 +124,13 @@ Here the box lemma uses the ambient precision $b$ throughout, even at small node
 
 To print these computations despite the variable lengths, group nodes by the powers of two rounding up $n_v,s_v$. For size bounds $n',s'$ allocate at most $C\operatorname{poly}(b)\min(N/n',L/s')$ slots for nodes of this type, rounding up, by the first two bounds in (2). Thus the allocated $n'^2+s'$ times the slot count is $\widetilde O(N^2+L)$ per type. There are polynomially many types in $b$. Route the sorted records to padded slots by scans and sorting. The box procedure can pool the small-box search intervals across all types at every bisection depth, recording the destination and local column range. Completed leaves can be retained until the last level. All array bounds can thus be fixed by the printer. Weighted lists in the dense case use addressed reads by sorting as in Theorem 8. If a stage returns local values, those can just be included using identity rows.
 
-## Independence through adaptive stages
+### Independence through adaptive stages
 
 Consider the ideal calculation using the affine uniform points in (3), before the fast numerical evaluation and overflow checks. Include the finite digit rule and all polynomial approximations in its definition. Conditional on all previous columns, the node requests and local column indices are fixed. For one column the inputs of distinct sites are independent. For two distinct columns, at any shared site occurrence the two local indices are distinct, so the two uniform points are independent by the torus argument. Different occurrences have independent seeds. Thus the two whole columns of new draws have product law given the past. Further, the one-column transition law depends only on that column's own parameter and the model. The site partition is model-dependent, and the containing node is determined by the one parameter. It is unaffected by how many other requests landed there. The torus point is uniform regardless of rank within the node.
 
 Consequently the ideal columns are pairwise independent given the model by induction, also after any separate scalar operations or cheap dense simulation. The same argument permits fresh independent column randomness used for numerical quantisation below. The node computations are a means to evaluate this particular law. We do not claim independence after testing overflow.
 
-## Precision and errors
+### Precision and errors
 
 Use independent randomised rounding at each stage output of the ideal calculation. More precisely, with $\Delta=2^{-b}$ and $D$ independent uniform on $\{0,\ldots,2^b-1\}$, quantise $x$ to
 $$
@@ -92,6 +150,6 @@ The ideal average has mean squared error at most $V_N/L+\nu$ by pairwise indepen
 
 Finally (4) is $\widetilde O(N^k t_I)$ by the live-vector and live-square bounds of Theorem 8. It covers the model preprocessing, the $b$ trials, ordinary computations and uniform printing. The scalar-only case, final clipping and rounding, small-budget fallback and absorption of $\nu$ by regularity are as in [[FIRST_DENSE_PRODUCT]]. This proves the stated positive orders.
 
-## Scope
+### Scope
 
 A reduction such as $\sum_i (Z_i-\operatorname{mean}Z)_+$ with the same draws used twice does not directly have the stated independent-stage form. Nor does the theorem treat arbitrary local functions of two or more independent previously computed scalar parameters, or a maximum of many dense model responses that drives another model product.

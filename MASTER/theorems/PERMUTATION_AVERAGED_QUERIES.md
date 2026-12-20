@@ -35,7 +35,7 @@ $$
              \frac{1}{e!}\sum_\alpha
                \mathbb E[F^\circ:G_\alpha:\mid\Theta]\, :G_\alpha: .  \tag{3}
 $$
-As in [[RANDOM_WIDE_NETWORKS_REACH_ORDER_K_AT_HALF_THE_BUDGET_EXPONENT|Lemma 5]], a coefficient array $D_\alpha$ in (3) gives squared norm at most $\sum_\alpha |D_\alpha|^2/e!$ conditional on $\Theta$.
+As in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER#Wick expansion|Wick expansion]], a coefficient array $D_\alpha$ in (3) gives squared norm at most $\sum_\alpha |D_\alpha|^2/e!$ conditional on $\Theta$.
 
 Assign each occurrence of a matrix entry to a query to the same matrix. For that occurrence use a directed edge whose tail is the input index and whose head is the response index, reversing the indexing of an entry at a transpose query. For a given assignment write $t_b$ for the query assigned to occurrence $b$, and $i_b,j_b$ for its head and tail. Then its contribution to the coefficient in (3) is the independent-simulation expectation, given $\Theta$, of
 $$

@@ -16,3 +16,9 @@ Above and including $2^q$, use every input setting once. Generate constants usin
 # RELATION TO MOTIVATION
 
 This implements sampling in [[motivation|M7]]. Since $V_C\le1$, the partial sums are at most $2(1+\ln M)$. [[ERROR_SUMS_AND_POLYNOMIAL_ADVANTAGE|Definition 13]] asks for improvement.
+
+**Exact replication.** Condition on $H=(W,\pi)$ and write $K_m(t)=\log\mathbb E[\exp(tY_m)\mid H]$. Replicating an estimator $p$ times gives conditional variance $v_m/p$ and leaves its conditional bias unchanged. Equality in law with the child at $pm$ is equivalent to $D_{p,m}(t)=K_{pm}(pt)-pK_m(t)=0$ near zero, by uniqueness on finite support. For every family, substitution gives
+$$
+ D_{pq,m}(t)=D_{q,pm}(pt)+qD_{p,m}(t)=D_{p,qm}(qt)+pD_{q,m}(t).
+$$
+Thus this identity by itself places no accuracy constraint. The [replication test](REPLICATION_ACROSS_BUDGETS.md) additionally uses an implementable coupling and a terminal condition.

@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Lemma 3.** This proves the analytic part of the argument for [[CLASSES|scalar-free wide networks]]. It constructs the public and private decomposition used in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]]. A rotation fixing the public observations lets us use affine constraints throughout the calculation. The only approximation lemma needed here is [[MARKED_SITE_SUMS]].
+**Lemma 3.** This proves the analytic part of the argument for [[CLASSES|scalar-free wide networks]]. It constructs the public and private decomposition used in Theorem 22. A rotation fixing the public observations lets us use affine constraints throughout the calculation. The only approximation lemma needed here is [[MARKED_SITE_SUMS]].
 
 Take independent real standard Gaussian draws, exact arithmetic, and the final clamp $\operatorname{cl}(x)=\max(0,\min(2,x))$. Write $\varepsilon=N^{-1/2}$, $L=1+\ln N$, and let $\widetilde O$ allow powers of $L$. For arrays with $N$ rows put $[U,V]=U^\top V/N$, and let $\Pi_U$ project onto the column span of $U$.
 

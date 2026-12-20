@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Lemma 4.** Local integration and model completion in [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]] must fit the [[ESTIMATOR|estimator budget]], including Boolean gates and printing.
+**Lemma 4.** Local integration and model completion in Theorem 22 must fit the [[ESTIMATOR|estimator budget]], including Boolean gates and printing.
 
 # PROOF
 

@@ -27,3 +27,5 @@ $$
 The [[GRADIENT_ARCHITECTURE|gradient update]] explains the critical rate. At $\eta=N^\sigma$ an order-one rescaled gradient gives an order-one change per coordinate. Unused parameters stay fixed. Below this rate [[BELOW_THE_CRITICAL_RATE_TRAINING_MAKES_NO_SMALL_VECTORS|Theorem 30]] preserves the vector dichotomy for losses without maxima.
 
 A fixed step count limits how much sampling training can pay for. [[RELATIONS|Theorem 17(d)]] gives order $k$ when $t_T/t_I$ reaches $N^{k+1}$ up to logarithms. Here $t_T=\widetilde O(N^2)$, so this argument alone cannot give every order.
+
+The [proposed extension of Theorem 32](../proposals/lazy-training.md) uses the scaled rate $c_N=\eta N^{-\sigma}$. Its stronger [advice-free version](../proposals/trained-estimator.md) covers $|c_N|\le c_*$ eventually for a program-dependent constant $c_*>0$. The critical examples above allow larger coefficients.

@@ -32,3 +32,7 @@ A [[SPEC|spec]] determines a [[STAGED_PROCESS|staged process]] at one scale. An 
 - $\gamma_b$ is the law of the nearest $b$-bit number to $\Phi^{-1}((U+1/2)/2^{4b})$, with ties rounded toward zero, $U$ uniform on $\{0,\ldots,2^{4b}-1\}$ and $\Phi$ the standard normal distribution function.
 - For a matrix with $N$ columns, $\bar M=N^{-1/2}M$. Apply $x_+=\max(x,0)$, $|x|$, $x^2$ and $\min(1,x)$ entrywise. Write $\odot$ for entrywise multiplication.
 - Expectations and variances cover all random inputs unless conditioned. Every process computes one scalar.
+
+## Two comparisons
+
+[[REPLICATION_ACROSS_BUDGETS|Theorem 41]] tests the change of an estimator when the budget doubles. [[GAUSSIAN_REPLICA_OBSTRUCTION|Theorem 42]] tests whether a change in width can be realised by recoding a smaller Gaussian input. The first concerns errors summed over budgets. The second concerns the dimension of a joint Gaussian representation. See the [main text](../MASTER.md) for the scope of each result.

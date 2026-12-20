@@ -23,7 +23,9 @@ The bounds are uniform over the lists. Additional ordinary reads of individual $
 
 # PROOF
 
-## Localisation
+## Fast sums on boxes
+
+### Localisation
 
 We first express each term up to a negligible exceptional probability as a sum of $\operatorname{poly}(b)$ products of smooth univariate factors on the circle, times constants. Expand the polynomial into monomials. In each coordinate this leaves $x^m\mathbf1_{[l,r)}(x)$. Zero lengths can be dropped. Let $p$ be a large polynomial in $b$ to be set below, with $p\ge b$. Let $\rho$ be zero on $(-\infty,1]$, one on $[2,\infty)$, and the integral from 1 to $x$ of $(u-1)^p(2-u)^p$ divided by its integral over $[1,2]$ in between. It is $C^p$ and rational piecewise polynomial.
 
@@ -39,7 +41,7 @@ Indeed on the unit transition interval use the polynomial Markov bound on $\rho$
 
 Every resulting product has a supporting box of volume $v=\prod w_\ell$. Constants can be treated as full-interval factors or added separately. The number of products per original term is still $\operatorname{poly}(b)$, because dimension is bounded.
 
-## Small boxes
+### Small boxes
 
 When $v<1/N$, enumerate the columns meeting the supporting box. Use dyadic $A',B'$ obtained by truncation of the ideal seeds to $h$ fractional bits for a sufficiently large polynomial $h$ in $b$. The angular inputs move by at most $(L+1)2^{-h}$ on the circle. Uniform marginals of the ideal coordinates give expected count at most
 $$
@@ -55,7 +57,7 @@ where $[l'_\ell,r'_\ell)$ are the supporting intervals. Clear dyadic denominator
 
 Bisect the column interval, retaining only nonempty children, starting once per product. At each level the number of retained nodes is at most the final total hit count since the intervals of a given product are disjoint. Allocate one common array at each level of capacity at least four times the stated deterministic upper bound on the expected total count and at least the number of products. Use twice that capacity for candidate children. Mark and compact by scans and sorting, retaining an overflow flag if necessary. Markov's inequality bounds the probability of overflow by $1/4$. At a leaf evaluate the factors on the dyadic inputs, then sort and sum by list and column. This costs $\widetilde O(DL)$ in the worst case. A zero supporting value outside a chosen interval needs no record.
 
-## Large boxes
+### Large boxes
 
 For $v\ge1/N$, integration by parts $p$ times in (1) gives
 $$
@@ -70,18 +72,54 @@ $$
 \sum_\lambda c_\lambda e^{2\pi i s\theta_\lambda},\qquad
 \theta_\lambda=\left\{\sum_{\ell} n_\ell A'_{j_\ell}\right\}.
 $$
-The phase from $B'$ is included in $c_\lambda$. Put $q_\lambda=\lfloor L\theta_\lambda\rfloor$, $\eta_\lambda=L\theta_\lambda-q_\lambda$. Expand $e^{2\pi i (s/L)\eta_\lambda}$ by its Taylor series. Its argument has modulus at most $2\pi$. To any polynomial number of bits only polynomially many terms are required, uniformly in $s,\lambda$. At each order $r$ sum the coefficients $c_\lambda(2\pi i\eta_\lambda)^r/r!$ by $(\text{list},q_\lambda)$ using sorting and scans, take a length-$L$ Fourier transform in each list, and multiply by $(s/L)^r$. Add the orders and take real parts. As in [[CIRCULANT_GAUSSIANS]], the radix-two butterfly recurrence has logarithmic depth, with exact intermediate magnitudes at most $2^{\operatorname{poly}(b)}$ and polynomial guard precision sufficient. The cost is $\widetilde O(DL)$.
+The phase from $B'$ is included in $c_\lambda$. Put $q_\lambda=\lfloor L\theta_\lambda\rfloor$, $\eta_\lambda=L\theta_\lambda-q_\lambda$. Expand $e^{2\pi i (s/L)\eta_\lambda}$ by its Taylor series. Its argument has modulus at most $2\pi$. To any polynomial number of bits only polynomially many terms are required, uniformly in $s,\lambda$. At each order $r$ sum the coefficients $c_\lambda(2\pi i\eta_\lambda)^r/r!$ by $(\text{list},q_\lambda)$ using sorting and scans, take a length-$L$ Fourier transform in each list, and multiply by $(s/L)^r$. Add the orders and take real parts. As in [[FIRST_DENSE_PRODUCT#Circulant sampling|Circulant sampling]], the radix-two butterfly recurrence has logarithmic depth, with exact intermediate magnitudes at most $2^{\operatorname{poly}(b)}$ and polynomial guard precision sufficient. The cost is $\widetilde O(DL)$.
 
-## Accuracy and printing
+### Accuracy and printing
 
 Let $C_0$ bound the bit lengths of the original coefficients, and $m_0$ the maximum individual degree. Both are polynomial in $b$. The total number of products is $N^{O(1)}\operatorname{poly}(b)$ with degrees of the smooth cutoffs entering only their coefficient calculations. Choose $p$ a sufficiently large polynomial in $b,C_0,m_0,a$ so that the Fourier truncation bound, multiplied by the number of products and $2^{C_0}$ and a dimension constant, is at most $2^{-a-3}$. All nonzero widths are at least $2^{-\operatorname{poly}(b)}$ since the original breakpoints are dyadic and at most $b$ halvings were used. Choose $h$ sufficiently large for the count estimate and, by (1) with $q=1$, for movement of the seeds to contribute at most $2^{-a-3}$ in all sums. On the event excluding omitted regions the ideal smooth sums agree with the ideal original sums. With no overflow the small boxes are evaluated exactly on the rounded seeds up to numerical rounding. The large boxes give the same smooth sums up to Fourier truncation and numerical rounding. Choose the remaining precisions polynomially large to keep all numerical errors below $2^{-a-2}$ in the final sums. This proves the claimed coupling.
 
 All allocations are deterministic. For variable mode counts, compute lengths, scan for prefix addresses, route products to the required number of slots by sorting and recover local indices by mixed-radix division. The total bound suffices even when the counts are highly unequal. All small routines use polynomially many bit steps on a fixed number of tapes and can be unrolled with polynomial overhead. The long arrays use scans, sorting, Fourier stages and masking as in Theorem 8. This gives the same bound for uniform printing.
 
-## Using an overflow flag
+### Using an overflow flag
 
 Suppose a bounded ideal statistic $Y$ of the entire batch estimates a target $\mu$ with conditional mean squared error $e$ given the model. In one trial let $H$ be the event of no overflow. Then
 $$
 \mathbb E[(Y-\mu)^2\mid H,\text{model}]\le e/\Pr(H\mid\text{model})\le4e/3.
 $$
 Independence of the columns conditional on $H$ is unnecessary. Use the first successful trial among $b$ independent trials, and any bounded fallback on failure. Failure has probability at most $4^{-b}$. This only multiplies the costs by a logarithmic power. Negligible exceptional probabilities and bounded second moments of errors of clipped estimates stay negligible after conditioning or by a union bound. This device permits arbitrary sharing of coordinates between the lists and summands.
+
+## From boxes to polytopes
+
+The same bounds hold when the box of each term is replaced by an arbitrary Boolean combination of $\operatorname{poly}(b)$ affine rational inequalities in its own fixed number of coordinates. Coefficient bit lengths are $\operatorname{poly}(b)$. This includes equality and strict or non-strict tests.
+
+Within the unit cube subdivide the arrangement into full-dimensional rational simplices with disjoint interiors. Lower-dimensional boundaries have probability zero for the ideal batch, even when the same tuple is used in many terms. Constant tests are evaluated before subdivision. The number, sizes and construction costs are polynomial in $b$. For example, insert the hyperplanes successively and retain full-dimensional intersections with the two half-spaces by testing the vertices of each bounded polytope. Enumerate the vertices by solving all nonsingular systems of a dimension's worth of tight inequalities and checking feasibility. Full dimension is equivalent to existence of affinely spanning vertices. At insertion the number of split cells is at most the number of full-dimensional regions on the new hyperplane, so the dimension recursion gives the polynomial count. Coincident planes cause no splits. Triangulate each retained polytope by taking cones from the average of the vertices to triangulated facets, recursing on faces in their affine spans. Distinct facets are found from the defining inequalities and their incident vertices. Fixed dimension and rational linear algebra give the bit bounds. Select signs by testing an interior point.
+
+#### Smooth pieces of a simplex
+
+Work with a single monomial and simplex. Write its barycentric coordinates as $t_0,\ldots,t_d$, so $t_i\ge0$ and $\sum t_i=1$. Keep the parameters $\rho$ and $p$ from the box calculation. With $\alpha=1/(3(d+1))$ the functions
+$$
+\chi_j(t)=\rho(t_j/\alpha)\prod_{i<j}\big(1-\rho(t_i/\alpha)\big)
+$$
+sum to one on the simplex, by telescoping and $\max t_i\ge1/(d+1)$. For a piece indexed by $j$ use coordinates $t=(t_i)_{i\ne j}$ and $t_j=1-\sum_{i\ne j}t_i$. The ambient point is $x=x_j+Vt$, where $x_j$ is the $j$th vertex and the columns of $V$ are the other vertices minus $x_j$. It is an invertible rational matrix with entries of modulus at most one.
+
+Multiply $\chi_j$ by the telescoped cutoffs from the box lemma for $[0,1]$ in each independent coordinate $t_i$. The resulting products are supported inside the simplex, because $\chi_j$ vanishes for $t_j\le\alpha$. The discarded set has ambient measure $O_d(2^{-b})$ since $|\det V|\le d!$. Include the monomial evaluated at $x_j+Vt$ in each product. The periodic extension in $x$ is $C^p$, as the support is compact in the interior of the simplex. We have $\operatorname{poly}(b)$ functions per original term. Each is supported where $t_i$ lies in a known interval of length $w_i\le1$. Define
+$$
+T=V\operatorname{diag}(w_i),\qquad v=|\det T|.
+$$
+The enclosing parallelepiped has volume $v$. The function is bounded by one. In the $t_i$ direction the bound on its $q$th derivative for $q\le p$ is $(D_0/w_i)^q$ for some $D_0$ polynomial in $p$ and the monomial degree, with dimension-dependent constants. For the monomial use direct differentiation, since all coordinates $x$ lie in $[0,1]$ wherever a differentiated product can be nonzero. The other factors obey (1) of the box lemma or its constant-scale analogue. Apply the product rule.
+
+For $v<1/N$ use the small-box procedure with the supporting parallelepiped intersected with the cube, described by rational affine tests. The feasibility program now has the ordinary constraints $0\le A'_{j_\ell}s+B'_{j_\ell}-n_\ell<1$ and the affine tests on these fractional parts. It still has fixed dimension. At a given column the rounded inputs are independent uniform dyadics on the grid of mesh $2^{-h}$, since the offsets $B'$ are independent and uniform there. The hit probability is at most $v+O_d(2^{-h})$. Indeed each grid point counts the volume of its grid cube. Extra volume lies within $\sqrt d\,2^{-h}$ of one of a bounded number of hyperplanes. The volume of such a slab in the cube is $O_d(2^{-h})$ by slicing along a largest normal component. This proves the required count bound without a condition number assumption on $V$.
+
+#### Fourier estimates and implementation
+
+For $v\ge1/N$ the Fourier coefficient at $n\in\mathbb Z^d$ has modulus at most
+$$
+ v\min\left(1,\left(\frac{D_0}{2\pi\|T^\top n\|_\infty}\right)^p\right)
+$$
+with the first bound used at zero. Change variables to $t$ and integrate by parts $p$ times in a coordinate attaining the maximum. There are no boundary terms. For $R\ge1$ there are at most $(2R+d)^d/v$ integer $n$ satisfying $\|T^\top n\|_\infty\le R$. The unit cubes centred at these integer points have disjoint interiors, and after applying $T^\top$ they have volume $v$ each and fit in the box of side $2R+d$. Taking $R=C D_0$ with $C$ large, dyadic shells and $p\ge d+2$ give uniform truncation error $O_d(R^d 4^{-p})$. The number of retained modes is $\operatorname{poly}(b)/v$, as needed. In particular arbitrary orientations and small angles cost no extra factor depending on $N$.
+
+Enumerate these modes by bisecting integer ranges and testing feasibility in fixed dimension as in the box calculation. The initial bounding ranges have polynomial bit length by rational inversion of $T^\top$. Bisect one coordinate at a time, padding shorter ranges. Disjoint nonempty boxes per level are bounded by the final deterministic mode count, and there are $\operatorname{poly}(b)$ levels. Sorting and compaction give the claimed uniform work.
+
+At any retained frequency the integrand is a polynomial times $e^{2\pi i\lambda\cdot t}$ with rational $\lambda$, times a constant phase, on each of a bounded number of rational polytopes in $t$. This follows by splitting the transition ramps into their polynomial intervals. Integrate in one coordinate between rational affine bounds in the others. Such fibre intervals follow by grouping the defining inequalities into upper and lower bounds, comparing each pair, and selecting the active maximum and minimum with a fixed tie rule. The projections are again rational polytopes. For zero frequency in this coordinate use polynomial antiderivatives. Otherwise integration by parts on each monomial gives polynomials times endpoint exponentials, with coefficients involving powers of $(2\pi i\lambda_i)^{-1}$. Substituting the affine endpoints leaves rational frequencies and phases. Recurse for the fixed dimension. This gives polynomially many terms of polynomial bit length apart from phases and powers of $\pi$. Nonzero rational divisors are at least $2^{-\operatorname{poly}(b)}$. Reducing phases modulo one turn and using the elementary series gives any polynomial precision with polynomial guard bits and bit cost.
+
+Finally all inverse matrices and cutoff derivatives have magnitude at most $2^{\operatorname{poly}(b)}$, so the same choice of polynomially large seed precision controls movement in $x$. The large-mode sum uses exactly the same frequency binning, Taylor expansions and ordinary Fourier transforms as the box lemma. The count and overflow analyses and conditioning on a successful trial apply unchanged. This proves the lemma.

@@ -17,7 +17,7 @@ In the first two cases $V_N=O(N^{-q})$ for every fixed $q$.
 
 # PROOF
 
-Use the notation of [[GAUSSIAN_TRANSCRIPTS|Lemma 3]]. [[RANDOM_WIDE_NETWORKS_REACH_ORDER_K_AT_HALF_THE_BUDGET_EXPONENT|Lemma 5, §§1–2]] identifies the readout in (a). For either readout in (b), the coupling and the expansion there apply before invoking regularity. In particular, on good public data $C$,
+Use the notation of [[GAUSSIAN_TRANSCRIPTS|Lemma 3]]. [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER#Wick expansion|Wick expansion, §§1–2]] identifies the readout in (a). For either readout in (b), the coupling and the expansion there apply before invoking regularity. In particular, on good public data $C$,
 
 $$
 \mathbb E[\operatorname{Var}(F\mid C,G)\mid C]
@@ -26,7 +26,7 @@ $$
 
 The right side is at most $\lambda^2+o(1)$ by the Lipschitz bound. On the exceptional set of probability $O(N^{-2})$, use $|F|\le2\sqrt N$. Multiplying by $\rho_N^2$ and transferring to the discrete output gives the upper bound.
 
-If $\lambda=0$, the exact affine constraints of Lemma 3, (7), determine $T$ from $C$ at every width, as shown in Lemma 5, §2. This gives case 1. If a mean has $\bar o\notin[0,2]$, concentration gives case 2. In either case the clamped output has negligible noise after transfer. Otherwise $\lambda>0$ and $s_N\in[0,2]$. The lower bound in Lemma 5, §2, then gives case 3 for all large $N$.
+If $\lambda=0$, the exact affine constraints of Lemma 3, (7), determine $T$ from $C$ at every width, as shown in Theorem 22, §2. This gives case 1. If a mean has $\bar o\notin[0,2]$, concentration gives case 2. In either case the clamped output has negligible noise after transfer. Otherwise $\lambda>0$ and $s_N\in[0,2]$. The lower bound in Theorem 22, §2, then gives case 3 for all large $N$.
 
 For (a), regularity excludes cases 1 and 2. Enlarge $K$ for the finitely many remaining widths using $0<V_N\le1$.
 

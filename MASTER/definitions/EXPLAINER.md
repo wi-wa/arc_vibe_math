@@ -2,7 +2,7 @@
 
 An explainer for $A$ with constant $\kappa$ is a program $E$ given $N$ and the training part of $A[N]$. In at most $\kappa(1+t_T(A,N))$ steps it prints either nothing or a circuit $E[N]$ costing at most $\kappa t_T(A,N)$. Inputs are drawn from training nodes and private random inputs. Outputs are advice bits $\pi$ with $|\pi|\le\kappa t_I(A,N)$.
 
-Printing nothing gives empty advice. Without an explainer the advice is empty and the [[ESTIMATOR|estimator]] is **advice-free**. A **pair** consists of an optional explainer and an estimator for $A$.
+Printing nothing gives empty advice. Without an explainer the advice is empty and the estimator is **advice-free**. A **pair** consists of an optional explainer and an estimator for $A$.
 
 # RELATION TO MOTIVATION
 
