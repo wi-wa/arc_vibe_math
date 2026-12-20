@@ -7,9 +7,11 @@
 
 Encode the first disclosure by a mask and the visible signs, the second by the reported signs. The other quantile bits stay fresh. For fixed $k\ge0$, allow advice-free [[TRANSFER_UNDER_DISTRIBUTION_SHIFT|transfer records]] of $\widetilde O(N^2)$ bits. For each test define its work exponent as the infimum of $\alpha\ge0$ such that combined printing and evaluation of cost $\widetilde O(t_I N^\alpha)$ achieve the order-$k$ error target on that test and the reference test. Use $+\infty$ if the set is empty.
 
-Are the two exponents equal?
+Are the two exponents equal for every fixed $k\ge2$?
 
 # MOTIVATION
+
+[[ORDER_ONE_CHANNEL_CONVERSION|Theorem 48]] proves equality at orders zero and one for every fixed depth. For $k\ge2$ both exponents are at most $\lfloor(k-1)/2\rfloor+1/4$ by [[ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE|Theorem 45]]. [[FOURTH_MOMENT_OBSTRUCTION|Theorem 49]] rules out extending the same linear combination of coupled calls to these orders. A decoder may still use the weights in other ways.
 
 [[INFORMATION_IN_A_TRANSFER_RECORD|Theorem 44]] gives identical noise and optimal error for every fixed record. Efficient evaluation could still depend on the values of the posterior sign means. In the reveal experiment many monomials vanish, while in the noisy experiment every monomial is attenuated.
 

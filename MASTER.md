@@ -1,6 +1,6 @@
 # Mechanistic estimation of neural networks
 
-How much work does it take to predict the mean output of a trained network on fresh data? At order $k$, sampling needs about $N^{k+1}$ forward passes. For scalar-free networks at initialization, [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) achieves the same accuracy using at most $\widetilde O(N^{\lceil k/2\rceil})$ passes. The proposed extension asks how much of this saving survives training.
+How much work does it take to predict the mean output of a trained network on fresh data? At order $k$, sampling needs about $N^{k+1}$ forward passes. For scalar-free networks at initialization, [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) achieves the same accuracy using at most $\widetilde O(N^{\lceil k/2\rceil})$ passes. After a single update of both layers of a depth-one ReLU network, [Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) retains this saving even when the input law is disclosed after training.
 
 [Notation](#notation) · [Definitions](#definitions) · [Transfer](#transfer-under-distribution-shift) · [Theorems](#theorems) · [Proposed extensions](#proposed-extensions) · [Conjectures and questions](#conjectures-and-questions)
 
@@ -111,7 +111,22 @@ For conditionally unbiased estimators the converse holds **after changing the fa
 $$
  I_e(M)=\sum_S p^{|S|}\mathbb E\operatorname{Var}(c_S(W)\mid M),
 $$
-where $c_S$ are the Walsh coefficients after averaging out all other input bits. Revealing each sign with probability $1/4$ and reporting every sign with independent $25\%$ error give exactly the same minimum error and the same noise for every record. Whether the work agrees is [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md).
+where $c_S$ are the Walsh coefficients after averaging out all other input bits. Revealing each sign with probability $1/4$ and reporting every sign with independent $25\%$ error give exactly the same minimum error and the same noise for every record. For initialized ReLU networks the two tests also have equal work exponents through order one.
+
+**[Theorem 45](MASTER/theorems/ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE.md) · Partial disclosure (Conjecture 11).** For scalar-free wide networks at initialization, one record supports every fixed order for any fixed finite list of independent sign channels with dyadic probabilities and residual uncertainty. This includes partial reveals and noisy signs. The proof extends the Wick expansion of Theorem 22 to public information at each coordinate, with the same work bounds.
+
+**[Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) · One training step (Conjecture 12).** Update both layers of a depth-one ReLU network by one squared-loss step on one example. For each fixed order, one advice-free record of $O_k(N^2\log N)$ bits works on the reference, matched and independent tests. Orders zero and one cost $\widetilde O(N^2)$ including printing. Without disclosure, even knowing the training example and initial weights leaves positive limiting matched error.
+
+**[Theorem 47](MASTER/theorems/QUADRATIC_STORAGE_AFTER_TRAINING.md) · How many bits (Conjecture 13).** For the same update, the optimal record length for small matched root mean squared error $\epsilon$ with unlimited computation is
+$$
+ \Theta_p\!\left(N^2\min\{b,\log_2(1/\epsilon)\}\right),
+ \qquad b=\lceil\log_2(N+1)\rceil^2 .
+$$
+The lower bound allows the training input for free. For every fixed order this makes the efficient record of Theorem 46 optimal up to constants.
+
+**[Theorem 48](MASTER/theorems/ORDER_ONE_CHANNEL_CONVERSION.md) and [Theorem 49](MASTER/theorems/FOURTH_MOMENT_OBSTRUCTION.md) · Changing the disclosure.** For initialized ReLU networks of any fixed depth, either of the two tests in Theorem 44 can simulate the other at order one with boundedly many calls. At higher orders a fourth-moment obstruction rules out a class of linear combinations of coupled calls. [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) remains open for unrestricted computation at those orders.
+
+**[Theorem 50](MASTER/theorems/EXTRA_EXAMPLES_AND_STORAGE.md) · Extra examples.** Give both parties $r$ inputs from the training environment, with only the first fixed $h$ available to the optimizer. For the simultaneous step or bounded readout training at fixed depth, the lower bounds for records of at most $c_1 N$ and $c_2 N^2$ bits decay respectively as $2^{h-r}$ and $2^{2(h-r)}$. The proof gives corresponding upper bounds with unrestricted computation.
 
 ### General circuits and the trace problem
 
@@ -151,7 +166,4 @@ The construction uses [coupled draws](MASTER/proposals/access.md) and [integrati
 | [Conjecture 7](MASTER/CONJECTURES/NO_UNIVERSAL_ESTIMATOR_IMPROVES_ON_THE_LOGARITHM_OF_SAMPLING.md) | Must every universal pair fail the sublogarithmic criterion? |
 | [Question 8](MASTER/CONJECTURES/IS_ADVICE_ENOUGH.md) | Does each admissible architecture have its own pair with a sublogarithmic error sum? |
 | [Conjecture 10](MASTER/CONJECTURES/LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) | Do all scalar-free lazy networks with maxima in the loss reach every order? A proposed proof is recorded above. |
-| [Conjecture 11](MASTER/CONJECTURES/ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE.md) | Do scalar-free wide networks at initialization transfer to every order under partial sign disclosure? |
-| [Conjecture 12](MASTER/CONJECTURES/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) | After updating both layers of a one-hidden-layer ReLU network, can one record per order reach orders zero and one on all three tests? |
-| [Conjecture 13](MASTER/CONJECTURES/QUADRATIC_STORAGE_AFTER_TRAINING.md) | Does vanishing matched error require quadratic storage even given the training example? |
-| [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) | Do independent reveals and noisy signs with the same optimal error require the same work exponent? |
+| [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) | At orders $k\ge2$, do independent reveals and noisy signs with the same optimal error require the same work exponent? |

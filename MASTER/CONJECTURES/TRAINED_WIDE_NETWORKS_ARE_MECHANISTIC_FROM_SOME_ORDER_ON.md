@@ -7,6 +7,7 @@
 [[motivation|M4]] and [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.md|ARC’s train-and-explain conjecture]] suggest that trained weights and an explainer that saw training should permit the full factor $N$ improvement at sufficiently high orders. The [[CLASSES|class]] allows scalar operands and width-dependent learning rates, including sharp selections. If [[THE_GAUSSIAN_TRACE_NEEDS_MORE_THAN_NEAR-QUADRATIC_TIME|Conjecture 5]] holds, [[ORDER_0_FOR_THE_SELECTION_IS_A_QUESTION_ABOUT_MATRIX_PRODUCTS|Theorem 13]] rules out a universal starting order of zero.
 
 **Known cases.**
+- A depth-one ReLU network with both layers updated by one squared-loss step on one Gaussian example reaches every order without advice, even under partial sign disclosure ([[TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE|Theorem 46]]).
 - Scalar-free architectures without training reach every order without advice ([[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]]).
 - One dense layer behind a scalar selector, $A_{{\rm win},1}$, reaches every order without advice ([[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]]).
 - Two dense layers behind the same selector, $A_{{\rm win},2}$, reach every order $k\ge2$ without advice ([[TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO|Theorem 33]]), so $k_A\le2$.

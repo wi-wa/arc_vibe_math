@@ -44,6 +44,31 @@ Each nonempty support has $p_S\le p$. By Parseval the sum of squared nonconstant
 
 # RELATION TO MOTIVATION
 
-Revealing each sign with probability $1/4$ and independently reporting each sign correctly with probability $3/4$ through symmetric flips both give $p_i=1/4$. In the first experiment $z_i$ is zero or a sign. In the second it is a sign times $1/2$. The optimal errors and noises agree for every fixed record. [[DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK|Question 14]] asks whether the work agrees.
+Revealing each sign with probability $1/4$ and independently reporting each sign correctly with probability $3/4$ through symmetric flips both give $p_i=1/4$. In the first experiment $z_i$ is zero or a sign. In the second it is a sign times $1/2$. The optimal errors and noises agree for every fixed record. For the initialized ReLU network [[ORDER_ONE_CHANNEL_CONVERSION|Theorem 48]] proves equality of the work exponents through order one. [[DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK|Question 14]] asks about the higher orders.
 
 The first error decomposition holds for a matched environment as well. There the disclosure may change the posterior law of the weights given $M$, so the common integral formula need not hold. Even when it holds, evaluating the integral can be expensive.
+
+## Capacity and entropy of a finite record
+
+The following application of [[resources/SIMULTANEOUS_ADELIC_COMPARISON_AND_ARITHMETIC_TENSOR_GEOMETRY/SIMULTANEOUS_ADELIC_COMPARISON_AND_ARITHMETIC_TENSOR_GEOMETRY.md|Simultaneous adelic comparison and arithmetic tensor geometry]] separates two measures of record length from the work of using it. Use the paper's ordinary and cone functionals (Definitions 1.2, 3.7 and 3.9–3.13) and natural logarithms. Let $x$ be a uniform tape on $d$ words containing all the finite randomness at a fixed budget and width. Write $M=f(x)$, where $f$ factors through the allowed model and compiler coins. A disclosure $Y$ may depend on the same tape.
+
+Take a unit vector $e$, a closed sector $I$ of positive length inside $n\cdot e>0$, and $h>0$. Give the tape sector $I$ and place its basis label at $0$ and the message at $he$. Then
+$$
+ T_f=\sum_x[x]_0[f(x)]_{he},\qquad
+ \Pi(T_f)=h\log|\operatorname{im} f|,\qquad
+ \Pi^{\rm cone}_I(f)=h W_I(e)\operatorname{Ent}(M),
+ \quad W_I(e)=\int_I n\cdot e\,d\theta/2 .
+$$
+Indeed, the first label separates the assignments and all entries are integral. A shared message label at both points gives $T_f$ by mapping $[m]$ at zero to the sum of its preimages. Conversely, map one representative of each fibre to its label and the other vectors to zero. These integral restrictions and the shared-label formula give the ordinary value. One can also add a copy of $f(x)$ at zero for free by a local basis embedding with a left inverse. The initial tape alone has cone value zero, so Proposition 3.17 of the paper bounds the cone value above by the displayed expression.
+
+For the reverse inequality, fix the rear distance $R$ in the cone construction, with tape labels on $S=\{0\}\cup D_I(R)$. Write $b_m=|f^{-1}(m)|$ and $p_m=b_m/d$ on the support. In $n$ copies with $d\mid n$, project the message leg onto words with exactly $np_m$ occurrences of $m$. There are
+$$
+ K_n=n!/\prod_m (np_m)!\quad\text{such words, each with}\quad J_n=\prod_m b_m^{np_m}
+$$
+preimages. At each point of $S$ relabel the surviving tape words by their message word and index in its fibre. This splits the restriction into a shared $K_n$-label on $S\cup\{he\}$ and an independent $J_n$-label on $S$. Monotonicity and additivity give
+$$
+ n\Pi_R(T_f)\ge W(S\cup\{he\})\log K_n + W(S)\log J_n .
+$$
+First let $n$ tend to infinity at fixed $R$. The log counts per copy tend to $\operatorname{Ent}(M)$ and $\log d-\operatorname{Ent}(M)$. Subtract $W(S)\log d$ and then let $R$ tend to infinity. The width difference tends to $hW_I(e)$ by §3.3 of the paper, giving equality.
+
+If $Y$ is already present at $he$, subtracting the formula for $Y$ from that for $(Y,M)$ gives increment $hW_I(e)\operatorname{Ent}(M\mid Y)$. A duplicate at the same point costs zero. So does appending any deterministic local calculation by a basis embedding, even parity of $s$ separate bits, which needs at least $s$ input edges. Equal entropies also allow different risks. For two independent fair bits, with the first as target, storing the first gives zero error and storing the second gives optimal squared error $1/4$.
