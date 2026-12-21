@@ -16,3 +16,5 @@ Are the two exponents equal for every fixed $k\ge2$?
 [[INFORMATION_IN_A_TRANSFER_RECORD|Theorem 44]] gives identical noise and optimal error for every fixed record. Efficient evaluation could still depend on the values of the posterior sign means. In the reveal experiment many monomials vanish, while in the noisy experiment every monomial is attenuated.
 
 A common record at the larger work exponent follows by concatenating two records and selecting the appropriate decoder, up to arbitrary exponent slack. Equality of the **individual** exponents is the substantive question.
+
+**Effect of training.** [[DISCLOSURE_AFTER_TRAINING|Theorem 53]] compares the same two channels when a common hidden environment generates three training examples. The observed training distributions agree, but withholding the matched report gives different limiting risks to a predictor with the full training history. That statement concerns statistical information before disclosure. This question concerns the computational cost after disclosure at initialization.

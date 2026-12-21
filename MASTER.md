@@ -1,6 +1,6 @@
 # Mechanistic estimation of neural networks
 
-How much work does it take to predict the mean output of a trained network on fresh data? At order $k$, sampling needs about $N^{k+1}$ forward passes. For scalar-free networks at initialization, [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) achieves the same accuracy using at most $\widetilde O(N^{\lceil k/2\rceil})$ passes. After a single update of both layers of a depth-one ReLU network, [Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) retains this saving even when the input law is disclosed after training.
+How much work does it take to predict the mean output of a trained network on fresh data? At order $k$, sampling needs about $N^{k+1}$ forward passes. For scalar-free networks at initialization, [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) achieves the same accuracy using at most $\widetilde O(N^{\lceil k/2\rceil})$ passes. For fixed-depth ReLU networks, [Theorem 51](MASTER/theorems/FIXED_DEPTH_TRANSFER.md) retains this saving after any fixed number of simultaneous squared-loss updates on fresh examples from a hidden sign environment. The prediction uses one record of the trained weights, compiled before the test law is disclosed.
 
 [Notation](#notation) · [Definitions](#definitions) · [Transfer](#transfer-under-distribution-shift) · [Theorems](#theorems) · [Proposed extensions](#proposed-extensions) · [Conjectures and questions](#conjectures-and-questions)
 
@@ -74,6 +74,9 @@ $$
 | Window selector with one or two dense layers | One layer reaches all orders. Two reach $k\ge2$ and error $\widetilde O(V_N N^{-1.90})$ at the order-one budget. | [24](MASTER/theorems/ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES.md), [33](MASTER/theorems/TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO.md) |
 | Fixed-step gradient networks | Polynomial advantage on polynomial budget ranges. At large order the exponent gap to the target tends to zero. | [8](MASTER/theorems/SAMPLING_IN_BATCHES_ON_WIDE_PROGRAMS.md), [9](MASTER/theorems/SAMPLING_IN_BATCHES_AFTER_FINITELY_MANY_GRADIENT_STEPS.md), [25](MASTER/theorems/BATCHED_SAMPLING_COMES_WITHIN_A_VANISHING_POWER_OF_EVERY_ORDER.md) |
 | No live square product, locally dependent maxima, or one nonlinear stage | All sufficiently high orders under the respective hypotheses. | [26](MASTER/theorems/WITHOUT_SQUARE_PRODUCTS_GRADIENT_ARCHITECTURES_ARE_MECHANISTIC_FROM_SOME_ORDER_ON.md), [37](MASTER/theorems/PAIRWISE_GRID.md), [40](MASTER/theorems/ONE_NONLINEAR_STAGE.md) |
+| Fresh signs followed by affine mixing, local maxima and polynomial continuation | Every sufficiently high order without advice. Includes a repeated matrix on opposite sides of a clip. | [54](MASTER/theorems/BOOLEAN_GRID_CUBATURE.md) |
+| Rare outputs with a cheap conditional test | Screening and resampling reach every sufficiently high order under two weighted rarity bounds and a moment bound. | [55](MASTER/theorems/SCREENING_CONDITIONAL_DRAWS.md) |
+| Three-layer window with inactive entries set to $q^3$ | Every order without advice. The original zero-fill case stays open. | [56](MASTER/theorems/WINDOW_WITH_INACTIVE_FILL.md) |
 
 **Why Theorem 22 saves work.** Expose the model-determined matrix responses. Expand the remaining dependence in Gaussian Wick products. A diagram with $e$ matrix entries, $v$ free labels and $p$ extra factors of $N^{-1/2}$ has squared norm $\widetilde O(N^{-(e-v+p)})$. Cancellation removes the leading $p=0$ terms. Keeping $e-v+p\le k$ leaves ordinary connected components of cycle rank at most $k$ after Wick inversion.
 
@@ -84,6 +87,8 @@ $$
 $$
 
 **Why training changes the problem.** In an untrained scalar-free program a computed vector either vanishes with high probability or has a positive fraction of order-one entries [by Theorem 11](MASTER/theorems/SCALAR-FREE_RANDOM_PROGRAMS_HAVE_NO_SMALL_VECTORS.md). One critical step can produce small vectors with a common random scale [in Theorem 29](MASTER/theorems/ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR.md). A tuned step gives [sharp selection](MASTER/theorems/ONE_GRADIENT_STEP_CAN_MAKE_A_SHARP_SELECTION.md), whose order-zero accuracy would imply a near-quadratic algorithm for a [Gaussian trace](MASTER/theorems/ORDER_0_FOR_THE_SELECTION_IS_A_QUESTION_ABOUT_MATRIX_PRODUCTS.md).
+
+**Repeated matrices in training.** [Theorem 57](MASTER/theorems/FRESH_TRAINING_REDUCTION.md) eliminates redundant forward and reverse queries while preserving the summed loss. For the specified fresh inputs and local losses, the retained directions have well-conditioned empirical Gram matrices with high probability. This addresses one step in the real analysis of training with maxima. Conjecture 10 also requires a finite estimator at the stated cost.
 
 ### Error across budgets
 
@@ -115,14 +120,15 @@ where $c_S$ are the Walsh coefficients after averaging out all other input bits.
 
 **[Theorem 45](MASTER/theorems/ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE.md) · Partial disclosure (Conjecture 11).** For scalar-free wide networks at initialization, one record supports every fixed order for any fixed finite list of independent sign channels with dyadic probabilities and residual uncertainty. This includes partial reveals and noisy signs. The proof extends the Wick expansion of Theorem 22 to public information at each coordinate, with the same work bounds.
 
-**[Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) · One training step (Conjecture 12).** Update both layers of a depth-one ReLU network by one squared-loss step on one example. For each fixed order, one advice-free record of $O_k(N^2\log N)$ bits works on the reference, matched and independent tests. Orders zero and one cost $\widetilde O(N^2)$ including printing. Without disclosure, even knowing the training example and initial weights leaves positive limiting matched error.
+**[Theorem 51](MASTER/theorems/FIXED_DEPTH_TRANSFER.md) · Training every layer.** Fix the depth and number of steps. Use independent Gaussian matrices at initialization, one fresh example per update from the same sign environment, and simultaneous unit steps on squared loss with target one. One weights-only record achieves every fixed order on the reference, matched and independent tests, at the work bounds of Theorem 22. The proof averages the training update conditional on the hidden environment. [Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) gives the original one-step result and its faster order-one calculation at depth one.
 
-**[Theorem 47](MASTER/theorems/QUADRATIC_STORAGE_AFTER_TRAINING.md) · How many bits (Conjecture 13).** For the same update, the optimal record length for small matched root mean squared error $\epsilon$ with unlimited computation is
+**[Theorem 52](MASTER/theorems/STORAGE_AFTER_MULTIPLE_UPDATES.md) · Storage.** Extending [Theorem 47](MASTER/theorems/QUADRATIC_STORAGE_AFTER_TRAINING.md), the optimal length at small matched root mean squared error $\epsilon$ with unrestricted computation is
 $$
- \Theta_p\!\left(N^2\min\{b,\log_2(1/\epsilon)\}\right),
- \qquad b=\lceil\log_2(N+1)\rceil^2 .
+ \Theta\!\left(N^2\min\{\lceil\log_2(N+1)\rceil^2,\log_2(1/\epsilon)\}\right).
 $$
-The lower bound allows the training input for free. For every fixed order this makes the efficient record of Theorem 46 optimal up to constants.
+The lower bound grants both parties the training examples. At fixed order the efficient record uses the optimal $\Theta(N^2\log N)$ bits.
+
+**[Theorem 53](MASTER/theorems/DISCLOSURE_AFTER_TRAINING.md) · Value of disclosure.** With $n\ge1$ fixed examples and $q_n=p/(p+(1-p)2^{1-n})$, withholding the matched disclosure costs limiting mean squared error $\Theta_d((2p/\pi)(1-q_n))$ even given initialization and all training tapes. With three examples the two channels of Question 14 have identical observed training laws. With that extra information, withholding the noisy report costs strictly more than withholding the erasure mask and visible signs.
 
 **[Theorem 48](MASTER/theorems/ORDER_ONE_CHANNEL_CONVERSION.md) and [Theorem 49](MASTER/theorems/FOURTH_MOMENT_OBSTRUCTION.md) · Changing the disclosure.** For initialized ReLU networks of any fixed depth, either of the two tests in Theorem 44 can simulate the other at order one with boundedly many calls. At higher orders a fourth-moment obstruction rules out a class of linear combinations of coupled calls. [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) remains open for unrestricted computation at those orders.
 
@@ -138,6 +144,8 @@ The lower bound allows the training input for free. For every fixed order this m
 ## Proposed extensions
 
 The following arguments are under review. The numbered results above do not rely on them.
+
+**Three-layer window and matrix products.** The [one-site construction](MASTER/proposals/one-exceptional-window.md) keeps zeros outside the active set and enlarges one amplitude with high probability. Its cost estimate still requires a positive power of enlargement. The [adaptive block bound](MASTER/proposals/adaptive-blocks.md) examines a restricted family of linear maps for Theorem 43. Neither argument settles the original window.
 
 **Training with maxima.** The [proposed proof of Conjecture 10](MASTER/proposals/lazy-training.md) covers multiple steps even when $c_N$ tends to zero arbitrarily slowly. The key is a [joint Gram estimate](MASTER/proposals/training-fields.md#lazy-transversality). In the range $|c_N|>(1+\log N)^{-C}$, a lower bound by a fixed power of $|c_N|$ keeps inverse costs polylogarithmic. Faster decay is already covered by Theorem 32.
 
@@ -167,3 +175,4 @@ The construction uses [coupled draws](MASTER/proposals/access.md) and [integrati
 | [Question 8](MASTER/CONJECTURES/IS_ADVICE_ENOUGH.md) | Does each admissible architecture have its own pair with a sublogarithmic error sum? |
 | [Conjecture 10](MASTER/CONJECTURES/LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) | Do all scalar-free lazy networks with maxima in the loss reach every order? A proposed proof is recorded above. |
 | [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) | At orders $k\ge2$, do independent reveals and noisy signs with the same optimal error require the same work exponent? |
+| [Conjecture 15](MASTER/CONJECTURES/TRANSFER_AFTER_TRAINING.md) | After fixed-step training in a shared environment, can one record reach every sufficiently high order on all three tests, with training advice or from weights alone? |

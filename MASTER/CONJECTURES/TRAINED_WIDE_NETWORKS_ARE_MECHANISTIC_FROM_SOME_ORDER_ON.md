@@ -7,7 +7,8 @@
 [[motivation|M4]] and [[resources/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS/OUTPERFORMING_MONTE_CARLO_IN_THE_AVERAGE_CASE_USING_MECHANISTIC_ESTIMATORS.md|ARC’s train-and-explain conjecture]] suggest that trained weights and an explainer that saw training should permit the full factor $N$ improvement at sufficiently high orders. The [[CLASSES|class]] allows scalar operands and width-dependent learning rates, including sharp selections. If [[THE_GAUSSIAN_TRACE_NEEDS_MORE_THAN_NEAR-QUADRATIC_TIME|Conjecture 5]] holds, [[ORDER_0_FOR_THE_SELECTION_IS_A_QUESTION_ABOUT_MATRIX_PRODUCTS|Theorem 13]] rules out a universal starting order of zero.
 
 **Known cases.**
-- A depth-one ReLU network with both layers updated by one squared-loss step on one Gaussian example reaches every order without advice, even under partial sign disclosure ([[TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE|Theorem 46]]).
+- Fixed-depth ReLU networks with independent layers and finitely many simultaneous squared-loss updates on fresh examples reach every order without advice. Use the all-free input law throughout [[FIXED_DEPTH_TRANSFER|Theorem 51]] for ordinary independent training. Its three-test statement concerns training in a common hidden sign environment.
+- [[BOOLEAN_GRID_CUBATURE|Theorem 54]] handles independent signs before affine mixing and a nonlinear stage, including a repeated dense matrix. [[SCREENING_CONDITIONAL_DRAWS|Theorem 55]] handles rare contributions when conditional trials satisfy the weighted screening tests.
 - Scalar-free architectures without training reach every order without advice ([[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22]]).
 - One dense layer behind a scalar selector, $A_{{\rm win},1}$, reaches every order without advice ([[ONE_DENSE_LAYER_SEPARATES_ORDER_K_FROM_FORWARD_PASSES|Theorem 24]]).
 - Two dense layers behind the same selector, $A_{{\rm win},2}$, reach every order $k\ge2$ without advice ([[TWO_DENSE_WINDOW_LAYERS_ARE_MECHANISTIC_FROM_ORDER_TWO|Theorem 33]]), so $k_A\le2$.
@@ -30,8 +31,14 @@
 
 Failure on that window at infinitely many orders would refute the conjecture. So a program of fixed length can produce an exponent that no order bounds.
 
+**Where the window proof breaks.** [[WINDOW_WITH_INACTIVE_FILL|Theorem 56]] reaches every order at depth three after changing the inactive zeros to $q^3$. A common initial direction of norm comparable to $\sqrt N$ confines the changes to small sets of coordinates through all three layers. The original saturated input has normalized length only $\sqrt J$. The [one-site proposal](../proposals/one-exceptional-window.md) asks how much of the common direction is needed. Using the full pattern as the conditioning record in Theorem 55 makes the remaining input deterministic, which fails its alarm test.
+
+**Training and disclosure.** [[TRANSFER_AFTER_TRAINING|Conjecture 15]] also requires one pre-disclosure record to serve the matched and independent tests. Its advice version implies the present conjecture by adding unused designated draws.
+
 **Scalar-free case.** One step at the critical rate makes a small scale with a common random factor and a random exponent of unbounded support, without scalar operands ([[ONE_STEP_AT_THE_CRITICAL_RATE_MAKES_A_SMALL_VECTOR|Theorem 29]]). Porting the construction to $\mathcal A^\circ_{\rm gd}$ would also need a scalar-free replacement for its scalar readout. [[LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER|Conjecture 10]] asks about the remaining lazy rates with multiple steps and maxima in the loss.
 
 **A sufficient approximation.** [[APPROXIMATE_PRODUCTS_SUFFICE|Theorem 43]] reduces the full conjecture to one fixed batch size $B=N^b$. For a random sign matrix $D$, allow polynomial preprocessing and approximate $I_B\otimes D$ in relative squared Frobenius norm with a fixed power saving. Applying the map must cost $\widetilde O(NB)$ with the stated uniformity. The proof amplifies this one saving to arbitrarily high fixed orders. The obstruction for complementary low-rank blocks concerns just that factorization.
 
 **Memory and work.** The [window comparison](../proposals/window-memory.md) separates charging scans of the last layer from charging the entire input. Even quadratic memory times scans would leave the full work question open.
+
+The [adaptive block proposal](../proposals/adaptive-blocks.md) tests structured linear maps for Theorem 43. Its bounds concern restricted dependence on the random signs.
