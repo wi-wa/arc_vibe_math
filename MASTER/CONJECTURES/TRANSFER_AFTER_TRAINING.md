@@ -1,6 +1,6 @@
 # STATEMENT
 
-**Conjecture 15.** Fix a regular [[GRADIENT_ARCHITECTURE|gradient architecture]] with a fixed number of updates. Use the three tests of [[TRANSFER_UNDER_DISTRIBUTION_SHIFT|transfer under distribution shift]] with a fixed dyadic reveal probability $0<p<1$. Designate a length-$N$ fresh Gaussian vector in inference and one in each training example, with the same public site indexing. Choose a single sign environment before training. All examples are fresh conditional on that environment. All other primitive draws have the ordinary independent laws. Labels are computed inside the specified program. The external mask is never a training node.
+**Conjecture 15.** Use **total-budget transfer** ($b_{\rm dec}=m$). Fix a regular [[GRADIENT_ARCHITECTURE|gradient architecture]] with a fixed number of updates. Use the original three tests of [[TRANSFER_UNDER_DISTRIBUTION_SHIFT|transfer under distribution shift]] with a fixed dyadic reveal probability $0<p<1$. Designate a length-$N$ fresh Gaussian vector in inference and one in each training example, with the same public site indexing. Choose a single sign environment before training. All examples are fresh conditional on that environment. All other primitive draws have the ordinary independent laws. Labels are computed inside the specified program. The external mask is never a training node.
 
 Require the [[REGULAR|second-moment conditions]] under this training law and under each test, and $V_e\ge (N+1)^{-C}$ for a fixed $C$ at every width on each test. For each such architecture and designation, every sufficiently large fixed integer order $k$ admits a common transfer record and decoder.
 
@@ -14,6 +14,8 @@ Each assertion uses the same trained weights across the reference, matched and i
 [[FIXED_DEPTH_TRANSFER|Theorem 51]] gives (b) at every order for independent ReLU layers with simultaneous squared-loss updates. [[STORAGE_AFTER_MULTIPLE_UPDATES|Theorem 52]] proves optimal record length there. [[DISCLOSURE_AFTER_TRAINING|Theorem 53]] compares matched noise with predictive noise conditional on the training tapes. These tapes are available to the argument even when the estimator has no access to them.
 
 The designation may be unused. Appending unused Gaussian vectors to an ordinary program leaves its live computation, budget and target unchanged. Thus (a) implies [[TRAINED_WIDE_NETWORKS_ARE_MECHANISTIC_FROM_SOME_ORDER_ON|Conjecture 3]], and (b) implies the version of that conjecture without advice. Conversely the ordinary problem does not supply a procedure for a law chosen after compilation.
+
+The reduction below spends the combined budget after disclosure. It gives no short decoder when the separate computations exceed $\widetilde O(t_I)$.
 
 ## What can be transferred
 

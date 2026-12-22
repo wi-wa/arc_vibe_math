@@ -13,6 +13,8 @@ Thus this linear span does not suffice for order $k\ge2$, even allowing arbitrar
 
 Even after a final clamp the root mean squared error is at least $c_{d,\beta}/(WMN^{1+\beta})$ for each fixed $0<\beta<1/4$. The same obstruction holds for the rounded calls with the marginal law specified below. It excludes extending the linear combination in [[ORDER_ONE_CHANNEL_CONVERSION|Theorem 48]] to higher orders within this class. It leaves open whether the two unrestricted work exponents agree.
 
+**Initialization control.** This is an obstruction for the stated combinations of calls. It leaves general short decoders open.
+
 # PROOF
 
 ## Notation and the two distinct variance statistics

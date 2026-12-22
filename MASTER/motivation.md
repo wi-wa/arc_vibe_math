@@ -14,7 +14,7 @@ We want definitions of neural network training and inference, of estimators for 
 
 ## Reusing an explanation
 
-A training distribution can influence the weights before it is disclosed to the estimator. [[TRANSFER_UNDER_DISTRIBUTION_SHIFT|Transfer]] asks how well one record of those weights predicts behaviour both in that environment and under a new input law. [[INFORMATION_IN_A_TRANSFER_RECORD|Theorem 44]] separates the information lost in the record from the error of computing with it.
+Training can change what a hidden unit detects. Can we use the resulting weights to predict behaviour when the input law changes? In [[TRANSFER_UNDER_DISTRIBUTION_SHIFT|transfer]] we compile those weights before learning which law to use. Once the law is disclosed we allow a constant number of passes up to logarithms, even at high accuracy. The [[FEATURE_LEARNING|feature-learning class]] tests whether this works when training changes hidden responses on fresh inputs from the same environment. [[INFORMATION_IN_A_TRANSFER_RECORD|Theorem 44]] separates the information lost in the record from the error of computing with it.
 
 ## Two estimators
 

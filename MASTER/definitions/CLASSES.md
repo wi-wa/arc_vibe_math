@@ -14,6 +14,8 @@ $$
 \mathcal A^\circ_{\rm wide}\subseteq\mathcal A^\circ_{\rm lazy}\subseteq\mathcal A^\circ_{\rm gd}\subseteq\mathcal A_{\rm gd}\subseteq\mathcal A_{\rm univ},\qquad\mathcal A_{\rm wide}\subseteq\mathcal A_{\rm gd}.
 $$
 
+The [[FEATURE_LEARNING|feature-learning family]] uses a mean score followed by a scalar squared loss. Its update scale follows from differentiating that score directly. The scalar-free definition of $\sigma$ does not apply. Regular members belong to $\mathcal A_{\rm gd}$ with the ordinary training law. The transfer experiment additionally specifies the joint law of examples and disclosures.
+
 # RELATION TO MOTIVATION
 
 [[motivation|M5 and M6]] motivate the restrictions. The following results distinguish the classes.

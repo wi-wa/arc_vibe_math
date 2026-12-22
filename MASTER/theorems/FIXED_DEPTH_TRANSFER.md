@@ -19,6 +19,8 @@ $$
 $$
 At depth one $k=1$ also costs $\widetilde O(N^2)$. One constant in the order condition works for all three tests. Withholding the disclosure leaves positive limiting lower bounds on both nonreference risks, even with unbounded computation, the training tapes and initialization.
 
+**Decoder budget.** The same displayed bounds hold for $d_{\rm dec}$ alone. Compilation takes $\widetilde O(N^2)$, with the public calculations and contractions after disclosure. Thus the theorem gives total-budget transfer at every order and a short decoder at $k=0$ and also at $k=1$ for depth one. The case $n=0$ is an initialization control.
+
 # PROOF
 
 The estimator applies the initialization calculation directly to the trained weights. The proof must transport a high-probability error bound through the updates. The training examples are independent only after conditioning on the hidden description, and the residuals depend on the entire trajectory. We first freeze the scalar residuals. Part A compares one averaged update to initialization. Part B controls the actual residuals and the training gates. Part C gives the estimator, the work bounds and the cost of withholding the environment.

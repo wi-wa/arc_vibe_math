@@ -12,6 +12,8 @@ $$
 $$
 Ordinary matrix multiplication gives the alternative exponent $\lceil k/2\rceil$. The sign experiment with any fixed dyadic reveal probability below one and the symmetric flip experiment of [[DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK|Question 14]] are included. The joint generator takes $O(N)$ extra bits and operations beyond the fresh tape. At initialization the matched and independent tests agree in law.
 
+**Initialization control.** These are total-budget bounds. The decoder does the public calculations and contractions after disclosure, with $d=\widetilde O(t_I N^{\alpha_k})$ or the ordinary alternative. This gives a short decoder at $k=0$.
+
 # PROOF
 
 We adapt [[RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER|Theorem 22(c)]]. The public symbol must be shared in the two runs used to estimate the Hermite tail. All private draws are independent conditional on the public information.

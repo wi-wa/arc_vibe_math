@@ -1,6 +1,8 @@
 # Mechanistic estimation of neural networks
 
-How much work does it take to predict the mean output of a trained network on fresh data? At order $k$, sampling needs about $N^{k+1}$ forward passes. For scalar-free networks at initialization, [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) achieves the same accuracy using at most $\widetilde O(N^{\lceil k/2\rceil})$ passes. For fixed-depth ReLU networks, [Theorem 51](MASTER/theorems/FIXED_DEPTH_TRANSFER.md) retains this saving after any fixed number of simultaneous squared-loss updates on fresh examples from a hidden sign environment. The prediction uses one record of the trained weights, compiled before the test law is disclosed.
+Can we predict how a trained network will behave under a new input distribution after only a few passes through the weights? We allow time to study the trained weights before the distribution is disclosed. The central question is whether that preparation still helps when training changes the hidden features themselves.
+
+At order $k$ the accuracy target is that of about $N^{k+1}$ samples. [Theorem 51](MASTER/theorems/FIXED_DEPTH_TRANSFER.md) achieves every order after fixed-depth ReLU training with unit steps under a combined work budget. It gives a short decoder at order zero and, at depth one, order one. The [feature-learning problem](MASTER/definitions/FEATURE_LEARNING.md) changes the training scale and asks for short decoding at every order.
 
 [Notation](#notation) · [Definitions](#definitions) · [Transfer](#transfer-under-distribution-shift) · [Theorems](#theorems) · [Proposed extensions](#proposed-extensions) · [Conjectures and questions](#conjectures-and-questions)
 
@@ -44,17 +46,31 @@ A different pair may be chosen for each order. For an [error sum](MASTER/definit
 
 ### Transfer under distribution shift
 
-Can one explanation predict the network's behaviour under several input laws? In an [environment experiment](MASTER/definitions/TRANSFER_UNDER_DISTRIBUTION_SHIFT.md), a hidden description $Y$ specifies a law $Q_Y$ with $\mathbb E_Y Q_Y=P_N$, the reference law. For example, independently fix each Gaussian input sign with probability $p$ at a fair value. Keep the magnitudes fresh.
+In [transfer](MASTER/definitions/TRANSFER_UNDER_DISTRIBUTION_SHIFT.md) a hidden description $Y$ specifies an input law $Q_Y$ with $\mathbb E_Y Q_Y=P_N$, the reference law. For example, independently fix each Gaussian input sign with probability $p$ at a fair value. Keep the magnitudes fresh.
 
-Train in $Y_0$. Before disclosure compile the weights into an $s$-bit record $M$. Give the decoder only the record, the test and its disclosure, and private coins. Charge compilation $c$, record size $s$ and decoding $d$ against $c+s+d=O(mt_I)$. Any computation within that budget is allowed, including generating samples.
+Train in $Y_0$. Before learning the test or disclosure, compile the trained inference ports into an $s$-bit record $M$. Reference draws are allowed. The record may include all the weights. The decoder gets only $M$, the test tag, the disclosure and private coins. For compilation cost $c$ and decoding cost $d$, including printing, require
+$$
+               c+s+d=O(mt_I),\qquad d=\widetilde O(t_I).
+$$
+The second bound allows a constant number of forward passes up to logarithmic factors **per query at every order**. Total-budget transfer retains only the combined bound. Initialization results serve as controls.
 
-Use the same record on the **reference** law, the **matched** law $Q_{Y_0}$ and an **independent** law $Q_{Y_1}$ drawn anew. Transfer to order $k$ requires the order bound separately on each included test, using its own mean squared error and average conditional variance $V_e$. Only the matched test can let the training data reveal the chosen environment through the weights.
+The same record must achieve $a_e=\widetilde O(V_e/N^{k+1})$ separately on each test, where $V_e$ averages the variance of a fresh output conditional on the trained weights and disclosure. The original tests are **reference**, **matched** to $Y_0$ and **independent** of training. The fourth test, **hidden overlap**, secretly chooses whether to redraw every symbol or copy each training symbol with probability $1/2$ and redraw the rest. Only the resulting mask and signs are disclosed. The two branches look identical from the description alone.
+
+### Feature learning
+
+In the [new class](MASTER/definitions/FEATURE_LEARNING.md), use a ReLU network with score $a^\top h_d/N$ and a fixed positive number of simultaneous squared-loss updates at rate $cN$. One hidden sign environment supplies every training example. The loss reads the scalar score, so the update scale follows directly from differentiation. The [proposed regularity calculation](MASTER/proposals/feature-learning-noise.md) examines when the output clamp leaves noise of order $1/N$. At depth one after one step, $c=1$ is regular while $c>4\pi$ saturates even the reference test.
+
+| Research brief | Open target |
+|---|---|
+| [R1 · Estimation after feature learning](agents/briefs/R1.md) | Achieve order zero on all four tests and order one at depth one with a short decoder. |
+| [R2 · Compiling order one](agents/briefs/R2.md) | Can $N$ passes of preparation buy a short decoder at depth two? Start with the initialization control, then train. |
+| [R3 · What training adds](agents/briefs/R3.md) | Quantify the losses from withholding disclosure and from retaining no information about the training environment. |
 
 ### Network classes
 
 Use the [loop program](MASTER/definitions/LOOP_PROGRAM.md) with $b=\lceil\log_2(N+1)\rceil^2$ bits after the binary point, quantized Gaussian draws, schoolbook arithmetic and a final clamp. A [wide network](MASTER/definitions/WIDE_ARCHITECTURE.md) has Gaussian initialization and a fixed inference program using entrywise sums, products and maxima, vector means, and matrix products with $\bar M=M/\sqrt N$ or its transpose. A [gradient architecture](MASTER/definitions/GRADIENT_ARCHITECTURE.md) first takes a fixed number of steps $w\gets w-\eta\nabla_w\ell(w,d)$ with fresh data. At a maximum, ties select the second operand in reverse mode.
 
-[Regularity](MASTER/definitions/REGULAR.md) requires admissibility, uniformly bounded second moments of the specified intermediate values and $V_N\ge(N+1)^{-K_A}$. A circle denotes **scalar-free** programs. Neither inference nor the loss reads a scalar variable. Fixed rational coefficients and a terminal scalar readout are allowed. Write $c_N=\eta N^{-\sigma}$ with $\sigma=1$ for a loss written by a vector mean and $\sigma=1/2$ otherwise. Lazy training means $c_N\to0$ or zero steps. The [classes](MASTER/definitions/CLASSES.md) satisfy
+[Regularity](MASTER/definitions/REGULAR.md) requires admissibility, uniformly bounded second moments of the specified intermediate values and $V_N\ge(N+1)^{-K_A}$. A circle denotes **scalar-free** programs. Neither inference nor the loss reads a scalar variable. Fixed rational coefficients and a terminal scalar readout are allowed. For scalar-free losses write $c_N=\eta N^{-\sigma}$ with $\sigma=1$ for a loss written by a vector mean and $\sigma=1/2$ otherwise. Lazy training means $c_N\to0$ or zero steps. The [classes](MASTER/definitions/CLASSES.md) satisfy
 
 $$
 \mathcal A^\circ_{\rm wide}\subseteq\mathcal A^\circ_{\rm lazy}
@@ -118,9 +134,9 @@ $$
 $$
 where $c_S$ are the Walsh coefficients after averaging out all other input bits. Revealing each sign with probability $1/4$ and reporting every sign with independent $25\%$ error give exactly the same minimum error and the same noise for every record. For initialized ReLU networks the two tests also have equal work exponents through order one.
 
-**[Theorem 45](MASTER/theorems/ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE.md) · Partial disclosure (Conjecture 11).** For scalar-free wide networks at initialization, one record supports every fixed order for any fixed finite list of independent sign channels with dyadic probabilities and residual uncertainty. This includes partial reveals and noisy signs. The proof extends the Wick expansion of Theorem 22 to public information at each coordinate, with the same work bounds.
+**[Theorem 51](MASTER/theorems/FIXED_DEPTH_TRANSFER.md) · Training every layer.** Fix depth and step count. With a $1/\sqrt N$ readout and simultaneous unit steps on fresh examples from one sign environment, a weights-only record gives total-budget transfer on the original three tests at every order. The post-disclosure calculation fits the short budget at order zero and also at order one for depth one. [Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) gives the one-step, one-layer result.
 
-**[Theorem 51](MASTER/theorems/FIXED_DEPTH_TRANSFER.md) · Training every layer.** Fix the depth and number of steps. Use independent Gaussian matrices at initialization, one fresh example per update from the same sign environment, and simultaneous unit steps on squared loss with target one. One weights-only record achieves every fixed order on the reference, matched and independent tests, at the work bounds of Theorem 22. The proof averages the training update conditional on the hidden environment. [Theorem 46](MASTER/theorems/TRANSFER_AFTER_A_HIDDEN_LAYER_UPDATE.md) gives the original one-step result and its faster order-one calculation at depth one.
+**[Theorem 45](MASTER/theorems/ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE.md) · Initialization control.** For scalar-free wide networks one record supports any fixed finite list of independent dyadic sign channels with residual uncertainty. The proof extends the Wick expansion of [Theorem 22](MASTER/theorems/RANDOM_WIDE_NETWORKS_ARE_MECHANISTIC_AT_EVERY_ORDER.md). It gives a short decoder at order zero and total-budget bounds at all orders. At positive orders the post-disclosure upper bound in passes is $\widetilde O(N^{\lfloor(k-1)/2\rfloor+1/4+\delta})$ for any fixed $\delta>0$, or $\widetilde O(N^{\lceil k/2\rceil})$.
 
 **[Theorem 52](MASTER/theorems/STORAGE_AFTER_MULTIPLE_UPDATES.md) · Storage.** Extending [Theorem 47](MASTER/theorems/QUADRATIC_STORAGE_AFTER_TRAINING.md), the optimal length at small matched root mean squared error $\epsilon$ with unrestricted computation is
 $$
@@ -130,7 +146,7 @@ The lower bound grants both parties the training examples. At fixed order the ef
 
 **[Theorem 53](MASTER/theorems/DISCLOSURE_AFTER_TRAINING.md) · Value of disclosure.** With $n\ge1$ fixed examples and $q_n=p/(p+(1-p)2^{1-n})$, withholding the matched disclosure costs limiting mean squared error $\Theta_d((2p/\pi)(1-q_n))$ even given initialization and all training tapes. With three examples the two channels of Question 14 have identical observed training laws. With that extra information, withholding the noisy report costs strictly more than withholding the erasure mask and visible signs.
 
-**[Theorem 48](MASTER/theorems/ORDER_ONE_CHANNEL_CONVERSION.md) and [Theorem 49](MASTER/theorems/FOURTH_MOMENT_OBSTRUCTION.md) · Changing the disclosure.** For initialized ReLU networks of any fixed depth, either of the two tests in Theorem 44 can simulate the other at order one with boundedly many calls. At higher orders a fourth-moment obstruction rules out a class of linear combinations of coupled calls. [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) remains open for unrestricted computation at those orders.
+**[Theorem 48](MASTER/theorems/ORDER_ONE_CHANNEL_CONVERSION.md) and [Theorem 49](MASTER/theorems/FOURTH_MOMENT_OBSTRUCTION.md) · Initialization controls.** For ReLU networks of fixed depth the two tests in Theorem 44 have equal total-work exponents through order one. The conversion runs the source compilers after disclosure. It gives a short decoder at order zero and at order one for depth one. At higher orders a fourth-moment obstruction rules out a class of linear combinations of coupled calls. [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) remains open for unrestricted computation at those orders.
 
 **[Theorem 50](MASTER/theorems/EXTRA_EXAMPLES_AND_STORAGE.md) · Extra examples.** Give both parties $r$ inputs from the training environment, with only the first fixed $h$ available to the optimizer. For the simultaneous step or bounded readout training at fixed depth, the lower bounds for records of at most $c_1 N$ and $c_2 N^2$ bits decay respectively as $2^{h-r}$ and $2^{2(h-r)}$. The proof gives corresponding upper bounds with unrestricted computation.
 
@@ -175,4 +191,4 @@ The construction uses [coupled draws](MASTER/proposals/access.md) and [integrati
 | [Question 8](MASTER/CONJECTURES/IS_ADVICE_ENOUGH.md) | Does each admissible architecture have its own pair with a sublogarithmic error sum? |
 | [Conjecture 10](MASTER/CONJECTURES/LAZILY_TRAINED_NETWORKS_WITH_A_MAXIMUM_IN_THE_LOSS_ARE_MECHANISTIC_AT_EVERY_ORDER.md) | Do all scalar-free lazy networks with maxima in the loss reach every order? A proposed proof is recorded above. |
 | [Question 14](MASTER/CONJECTURES/DOES_THE_FORM_OF_DISCLOSURE_CHANGE_THE_WORK.md) | At orders $k\ge2$, do independent reveals and noisy signs with the same optimal error require the same work exponent? |
-| [Conjecture 15](MASTER/CONJECTURES/TRANSFER_AFTER_TRAINING.md) | After fixed-step training in a shared environment, can one record reach every sufficiently high order on all three tests, with training advice or from weights alone? |
+| [Conjecture 15](MASTER/CONJECTURES/TRANSFER_AFTER_TRAINING.md) | Under the total budget after fixed-step training, can one record reach every sufficiently high order on the three original tests, with training advice or from weights alone? |

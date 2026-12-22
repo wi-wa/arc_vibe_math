@@ -19,6 +19,8 @@ $$
 $$
 for any fixed $\delta>0$. The same upper bounds hold at initialization and for the readout-only step. For the simultaneous step, omitting the disclosure leaves a positive limiting lower bound on risk on both nonreference tests, even with full access to the trained weights. On the matched test this holds even given $T$ and the initial weights.
 
+**Decoder budget.** The displayed costs also bound $d$ since the public responses and contractions are computed after disclosure. This gives short decoding at $k=0,1$ and total-budget transfer at every order. The initialization case is a control.
+
 # PROOF
 
 The decoder applies an initialization estimate directly to the supplied weights. The training example appears only in the proof. Section 1 transports sufficiently strong tails through the update. Sections 2–3 obtain such tails for a cheap scalar calculation. Section 4 obtains them for the Wick expansion by comparing two truncations. Sections 5–6 check noise, numerical errors and cost.

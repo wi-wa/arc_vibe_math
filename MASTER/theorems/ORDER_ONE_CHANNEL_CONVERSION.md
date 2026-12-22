@@ -4,6 +4,8 @@
 
 More precisely, either order-one decoder, together with its compiler, can be used to solve the other problem at the same exponent. The new compiler stores the wired weights. The new decoder needs a bounded number of calls and $\widetilde O(t_I)$ additional work including printing.
 
+**Initialization control.** These are total-work exponents. Each call inside the new decoder includes the source compiler on the constructed weights. Thus a source of combined cost $B$ yields decoding cost $O(B)+\widetilde O(t_I)$. This gives short decoding at order zero and at order one for depth one. A short source decoder with expensive compilation alone gives no such guarantee. An infimum of zero need not be attained.
+
 # PROOF
 
 [[ALL_ORDERS_AFTER_PARTIAL_DISCLOSURE|Theorem 45]] gives the individual upper bounds. The exponents are nonnegative by definition. To prove equality at order one we combine evaluations on rotated first layers. We match the part of the conditional mean that is quadratic in the remaining Gaussian entries, then correct the fluctuation in the number of visible signs. This uses only the source guarantee averaged over its own law.
